@@ -48,3 +48,11 @@
 .form-block__actions {
   margin-top: var(--ly-space-4, 1rem);
 }
+
+/* Keep native choice controls large enough to meet the WCAG 2.2 target-size minimum. */
+.form-block__choice input:is([type="checkbox"], [type="radio"]) {
+  width: 1.5rem;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  min-height: 1.5rem;
+}

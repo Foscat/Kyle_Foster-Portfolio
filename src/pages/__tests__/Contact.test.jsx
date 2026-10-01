@@ -133,6 +133,96 @@ describe("Contact page", () => {
       name: "Kyle Foster",
       email: "kyle@example.com",
     });
-    expect(await screen.findByRole("status")).toHaveTextContent("Message sent successfully.");
+    expect(await screen.findByText("Message sent successfully.")).toBeInTheDocument();
+  });
+
+  it("submits a first-party meeting request through the contact endpoint", async () => {
+    const user = userEvent.setup();
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ message: "Meeting request sent." }),
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    renderWithProviders(<Contact />, {
+      initialEntries: [PageRoute.CONTACT],
+    });
+
+    await user.type(screen.getByRole("textbox", { name: "Your name" }), "Avery Visitor");
+    await user.type(screen.getByRole("textbox", { name: "Your email" }), "avery@example.com");
+    await user.type(screen.getByLabelText("Preferred date"), "2099-01-05");
+    await user.selectOptions(screen.getByLabelText("Preferred time (Central Time)"), "13:00");
+    await user.type(
+      screen.getByRole("textbox", { name: "What would you like to discuss?" }),
+      "A React architecture role."
+    );
+    await user.click(screen.getByRole("button", { name: "Request meeting" }));
+
+    await waitFor(() => {
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    });
+
+    const requestPayload = JSON.parse(fetchMock.mock.calls[0][1].body);
+    expect(requestPayload).toMatchObject({
+      name: "Avery Visitor",
+      email: "avery@example.com",
+    });
+    expect(requestPayload.message).toContain("Portfolio Meeting Request");
+    expect(requestPayload.message).toContain("Preferred date: 2099-01-05");
+    expect(requestPayload.message).toContain("Preferred time: 1:00 PM Central Time");
+    expect(requestPayload.message).toContain("Discussion: A React architecture role.");
+    expect(await screen.findByText("Meeting request sent.")).toBeInTheDocument();
+  });
+
+  it("keeps weekend meeting requests from being submitted", async () => {
+    const user = userEvent.setup();
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+
+    renderWithProviders(<Contact />, {
+      initialEntries: [PageRoute.CONTACT],
+    });
+
+    await user.type(screen.getByRole("textbox", { name: "Your name" }), "Avery Visitor");
+    await user.type(screen.getByRole("textbox", { name: "Your email" }), "avery@example.com");
+    await user.type(screen.getByLabelText("Preferred date"), "2099-01-03");
+    await user.selectOptions(screen.getByLabelText("Preferred time (Central Time)"), "10:00");
+    await user.type(
+      screen.getByRole("textbox", { name: "What would you like to discuss?" }),
+      "A portfolio review."
+    );
+    await user.click(screen.getByRole("button", { name: "Request meeting" }));
+
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(
+      screen.getByText("Please choose a Monday-through-Friday meeting date.")
+    ).toHaveTextContent("Please choose a Monday-through-Friday meeting date.");
+  });
+
+  it("keeps meeting details available when delivery fails", async () => {
+    const user = userEvent.setup();
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("Network unavailable")));
+
+    renderWithProviders(<Contact />, {
+      initialEntries: [PageRoute.CONTACT],
+    });
+
+    const nameInput = screen.getByRole("textbox", { name: "Your name" });
+    await user.type(nameInput, "Avery Visitor");
+    await user.type(screen.getByRole("textbox", { name: "Your email" }), "avery@example.com");
+    await user.type(screen.getByLabelText("Preferred date"), "2099-01-05");
+    await user.selectOptions(screen.getByLabelText("Preferred time (Central Time)"), "15:00");
+    await user.type(
+      screen.getByRole("textbox", { name: "What would you like to discuss?" }),
+      "A frontend systems project."
+    );
+    await user.click(screen.getByRole("button", { name: "Request meeting" }));
+
+    expect(
+      await screen.findByText(
+        "Meeting request could not be sent. Please use email or phone instead."
+      )
+    ).toBeInTheDocument();
+    expect(nameInput).toHaveValue("Avery Visitor");
   });
 });

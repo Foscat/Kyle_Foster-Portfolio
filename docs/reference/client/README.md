@@ -4,7 +4,7 @@ Granular and aggregate documentation generated from JSDoc comments.
 
 ## Sections
 
-- [Feature Components](./components/README.md) - 24 module reference file(s)
+- [Feature Components](./components/README.md) - 25 module reference file(s)
 - [Layout Components](./layout/README.md) - 3 module reference file(s)
 - [Navigation Components](./navigation/README.md) - 13 module reference file(s)
 - [Renderer Components](./renderers/README.md) - 16 module reference file(s)

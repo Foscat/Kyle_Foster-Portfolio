@@ -29,14 +29,15 @@ test("contact form sends correct payload and shows success state", async ({ page
   });
 
   await page.goto("/contact");
+  const contactForm = page.getByRole("form", { name: "Get in Touch" });
 
-  await page.getByLabel(/name/i).fill("Kyle Foster");
-  await page.getByRole("textbox", { name: /email/i }).fill("kyle@example.com");
-  await page
-    .getByRole("textbox", { name: /message|project details/i })
+  await contactForm.getByRole("textbox", { name: "Full Name" }).fill("Kyle Foster");
+  await contactForm.getByRole("textbox", { name: "Email" }).fill("kyle@example.com");
+  await contactForm
+    .getByRole("textbox", { name: "Project details" })
     .fill("Playwright contact test");
 
-  await page.getByRole("button", { name: /send message/i }).click();
+  await contactForm.getByRole("button", { name: /send message/i }).click();
 
   await expect(page.getByText(/message sent/i)).toBeVisible();
 });

@@ -74,6 +74,30 @@ Build the payload expected by the deployed email microservice.
 
 - `Object` - Contact API payload.
 
+### buildMeetingRequestPayload()
+
+Build the email-service payload for a first-party meeting request.
+
+**Parameters**
+
+- `meetingRequest` (`Object`) - Values emitted by the meeting-request form.
+
+**Returns**
+
+- `Object` - Contact API payload.
+
+### postContactRequest()
+
+Send a normalized request to the portfolio contact service.
+
+**Parameters**
+
+- `requestPayload` (`Object`) - Email-service payload.
+
+**Returns**
+
+- `Promise<string>` - Service confirmation message.
+
 ## pages/Hackathon
 
 Hackathon case-study page built from structured section data and sticky navigation.

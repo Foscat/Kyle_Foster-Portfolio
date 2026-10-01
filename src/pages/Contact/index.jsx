@@ -12,6 +12,7 @@ import { SectionRenderer } from "components/renderers";
 import resumeData from "assets/data/content/resumeData.js";
 import { PageRoute } from "types/navigation.types";
 import ResumePreviewTrigger from "components/features/ResumePreview/ResumePreviewTrigger";
+import MeetingScheduler from "components/features/MeetingScheduler";
 import "./styles.css";
 import { contactSections } from "@/assets/data";
 import contactForm from "@/assets/data/content/contact/contactForm.js";
@@ -87,6 +88,60 @@ export function buildContactRequestPayload(formValue = {}) {
   };
 }
 
+const MEETING_TIME_LABELS = Object.freeze({
+  "10:00": "10:00 AM Central Time",
+  "13:00": "1:00 PM Central Time",
+  "15:00": "3:00 PM Central Time",
+});
+
+/**
+ * Build the email-service payload for a first-party meeting request.
+ *
+ * @param {Object} meetingRequest - Values emitted by the meeting-request form.
+ * @returns {{name: string, email: string, message: string}} Contact API payload.
+ */
+export function buildMeetingRequestPayload(meetingRequest = {}) {
+  const preferredTime = formatContactMessageValue(meetingRequest.preferredTime);
+  const preferredTimeLabel = MEETING_TIME_LABELS[preferredTime] || preferredTime;
+  const message = [
+    "Portfolio Meeting Request",
+    "Status: Pending confirmation",
+    `Preferred date: ${formatContactMessageValue(meetingRequest.preferredDate)}`,
+    `Preferred time: ${preferredTimeLabel}`,
+    "Duration: 30 minutes",
+    `Discussion: ${formatContactMessageValue(meetingRequest.discussion)}`,
+  ].join("\n");
+
+  return {
+    name: formatContactMessageValue(meetingRequest.fullName),
+    email: formatContactMessageValue(meetingRequest.email),
+    message,
+  };
+}
+
+/**
+ * Send a normalized request to the portfolio contact service.
+ *
+ * @param {{name: string, email: string, message: string}} requestPayload - Email-service payload.
+ * @returns {Promise<string>} Service confirmation message.
+ */
+async function postContactRequest(requestPayload) {
+  const response = await fetch(resolveContactApiUrl(), {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(requestPayload),
+  });
+  const payload = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new Error(payload?.message || "Contact request failed.");
+  }
+
+  return payload?.message || "Request sent successfully.";
+}
+
 /**
  * Contact page.
  *
@@ -105,24 +160,16 @@ export default function Contact() {
     setStatusMessage("Sending message...");
 
     try {
-      const response = await fetch(resolveContactApiUrl(), {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(buildContactRequestPayload(formValue)),
-      });
-      const payload = await response.json().catch(() => ({}));
-
-      if (!response.ok) {
-        throw new Error(payload?.message || "Contact request failed.");
-      }
-
-      setStatusMessage(payload?.message || "Message sent successfully.");
+      const responseMessage = await postContactRequest(buildContactRequestPayload(formValue));
+      setStatusMessage(responseMessage || "Message sent successfully.");
     } catch {
       setStatusMessage("Message could not be sent. Please use email or phone instead.");
     }
   }, []);
+  const handleMeetingSubmit = useCallback(
+    (meetingRequest) => postContactRequest(buildMeetingRequestPayload(meetingRequest)),
+    []
+  );
   const contactFormSection = useMemo(
     () => ({
       id: "contact-form-section",
@@ -166,6 +213,7 @@ export default function Contact() {
             <p className="contact-form-status" role="status" aria-live="polite">
               {statusMessage}
             </p>
+            <MeetingScheduler onSubmit={handleMeetingSubmit} />
           </div>
         </main>
         <Footer />
