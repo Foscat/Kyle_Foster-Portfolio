@@ -60,10 +60,10 @@ All stages of the local CI-equivalent gate passed on the final source and depend
 | --- | --- |
 | JavaScript, TypeScript, CSS, rich-text, and diagram lint | Passed with zero lint findings |
 | Route mapping | 11 registered routes and 32 mapped test references |
-| JSDoc enforcement | 287 files scanned, zero issues |
+| JSDoc enforcement | 289 files scanned, zero issues after aligning the Windows and Linux scans |
 | Granular reference generation | 157 module references across 13 sections |
 | Unit and component tests | 525 passed across 76 test files |
-| Documentation, SEO, link, and workflow tooling tests | 29 passed in the candidate gate, followed by five passing workflow tests including the new SHA-pin regression |
+| Documentation, SEO, link, and workflow tooling tests | 29 passed in the candidate gate, followed by seven passing workflow tests including SHA-pin, runner, and cross-platform audit regressions |
 | Visual reference checks | Nine passed |
 | WCAG 2.2 AA route and keyboard regression checks | 14 passed |
 | Development runtime checks | Four passed |
@@ -79,7 +79,9 @@ Gnomie Browser Commander independently inspected the final built homepage and ST
 
 ## GitHub workflow startup verification
 
-The initial CI and Docs Validation runs on PR #121 stopped before any jobs started. The GitHub run annotation identified the repository's local-only Actions policy rejecting the existing official checkout and setup-node references. The workflow references now use verified commits, the Pages artifact uploader uses its v5 release with a pinned upload-artifact dependency, and the repository policy has been read back as requiring full commit SHAs with exactly six allowed action references. The focused workflow regression suite passes all five tests, including the new immutable-reference check.
+The initial CI and Docs Validation runs on PR #121 stopped before any jobs started. The GitHub run annotation identified the repository's local-only Actions policy rejecting the existing official checkout and setup-node references. The workflow references now use verified commits, the Pages artifact uploader uses its v5 release with a pinned upload-artifact dependency, and the repository policy has been read back as requiring full commit SHAs with exactly six allowed action references. The first focused workflow regression suite passed all five tests, including the new immutable-reference check.
+
+The subsequent runs exposed two cross-platform failures. GitHub's `ubuntu-latest` image uses Ubuntu 26.04, which Playwright 1.57 cannot install Chromium on. CI now selects the supported Ubuntu 24.04 image. The strict JSDoc audit also omitted the capitalized Docs page on Windows due to platform-dependent case matching. With case-sensitive matching enabled, both environments audit the same 289 files, and the Docs page now has a complete file-level JSDoc block. Strict failures include the offending file and diagnostic in the job log.
 
 ## Release boundary
 

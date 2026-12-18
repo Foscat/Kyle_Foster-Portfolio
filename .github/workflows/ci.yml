@@ -14,8 +14,9 @@ env:
   PUPPETEER_SKIP_DOWNLOAD: "true"
 
 jobs:
+  # Playwright 1.57 supports Ubuntu 24.04. Keep all CI jobs on the supported image.
   dev-runtime-smoke:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout repo
@@ -37,7 +38,7 @@ jobs:
         run: npm run test-ui:dev-smoke
 
   quality-gates:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout repo
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -73,7 +74,7 @@ jobs:
         run: npm run seo:check
 
   route-a11y-and-performance:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs:
       - dev-runtime-smoke
       - quality-gates

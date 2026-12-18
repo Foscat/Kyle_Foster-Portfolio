@@ -98,6 +98,19 @@ Send a normalized request to the portfolio contact service.
 
 - `Promise<string>` - Service confirmation message.
 
+## pages/Docs
+
+Renders the portfolio's generated technical reference documentation.
+
+### Docs()
+
+Render reference content for the project architecture, navigation, scripts,
+tests, and shared type systems.
+
+**Returns**
+
+- `JSX.Element` - Documentation page.
+
 ## pages/Hackathon
 
 Hackathon case-study page built from structured section data and sticky navigation.
@@ -242,17 +255,6 @@ SMU Page
 Academic project showcase page.
 Uses the same section/block rendering system as professional work and
 side projects to keep UI and content structure consistent.
-
-**Returns**
-
-- `JSX.Element`
-
-## Docs()
-
-Docs Page
----------------------------------------------------------------------------
-Full-page documentation experience for project architecture, navigation,
-scripts, tests, and shared type systems.
 
 **Returns**
 

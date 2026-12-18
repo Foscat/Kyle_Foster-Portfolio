@@ -4,13 +4,15 @@
 
 # srcPagesDocsIndexPage
 
-## Docs()
+## pages/Docs
 
-Docs Page
----------------------------------------------------------------------------
-Full-page documentation experience for project architecture, navigation,
-scripts, tests, and shared type systems.
+Renders the portfolio's generated technical reference documentation.
+
+### Docs()
+
+Render reference content for the project architecture, navigation, scripts,
+tests, and shared type systems.
 
 **Returns**
 
-- `JSX.Element`
+- `JSX.Element` - Documentation page.

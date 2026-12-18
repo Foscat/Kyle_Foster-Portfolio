@@ -5,8 +5,12 @@
  */
 
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 
 const workflows = new URL("../../.github/workflows/", import.meta.url);
 const { scripts } = JSON.parse(
@@ -17,6 +21,37 @@ test("CI runs for pushes and pull requests targeting the repository's master bra
   const workflow = readFileSync(new URL("ci.yml", workflows), "utf8");
   assert.match(workflow, /push:\s*\n\s*branches:\s*\[master\]/u);
   assert.match(workflow, /pull_request:\s*\n\s*branches:\s*\[master\]/u);
+});
+
+test("CI uses an Ubuntu runner supported by the locked Playwright version", () => {
+  const workflow = readFileSync(new URL("ci.yml", workflows), "utf8");
+  const runners = Array.from(workflow.matchAll(/^\s*runs-on:\s*(\S+)/gmu), ([, runner]) => runner);
+  assert.ok(runners.length > 0);
+  for (const runner of runners) {
+    assert.equal(runner, "ubuntu-24.04");
+  }
+});
+
+test("strict JSDoc audits the capitalized Docs route and reports the offending file", () => {
+  const fixture = mkdtempSync(join(tmpdir(), "portfolio-jsdoc-"));
+  try {
+    const sourceDir = join(fixture, "src", "pages", "Docs");
+    mkdirSync(sourceDir, { recursive: true });
+    writeFileSync(join(sourceDir, "index.jsx"), "export default function Docs() { return null; }\n");
+
+    const auditor = fileURLToPath(new URL("../check-jsdoc2md-compat.mjs", import.meta.url));
+    const result = spawnSync(
+      process.execPath,
+      [auditor, "--strict", "--require-export-docs"],
+      { cwd: fixture, encoding: "utf8" }
+    );
+
+    assert.equal(result.status, 1, result.stdout + result.stderr);
+    assert.match(result.stderr, /src\/pages\/Docs\/index\.jsx/u);
+    assert.match(result.stderr, /Missing top-of-file JSDoc block/u);
+  } finally {
+    rmSync(fixture, { recursive: true, force: true });
+  }
 });
 
 test("one workflow publishes generated documentation to GitHub Pages", () => {
