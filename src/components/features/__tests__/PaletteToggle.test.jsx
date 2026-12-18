@@ -27,7 +27,7 @@ describe("PaletteToggle", () => {
     expect(within(selector).getByRole("option", { name: /arctic indigo/i })).toBeInTheDocument();
     expect(within(selector).getByRole("option", { name: /chrome navy/i })).toBeInTheDocument();
     expect(within(selector).getByRole("option", { name: /electric noir/i })).toBeInTheDocument();
-    expect(within(selector).getAllByRole("option")).toHaveLength(20);
+    expect(within(selector).getAllByRole("option")).toHaveLength(25);
   });
 
   test("updates the active palette when a new option is selected", async () => {

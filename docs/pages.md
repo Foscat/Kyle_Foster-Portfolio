@@ -74,6 +74,43 @@ Build the payload expected by the deployed email microservice.
 
 - `Object` - Contact API payload.
 
+### buildMeetingRequestPayload()
+
+Build the email-service payload for a first-party meeting request.
+
+**Parameters**
+
+- `meetingRequest` (`Object`) - Values emitted by the meeting-request form.
+
+**Returns**
+
+- `Object` - Contact API payload.
+
+### postContactRequest()
+
+Send a normalized request to the portfolio contact service.
+
+**Parameters**
+
+- `requestPayload` (`Object`) - Email-service payload.
+
+**Returns**
+
+- `Promise<string>` - Service confirmation message.
+
+## pages/Docs
+
+Renders the portfolio's generated technical reference documentation.
+
+### Docs()
+
+Render reference content for the project architecture, navigation, scripts,
+tests, and shared type systems.
+
+**Returns**
+
+- `JSX.Element` - Documentation page.
+
 ## pages/Hackathon
 
 Hackathon case-study page built from structured section data and sticky navigation.
@@ -125,40 +162,27 @@ Notes:
 
 ## pages/Home
 
-Portfolio landing page for hiring teams and STE product clients.
+Personal portfolio landing page for hiring teams and STE product clients.
 
-### ProjectRow()
+### module.exports()
 
-Render one proof-rich project row with a single descriptive destination.
-
-**Parameters**
-
-- `props` (`object`) - Component properties.
-- `props.project` (`object`) - Curated project summary.
+Render the current portfolio with an editorial introduction and evidence from delivered work.
 
 **Returns**
 
-- `JSX.Element` - Project article.
-
-### Home()
-
-Portfolio home page.
-
-**Returns**
-
-- `JSX.Element` - Dual-audience portfolio landing page.
+- `JSX.Element` - Portfolio landing page.
 
 ## pages/InterfaceSystem
 
-First-class case study for Kyle Foster's published interface libraries.
+Portfolio case study for the published STE interface system.
 
-### InterfaceSystem()
+### module.exports()
 
-Dedicated interface-system route.
+Render the package versions consumed by this portfolio and their responsibility boundaries.
 
 **Returns**
 
-- `JSX.Element` - Published library case study.
+- `JSX.Element` - Interface system case study.
 
 ## pages/NotFound
 
@@ -236,13 +260,15 @@ side projects to keep UI and content structure consistent.
 
 - `JSX.Element`
 
-## Docs()
+## ProjectRow()
 
-Docs Page
----------------------------------------------------------------------------
-Full-page documentation experience for project architecture, navigation,
-scripts, tests, and shared type systems.
+Display a case study with the original project artwork, role and direct destination.
+
+**Parameters**
+
+- `props` (`object`) - Curated case-study summary.
+- `props.project` (`object`) - Project contents and destination.
 
 **Returns**
 
-- `JSX.Element`
+- `JSX.Element` - Shared case-study card.

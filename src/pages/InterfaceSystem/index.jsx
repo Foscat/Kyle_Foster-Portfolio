@@ -1,14 +1,20 @@
 /**
  * @file index.jsx
- * @description First-class case study for Kyle Foster's published interface libraries.
+ * @description Portfolio case study for the published STE interface system.
  * @module pages/InterfaceSystem
  */
-
 import { useEffect } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowRight, faArrowUpRightFromSquare } from "@fortawesome/free-solid-svg-icons";
-import { Link } from "react-router";
+import {
+  Card,
+  ContentSection,
+  Icon,
+  Layout,
+  Table,
+} from "@sanderson-technology-enterprises/ste-usk-react";
+import { interfacePackages } from "assets/data/interfacePackages.js";
 import { Footer, helpers, UnifiedNavigation } from "components/navigation";
+import ColorMenu from "components/features/ColorMenu";
+import Btn from "components/ui/Btn";
 import { PageRoute } from "types/navigation.types";
 import "./styles.css";
 
@@ -19,210 +25,139 @@ const sections = [
   { id: "implementation-proof", title: "Implementation proof", blocks: [] },
 ];
 
-const packages = [
-  {
-    name: "layout-style-css",
-    version: "3.2.0",
-    layer: "Structure",
-    description:
-      "Responsive layout primitives, intrinsic sizing, shell topology, and orientation-aware behavior.",
-    npmUrl: "https://www.npmjs.com/package/layout-style-css",
-  },
-  {
-    name: "ui-style-kit-css",
-    version: "2.4.1",
-    layer: "Theme",
-    description:
-      "Twenty UI styles and twenty-five color schemes for theme-ready surfaces, typography, and visual identity.",
-    npmUrl: "https://www.npmjs.com/package/ui-style-kit-css",
-  },
-  {
-    name: "ui-style-kit-icons",
-    version: "1.0.0",
-    layer: "Icons",
-    description:
-      "A focused icon vocabulary that keeps meaning and visual weight consistent across products.",
-    npmUrl: "https://www.npmjs.com/package/ui-style-kit-icons",
-  },
-  {
-    name: "interactive-surface-css",
-    version: "1.7.0",
-    layer: "Behavior",
-    description:
-      "Accessible interaction states, focus treatment, depth, and feedback for clickable surfaces.",
-    npmUrl: "https://www.npmjs.com/package/interactive-surface-css",
-  },
-];
-
-const ownershipRows = [
-  {
-    layer: "Layout",
-    owner: "layout-style-css",
-    contract: "Where content sits, wraps, stacks, and responds",
-  },
-  {
-    layer: "Paint",
-    owner: "ui-style-kit-css",
-    contract: "How the product looks and how themes express identity",
-  },
-  {
-    layer: "Language",
-    owner: "ui-style-kit-icons",
-    contract: "How controls communicate meaning without extra copy",
-  },
-  {
-    layer: "Interaction",
-    owner: "interactive-surface-css",
-    contract: "How surfaces respond to focus, hover, press, and selection",
-  },
-];
-
 /**
- * Dedicated interface-system route.
- *
- * @returns {JSX.Element} Published library case study.
+ * Render the package versions consumed by this portfolio and their responsibility boundaries.
+ * @returns {JSX.Element} Interface system case study.
  */
-const InterfaceSystem = () => {
+export default function InterfaceSystem() {
   useEffect(() => {
     helpers.restoreScrollPosition();
   }, []);
 
   return (
-    <div className="interface-page page-shell ly-wrapper ly-wrapper--wide ly-stack">
-      <UnifiedNavigation
-        activePage={PageRoute.INTERFACE_SYSTEM}
-        pageUrl={PageRoute.INTERFACE_SYSTEM}
-        sections={sections}
-      />
-      <header className="interface-hero" id="system-overview">
-        <div className="interface-hero__copy">
-          <p className="interface-eyebrow">Open source / product infrastructure</p>
-          <h1>The Interface System</h1>
-          <p className="interface-hero__lead">
-            Three CSS libraries, native HTML, and one companion icon package.
-          </p>
-          <p className="interface-hero__summary">
-            I start with semantic native elements, then separate structure, visual identity, icon
-            language, and interaction behavior so one concern can evolve without destabilizing the
-            others.
-          </p>
-        </div>
-        <dl className="interface-hero__metrics" aria-label="Interface system summary">
-          <div>
-            <dt>Published</dt>
-            <dd>4 packages</dd>
-          </div>
-          <div>
-            <dt>Primary use</dt>
-            <dd>Responsive React products</dd>
-          </div>
-          <div>
-            <dt>Core standard</dt>
-            <dd>Accessible by default</dd>
-          </div>
-        </dl>
-      </header>
-      <div className="page-layout">
-        <main className="interface-main page-content app-main">
-          <section
-            id="published-packages"
-            className="interface-section"
-            aria-label="Published packages"
-          >
-            <header className="interface-section__header">
-              <p className="interface-eyebrow">The package set</p>
-              <h2 id="published-packages-title">Small responsibilities, clear boundaries</h2>
-              <p>
-                Each package has one job. Together they form a portable foundation that remains
-                understandable as a product grows.
-              </p>
-            </header>
-
-            <div className="interface-package-grid">
-              {packages.map((item, index) => (
-                <article className="interface-package" key={item.name}>
-                  <div key={item.id} className="interface-package__meta">
-                    <span key={item.id} aria-hidden="true">
-                      0{index + 1}
-                    </span>
-                    <span key={item.id}>{item.layer}</span>
-                  </div>
-                  <h3 key={item.id}>{item.name}</h3>
-                  <p key={item.id}>{item.description}</p>
-                  <footer key={item.id}>
-                    <span key={item.id}>v{item.version}</span>
-                    <a key={item.id} href={item.npmUrl} target="_blank" rel="noreferrer">
-                      View on NPM
-                      <FontAwesomeIcon
-                        key={item.id}
-                        icon={faArrowUpRightFromSquare}
-                        aria-hidden="true"
-                      />
-                    </a>
-                  </footer>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          <section
-            id="ownership-model"
-            className="interface-section"
-            aria-labelledby="ownership-model-title"
-          >
-            <header className="interface-section__header">
-              <p className="interface-eyebrow">Architecture</p>
-              <h2 id="ownership-model-title">A deliberate ownership model</h2>
-              <p>
-                The system reduces style collisions by making each layer's responsibility explicit.
-              </p>
-            </header>
-
-            <div className="interface-ownership" role="table" aria-label="Library ownership model">
-              {ownershipRows.map((row) => (
-                <div className="interface-ownership__row" role="row" key={row.layer}>
-                  <strong key={row.id} role="cell">
-                    {row.layer}
-                  </strong>
-                  <code key={row.id} role="cell">
-                    {row.owner}
-                  </code>
-                  <span key={row.id} role="cell">
-                    {row.contract}
-                  </span>
+    <Layout.Wrapper className="interface-page page-shell ly-stack" measure="wide">
+      <UnifiedNavigation activePage={PageRoute.INTERFACE_SYSTEM} sections={sections} />
+      <Layout.Main className="interface-main app-main">
+        <Layout.Header className="interface-hero" id="system-overview">
+          <Layout.Stack gap={3} className="interface-hero__copy">
+            <p className="portfolio-eyebrow">Open-source product infrastructure</p>
+            <h1>The Interface System</h1>
+            <p className="interface-hero__lead">Six packages compose one adaptable interface.</p>
+            <p>
+              Layout, theme, interaction, icons, motion, and accessible React composition each have
+              a clear responsibility. The same published contracts power this portfolio and STE
+              product surfaces.
+            </p>
+          </Layout.Stack>
+          <Card className="interface-hero__metrics">
+            <Card.Body>
+              <dl>
+                <div>
+                  <dt>Published packages</dt>
+                  <dd>6</dd>
                 </div>
+                <div>
+                  <dt>Palette options</dt>
+                  <dd>25</dd>
+                </div>
+                <div>
+                  <dt>Visual and layout personalities</dt>
+                  <dd>20 each</dd>
+                </div>
+              </dl>
+              <Layout.Cluster align="center" gap={2}>
+                <ColorMenu showTooltip={false} />
+                <span>Try the appearance controls on this page.</span>
+              </Layout.Cluster>
+            </Card.Body>
+          </Card>
+        </Layout.Header>
+
+        <ContentSection
+          id="published-packages"
+          title="Published packages"
+          subtitle="Small responsibilities, explicit public contracts, and a portable foundation."
+        >
+          <Layout.Grid minColumnWidth="18rem" gap={4} className="interface-package-grid">
+            {interfacePackages.map((item) => (
+              <Card as="article" className="interface-package" key={item.name}>
+                <Card.Body>
+                  <Layout.Cluster align="center" gap={2}>
+                    <Icon name={item.icon} aria-hidden="true" />
+                    <span className="portfolio-eyebrow">{item.layer}</span>
+                  </Layout.Cluster>
+                  <h3>{item.displayName}</h3>
+                  <p>{item.description}</p>
+                </Card.Body>
+                <Card.Footer>
+                  <Layout.Cluster justify="between" gap={2}>
+                    <span>v{item.version}</span>
+                    <Btn
+                      text="View on NPM"
+                      href={item.npmUrl}
+                      variant="subtle"
+                      size="sm"
+                      ariaLabel={`View ${item.displayName} on NPM`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      endIcon={<Icon name="external-link" />}
+                    />
+                  </Layout.Cluster>
+                </Card.Footer>
+              </Card>
+            ))}
+          </Layout.Grid>
+        </ContentSection>
+
+        <ContentSection
+          id="ownership-model"
+          title="A deliberate ownership model"
+          subtitle="The libraries evolve independently through their documented composition boundaries."
+        >
+          <Table aria-label="Library ownership model" wrapperClassName="interface-ownership">
+            <Table.Thead>
+              <Table.Tr>
+                <Table.Th scope="col">Layer</Table.Th>
+                <Table.Th scope="col">Owner</Table.Th>
+                <Table.Th scope="col">Responsibility</Table.Th>
+              </Table.Tr>
+            </Table.Thead>
+            <Table.Tbody>
+              {interfacePackages.map((item) => (
+                <Table.Tr key={item.name}>
+                  <Table.Th scope="row">{item.layer}</Table.Th>
+                  <Table.Td>{item.displayName}</Table.Td>
+                  <Table.Td>{item.description}</Table.Td>
+                </Table.Tr>
               ))}
-            </div>
-          </section>
+            </Table.Tbody>
+          </Table>
+        </ContentSection>
 
-          <section
-            id="implementation-proof"
-            className="interface-proof"
-            aria-labelledby="implementation-proof-title"
-          >
-            <div>
-              <p className="interface-eyebrow">Applied, not theoretical</p>
-              <h2 id="implementation-proof-title">See the system inside real product work</h2>
-              <p>
-                The portfolio and STE product interfaces exercise the same responsive, thematic, and
-                interaction contracts the packages publish.
-              </p>
-            </div>
-            <Link
-              className="interface-proof__link interactive-surface"
-              data-surface-variant="accent"
-              data-surface-level="2"
-              to={`${PageRoute.SIDE_PROJECTS}#layout-style-css`}
-            >
-              <span>See the system in project work</span>
-              <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
-            </Link>
-          </section>
-        </main>
-      </div>
+        <ContentSection
+          id="implementation-proof"
+          title="See the system inside real product work"
+          subtitle="The portfolio is a working consumer of the packages and their visual and responsive contracts."
+        >
+          <Layout.Cluster gap={3}>
+            <Btn
+              text="See the system in project work"
+              href={`${PageRoute.SIDE_PROJECTS}#layout-style-css`}
+              hrefLocal
+              endIcon={<Icon name="arrow-right" variant="monochrome" />}
+            />
+            <Btn
+              text="Open STE Systems Lab"
+              href="https://stesystems.com/lab"
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="subtle"
+              endIcon={<Icon name="external-link" />}
+            />
+          </Layout.Cluster>
+        </ContentSection>
+      </Layout.Main>
       <Footer />
-    </div>
+    </Layout.Wrapper>
   );
-};
-
-export default InterfaceSystem;
+}

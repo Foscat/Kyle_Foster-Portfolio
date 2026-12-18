@@ -1,197 +1,77 @@
 /**
- * @module src\components\features\ResumePreview\ResumePreviewModal
  * @file ResumePreviewModal.jsx
- * @description Modal component for previewing the resume with print and download options.
+ * @description Shared document preview with a canonical PDF download and accessible HTML print view.
+ * @module components/features/ResumePreview/ResumePreviewModal
  */
-
-import { useCallback, useRef, useState } from "react";
-import Dialog from "components/ui/Dialog";
-import PreviewResume from "./index-preview.jsx";
-import { downloadResumePdf } from "./resumePdfExport.js";
+import { useRef } from "react";
+import { DocumentPreview } from "@sanderson-technology-enterprises/ste-usk-react";
+import { downloadResumePdf, RESUME_PDF_FILENAME } from "./resumePdfExport.js";
 import "./PreviewResume.css";
 
 /**
- * @function collectDocumentStyles
- * @description Collects all styles from the current document to ensure that the print preview has consistent styling. This function gathers both inline styles and linked stylesheets, concatenating their outer HTML into a single string that can be injected into the print preview document.
- * @returns {string} A concatenated string of all styles from the current document, used for ensuring consistent styling in the print preview.
+ * Open a print document displaying the semantic resume content.
+ * @param {HTMLElement} printable - Resume markup to print.
+ * @returns {void}
  */
-function collectDocumentStyles() {
-  return Array.from(document.querySelectorAll('style, link[rel="stylesheet"]'))
-    .map((node) => node.outerHTML)
-    .join("\n");
+function printResume(printable) {
+  const printWindow = window.open("about:blank", "_blank", "width=1000,height=850");
+  if (!printWindow) return;
+  const printDocument = printWindow.document;
+  printDocument.title = "Kyle Foster - Resume";
+  const styles = document.querySelectorAll('style, link[rel="stylesheet"]');
+  for (const stylesheet of styles) printDocument.head.append(stylesheet.cloneNode(true));
+  const printStyle = printDocument.createElement("style");
+  printStyle.textContent = `
+    html, body { margin: 0; padding: 0; background: white; color: #222; }
+    body { font-family: Arial, sans-serif; }
+    .resume-preview__paper { width: 100% !important; max-width: none !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; }
+    @page { size: letter; margin: .5in; }
+  `;
+  printDocument.head.append(printStyle);
+  const paper = printDocument.createElement("article");
+  paper.className = "resume-preview__paper";
+  paper.append(printable.cloneNode(true));
+  printDocument.body.append(paper);
+  const ready = printDocument.fonts?.ready || Promise.resolve();
+  void ready.then(() => {
+    printWindow.focus();
+    printWindow.print();
+  });
 }
 
 /**
- * @function PreviewResumeModal
- * @description Modal component for previewing the resume with print and download options.
- * @param {Object} props - The properties object.
- * @param {boolean} props.open - Whether the modal is open.
- * @param {Function} props.onClose - Function to call when the modal is closed.
- * @param {string} props.title - The title of the resume.
- * @param {string} props.subtitle - The subtitle of the resume.
- * @param {string} props.downloadName - The name for the downloaded PDF file.
- * @param {React.ReactNode} props.children - The content of the modal.
- * @returns {JSX.Element} The rendered modal component.
+ * Render an HTML resume with actions for the original PDF and printing.
+ * @param {object} props - Document preview options.
+ * @param {boolean} props.open - Controlled visibility.
+ * @param {Function} props.onClose - Close request.
+ * @param {string} props.title - Visible document heading.
+ * @param {string} props.subtitle - Supporting preview text.
+ * @param {React.ReactNode} props.children - Resume document.
+ * @returns {JSX.Element|null} Shared STE document preview.
  */
-const PreviewResumeModal = ({ open, onClose, title, subtitle, downloadName, children }) => {
+export default function ResumePreviewModal({ open, onClose, title, subtitle, children }) {
   const printableRef = useRef(null);
-  const [isDownloadPending, setIsDownloadPending] = useState(false);
-
-  const handleDownloadPdf = useCallback(async () => {
-    const resumePaper = printableRef.current?.querySelector(".resume-preview__paper");
-
-    if (!(resumePaper instanceof HTMLElement)) {
-      console.error("[ResumePreviewModal] Unable to find rendered resume content for PDF export.");
-      return;
-    }
-
-    setIsDownloadPending(true);
-    try {
-      await new Promise((resolve) => {
-        window.requestAnimationFrame(() => resolve());
-      });
-
-      // The PDF is generated from the live preview so downloads always reflect resumeData.js.
-      await downloadResumePdf(resumePaper, {
-        fileName: downloadName || "resume.pdf",
-        marginPt: 0,
-      });
-    } catch (error) {
-      console.error("[ResumePreviewModal] Unable to generate PDF from preview.", error);
-    } finally {
-      setIsDownloadPending(false);
-    }
-  }, [downloadName]);
-
-  const handlePrint = useCallback(() => {
-    if (!printableRef.current) return;
-
-    const printWindow = window.open("about:blank", "_blank", "width=1200,height=900");
-
-    if (!printWindow) return;
-
-    const styles = collectDocumentStyles();
-    const markup = printableRef.current.innerHTML;
-    const palette = document.documentElement.dataset.palette;
-    const safePalette = /^[a-z-]+$/i.test(palette || "") ? palette : "ocean";
-
-    printWindow.document.open();
-    printWindow.document.write(`
-      <!doctype html>
-      <html lang="en" data-theme="light" data-palette="${safePalette}">
-        <head>
-          <meta charset="utf-8" />
-          <meta name="viewport" content="width=device-width, initial-scale=1" />
-          <title>${title || "Resume Preview"}</title>
-          ${styles}
-          <style>
-            html, body {
-              margin: 0;
-              padding: 0;
-              background: transparent !important;
-              -webkit-print-color-adjust: economy;
-              print-color-adjust: economy;
-            }
-
-            body::before,
-            body::after {
-              content: none !important;
-              display: none !important;
-            }
-
-            .resume-preview__shell {
-              min-height: auto !important;
-              padding: 0 !important;
-              background: transparent !important;
-              background-image: none !important;
-              border: 0 !important;
-              box-shadow: none !important;
-            }
-
-            .resume-preview__toolbar,
-            .resume-preview__eyebrow,
-            .resume-preview__subtitle,
-            .resume-preview__actions {
-              display: none !important;
-            }
-
-            .resume-preview__viewport {
-              padding: 0 !important;
-              min-height: auto !important;
-              background: transparent !important;
-              background-image: none !important;
-              border: 0 !important;
-            }
-
-            .resume-preview__paper {
-              width: 100% !important;
-              max-width: none !important;
-              min-height: auto !important;
-              margin: 0 !important;
-              border-radius: 0 !important;
-              box-shadow: none !important;
-              border: 0 !important;
-              background: transparent !important;
-              background-image: none !important;
-            }
-
-            .resume-document,
-            .resume-document * {
-              background: transparent !important;
-              background-image: none !important;
-              box-shadow: none !important;
-            }
-
-            .resume-document__section,
-            .resume-document__entry,
-            .resume-document__skill-group {
-              break-inside: avoid-page;
-              page-break-inside: avoid;
-            }
-
-            @page {
-              size: auto;
-              margin: 0.5in;
-            }
-          </style>
-        </head>
-        <body>${markup}</body>
-      </html>
-    `);
-    printWindow.document.close();
-
-    printWindow.onload = () => {
-      printWindow.focus();
-      printWindow.print();
-    };
-  }, [title]);
+  if (!open) return null;
 
   return (
-    <Dialog
+    <DocumentPreview
+      hideTrigger
       open={open}
-      onClose={onClose}
-      size="full"
-      className="resume-preview-modal"
-      ariaLabel="Resume preview"
-      overflow={false}
+      onOpenChange={(next) => {
+        if (!next) onClose();
+      }}
+      title={title || "Resume preview"}
+      description={subtitle}
+      fileName={RESUME_PDF_FILENAME}
+      onDownload={downloadResumePdf}
+      onPrint={() => {
+        if (printableRef.current) printResume(printableRef.current);
+      }}
+      modalProps={{ className: "resume-preview-modal", closeLabel: "Close resume preview" }}
+      actionsProps={{ "aria-label": "Resume actions" }}
+      paperProps={{ className: "resume-preview__paper" }}
     >
-      <Dialog.Body className="resume-preview-modal__body">
-        <div ref={printableRef}>
-          <PreviewResume
-            title={title}
-            subtitle={subtitle}
-            onClose={onClose}
-            onDownloadPdf={handleDownloadPdf}
-            isDownloadPending={isDownloadPending}
-            onPrint={handlePrint}
-            downloadName={downloadName}
-          >
-            {children}
-          </PreviewResume>
-        </div>
-      </Dialog.Body>
-    </Dialog>
+      <div ref={printableRef}>{children}</div>
+    </DocumentPreview>
   );
-};
-
-export default PreviewResumeModal;
+}

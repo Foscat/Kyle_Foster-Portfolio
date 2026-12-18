@@ -20,181 +20,726 @@
   "midnight-gold": {
     "light": {
       "png": "public/favicons/favicon-midnight-gold-light.png",
+      "svg": "public/favicons/favicon-midnight-gold-light.svg",
       "surface": "#fffaf0",
       "surface_raised": "#ffffff",
       "border": "#d6c8a5",
       "accent": "#d9a441",
-      "text": "#22314f"
+      "text": "#845e1b"
     },
     "dark": {
       "png": "public/favicons/favicon-midnight-gold-dark.png",
+      "svg": "public/favicons/favicon-midnight-gold-dark.svg",
       "surface": "#101b2d",
       "surface_raised": "#17243a",
       "border": "#394861",
       "accent": "#f3d27a",
-      "text": "#d6a84f"
+      "text": "#f3d27a"
+    },
+    "contrast": {
+      "png": "public/favicons/favicon-midnight-gold-contrast.png",
+      "svg": "public/favicons/favicon-midnight-gold-contrast.svg",
+      "surface": "#080808",
+      "surface_raised": "#111111",
+      "border": "#ffffff",
+      "accent": "#ffea00",
+      "text": "#00d9ff"
     }
   },
   "ocean-steel": {
     "light": {
       "png": "public/favicons/favicon-ocean-steel-light.png",
+      "svg": "public/favicons/favicon-ocean-steel-light.svg",
       "surface": "#ffffff",
       "surface_raised": "#f8fdff",
       "border": "#b8d3dd",
       "accent": "#15b8c8",
-      "text": "#087d9d"
+      "text": "#06647e"
     },
     "dark": {
       "png": "public/favicons/favicon-ocean-steel-dark.png",
+      "svg": "public/favicons/favicon-ocean-steel-dark.svg",
       "surface": "#0d2530",
       "surface_raised": "#143442",
       "border": "#315666",
       "accent": "#53f0ff",
-      "text": "#36c4dd"
+      "text": "#73e3f4"
+    },
+    "contrast": {
+      "png": "public/favicons/favicon-ocean-steel-contrast.png",
+      "svg": "public/favicons/favicon-ocean-steel-contrast.svg",
+      "surface": "#001014",
+      "surface_raised": "#001a20",
+      "border": "#ffffff",
+      "accent": "#00ffff",
+      "text": "#00e5ff"
     }
   },
   "forest-moss": {
     "light": {
       "png": "public/favicons/favicon-forest-moss-light.png",
+      "svg": "public/favicons/favicon-forest-moss-light.svg",
       "surface": "#ffffff",
       "surface_raised": "#fbfff8",
       "border": "#c5d3ba",
       "accent": "#9cba52",
-      "text": "#3f7d3a"
+      "text": "#2f612b"
     },
     "dark": {
       "png": "public/favicons/favicon-forest-moss-dark.png",
+      "svg": "public/favicons/favicon-forest-moss-dark.svg",
       "surface": "#101c0f",
       "surface_raised": "#1a2a18",
       "border": "#3d5338",
       "accent": "#b9ef6b",
-      "text": "#82d27a"
+      "text": "#a2ed99"
+    },
+    "contrast": {
+      "png": "public/favicons/favicon-forest-moss-contrast.png",
+      "svg": "public/favicons/favicon-forest-moss-contrast.svg",
+      "surface": "#071007",
+      "surface_raised": "#0b190b",
+      "border": "#ffffff",
+      "accent": "#b6ff00",
+      "text": "#6cff5f"
     }
   },
   "sunset-ember": {
     "light": {
       "png": "public/favicons/favicon-sunset-ember-light.png",
+      "svg": "public/favicons/favicon-sunset-ember-light.svg",
       "surface": "#ffffff",
       "surface_raised": "#fffaf6",
       "border": "#e3bdaa",
       "accent": "#e69a3a",
-      "text": "#c4512b"
+      "text": "#9f3f20"
     },
     "dark": {
       "png": "public/favicons/favicon-sunset-ember-dark.png",
+      "svg": "public/favicons/favicon-sunset-ember-dark.svg",
       "surface": "#26110b",
       "surface_raised": "#351912",
       "border": "#6a3b2d",
       "accent": "#ffc166",
-      "text": "#ff8a5b"
+      "text": "#ffad8a"
+    },
+    "contrast": {
+      "png": "public/favicons/favicon-sunset-ember-contrast.png",
+      "svg": "public/favicons/favicon-sunset-ember-contrast.svg",
+      "surface": "#120400",
+      "surface_raised": "#1d0700",
+      "border": "#ffffff",
+      "accent": "#ffd000",
+      "text": "#ff9d00"
     }
   },
   "royal-plum": {
     "light": {
       "png": "public/favicons/favicon-royal-plum-light.png",
+      "svg": "public/favicons/favicon-royal-plum-light.svg",
       "surface": "#ffffff",
       "surface_raised": "#fdf8ff",
       "border": "#d5bbdd",
       "accent": "#c05ac6",
-      "text": "#7b3fa0"
+      "text": "#63317f"
     },
     "dark": {
       "png": "public/favicons/favicon-royal-plum-dark.png",
+      "svg": "public/favicons/favicon-royal-plum-dark.svg",
       "surface": "#1d1024",
       "surface_raised": "#2a1734",
       "border": "#553964",
       "accent": "#ff9cf6",
-      "text": "#d891f2"
+      "text": "#ebb8ff"
+    },
+    "contrast": {
+      "png": "public/favicons/favicon-royal-plum-contrast.png",
+      "svg": "public/favicons/favicon-royal-plum-contrast.svg",
+      "surface": "#100014",
+      "surface_raised": "#1a0022",
+      "border": "#ffffff",
+      "accent": "#ff00f5",
+      "text": "#e45cff"
     }
   },
   "graphite-cyan": {
     "light": {
       "png": "public/favicons/favicon-graphite-cyan-light.png",
+      "svg": "public/favicons/favicon-graphite-cyan-light.svg",
       "surface": "#ffffff",
-      "surface_raised": "#f6f8f9",
-      "border": "#aeb9c1",
-      "accent": "#37d5e6",
-      "text": "#008fa0"
+      "surface_raised": "#f9fbfc",
+      "border": "#c5ced4",
+      "accent": "#22b8c7",
+      "text": "#00636e"
     },
     "dark": {
       "png": "public/favicons/favicon-graphite-cyan-dark.png",
-      "surface": "#101315",
-      "surface_raised": "#171d21",
-      "border": "#303b42",
-      "accent": "#28d1e4",
-      "text": "#eef3f6"
+      "svg": "public/favicons/favicon-graphite-cyan-dark.svg",
+      "surface": "#12181c",
+      "surface_raised": "#1c252b",
+      "border": "#3b484f",
+      "accent": "#7bf3ff",
+      "text": "#7bf3ff"
+    },
+    "contrast": {
+      "png": "public/favicons/favicon-graphite-cyan-contrast.png",
+      "svg": "public/favicons/favicon-graphite-cyan-contrast.svg",
+      "surface": "#070707",
+      "surface_raised": "#111111",
+      "border": "#ffffff",
+      "accent": "#00f0ff",
+      "text": "#00f0ff"
     }
   },
   "desert-sage": {
     "light": {
       "png": "public/favicons/favicon-desert-sage-light.png",
+      "svg": "public/favicons/favicon-desert-sage-light.svg",
       "surface": "#ffffff",
       "surface_raised": "#fffaf1",
       "border": "#d7c6a7",
       "accent": "#c9974a",
-      "text": "#8c6a3d"
+      "text": "#70532f"
     },
     "dark": {
       "png": "public/favicons/favicon-desert-sage-dark.png",
+      "svg": "public/favicons/favicon-desert-sage-dark.svg",
       "surface": "#211b12",
       "surface_raised": "#2f281b",
       "border": "#5b4e38",
       "accent": "#f1c46e",
-      "text": "#d9b878"
+      "text": "#f0d39a"
+    },
+    "contrast": {
+      "png": "public/favicons/favicon-desert-sage-contrast.png",
+      "svg": "public/favicons/favicon-desert-sage-contrast.svg",
+      "surface": "#0f0b03",
+      "surface_raised": "#1a1205",
+      "border": "#ffffff",
+      "accent": "#ffb000",
+      "text": "#ffd166"
     }
   },
   "rose-quartz": {
     "light": {
       "png": "public/favicons/favicon-rose-quartz-light.png",
+      "svg": "public/favicons/favicon-rose-quartz-light.svg",
       "surface": "#ffffff",
       "surface_raised": "#fff8fa",
       "border": "#dfb8c6",
-      "accent": "#f093b2",
-      "text": "#b8476d"
+      "accent": "#df7d9d",
+      "text": "#963757"
     },
     "dark": {
       "png": "public/favicons/favicon-rose-quartz-dark.png",
+      "svg": "public/favicons/favicon-rose-quartz-dark.svg",
       "surface": "#251018",
       "surface_raised": "#351824",
       "border": "#653747",
-      "accent": "#ff9fc2",
-      "text": "#ff8fb3"
+      "accent": "#ffadc5",
+      "text": "#ffb6cd"
+    },
+    "contrast": {
+      "png": "public/favicons/favicon-rose-quartz-contrast.png",
+      "svg": "public/favicons/favicon-rose-quartz-contrast.svg",
+      "surface": "#120006",
+      "surface_raised": "#20000d",
+      "border": "#ffffff",
+      "accent": "#ff8ab3",
+      "text": "#ff8ab3"
     }
   },
   "cyber-lime": {
     "light": {
       "png": "public/favicons/favicon-cyber-lime-light.png",
+      "svg": "public/favicons/favicon-cyber-lime-light.svg",
       "surface": "#ffffff",
       "surface_raised": "#fbfff6",
       "border": "#c6d8b3",
-      "accent": "#c3ef38",
-      "text": "#5f9f1f"
+      "accent": "#a4d72e",
+      "text": "#417013"
     },
     "dark": {
       "png": "public/favicons/favicon-cyber-lime-dark.png",
+      "svg": "public/favicons/favicon-cyber-lime-dark.svg",
       "surface": "#0d180c",
       "surface_raised": "#162515",
       "border": "#395236",
-      "accent": "#d5ff59",
-      "text": "#a8ff3d"
+      "accent": "#c6ff4d",
+      "text": "#caff7f"
+    },
+    "contrast": {
+      "png": "public/favicons/favicon-cyber-lime-contrast.png",
+      "svg": "public/favicons/favicon-cyber-lime-contrast.svg",
+      "surface": "#050b00",
+      "surface_raised": "#0b1600",
+      "border": "#ffffff",
+      "accent": "#ccff00",
+      "text": "#aaff00"
     }
   },
   "arctic-indigo": {
     "light": {
       "png": "public/favicons/favicon-arctic-indigo-light.png",
+      "svg": "public/favicons/favicon-arctic-indigo-light.svg",
       "surface": "#ffffff",
       "surface_raised": "#f8fbff",
       "border": "#becbe3",
-      "accent": "#a0adff",
-      "text": "#4f62d8"
+      "accent": "#7b93e8",
+      "text": "#314894"
     },
     "dark": {
       "png": "public/favicons/favicon-arctic-indigo-dark.png",
+      "svg": "public/favicons/favicon-arctic-indigo-dark.svg",
       "surface": "#10182b",
       "surface_raised": "#182342",
       "border": "#3a4b78",
-      "accent": "#d6deff",
-      "text": "#aab7ff"
+      "accent": "#c2ceff",
+      "text": "#b7c5ff"
+    },
+    "contrast": {
+      "png": "public/favicons/favicon-arctic-indigo-contrast.png",
+      "svg": "public/favicons/favicon-arctic-indigo-contrast.svg",
+      "surface": "#030816",
+      "surface_raised": "#08122a",
+      "border": "#ffffff",
+      "accent": "#b8c4ff",
+      "text": "#9fb2ff"
+    }
+  },
+  "chrome-navy": {
+    "light": {
+      "png": "public/favicons/favicon-chrome-navy-light.png",
+      "svg": "public/favicons/favicon-chrome-navy-light.svg",
+      "surface": "#ffffff",
+      "surface_raised": "#fdfeff",
+      "border": "#c0c6cf",
+      "accent": "#5a7fa6",
+      "text": "#1a3556"
+    },
+    "dark": {
+      "png": "public/favicons/favicon-chrome-navy-dark.png",
+      "svg": "public/favicons/favicon-chrome-navy-dark.svg",
+      "surface": "#102131",
+      "surface_raised": "#173042",
+      "border": "#45576b",
+      "accent": "#c7d5e5",
+      "text": "#c7d5e5"
+    },
+    "contrast": {
+      "png": "public/favicons/favicon-chrome-navy-contrast.png",
+      "svg": "public/favicons/favicon-chrome-navy-contrast.svg",
+      "surface": "#05080c",
+      "surface_raised": "#0a1320",
+      "border": "#ffffff",
+      "accent": "#e6f0ff",
+      "text": "#9cc5f0"
+    }
+  },
+  "recycled-emerald": {
+    "light": {
+      "png": "public/favicons/favicon-recycled-emerald-light.png",
+      "svg": "public/favicons/favicon-recycled-emerald-light.svg",
+      "surface": "#ffffff",
+      "surface_raised": "#fcfffe",
+      "border": "#c7d8d4",
+      "accent": "#34d399",
+      "text": "#0c5147"
+    },
+    "dark": {
+      "png": "public/favicons/favicon-recycled-emerald-dark.png",
+      "svg": "public/favicons/favicon-recycled-emerald-dark.svg",
+      "surface": "#102622",
+      "surface_raised": "#16362f",
+      "border": "#41615c",
+      "accent": "#8bffd6",
+      "text": "#8bffd6"
+    },
+    "contrast": {
+      "png": "public/favicons/favicon-recycled-emerald-contrast.png",
+      "svg": "public/favicons/favicon-recycled-emerald-contrast.svg",
+      "surface": "#03100d",
+      "surface_raised": "#08211c",
+      "border": "#ffffff",
+      "accent": "#a0ffd9",
+      "text": "#38f0b9"
+    }
+  },
+  "industrial-orange": {
+    "light": {
+      "png": "public/favicons/favicon-industrial-orange-light.png",
+      "svg": "public/favicons/favicon-industrial-orange-light.svg",
+      "surface": "#ffffff",
+      "surface_raised": "#fbfaf8",
+      "border": "#b8b2a9",
+      "accent": "#e18b3d",
+      "text": "#8e3f12"
+    },
+    "dark": {
+      "png": "public/favicons/favicon-industrial-orange-dark.png",
+      "svg": "public/favicons/favicon-industrial-orange-dark.svg",
+      "surface": "#1a1a1a",
+      "surface_raised": "#2b2b2b",
+      "border": "#595149",
+      "accent": "#ffb36b",
+      "text": "#ffb36b"
+    },
+    "contrast": {
+      "png": "public/favicons/favicon-industrial-orange-contrast.png",
+      "svg": "public/favicons/favicon-industrial-orange-contrast.svg",
+      "surface": "#0a0908",
+      "surface_raised": "#171311",
+      "border": "#ffffff",
+      "accent": "#ffc36f",
+      "text": "#ffb36b"
+    }
+  },
+  "performance-red": {
+    "light": {
+      "png": "public/favicons/favicon-performance-red-light.png",
+      "svg": "public/favicons/favicon-performance-red-light.svg",
+      "surface": "#ffffff",
+      "surface_raised": "#fcfcfd",
+      "border": "#c7cbd2",
+      "accent": "#e84c61",
+      "text": "#a30e25"
+    },
+    "dark": {
+      "png": "public/favicons/favicon-performance-red-dark.png",
+      "svg": "public/favicons/favicon-performance-red-dark.svg",
+      "surface": "#141416",
+      "surface_raised": "#1f1f22",
+      "border": "#4c4f56",
+      "accent": "#ff8394",
+      "text": "#ff8394"
+    },
+    "contrast": {
+      "png": "public/favicons/favicon-performance-red-contrast.png",
+      "svg": "public/favicons/favicon-performance-red-contrast.svg",
+      "surface": "#070707",
+      "surface_raised": "#121212",
+      "border": "#ffffff",
+      "accent": "#ff95a3",
+      "text": "#ff95a3"
+    }
+  },
+  "heritage-brass": {
+    "light": {
+      "png": "public/favicons/favicon-heritage-brass-light.png",
+      "svg": "public/favicons/favicon-heritage-brass-light.svg",
+      "surface": "#fffdf9",
+      "surface_raised": "#ffffff",
+      "border": "#d4c0a6",
+      "accent": "#c99a46",
+      "text": "#5b0d16"
+    },
+    "dark": {
+      "png": "public/favicons/favicon-heritage-brass-dark.png",
+      "svg": "public/favicons/favicon-heritage-brass-dark.svg",
+      "surface": "#211814",
+      "surface_raised": "#32241e",
+      "border": "#6a523e",
+      "accent": "#e7b85f",
+      "text": "#f0c87d"
+    },
+    "contrast": {
+      "png": "public/favicons/favicon-heritage-brass-contrast.png",
+      "svg": "public/favicons/favicon-heritage-brass-contrast.svg",
+      "surface": "#0f0a07",
+      "surface_raised": "#1c120d",
+      "border": "#ffffff",
+      "accent": "#ffd36b",
+      "text": "#ffd36b"
+    }
+  },
+  "service-blue-red": {
+    "light": {
+      "png": "public/favicons/favicon-service-blue-red-light.png",
+      "svg": "public/favicons/favicon-service-blue-red-light.svg",
+      "surface": "#ffffff",
+      "surface_raised": "#fcfcfd",
+      "border": "#c8cfd9",
+      "accent": "#e95a5a",
+      "text": "#0b3155"
+    },
+    "dark": {
+      "png": "public/favicons/favicon-service-blue-red-dark.png",
+      "svg": "public/favicons/favicon-service-blue-red-dark.svg",
+      "surface": "#102030",
+      "surface_raised": "#183149",
+      "border": "#476079",
+      "accent": "#ff9a9a",
+      "text": "#a5cbf1"
+    },
+    "contrast": {
+      "png": "public/favicons/favicon-service-blue-red-contrast.png",
+      "svg": "public/favicons/favicon-service-blue-red-contrast.svg",
+      "surface": "#06101a",
+      "surface_raised": "#0a1d30",
+      "border": "#ffffff",
+      "accent": "#ffaaaa",
+      "text": "#8cc6ff"
+    }
+  },
+  "newsprint-crimson": {
+    "light": {
+      "png": "public/favicons/favicon-newsprint-crimson-light.png",
+      "svg": "public/favicons/favicon-newsprint-crimson-light.svg",
+      "surface": "#f8f1e5",
+      "surface_raised": "#fff9ee",
+      "border": "#b8aa98",
+      "accent": "#c78972",
+      "text": "#6a1e24"
+    },
+    "dark": {
+      "png": "public/favicons/favicon-newsprint-crimson-dark.png",
+      "svg": "public/favicons/favicon-newsprint-crimson-dark.svg",
+      "surface": "#211814",
+      "surface_raised": "#30231e",
+      "border": "#6a5a4c",
+      "accent": "#f0a597",
+      "text": "#f0a597"
+    },
+    "contrast": {
+      "png": "public/favicons/favicon-newsprint-crimson-contrast.png",
+      "svg": "public/favicons/favicon-newsprint-crimson-contrast.svg",
+      "surface": "#0d0806",
+      "surface_raised": "#1a100c",
+      "border": "#ffffff",
+      "accent": "#ffb3a7",
+      "text": "#ff9aa3"
+    }
+  },
+  "foundry-amber": {
+    "light": {
+      "png": "public/favicons/favicon-foundry-amber-light.png",
+      "svg": "public/favicons/favicon-foundry-amber-light.svg",
+      "surface": "#ffffff",
+      "surface_raised": "#fafaf8",
+      "border": "#a7a39b",
+      "accent": "#e89a2d",
+      "text": "#864600"
+    },
+    "dark": {
+      "png": "public/favicons/favicon-foundry-amber-dark.png",
+      "svg": "public/favicons/favicon-foundry-amber-dark.svg",
+      "surface": "#1b1c1f",
+      "surface_raised": "#27282c",
+      "border": "#585a5f",
+      "accent": "#ffd17a",
+      "text": "#ffd17a"
+    },
+    "contrast": {
+      "png": "public/favicons/favicon-foundry-amber-contrast.png",
+      "svg": "public/favicons/favicon-foundry-amber-contrast.svg",
+      "surface": "#090909",
+      "surface_raised": "#151515",
+      "border": "#ffffff",
+      "accent": "#ffd36b",
+      "text": "#ffc247"
+    }
+  },
+  "soft-orchid": {
+    "light": {
+      "png": "public/favicons/favicon-soft-orchid-light.png",
+      "svg": "public/favicons/favicon-soft-orchid-light.svg",
+      "surface": "#ffffff",
+      "surface_raised": "#fcfaff",
+      "border": "#cfc5e3",
+      "accent": "#c49ce8",
+      "text": "#4b3b98"
+    },
+    "dark": {
+      "png": "public/favicons/favicon-soft-orchid-dark.png",
+      "svg": "public/favicons/favicon-soft-orchid-dark.svg",
+      "surface": "#1c152b",
+      "surface_raised": "#2a2040",
+      "border": "#5d4f78",
+      "accent": "#e7c6ff",
+      "text": "#d1b7f5"
+    },
+    "contrast": {
+      "png": "public/favicons/favicon-soft-orchid-contrast.png",
+      "svg": "public/favicons/favicon-soft-orchid-contrast.svg",
+      "surface": "#0c0714",
+      "surface_raised": "#1a1028",
+      "border": "#ffffff",
+      "accent": "#ffd0f2",
+      "text": "#c9b5ff"
+    }
+  },
+  "electric-noir": {
+    "light": {
+      "png": "public/favicons/favicon-electric-noir-light.png",
+      "svg": "public/favicons/favicon-electric-noir-light.svg",
+      "surface": "#ffffff",
+      "surface_raised": "#fbfcff",
+      "border": "#c6c7d1",
+      "accent": "#2e7590",
+      "text": "#721562"
+    },
+    "dark": {
+      "png": "public/favicons/favicon-electric-noir-dark.png",
+      "svg": "public/favicons/favicon-electric-noir-dark.svg",
+      "surface": "#110b1b",
+      "surface_raised": "#1b102b",
+      "border": "#4b325c",
+      "accent": "#ff7ae1",
+      "text": "#ff7ae1"
+    },
+    "contrast": {
+      "png": "public/favicons/favicon-electric-noir-contrast.png",
+      "svg": "public/favicons/favicon-electric-noir-contrast.svg",
+      "surface": "#090512",
+      "surface_raised": "#160a24",
+      "border": "#ffffff",
+      "accent": "#ff92e6",
+      "text": "#ff7be0"
+    }
+  },
+  "signal-yellow": {
+    "light": {
+      "png": "public/favicons/favicon-signal-yellow-light.png",
+      "svg": "public/favicons/favicon-signal-yellow-light.svg",
+      "surface": "#ffffff",
+      "surface_raised": "#fffef5",
+      "border": "#d9c76f",
+      "accent": "#ffe45c",
+      "text": "#704f00"
+    },
+    "dark": {
+      "png": "public/favicons/favicon-signal-yellow-dark.png",
+      "svg": "public/favicons/favicon-signal-yellow-dark.svg",
+      "surface": "#201b07",
+      "surface_raised": "#30280a",
+      "border": "#68581f",
+      "accent": "#ffe866",
+      "text": "#ffe866"
+    },
+    "contrast": {
+      "png": "public/favicons/favicon-signal-yellow-contrast.png",
+      "svg": "public/favicons/favicon-signal-yellow-contrast.svg",
+      "surface": "#0d0b00",
+      "surface_raised": "#1a1600",
+      "border": "#ffffff",
+      "accent": "#ffea00",
+      "text": "#ffea00"
+    }
+  },
+  "botanical-green": {
+    "light": {
+      "png": "public/favicons/favicon-botanical-green-light.png",
+      "svg": "public/favicons/favicon-botanical-green-light.svg",
+      "surface": "#ffffff",
+      "surface_raised": "#f8fdf9",
+      "border": "#b0cfb9",
+      "accent": "#40c975",
+      "text": "#086132"
+    },
+    "dark": {
+      "png": "public/favicons/favicon-botanical-green-dark.png",
+      "svg": "public/favicons/favicon-botanical-green-dark.svg",
+      "surface": "#0a2012",
+      "surface_raised": "#11301c",
+      "border": "#315b3f",
+      "accent": "#6bf0a4",
+      "text": "#80f0a9"
+    },
+    "contrast": {
+      "png": "public/favicons/favicon-botanical-green-contrast.png",
+      "svg": "public/favicons/favicon-botanical-green-contrast.svg",
+      "surface": "#000e05",
+      "surface_raised": "#001d0b",
+      "border": "#ffffff",
+      "accent": "#67ffa6",
+      "text": "#67ffa6"
+    }
+  },
+  "cobalt-electric": {
+    "light": {
+      "png": "public/favicons/favicon-cobalt-electric-light.png",
+      "svg": "public/favicons/favicon-cobalt-electric-light.svg",
+      "surface": "#ffffff",
+      "surface_raised": "#f8faff",
+      "border": "#b1c3e8",
+      "accent": "#5279ff",
+      "text": "#0040a3"
+    },
+    "dark": {
+      "png": "public/favicons/favicon-cobalt-electric-dark.png",
+      "svg": "public/favicons/favicon-cobalt-electric-dark.svg",
+      "surface": "#0a1430",
+      "surface_raised": "#102048",
+      "border": "#31467a",
+      "accent": "#8faaff",
+      "text": "#a4bcff"
+    },
+    "contrast": {
+      "png": "public/favicons/favicon-cobalt-electric-contrast.png",
+      "svg": "public/favicons/favicon-cobalt-electric-contrast.svg",
+      "surface": "#000716",
+      "surface_raised": "#000f2c",
+      "border": "#ffffff",
+      "accent": "#84a8ff",
+      "text": "#84a8ff"
+    }
+  },
+  "stone-graphite": {
+    "light": {
+      "png": "public/favicons/favicon-stone-graphite-light.png",
+      "svg": "public/favicons/favicon-stone-graphite-light.svg",
+      "surface": "#ffffff",
+      "surface_raised": "#fafaf8",
+      "border": "#b8bdb9",
+      "accent": "#b8beba",
+      "text": "#343c38"
+    },
+    "dark": {
+      "png": "public/favicons/favicon-stone-graphite-dark.png",
+      "svg": "public/favicons/favicon-stone-graphite-dark.svg",
+      "surface": "#191b1a",
+      "surface_raised": "#282b29",
+      "border": "#4e5450",
+      "accent": "#e6e8e7",
+      "text": "#dce0dd"
+    },
+    "contrast": {
+      "png": "public/favicons/favicon-stone-graphite-contrast.png",
+      "svg": "public/favicons/favicon-stone-graphite-contrast.svg",
+      "surface": "#080808",
+      "surface_raised": "#141414",
+      "border": "#ffffff",
+      "accent": "#f5f5f5",
+      "text": "#ffffff"
+    }
+  },
+  "walnut-clay": {
+    "light": {
+      "png": "public/favicons/favicon-walnut-clay-light.png",
+      "svg": "public/favicons/favicon-walnut-clay-light.svg",
+      "surface": "#ffffff",
+      "surface_raised": "#fdf9f5",
+      "border": "#c7ac9a",
+      "accent": "#be6f52",
+      "text": "#693c2b"
+    },
+    "dark": {
+      "png": "public/favicons/favicon-walnut-clay-dark.png",
+      "svg": "public/favicons/favicon-walnut-clay-dark.svg",
+      "surface": "#231813",
+      "surface_raised": "#33221a",
+      "border": "#6b4e3d",
+      "accent": "#eba988",
+      "text": "#f0bc9c"
+    },
+    "contrast": {
+      "png": "public/favicons/favicon-walnut-clay-contrast.png",
+      "svg": "public/favicons/favicon-walnut-clay-contrast.svg",
+      "surface": "#0f0703",
+      "surface_raised": "#1f0f07",
+      "border": "#ffffff",
+      "accent": "#ffc2a0",
+      "text": "#ffc2a0"
     }
   }
 }

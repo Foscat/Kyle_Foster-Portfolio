@@ -2,23 +2,28 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [master]
   pull_request:
-    branches: [main]
+    branches: [master]
 
 permissions:
   contents: read
 
+env:
+  HUSKY: "0"
+  PUPPETEER_SKIP_DOWNLOAD: "true"
+
 jobs:
+  # Playwright 1.57 supports Ubuntu 24.04. Keep all CI jobs on the supported image.
   dev-runtime-smoke:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Use Node.js 22
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
           cache: npm
@@ -33,13 +38,13 @@ jobs:
         run: npm run test-ui:dev-smoke
 
   quality-gates:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Use Node.js 22
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
           cache: npm
@@ -47,11 +52,14 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Lint (no warnings allowed)
-        run: npm run lint
+      - name: Lint source, styles, documentation content, and browser tests
+        run: npm run lint:all
 
       - name: Validate route-to-test mapping
         run: npm run quality:route-tests
+
+      - name: Validate JSDoc contracts
+        run: npm run docs:jsdoc:enforce
 
       - name: Run unit and integration tests
         run: npm run test-functions
@@ -62,17 +70,20 @@ jobs:
       - name: Enforce bundle budgets
         run: npm run quality:bundle-budgets
 
+      - name: Validate static SEO artifacts
+        run: npm run seo:check
+
   route-a11y-and-performance:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs:
       - dev-runtime-smoke
       - quality-gates
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Use Node.js 22
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
           cache: npm
@@ -85,6 +96,9 @@ jobs:
 
       - name: Run axe accessibility checks on key routes
         run: npm run test-ui:a11y
+
+      - name: Build production assets for route budgets
+        run: npm run build
 
       - name: Run key-route performance budgets
         run: npm run test-ui:route-budgets

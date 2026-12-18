@@ -35,10 +35,12 @@ describe("VideoBlock", () => {
   });
 
   it("renders nothing when the video source is missing", () => {
-    const { container } = renderWithProviders(
-      <VideoBlock title="Unavailable demonstration" src="" />
+    renderWithProviders(
+      <div data-testid="empty-video">
+        <VideoBlock title="Unavailable demonstration" src="" />
+      </div>
     );
 
-    expect(container).toBeEmptyDOMElement();
+    expect(screen.getByTestId("empty-video")).toBeEmptyDOMElement();
   });
 });

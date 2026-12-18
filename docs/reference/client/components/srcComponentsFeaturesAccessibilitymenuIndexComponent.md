@@ -17,6 +17,7 @@ A menu component for managing accessibility preferences.
 
 - `size` (`string`) - The size of the menu.
 - `enableHotkey` (`boolean`) - Whether to enable the hotkey for opening the menu.
+- `openRequest` (`number`) - Monotonic request for opening from the site navigation shortcut.
 - `showTooltip` (`boolean`) - Whether to show tooltips for the menu items.
 
 **Returns**

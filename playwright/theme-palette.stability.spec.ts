@@ -15,7 +15,7 @@ test.describe("Theme, UI Style, and Palette Stability", () => {
   test("does not crash while repeatedly switching theme, UI style, and palette", async ({
     page,
   }) => {
-    test.setTimeout(60_000);
+    test.setTimeout(90_000);
 
     const runtimeErrors: string[] = [];
     page.on("pageerror", (err) => runtimeErrors.push(String(err)));
@@ -59,20 +59,36 @@ test.describe("Theme, UI Style, and Palette Stability", () => {
         .filter(Boolean)
     );
 
-    expect(uiStyleValues.length).toBeGreaterThan(1);
-    expect(paletteValues.length).toBeGreaterThan(0);
+    expect(uiStyleValues).toHaveLength(20);
+    expect(paletteValues).toHaveLength(25);
+    const layoutSelect = colorSettingsModal.getByRole("combobox", { name: /layout style/i });
+    const densitySelect = colorSettingsModal.getByRole("combobox", { name: /layout density/i });
+    const surfaceSelect = colorSettingsModal.getByRole("combobox", { name: /surface level/i });
+    const layoutValues = await layoutSelect
+      .locator("option")
+      .evaluateAll((options) => options.map((option) => (option as HTMLOptionElement).value));
+    expect(layoutValues).toHaveLength(20);
+    await expect(densitySelect.locator("option")).toHaveCount(3);
+    await expect(surfaceSelect.locator("option")).toHaveCount(3);
 
     await lightThemeButton.click();
     await expect
-      .poll(() => page.evaluate(() => document.documentElement.dataset.theme || ""))
+      .poll(() => page.evaluate(() => document.documentElement.dataset.mode || ""))
       .toBe("light");
 
-    for (const palette of paletteValues) {
-      await paletteSelect.selectOption(palette);
-      await expect
-        .poll(() => page.evaluate(() => document.documentElement.dataset.palette || ""))
-        .toBe(palette);
-    }
+    const verifyPalettes = async (mode: "light" | "dark" | "contrast") => {
+      for (const palette of paletteValues) {
+        await paletteSelect.selectOption(palette);
+        await expect
+          .poll(() => page.evaluate(() => document.documentElement.dataset.theme))
+          .toBe(palette);
+        await expect(page.locator("#app-favicon")).toHaveAttribute(
+          "href",
+          `/favicons/favicon-${palette}-${mode}.png`
+        );
+      }
+    };
+    await verifyPalettes("light");
 
     for (const uiStyle of uiStyleValues) {
       await uiStyleSelect.selectOption(uiStyle);
@@ -81,9 +97,30 @@ test.describe("Theme, UI Style, and Palette Stability", () => {
 
     await darkThemeButton.click();
     await expect
-      .poll(() => page.evaluate(() => document.documentElement.dataset.theme || ""))
+      .poll(() => page.evaluate(() => document.documentElement.dataset.mode || ""))
       .toBe("dark");
+    await verifyPalettes("dark");
 
+    for (const layout of layoutValues) {
+      await layoutSelect.selectOption(layout);
+      await expect.poll(() => page.evaluate(() => document.body.dataset.lyLayout)).toBe(layout);
+    }
+    await densitySelect.selectOption("compact");
+    await surfaceSelect.selectOption("3");
+    await expect.poll(() => page.evaluate(() => document.body.dataset.lyDensity)).toBe("compact");
+    const highContrast = colorSettingsModal.getByRole("switch", { name: "High contrast" });
+    await highContrast.focus();
+    await highContrast.press("Space");
+    await expect(highContrast).toBeChecked();
+    await colorSettingsModal.getByRole("button", { name: "Apply color changes" }).click();
+    await expect.poll(() => page.evaluate(() => document.body.dataset.mode)).toBe("contrast");
+    await colorSettingsTrigger.click();
+    await verifyPalettes("contrast");
+    await page.reload();
+    await expect.poll(() => page.evaluate(() => document.body.dataset.mode)).toBe("contrast");
+    await expect
+      .poll(() => page.evaluate(() => localStorage.getItem("portfolio-surface-level")))
+      .toBe("3");
     await expect(page.locator("main")).toBeVisible();
     expect(runtimeErrors, runtimeErrors.join("\n\n")).toHaveLength(0);
   });

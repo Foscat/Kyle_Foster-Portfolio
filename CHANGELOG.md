@@ -1,0 +1,36 @@
+# Changelog
+
+## Unreleased
+
+### Portfolio and content
+
+- Redesigned the portfolio around a STE-powered interface, with a clearer introduction, flagship work, project archive, resume actions, and a consolidated contact experience.
+- Updated the STE case study with the modern Sanderson Technology Enterprises logo and verified SDK, Core, shared-module, operational-product, and interface-system work.
+- Updated the HTML resume to reflect STE work beginning in 2025 and the Founder & Product Engineer role from May 2026. The downloadable PDF is the original December 2026 master supplied by Kyle.
+- Reworked the Interface System case study and refreshed the homepage, project summaries, and search and social metadata.
+
+### STE interface
+
+- Composed the interface using STE-USK-React 2.5.0, Motion Style CSS 1.1.0, UI Style Kit CSS 2.9.0, UI Style Kit Icons 2.0.1, Layout Style CSS 3.2.3, and Interactive Surface CSS 1.7.3.
+- Expanded the compact appearance switcher to all 25 published palettes, 20 UI presets, and 20 layout personalities, with three density settings and three surface levels.
+- Generated favicons for every palette in light, dark, and high-contrast modes. Adopted the published themed icon collection.
+- Improved accessible navigation, dialogs, responsive action sizing, fullscreen diagram exploration, route loading, and reduced-motion behavior.
+
+### Contact and reliability
+
+- Added first-party meeting requests with preferred weekday and time selection, discussion details, and email confirmation after a request is reviewed.
+- Added contact preference validation, including the required callback number for phone and text replies, and Central-time validation for meeting requests.
+- Added request timeouts and recoverable error feedback.
+- Prevented local production previews from sending visitor beacons to the live logging service.
+- Restored a single primary heading, main landmark, and consistent footer on the Health route.
+
+### Quality and security
+
+- Updated React Router to 8.5.5, Vite to 8.4.4, and compatible testing, linting, and transitive dependencies to remediate the reported critical and high-severity advisories.
+- Enabled TypeScript browser-test linting and corrected CI branch routing, generated-documentation drift checks, SEO validation, and production route-budget execution.
+- Pinned the official GitHub workflow actions to verified commits, updated the Pages artifact uploader to its pinned-dependency release, and restricted the repository Actions allowlist to six immutable references.
+- Pinned CI to a Playwright-supported Ubuntu runner and made the JSDoc audit case-sensitive across development and CI environments, with actionable strict-mode diagnostics.
+- Updated visual references and added focused regression checks for the revised interface, contact flow, route semantics, and workflows.
+- Documented the rendered review, external link checks, live API preflight, and release boundaries in [Portfolio quality review](design-qa.md).
+
+The candidate remains unreleased. The remaining low-severity KaTeX advisory is inherited through the current Mermaid dependency line. A Mermaid 13 migration requires dedicated compatibility verification.

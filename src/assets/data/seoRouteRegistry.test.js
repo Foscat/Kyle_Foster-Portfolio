@@ -55,7 +55,7 @@ describe("SEO route registry", () => {
       true
     );
     expect(SEO_ROUTE_REGISTRY[PageRoute.SANDERSON_TECHNOLOGY_ENTERPRISES].description).toContain(
-      "Content Creator Platform"
+      "Digital Creator System"
     );
     expect(SEO_ROUTE_REGISTRY[PageRoute.SANDERSON_TECHNOLOGY_ENTERPRISES].description).toContain(
       "Salvage Yard System"
@@ -97,7 +97,7 @@ describe("SEO route registry", () => {
     expect(serialized).toContain("CollectionPage");
     expect(serialized).toContain("BreadcrumbList");
     expect(serialized).toContain("Person");
-    expect(serialized).toContain("Senior Frontend Engineer and Product Builder");
+    expect(serialized).toContain("Senior Software Engineer | Platform Architect");
     expect(serialized).toContain("Sanderson Technology Enterprises");
   });
 });

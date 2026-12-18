@@ -6,6 +6,7 @@
  */
 
 import { lazy, Suspense } from "react";
+import { Layout, Loader, SkipLink } from "@sanderson-technology-enterprises/ste-usk-react";
 import { BrowserRouter, Route, Routes } from "react-router";
 import { useTheme } from "assets/context/ThemeContext.jsx";
 import VisitorEvidenceLogger from "components/features/VisitorEvidenceLogger";
@@ -48,21 +49,27 @@ const NotFound = lazy(() => import("pages/NotFound"));
  * ```
  */
 export default function App() {
-  const { theme, palette } = useTheme();
+  const { effectiveMode, palette } = useTheme();
 
-  useThemeFavicon(theme, palette);
+  useThemeFavicon(effectiveMode, palette);
 
   return (
     <BrowserRouter>
       <RouteScrollManager />
       <VisitorEvidenceLogger />
       <div className="app-shell ly-page">
-        <a className="skip-link interactive-surface" href="#main-content">
+        <SkipLink className="skip-link" href="#main-content">
           Skip to main content
-        </a>
+        </SkipLink>
         <Head />
         <div id="main-content" className="route-content" tabIndex={-1}>
-          <Suspense fallback={<div aria-live="polite">Loading...</div>}>
+          <Suspense
+            fallback={
+              <Layout.Center className="route-loader">
+                <Loader label="Loading page..." showLabel />
+              </Layout.Center>
+            }
+          >
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/codestream" element={<CodeStream />} />

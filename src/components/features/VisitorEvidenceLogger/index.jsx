@@ -17,7 +17,7 @@ export const VISITOR_LOGGER_SCRIPT_URL =
 
 /**
  * @typedef {Object} VisitorEvidenceLoggerProps
- * @property {boolean} [enabled] - Overrides the production-only default for controlled tests.
+ * @property {boolean} [enabled] - Overrides the public production default for controlled tests.
  * @property {function((HTMLScriptElement|null)): void} [onScriptChange] - Optional lifecycle observer.
  */
 
@@ -27,11 +27,17 @@ export const VISITOR_LOGGER_SCRIPT_URL =
  * The remote client owns payload minimization and failure isolation. Replacing the
  * script after pathname changes records SPA navigation without collecting queries,
  * fragments, referrers, page contents, or form values.
+ * Local production previews skip the remote beacon to avoid rejected requests and test traffic.
  *
  * @param {VisitorEvidenceLoggerProps} props - Logger loader configuration.
  * @returns {null} This integration has no visible interface.
  */
-export default function VisitorEvidenceLogger({ enabled = import.meta.env.PROD, onScriptChange }) {
+export default function VisitorEvidenceLogger({
+  enabled = import.meta.env.PROD &&
+    typeof window !== "undefined" &&
+    !["localhost", "127.0.0.1", "0.0.0.0", "[::1]"].includes(window.location.hostname),
+  onScriptChange,
+}) {
   const { pathname } = useLocation();
 
   useEffect(() => {

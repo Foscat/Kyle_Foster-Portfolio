@@ -5,6 +5,7 @@
  */
 
 import { useId, useState } from "react";
+import { Button, Icon, Layout } from "@sanderson-technology-enterprises/ste-usk-react";
 import "./styles.css";
 
 /**
@@ -60,23 +61,26 @@ const Surface = ({
   };
 
   return (
-    <Component className={`surface ly-surface ${className}`.trim()} {...restProps}>
+    <Layout.Surface as={Component} className={`surface ${className}`.trim()} {...restProps}>
       {header && collapsible ? (
         <h2 className="surface__heading">
-          <button
+          <Button
             type="button"
-            className="surface__toggle interactive-surface"
-            data-surface-variant="subtle"
-            data-surface-level="1"
+            className="surface__toggle"
+            variant="ghost"
+            surfaceVariant="subtle"
+            surfaceLevel={1}
             aria-expanded={isExpanded}
             aria-controls={regionId}
             onClick={handleToggle}
           >
             <span className="surface__header">{header}</span>
-            <span className="surface__indicator" aria-hidden="true">
-              {isExpanded ? "−" : "+"}
-            </span>
-          </button>
+            <Icon
+              name={isExpanded ? "minus" : "plus"}
+              className="surface__indicator"
+              aria-hidden="true"
+            />
+          </Button>
         </h2>
       ) : header ? (
         <div className="surface__header">{header}</div>
@@ -87,7 +91,7 @@ const Surface = ({
           {children}
         </div>
       ) : null}
-    </Component>
+    </Layout.Surface>
   );
 };
 

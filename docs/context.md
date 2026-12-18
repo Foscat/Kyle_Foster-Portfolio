@@ -148,97 +148,105 @@ Public API exposed by the Section Registry context.
 - `unregisterSection` (`UnregisterSection`) - Unregisters a section.
 - `getSections` (`GetSections`) - Returns all registered sections.
 
-## assets/theme/ThemeContext
+## assets/context/ThemeContext
 
-Provides theme state and helpers for managing light and dark
-modes across the application.
+Validates and persists visitor preferences and applies them to the STE interface boundary.
 
 ### ThemeProvider()
 
-ThemeProvider component.
-Wraps the application and provides theme state via React context.
+Applies the appearance configuration to the document and shared React layout and icon context.
 
 **Parameters**
 
 - `props` (`Object`) - Provider props.
-- `props.children` (`React.ReactNode`) - Child components.
+- `props.children` (`React.ReactNode`) - Portfolio content.
 
 **Returns**
 
-- `JSX.Element` - Theme context provider.
+- `JSX.Element` - The configured interface boundary.
 
 ### useTheme()
 
-Hook for consuming the ThemeContext.
-Must be used within a ThemeProvider.
+Returns the active portfolio appearance preferences and their validated setters.
 
 **Returns**
 
-- `ThemeContextValue` - Current theme context value.
+- `ThemeContextValue` - Appearance provider value.
 
 **Throws**
 
-- `Error` - If used outside of a ThemeProvider.
+- `Error` - When called outside the appearance provider.
 
-### setTheme
+### useSurfaceLevel()
 
-Explicitly set theme while guarding against invalid values.
+Returns the inherited elevation for ordinary interactive controls.
+
+**Returns**
+
+- `number` - Configured depth, or the portfolio default for standalone primitives.
+
+### useButtonPresetClass()
+
+Resolve the published button styling for an action rendered as a native link.
 
 **Parameters**
 
-- `nextTheme` (`Theme | function`) - Theme value or updater function.
+- `iconOnly` (`boolean`, optional, default: `false`) - Select the icon-button composition when the action has no text.
 
-### toggleTheme
+**Returns**
 
-Toggles the current theme using a functional state update.
+- `string | undefined` - The active preset's authored button class.
 
-### Theme
+### readAppearance()
 
-Supported application themes.
+Reads previously saved appearance settings independently so an obsolete value cannot invalidate the others.
 
-- Type: `"light" | "dark"`
+**Returns**
 
-### Palette
+- `Object` - Validated appearance preferences.
 
-Supported application palettes.
+### nextChoice()
 
-- Type: `"midnight-gold" | "ocean-steel" | "forest-moss" | "sunset-ember" | "royal-plum" | "graphite-cyan" | "desert-sage" | "rose-quartz" | "cyber-lime" | "arctic-indigo" | "chrome-navy" | "recycled-emerald" | "industrial-orange" | "performance-red" | "heritage-brass" | "service-blue-red" | "newsprint-crimson" | "foundry-amber" | "soft-orchid" | "electric-noir" | "signal-yellow" | "botanical-green" | "cobalt-electric" | "stone-graphite" | "walnut-clay"`
+Advances a preference through the published choices.
 
-### UiStyle
+**Parameters**
 
-Supported ui-style-kit-css visual systems.
+- `values` (`Array<(string|number)>`) - Allowed values in display order.
+- `current` (`string | number`) - Current selection.
 
-- Type: `"minimal-saas" | "bento" | "maximalist" | "bauhaus" | "tactile" | "neumorphism" | "retrofuturism" | "brutalism" | "cyberpunk" | "y2k" | "retro-glass" | "editorial-luxe" | "organic-modern" | "industrial-utility" | "technical-blueprint" | "art-deco" | "clay" | "data-terminal" | "paper-editorial" | "neo-noir"`
+**Returns**
 
-### LayoutStyle
-
-Supported layout-style-css spatial systems.
-
-- Type: `"minimal-saas" | "bento" | "maximalist" | "bauhaus" | "tactile" | "neumorphism" | "retrofuturism" | "brutalism" | "cyberpunk" | "y2k" | "retro-glass" | "f-pattern" | "z-pattern" | "split-screen" | "mondrian" | "synthwave"`
+- `string | number` - Next selection.
 
 ### ThemeContextValue
 
-Context value exposed by the ThemeProvider.
+Portfolio appearance settings and controls.
 
 - Type: `Object`
 
 **Properties**
 
-- `theme` (`Theme`) - Currently active theme.
-- `setTheme` (`function`) - Explicitly set the theme.
-- `toggleTheme` (`function`) - Toggle between light and dark themes.
-- `palette` (`Palette`) - Currently active color palette.
-- `setPalette` (`function`) - Explicitly set the palette.
-- `togglePalette` (`function`) - Cycle through available palettes.
-- `palettes` (`Array<Palette>`) - Supported palette identifiers.
-- `uiStyle` (`UiStyle`) - Currently active ui-style-kit-css visual system.
-- `setUiStyle` (`function`) - Explicitly set the visual system.
-- `toggleUiStyle` (`function`) - Cycle through available visual systems.
-- `uiStyles` (`Array<UiStyle>`) - Supported visual system identifiers.
-- `layoutStyle` (`LayoutStyle`) - Currently active layout-style-css spatial system.
-- `setLayoutStyle` (`function`) - Explicitly set the spatial system.
-- `toggleLayoutStyle` (`function`) - Cycle through available spatial systems.
-- `layoutStyles` (`Array<LayoutStyle>`) - Supported spatial system identifiers.
+- `theme` (`string`) - Selected light or dark mode.
+- `effectiveMode` (`string`) - Actual mode after applying accessibility preferences.
+- `palette` (`string`) - Published color theme.
+- `uiStyle` (`string`) - Published visual preset.
+- `layoutStyle` (`string`) - Published layout personality.
+- `density` (`string`) - Layout spacing density.
+- `surfaceLevel` (`number`) - Default elevation for ordinary interactive controls.
+- `setTheme` (`function`) - Changes the selected mode.
+- `setPalette` (`function`) - Changes the palette.
+- `setUiStyle` (`function`) - Changes the visual preset.
+- `setLayoutStyle` (`function`) - Changes the layout personality.
+- `setDensity` (`function`) - Changes the layout density.
+- `setSurfaceLevel` (`function`) - Changes ordinary interactive control elevation.
+- `resetAppearance` (`function`) - Restores the configured appearance defaults.
+- `toggleTheme` (`function`) - Cycles light and dark mode.
+- `togglePalette` (`function`) - Cycles the published palettes.
+- `toggleUiStyle` (`function`) - Cycles the published visual presets.
+- `toggleLayoutStyle` (`function`) - Cycles the published layout personalities.
+- `palettes` (`Array<string>`) - Published palette identifiers.
+- `uiStyles` (`Array<string>`) - Published visual preset identifiers.
+- `layoutStyles` (`Array<string>`) - Published layout personality identifiers.
 
 ## src\\assets\\context\\ErrorBoundary\\index
 

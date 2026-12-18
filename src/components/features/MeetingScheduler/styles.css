@@ -1,0 +1,25 @@
+/* Meeting form uses shared Card, Form, and Layout paint and controls. */
+.contact-meeting-section {
+  inline-size: min(100%, 64rem);
+  margin-inline: auto;
+}
+
+.contact-meeting-intro h2,
+.contact-meeting-intro p,
+.contact-meeting-status {
+  margin: 0;
+}
+
+.contact-meeting-form {
+  display: grid;
+  gap: var(--ly-space-4, 1rem);
+}
+
+.contact-meeting-actions {
+  align-items: center;
+}
+
+.contact-meeting-status {
+  flex: 1 1 16rem;
+  min-block-size: 1.5rem;
+}

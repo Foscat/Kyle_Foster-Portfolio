@@ -4,20 +4,6 @@
  * @module src\assets\data\content\smu\index
  */
 
-import {
-  faChartLine,
-  faCode,
-  faCommentNodes,
-  faDiagramProject,
-  faExclamationTriangle,
-  faGraduationCap,
-  faHelmetSafety,
-  faImages,
-  faLaptopCode,
-  faLightbulb,
-  faPersonPregnant,
-  faTowerObservation,
-} from "@fortawesome/free-solid-svg-icons";
 import { BlockType } from "types/ui.types.js";
 import diagrams from "./diagrams.js";
 import imgObjs from "assets/images/smu";
@@ -29,7 +15,7 @@ import imgObjs from "assets/images/smu";
 const smuSections = [
   {
     id: "smu-education",
-    icon: faGraduationCap,
+    icon: "file-text",
     title: "SMU Full-Stack Bootcamp",
     navLabel: "SMU Bootcamp",
     subtitle: "Foundational projects that launched my software development career",
@@ -39,7 +25,7 @@ const smuSections = [
         id: "smu-overview-text",
         title: "Bootcamp Foundations",
         type: BlockType.RICH_TEXT,
-        icon: faTowerObservation,
+        icon: "eye",
         content: [
           {
             type: "p",
@@ -85,13 +71,13 @@ const smuSections = [
   {
     id: "gif-freak",
     title: "Gif Freak",
-    icon: faImages,
+    icon: "images",
     isScroller: true,
     blocks: [
       {
         id: "gif-freak-problem",
         type: BlockType.RICH_TEXT,
-        icon: faExclamationTriangle,
+        icon: "warning",
         title: "Challenge: Learning Real API Behavior",
         content: [
           {
@@ -143,7 +129,7 @@ const smuSections = [
       {
         id: "gif-freak-solution",
         type: BlockType.RICH_TEXT,
-        icon: faLightbulb,
+        icon: "sparkles",
         title: "Solution: Build an Async API App",
         content: [
           {
@@ -257,7 +243,7 @@ const smuSections = [
                 ],
               },
             ],
-            icon: faDiagramProject,
+            icon: "network",
           },
           {
             id: "smu-kt-2",
@@ -316,7 +302,7 @@ const smuSections = [
                 ],
               },
             ],
-            icon: faLaptopCode,
+            icon: "code",
           },
           {
             id: "smu-kt-3",
@@ -375,7 +361,7 @@ const smuSections = [
                 ],
               },
             ],
-            icon: faCommentNodes,
+            icon: "message",
           },
         ],
       },
@@ -384,7 +370,7 @@ const smuSections = [
         type: BlockType.RICH_TEXT,
         title: "What I'd Improve Today",
         subtitle: "Revisiting the project with current standards in mind",
-        icon: faHelmetSafety,
+        icon: "shield-check",
         content: [
           {
             type: "p",
@@ -461,7 +447,7 @@ const smuSections = [
           {
             title: "View Source Code",
             url: "https://github.com/Foscat/gif-buttons",
-            icon: faCode,
+            icon: "code",
             ariaLabel: "Link to the Gif Freak code repository on GitHub",
             local: false,
             tooltip: "GitHub Repository",
@@ -469,7 +455,7 @@ const smuSections = [
           {
             title: "View Live Demo",
             url: "https://foscat.github.io/gif-buttons/",
-            icon: faLaptopCode,
+            icon: "code",
             ariaLabel: "Link to the live Gif Freak project",
             local: false,
             tooltip: "Live Project",
@@ -487,7 +473,7 @@ const smuSections = [
     id: "stock-memer",
     slug: "stock-memer",
     title: "Stock Memer",
-    icon: faChartLine,
+    icon: "chart-bar",
     isScroller: true,
     blocks: [
       {
@@ -803,7 +789,7 @@ const smuSections = [
           {
             title: "View Source Code",
             url: "https://github.com/Foscat/Stock-Memer",
-            icon: faCode,
+            icon: "code",
           },
         ],
       },
@@ -818,7 +804,7 @@ const smuSections = [
     id: "scion-matches",
     slug: "scion-matches",
     title: "Scion Matches",
-    icon: faPersonPregnant,
+    icon: "heart",
     isScroller: true,
     blocks: [
       {
@@ -894,7 +880,7 @@ const smuSections = [
             title: "View Source Code",
             url: "https://github.com/justinkunz/scion/tree/master",
             tooltip: "GitHub Repository",
-            icon: faCode,
+            icon: "code",
             rel: "noopener noreferrer",
           },
         ],

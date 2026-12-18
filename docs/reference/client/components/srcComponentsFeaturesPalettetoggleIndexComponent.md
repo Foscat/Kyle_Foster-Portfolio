@@ -4,26 +4,22 @@
 
 # srcComponentsFeaturesPalettetoggleIndexComponent
 
-## components/PaletteToggle
+## components/features/PaletteToggle
 
-In-app color palette selector for switching between supported
-palette themes.
+Selects the active palette using the published STE catalog and form control.
 
-### PaletteToggle()
+### module.exports()
 
-PaletteToggle
-------------------------------------------------------------------
-Compact select control for switching app-level color palettes.
+Renders the portfolio's palette selector.
 
 **Parameters**
 
-- `props` (`Object`) - Component props.
-- `props.size` (`Size`, optional, default: `Size.MD`) - Visual size of the select control.
-- `props.showLabel` (`boolean`, optional, default: `true`) - Whether to render a visible label.
-- `props.className` (`string`, optional) - Optional root className.
+- `props` (`Object`) - Control presentation options.
+- `props.showLabel` (`boolean`, optional, default: `true`) - Whether the label is visible.
+- `props.className` (`string`, optional, default: `""`) - Additional field wrapper class.
 - `props.labelText` (`string`, optional, default: `"Palette"`) - Visible label text.
-- `props.ariaLabel` (`string`, optional, default: `"Color palette selector"`) - Accessible label for select.
+- `props.ariaLabel` (`string`, optional, default: `"Color palette selector"`) - Accessible control name.
 
 **Returns**
 
-- `JSX.Element`
+- `JSX.Element` - The shared native select.

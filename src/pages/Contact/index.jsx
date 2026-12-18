@@ -12,12 +12,14 @@ import { SectionRenderer } from "components/renderers";
 import resumeData from "assets/data/content/resumeData.js";
 import { PageRoute } from "types/navigation.types";
 import ResumePreviewTrigger from "components/features/ResumePreview/ResumePreviewTrigger";
+import MeetingScheduler from "components/features/MeetingScheduler";
 import "./styles.css";
 import { contactSections } from "@/assets/data";
-import contactForm from "@/assets/data/content/contact/contactForm.js";
+import contactForm, { requiresPhoneContact } from "@/assets/data/content/contact/contactForm.js";
 import { BlockType, Size, Variant } from "types/ui.types";
 
 const CONTACT_ENDPOINT_PATH = "/api/contact";
+const CONTACT_REQUEST_TIMEOUT_MS = 60_000;
 
 /**
  * Resolve the contact API endpoint from Vite configuration.
@@ -62,6 +64,9 @@ const buildContactMessage = (formValue) => {
     Array.isArray(formValue.contactMethods) && formValue.contactMethods.length
       ? `Preferred contact method: ${formValue.contactMethods.map(formatContactMessageValue).join(", ")}`
       : null,
+    requiresPhoneContact(formValue) && formatContactMessageValue(formValue.phone)
+      ? `Phone number: ${formatContactMessageValue(formValue.phone)}`
+      : null,
     formValue.timeline ? `Timeline: ${formatContactMessageValue(formValue.timeline)}` : null,
     formValue.wantsNda ? "NDA required: Yes" : null,
     formValue.launchDate
@@ -87,6 +92,71 @@ export function buildContactRequestPayload(formValue = {}) {
   };
 }
 
+const MEETING_TIME_LABELS = Object.freeze({
+  "10:00": "10:00 AM Central Time",
+  "13:00": "1:00 PM Central Time",
+  "15:00": "3:00 PM Central Time",
+});
+
+/**
+ * Build the email-service payload for a first-party meeting request.
+ *
+ * @param {Object} meetingRequest - Values emitted by the meeting-request form.
+ * @returns {{name: string, email: string, message: string}} Contact API payload.
+ */
+export function buildMeetingRequestPayload(meetingRequest = {}) {
+  const preferredTime = formatContactMessageValue(meetingRequest.preferredTime);
+  const preferredTimeLabel = MEETING_TIME_LABELS[preferredTime] || preferredTime;
+  const message = [
+    "Portfolio Meeting Request",
+    "Status: Pending confirmation",
+    `Preferred date: ${formatContactMessageValue(meetingRequest.preferredDate)}`,
+    `Preferred time: ${preferredTimeLabel}`,
+    "Duration: 30 minutes",
+    `Discussion: ${formatContactMessageValue(meetingRequest.discussion)}`,
+  ].join("\n");
+
+  return {
+    name: formatContactMessageValue(meetingRequest.fullName),
+    email: formatContactMessageValue(meetingRequest.email),
+    message,
+  };
+}
+
+/**
+ * Send a normalized request to the portfolio contact service.
+ *
+ * @param {{name: string, email: string, message: string}} requestPayload - Email-service payload.
+ * @returns {Promise<string>} Service confirmation message.
+ */
+async function postContactRequest(requestPayload) {
+  const controller = new AbortController();
+  const timeout = setTimeout(
+    () => controller.abort(new DOMException("The request timed out.", "TimeoutError")),
+    CONTACT_REQUEST_TIMEOUT_MS
+  );
+  try {
+    const response = await fetch(resolveContactApiUrl(), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(requestPayload),
+      signal: controller.signal,
+    });
+    const payload = await response.json().catch(() => ({}));
+    if (controller.signal.aborted) throw controller.signal.reason;
+
+    if (!response.ok) {
+      throw new Error(payload?.message || "Contact request failed.");
+    }
+    return payload?.message || "Request sent successfully.";
+  } catch (error) {
+    if (controller.signal.aborted) throw controller.signal.reason;
+    throw error;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
 /**
  * Contact page.
  *
@@ -100,29 +170,33 @@ export function buildContactRequestPayload(formValue = {}) {
  */
 export default function Contact() {
   const [statusMessage, setStatusMessage] = useState("");
-  const resumeDownloadName = `Kyle-Foster-Senior-React-Frontend-Engineer-Resume.pdf`;
   const handleContactSubmit = useCallback(async (formValue) => {
+    const request = buildContactRequestPayload(formValue);
+    if (!request.name || !request.email || !formatContactMessageValue(formValue.message)) {
+      setStatusMessage("Please provide your name, email address, and project details.");
+      return;
+    }
+    if (requiresPhoneContact(formValue) && !formatContactMessageValue(formValue.phone)) {
+      setStatusMessage("Please provide a phone number for your preferred contact method.");
+      return;
+    }
     setStatusMessage("Sending message...");
 
     try {
-      const response = await fetch(resolveContactApiUrl(), {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(buildContactRequestPayload(formValue)),
-      });
-      const payload = await response.json().catch(() => ({}));
-
-      if (!response.ok) {
-        throw new Error(payload?.message || "Contact request failed.");
-      }
-
-      setStatusMessage(payload?.message || "Message sent successfully.");
-    } catch {
-      setStatusMessage("Message could not be sent. Please use email or phone instead.");
+      const responseMessage = await postContactRequest(request);
+      setStatusMessage(responseMessage || "Message sent successfully.");
+    } catch (error) {
+      setStatusMessage(
+        error?.name === "TimeoutError"
+          ? "The request timed out. Please contact me directly to confirm delivery."
+          : "Message could not be sent. Please use email or phone instead."
+      );
     }
   }, []);
+  const handleMeetingSubmit = useCallback(
+    (meetingRequest) => postContactRequest(buildMeetingRequestPayload(meetingRequest)),
+    []
+  );
   const contactFormSection = useMemo(
     () => ({
       id: "contact-form-section",
@@ -150,14 +224,13 @@ export default function Contact() {
             <PageHeader
               className="contact-page-header"
               title="Contact Kyle Foster"
-              subTitle="Have a React or frontend role, product challenge, or collaboration in mind? Tell me what you are building and where you need help."
+              subTitle="Have a software engineering role, platform challenge, or collaboration in mind? Tell me what you are building and where you need help."
             />
             <SectionRenderer section={contactSections[0]} />
             <div className="contact-resume-actions">
               <ResumePreviewTrigger
                 buttonText="Preview Resume"
                 resume={resumeData}
-                downloadName={resumeDownloadName}
                 variant={Variant.PRIMARY}
                 size={Size.MD}
               />
@@ -166,6 +239,7 @@ export default function Contact() {
             <p className="contact-form-status" role="status" aria-live="polite">
               {statusMessage}
             </p>
+            <MeetingScheduler onSubmit={handleMeetingSubmit} />
           </div>
         </main>
         <Footer />

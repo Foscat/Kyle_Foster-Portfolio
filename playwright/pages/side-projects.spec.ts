@@ -42,18 +42,15 @@ test.describe("Side Projects links", () => {
 
     const labSection = page.locator("#interface-systems-lab");
     await expect(
-      labSection.locator(".info-title", { hasText: "Interface Systems Lab" })
+      labSection.getByRole("heading", { name: "Interface Systems Lab", exact: true })
     ).toBeVisible();
     await expect(labSection.getByRole("link", { name: /view live lab/i })).toHaveAttribute(
       "href",
-      "https://sanderson-technology-enterprises.github.io/interface-systems-lab/"
+      "https://stesystems.com/lab"
     );
     await expect(
       labSection.getByRole("link", { name: /interface systems lab source/i })
-    ).toHaveAttribute(
-      "href",
-      "https://github.com/Sanderson-Technology-Enterprises/interface-systems-lab"
-    );
+    ).toHaveAttribute("href", "https://github.com/Sanderson-Technology-Enterprises/ste-systems");
 
     await openAndChooseSection("Layout Style CSS");
 
@@ -62,7 +59,7 @@ test.describe("Side Projects links", () => {
 
     const layoutSection = page.locator("#layout-style-css");
     await expect(
-      layoutSection.locator(".info-title", { hasText: "Layout Style CSS" })
+      layoutSection.getByRole("heading", { name: "Layout Style CSS", exact: true })
     ).toBeVisible();
     await expect(
       layoutSection.getByRole("link", { name: /repository on github/i })

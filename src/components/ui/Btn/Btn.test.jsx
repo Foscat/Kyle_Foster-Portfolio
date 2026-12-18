@@ -7,7 +7,6 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { faDownload } from "@fortawesome/free-solid-svg-icons";
 
 import Btn from "./index";
 import renderWithProviders from "tests/renderWithProviders";
@@ -28,13 +27,10 @@ import renderWithProviders from "tests/renderWithProviders";
  * The FrostedIcon component is also mocked to provide a simple representation for testing purposes.
  */
 
-vi.mock("components/ui/FrostedIcon", () => ({
-  default: ({ ariaLabel }) => <span aria-hidden="true">{ariaLabel || "icon"}</span>,
-}));
-
 describe("Btn", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    window.localStorage.removeItem("portfolio-ui-style");
   });
 
   it("invokes the click handler when activated", async () => {
@@ -121,12 +117,23 @@ describe("Btn", () => {
   });
 
   it("exposes an accessible name for icon-only usage", () => {
-    renderWithProviders(<Btn icon={faDownload} ariaLabel="Download resume" />);
+    renderWithProviders(<Btn icon="download" ariaLabel="Download resume" />);
     expect(screen.getByRole("button", { name: /download resume/i })).toBeInTheDocument();
   });
 
+  it("uses the shared themed artwork and inherits the configured surface depth", () => {
+    window.localStorage.setItem("portfolio-surface-level", "3");
+    renderWithProviders(<Btn icon="download" ariaLabel="Download resume" />);
+    const button = screen.getByRole("button", { name: "Download resume" });
+    expect(button).toHaveClass("usk-button", "usk-icon-button");
+    expect(button).toHaveAttribute("data-surface-level", "3");
+    // eslint-disable-next-line testing-library/no-node-access -- The shared primitive itself has no accessible name.
+    expect(button.querySelector("usk-icon[name='download']")).toBeInTheDocument();
+    window.localStorage.removeItem("portfolio-surface-level");
+  });
+
   it("honors native aria-label passthrough for icon-only usage", () => {
-    renderWithProviders(<Btn icon={faDownload} aria-label="Download portfolio PDF" />);
+    renderWithProviders(<Btn icon="download" aria-label="Download portfolio PDF" />);
     expect(screen.getByRole("button", { name: /download portfolio pdf/i })).toBeInTheDocument();
   });
 
@@ -170,6 +177,33 @@ describe("Btn", () => {
     expect(within(link).queryByRole("button")).toBeNull();
   });
 
+  it.each([
+    ["technical-blueprint", "blueprint-button"],
+    ["neo-noir", "noir-button"],
+  ])("uses the %s button style for both links and native buttons", (preset, presetClass) => {
+    window.localStorage.setItem("portfolio-ui-style", preset);
+    renderWithProviders(
+      <>
+        <Btn text="Preview" />
+        <Btn text="Docs" href="/docs" hrefLocal />
+      </>
+    );
+
+    expect(screen.getByRole("button", { name: "Preview" })).toHaveClass(presetClass);
+    expect(screen.getByRole("link", { name: "Docs" })).toHaveClass(presetClass);
+  });
+
+  it("preserves a local link's explicit new-tab destination", () => {
+    renderWithProviders(
+      <Btn text="Docs" href="/docs" hrefLocal target="_blank" rel="noopener noreferrer" />
+    );
+
+    const link = screen.getByRole("link", { name: "Docs" });
+    expect(link).toHaveAttribute("href", "/docs");
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  });
+
   it("renders external href buttons as anchors with interactive-surface on the outer clickable element", () => {
     renderWithProviders(<Btn text="GitHub" href="https://github.com/Foscat" />);
 
@@ -181,9 +215,7 @@ describe("Btn", () => {
   });
 
   it("renders local download href buttons as anchors with download behavior", () => {
-    renderWithProviders(
-      <Btn text="Download Resume" href="/resume.pdf" download icon={faDownload} />
-    );
+    renderWithProviders(<Btn text="Download Resume" href="/resume.pdf" download icon="download" />);
 
     const link = screen.getByRole("link", { name: /download resume/i });
 

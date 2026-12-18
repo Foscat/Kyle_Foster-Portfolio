@@ -6,10 +6,10 @@
 
 ## components/navigation/BackToTopButton
 
-Floating back-to-top action that appears after the user scrolls away from the top.
+Shared return-to-top control respecting the current motion preference.
 
 ### module.exports()
 
 **Returns**
 
-- `JSX.Element`
+- `JSX.Element` - Responsive return-to-top control.

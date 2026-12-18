@@ -4,28 +4,9 @@
  * @module src\assets\data\content\side-projects\index
  */
 
-import {
-  faArrowsToCircle,
-  faBookBookmark,
-  faBrush,
-  faCodeBranch,
-  faCodeCompare,
-  faDiceD20,
-  faExclamationTriangle,
-  faFlagCheckered,
-  faKey,
-  faLaptopCode,
-  faLayerGroup,
-  faLightbulb,
-  faSeedling,
-  faTowerObservation,
-  faUserShield,
-} from "@fortawesome/free-solid-svg-icons";
 import { BlockType } from "types/ui.types.js";
 import diagrams from "./diagrams.js";
 import imgObjs from "assets/images/sideProjects";
-import { faNpm } from "@fortawesome/free-brands-svg-icons";
-
 const sideProjectSections = [
   /* ============================================================
        Overview
@@ -33,7 +14,7 @@ const sideProjectSections = [
   {
     id: "overview",
     title: "Work Archive Overview",
-    icon: faTowerObservation,
+    icon: "eye",
     isScroller: true,
     deferDiagrams: false,
     blocks: [
@@ -41,7 +22,7 @@ const sideProjectSections = [
         id: "overview-text",
         type: BlockType.RICH_TEXT,
         title: "Practical Builds, Tested End to End",
-        icon: faTowerObservation,
+        icon: "eye",
         content: [
           {
             type: "p",
@@ -126,7 +107,7 @@ const sideProjectSections = [
             id: "side-projects-who-it-served",
             title: "Who It Served",
             subtitle: "Practical users and specific domains",
-            icon: faSeedling,
+            icon: "recycle",
             content: [
               {
                 type: "p",
@@ -143,7 +124,7 @@ const sideProjectSections = [
             id: "side-projects-problem-solved",
             title: "Main Challenge",
             subtitle: "Useful solutions required custom trade-offs",
-            icon: faExclamationTriangle,
+            icon: "warning",
             content: [
               {
                 type: "p",
@@ -160,7 +141,7 @@ const sideProjectSections = [
             id: "side-projects-solution",
             title: "Custom Software Response",
             subtitle: "Problem-first design and iteration",
-            icon: faLightbulb,
+            icon: "sparkles",
             content: [
               {
                 type: "p",
@@ -177,7 +158,7 @@ const sideProjectSections = [
             id: "side-projects-what-i-owned",
             title: "What I Owned",
             subtitle: "Product and engineering decisions",
-            icon: faLaptopCode,
+            icon: "code",
             content: [
               {
                 type: "p",
@@ -194,7 +175,7 @@ const sideProjectSections = [
             id: "side-projects-what-changed",
             title: "What Changed",
             subtitle: "Reusable patterns and stronger delivery judgment",
-            icon: faFlagCheckered,
+            icon: "target",
             content: [
               {
                 type: "p",
@@ -216,13 +197,13 @@ const sideProjectSections = [
     id: "enigma",
     slug: "enigma",
     title: "Enigma",
-    icon: faUserShield,
+    icon: "shield-check",
     isScroller: true,
     blocks: [
       {
         id: "enigma-problem-text",
         type: BlockType.RICH_TEXT,
-        icon: faExclamationTriangle,
+        icon: "warning",
         title: "Challenge: Private Messages Without Stored History",
         content: [
           {
@@ -248,7 +229,7 @@ const sideProjectSections = [
       {
         id: "enigma-solution-text",
         type: BlockType.RICH_TEXT,
-        icon: faKey,
+        icon: "key",
         title: "Solution: Layered Message Encryption",
         content: [
           {
@@ -310,7 +291,7 @@ const sideProjectSections = [
             url: "https://enigma-2zvo.onrender.com",
             rel: "noopener noreferrer",
             target: "_blank",
-            icon: faLaptopCode,
+            icon: "code",
             ariaLabel: "Open the deployed Enigma message-encryption application",
           },
         ],
@@ -322,13 +303,13 @@ const sideProjectSections = [
     id: "interface-systems-lab",
     slug: "interface-systems-lab",
     title: "Interface Systems Lab",
-    icon: faLayerGroup,
+    icon: "layers",
     isScroller: true,
     blocks: [
       {
         id: "interface-systems-lab-text",
         type: BlockType.RICH_TEXT,
-        icon: faTowerObservation,
+        icon: "eye",
         title: "Combined-System Proof",
         content: [
           {
@@ -380,7 +361,7 @@ const sideProjectSections = [
             id: "interface-systems-lab-layout",
             title: "Structure",
             subtitle: "layout-style-css",
-            icon: faLayerGroup,
+            icon: "layers",
             content: [
               {
                 type: "p",
@@ -397,7 +378,7 @@ const sideProjectSections = [
             id: "interface-systems-lab-paint",
             title: "Visual Paint",
             subtitle: "ui-style-kit-css",
-            icon: faBrush,
+            icon: "paint-brush",
             content: [
               {
                 type: "p",
@@ -414,7 +395,7 @@ const sideProjectSections = [
             id: "interface-systems-lab-states",
             title: "Interaction States",
             subtitle: "interactive-surface-css",
-            icon: faArrowsToCircle,
+            icon: "target",
             content: [
               {
                 type: "p",
@@ -436,19 +417,19 @@ const sideProjectSections = [
           {
             id: "interface-systems-lab-link-live",
             title: "View Live Lab",
-            url: "https://sanderson-technology-enterprises.github.io/interface-systems-lab/",
+            url: "https://stesystems.com/lab",
             rel: "noopener noreferrer",
             target: "_blank",
-            icon: faLaptopCode,
+            icon: "code",
             ariaLabel: "View Live Lab",
           },
           {
             id: "interface-systems-lab-link-source",
             title: "View Source Code",
-            url: "https://github.com/Sanderson-Technology-Enterprises/interface-systems-lab",
+            url: "https://github.com/Sanderson-Technology-Enterprises/ste-systems",
             rel: "noopener noreferrer",
             target: "_blank",
-            icon: faCodeBranch,
+            icon: "network",
             ariaLabel: "View Interface Systems Lab source code",
           },
         ],
@@ -460,13 +441,13 @@ const sideProjectSections = [
     id: "interactive-surface-css",
     slug: "interactive-surface-css",
     title: "Interactive Surface CSS",
-    icon: faLayerGroup,
+    icon: "layers",
     isScroller: true,
     blocks: [
       {
         id: "interactive-surface-problem-text",
         type: BlockType.RICH_TEXT,
-        icon: faExclamationTriangle,
+        icon: "warning",
         title: "Challenge: Inconsistent Interaction Behavior",
         content: [
           {
@@ -550,7 +531,7 @@ const sideProjectSections = [
       {
         id: "interactive-surface-solution-text",
         type: BlockType.RICH_TEXT,
-        icon: faLightbulb,
+        icon: "sparkles",
         title: "Solution: Shared Interaction Primitive",
         content: [
           {
@@ -640,7 +621,7 @@ const sideProjectSections = [
             id: "interactive-surface-takeaway-1",
             title: "Design System Thinking",
             subtitle: "Turning repeated interface behavior into reusable architecture",
-            icon: faCodeCompare,
+            icon: "replace",
             content: [
               {
                 type: "p",
@@ -684,7 +665,7 @@ const sideProjectSections = [
             id: "interactive-surface-takeaway-2",
             title: "Accessibility by Default",
             subtitle: "Building interaction quality without making accessibility an afterthought",
-            icon: faUserShield,
+            icon: "shield-check",
             content: [
               {
                 type: "p",
@@ -722,7 +703,7 @@ const sideProjectSections = [
             id: "interactive-surface-takeaway-3",
             title: "Reusable Package Discipline",
             subtitle: "Shipping a small library in a form that other developers can actually adopt",
-            icon: faCodeBranch,
+            icon: "network",
             content: [
               {
                 type: "p",
@@ -768,7 +749,7 @@ const sideProjectSections = [
             url: "https://github.com/Foscat/Interactive-Surface-CSS",
             rel: "noopener noreferrer",
             target: "_blank",
-            icon: faCodeBranch,
+            icon: "network",
             ariaLabel: "Link to the Interactive Surface CSS code repository on GitHub",
           },
           {
@@ -777,7 +758,7 @@ const sideProjectSections = [
             url: "https://www.npmjs.com/package/interactive-surface-css",
             rel: "noopener noreferrer",
             target: "_blank",
-            icon: faNpm,
+            icon: "package",
             ariaLabel: "Link to the Interactive Surface CSS package on NPM",
           },
           {
@@ -786,7 +767,7 @@ const sideProjectSections = [
             url: "https://foscat.github.io/Interactive-Surface-CSS/",
             rel: "noopener noreferrer",
             target: "_blank",
-            icon: faBookBookmark,
+            icon: "file-text",
           },
         ],
       },
@@ -797,13 +778,13 @@ const sideProjectSections = [
     id: "ui-style-kit-css",
     slug: "ui-style-kit-css",
     title: "UI Style Kit CSS",
-    icon: faBrush,
+    icon: "paint-brush",
     isScroller: true,
     blocks: [
       {
         id: "ui-style-kit-problem-text",
         type: BlockType.RICH_TEXT,
-        icon: faExclamationTriangle,
+        icon: "warning",
         title: "Challenge: Repetitive UI Styling Work",
         content: [
           {
@@ -845,7 +826,7 @@ const sideProjectSections = [
       {
         id: "ui-style-kit-solution-text",
         type: BlockType.RICH_TEXT,
-        icon: faLightbulb,
+        icon: "sparkles",
         title: "Solution: Twenty Styles and Twenty Color Schemes",
         content: [
           {
@@ -911,7 +892,7 @@ const sideProjectSections = [
             url: "https://github.com/Foscat/ui-style-kit-css",
             rel: "noopener noreferrer",
             target: "_blank",
-            icon: faCodeBranch,
+            icon: "network",
             ariaLabel: "Link to the ui-style-kit-css repository on GitHub",
           },
           {
@@ -920,7 +901,7 @@ const sideProjectSections = [
             url: "https://www.npmjs.com/package/ui-style-kit-css",
             rel: "noopener noreferrer",
             target: "_blank",
-            icon: faNpm,
+            icon: "package",
             ariaLabel: "Link to the ui-style-kit-css package on NPM",
           },
           {
@@ -929,7 +910,7 @@ const sideProjectSections = [
             url: "https://foscat.github.io/ui-style-kit-css/",
             rel: "noopener noreferrer",
             target: "_blank",
-            icon: faBookBookmark,
+            icon: "file-text",
             ariaLabel: "Link to the ui-style-kit-css documentation site",
           },
         ],
@@ -944,13 +925,13 @@ const sideProjectSections = [
     id: "layout-style-css",
     slug: "layout-style-css",
     title: "Layout Style CSS",
-    icon: faArrowsToCircle,
+    icon: "target",
     isScroller: true,
     blocks: [
       {
         id: "layout-style-problem-text",
         type: BlockType.RICH_TEXT,
-        icon: faExclamationTriangle,
+        icon: "warning",
         title: "Challenge: Layout Ownership Across the UI Bundle",
         content: [
           {
@@ -1018,7 +999,7 @@ const sideProjectSections = [
       {
         id: "layout-style-solution-text",
         type: BlockType.RICH_TEXT,
-        icon: faLightbulb,
+        icon: "sparkles",
         title: "Solution: Shared Spatial Composition Layer",
         content: [
           {
@@ -1084,7 +1065,7 @@ const sideProjectSections = [
             id: "layout-style-takeaway-1",
             title: "Clear Bundle Ownership",
             subtitle: "Layout, paint, and interaction states stay separate",
-            icon: faCodeCompare,
+            icon: "replace",
             content: [
               {
                 type: "p",
@@ -1101,7 +1082,7 @@ const sideProjectSections = [
             id: "layout-style-takeaway-2",
             title: "Reusable Responsive Contracts",
             subtitle: "Wrappers, grids, stacks, and sidebars become shared primitives",
-            icon: faTowerObservation,
+            icon: "eye",
             content: [
               {
                 type: "p",
@@ -1118,7 +1099,7 @@ const sideProjectSections = [
             id: "layout-style-takeaway-3",
             title: "Publish-Ready Library Work",
             subtitle: "Documentation, package exports, and demo artifacts matter",
-            icon: faBookBookmark,
+            icon: "file-text",
             content: [
               {
                 type: "p",
@@ -1143,7 +1124,7 @@ const sideProjectSections = [
             url: "https://github.com/Foscat/layout-style-css",
             rel: "noopener noreferrer",
             target: "_blank",
-            icon: faCodeBranch,
+            icon: "network",
             ariaLabel: "Link to the layout-style-css repository on GitHub",
           },
           {
@@ -1152,7 +1133,7 @@ const sideProjectSections = [
             url: "https://www.npmjs.com/package/layout-style-css",
             rel: "noopener noreferrer",
             target: "_blank",
-            icon: faNpm,
+            icon: "package",
             ariaLabel: "Link to the layout-style-css package on NPM",
           },
           {
@@ -1161,7 +1142,7 @@ const sideProjectSections = [
             url: "https://foscat.github.io/Layout-Style-CSS/",
             rel: "noopener noreferrer",
             target: "_blank",
-            icon: faBookBookmark,
+            icon: "file-text",
             ariaLabel: "Link to the layout-style-css documentation site",
           },
           {
@@ -1170,7 +1151,7 @@ const sideProjectSections = [
             url: "https://foscat.github.io/Layout-Style-CSS/",
             rel: "noopener noreferrer",
             target: "_blank",
-            icon: faLaptopCode,
+            icon: "code",
             ariaLabel: "Link to the layout-style-css demo site",
           },
         ],
@@ -1182,13 +1163,13 @@ const sideProjectSections = [
     id: "mern-template",
     slug: "mern-app-template-with-auth",
     title: "MERN App Template with Auth",
-    icon: faKey,
+    icon: "key",
     isScroller: true,
     blocks: [
       {
         id: "mern-template-problem-text",
         type: BlockType.RICH_TEXT,
-        icon: faExclamationTriangle,
+        icon: "warning",
         title: "Challenge: Slow Full-Stack Project Starts",
         content: [
           {
@@ -1260,7 +1241,7 @@ const sideProjectSections = [
       {
         id: "mern-template-solution-text",
         type: BlockType.RICH_TEXT,
-        icon: faLightbulb,
+        icon: "sparkles",
         title: "Solution: Auth-Ready MERN Foundation",
         content: [
           {
@@ -1348,7 +1329,7 @@ const sideProjectSections = [
             id: "mern-template-takeaway-1",
             title: "Authentication Engineering",
             subtitle: "Designing for real session behavior instead of one-time login success",
-            icon: faUserShield,
+            icon: "shield-check",
             content: [
               {
                 type: "p",
@@ -1384,7 +1365,7 @@ const sideProjectSections = [
             id: "mern-template-takeaway-2",
             title: "Reusable Full-Stack Foundations",
             subtitle: "Starting faster without throwing structure away later",
-            icon: faLaptopCode,
+            icon: "code",
             content: [
               {
                 type: "p",
@@ -1425,7 +1406,7 @@ const sideProjectSections = [
             id: "mern-template-takeaway-3",
             title: "Production-Oriented Pragmatism",
             subtitle: "Keeping deployment and maintainability in view from the start",
-            icon: faArrowsToCircle,
+            icon: "target",
             content: [
               {
                 type: "p",
@@ -1476,13 +1457,13 @@ const sideProjectSections = [
   {
     id: "greenhouse",
     title: "Greenhouse Controller",
-    icon: faSeedling,
+    icon: "recycle",
     isScroller: true,
     blocks: [
       {
         id: "greenhouse-problem-text",
         type: BlockType.RICH_TEXT,
-        icon: faExclamationTriangle,
+        icon: "warning",
         title: "Challenge: Manual Climate Control Overhead",
         content: [
           {
@@ -1559,7 +1540,7 @@ const sideProjectSections = [
         id: "greenhouse-solution-text",
         type: BlockType.RICH_TEXT,
         title: "Solution: Sensor-Driven Control Loop",
-        icon: faLightbulb,
+        icon: "sparkles",
         content: [
           {
             type: "p",
@@ -1695,7 +1676,7 @@ const sideProjectSections = [
                 ],
               },
             ],
-            icon: faCodeCompare,
+            icon: "replace",
           },
           {
             id: "gh-takeaway-2",
@@ -1806,7 +1787,7 @@ const sideProjectSections = [
                 ],
               },
             ],
-            icon: faArrowsToCircle,
+            icon: "target",
           },
         ],
       },
@@ -1820,7 +1801,7 @@ const sideProjectSections = [
             url: "https://github.com/Foscat/greenhouse",
             rel: "noopener noreferrer",
             target: "_blank",
-            icon: faCodeBranch,
+            icon: "network",
             ariaLabel: "Link to the Greenhouse Climate Controller code repository on GitHub",
           },
         ],
@@ -1836,12 +1817,12 @@ const sideProjectSections = [
     id: "d20",
     slug: "d20-king",
     title: "D20 King",
-    icon: faDiceD20,
+    icon: "module",
     isScroller: true,
     blocks: [
       {
         id: "d20-problem-text",
-        icon: faExclamationTriangle,
+        icon: "warning",
         type: BlockType.RICH_TEXT,
         title: "Challenge: Fragmented Campaign Data",
         content: [
@@ -1912,7 +1893,7 @@ const sideProjectSections = [
       },
       {
         id: "d20-solution-text",
-        icon: faLightbulb,
+        icon: "sparkles",
         type: BlockType.RICH_TEXT,
         title: "Solution: Structured Narrative Domain Model",
         content: [
@@ -2001,7 +1982,7 @@ const sideProjectSections = [
             title: "Scalable Domain Modeling (MERN)",
             subtitle:
               "Designing a hierarchical data model that supports evolving narrative complexity without relational drift",
-            icon: faLaptopCode,
+            icon: "code",
             content: [
               {
                 type: "p",
@@ -2054,7 +2035,7 @@ const sideProjectSections = [
             title: "Product Thinking for Creator Workflows",
             subtitle:
               "Designing a user interface that aligns with the underlying domain model to support creative planning",
-            icon: faBrush,
+            icon: "paint-brush",
             content: [
               {
                 type: "p",
@@ -2098,7 +2079,7 @@ const sideProjectSections = [
             id: "d20-takeaway-3",
             title: "Structured Flexibility",
             subtitle: "Balancing strict hierarchy with controlled adaptability",
-            icon: faBookBookmark,
+            icon: "file-text",
             content: [
               {
                 type: "p",

@@ -1,3 +1,9 @@
+/**
+ * @file index.jsx
+ * @description Renders the portfolio's generated technical reference documentation.
+ * @module pages/Docs
+ */
+
 import { useEffect } from "react";
 import pageSummaryMetas from "assets/data/pageSummaryMetas";
 import docsSections from "assets/data/content/docs";
@@ -13,13 +19,11 @@ const docs = {
 };
 
 /**
- * Docs Page
- * ---------------------------------------------------------------------------
- * Full-page documentation experience for project architecture, navigation,
- * scripts, tests, and shared type systems.
+ * Render reference content for the project architecture, navigation, scripts,
+ * tests, and shared type systems.
  *
  * @component
- * @returns {JSX.Element}
+ * @returns {JSX.Element} Documentation page.
  */
 const Docs = () => {
   useEffect(() => {

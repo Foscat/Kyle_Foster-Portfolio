@@ -6,6 +6,7 @@
 
 import { useLayoutEffect, useMemo, useState } from "react";
 import { buildSectionTree, useScrollSpyWithHistory } from "assets/hooks";
+import { useResponsive } from "assets/context/responsive/ResponsiveContext";
 import { capFirstLetter } from "assets/utils";
 import MobileSectionNavTrigger from "../MobileSectionNavTrigger";
 import "./styles.css";
@@ -38,6 +39,7 @@ const getPageLabel = (pageUrl) => {
  * @returns {JSX.Element} Icon-triggered section navigator.
  */
 const StickySectionNav = ({ sections = [], pageUrl = "/" }) => {
+  const { reducedMotion } = useResponsive();
   const [scrollOffset, setScrollOffset] = useState(FALLBACK_NAVIGATION_HEIGHT);
   const [expandedByClick, setExpandedByClick] = useState({});
   // Keep the scroll-spy graph stable across state-only drawer updates.
@@ -106,7 +108,7 @@ const StickySectionNav = ({ sections = [], pageUrl = "/" }) => {
     requestAnimationFrame(() => {
       const targetTop = target.getBoundingClientRect().top + window.pageYOffset - scrollOffset;
       window.scrollTo({
-        behavior: "smooth",
+        behavior: reducedMotion ? "auto" : "smooth",
         top: Math.max(0, targetTop),
       });
     });

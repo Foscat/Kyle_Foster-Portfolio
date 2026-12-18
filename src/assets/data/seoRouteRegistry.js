@@ -8,21 +8,23 @@ import { PageRoute } from "../../types/navigation.types.js";
 
 export const SITE_NAME = "Kyle Foster Portfolio";
 export const SITE_AUTHOR = "Kyle Foster";
+/** @type {string} Current professional position used in static and structured profile content. */
+export const SITE_JOB_TITLE = "Senior Software Engineer | Platform Architect";
 export const SITE_LANGUAGE = "en-US";
 export const SITE_LOCALE = "en_US";
-export const SITE_THEME_COLOR = "#1f2793";
+export const SITE_THEME_COLOR = "#f4f1e8";
 export const SOCIAL_IMAGE_PATH = "/social-share-card.png";
 
 /**
- * @description Public square brand asset used for the Person structured-data image.
+ * @description Actual professional portrait used for Person structured data.
  * @type {string}
  */
-export const PROFILE_IMAGE_PATH = "/favicons/favicon-classic-dark.png";
+export const PROFILE_IMAGE_PATH = "/profile-portrait.webp";
 export const INDEXABLE_ROBOTS =
   "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
 export const NOINDEX_ROBOTS = "noindex, nofollow, noarchive, nosnippet, noimageindex";
 
-const LAST_MODIFIED = "2026-09-02";
+const LAST_MODIFIED = "2026-12-18";
 
 /**
  * @description Route metadata used by the runtime head manager, static HTML generator, and sitemap.
@@ -31,18 +33,18 @@ const LAST_MODIFIED = "2026-09-02";
 export const SEO_ROUTE_REGISTRY = Object.freeze({
   [PageRoute.HOME]: Object.freeze({
     path: PageRoute.HOME,
-    title: "Kyle Foster | Frontend Engineer and Product Builder",
+    title: "Kyle Foster | Senior Software Engineer & Platform Architect",
     description:
-      "Kyle Foster is a senior frontend engineer building accessible React products, reusable interface systems, and practical STE software since 2018.",
+      "Kyle Foster is a senior software engineer and platform architect building React products, modular business platforms, and STE design systems since 2018.",
     indexable: true,
     ogType: "profile",
     pageType: "ProfilePage",
     breadcrumbLabel: "Home",
-    snapshotHeading: "Kyle Foster - Senior Frontend Engineer & Product Builder",
+    snapshotHeading: `${SITE_AUTHOR} - ${SITE_JOB_TITLE}`,
     snapshotHighlights: Object.freeze([
-      "Sanderson Technology Enterprises product engineering",
+      "Founder and Product Engineer at Sanderson Technology Enterprises LLC",
       "Six years of frontend ownership at CodeStream Studios",
-      "Four published interface-system packages on NPM",
+      "Six published interface-system packages on NPM",
     ]),
     lastModified: LAST_MODIFIED,
   }),
@@ -84,7 +86,7 @@ export const SEO_ROUTE_REGISTRY = Object.freeze({
     path: PageRoute.SANDERSON_TECHNOLOGY_ENTERPRISES,
     title: "Sanderson Technology Enterprises | Kyle Foster",
     description:
-      "Explore Kyle Foster's Content Creator Platform, Salvage Yard System, public site, and reusable interface libraries for Sanderson Technology Enterprises.",
+      "Explore Kyle Foster's STE-SDK, STE-Core, Salvage Yard System, Digital Creator System, operational modules, and reusable interface libraries.",
     indexable: true,
     ogType: "article",
     pageType: "WebPage",
@@ -92,8 +94,8 @@ export const SEO_ROUTE_REGISTRY = Object.freeze({
     snapshotHeading: "Sanderson Technology Enterprises product work",
     snapshotHighlights: Object.freeze([
       "Public website delivery",
-      "Salvage Yard System v1 and Content Creator Platform foundations",
-      "Reusable interface-system libraries and documentation",
+      "Salvage Yard System, Digital Creator System, and equipment rental products",
+      "STE-SDK, STE-Core, Payments, Workforce, Setup, and interface libraries",
     ]),
     lastModified: LAST_MODIFIED,
   }),
@@ -101,7 +103,7 @@ export const SEO_ROUTE_REGISTRY = Object.freeze({
     path: PageRoute.INTERFACE_SYSTEM,
     title: "Open-Source Interface System | Kyle Foster",
     description:
-      "Explore Kyle Foster's layout-style-css package and related interface libraries for theme, icons, and accessible interaction states.",
+      "Explore the six published STE interface packages, including layout-style-css, themes, icons, surface feedback, motion, and React components.",
     indexable: true,
     ogType: "article",
     pageType: "TechArticle",
@@ -110,7 +112,7 @@ export const SEO_ROUTE_REGISTRY = Object.freeze({
     snapshotHighlights: Object.freeze([
       "Responsive layout primitives through layout-style-css",
       "Theme and icon language through ui-style-kit packages",
-      "Accessible interaction contracts through interactive-surface-css",
+      "Accessible interaction, lifecycle motion, and STE-USK-React composition",
     ]),
     lastModified: LAST_MODIFIED,
   }),
@@ -151,16 +153,16 @@ export const SEO_ROUTE_REGISTRY = Object.freeze({
   }),
   [PageRoute.CONTACT]: Object.freeze({
     path: PageRoute.CONTACT,
-    title: "Contact Kyle Foster | Senior Frontend Engineer",
+    title: "Contact Kyle Foster | Senior Software Engineer",
     description:
-      "Contact Kyle Foster about senior frontend roles, React architecture, consulting engagements, or technical collaboration opportunities.",
+      "Contact Kyle Foster about senior software engineering, React and platform architecture, consulting engagements, or technical collaboration.",
     indexable: true,
     ogType: "website",
     pageType: "ContactPage",
     breadcrumbLabel: "Contact",
     snapshotHeading: "Contact Kyle Foster",
     snapshotHighlights: Object.freeze([
-      "Senior frontend and React engineering roles",
+      "Senior software and React engineering roles",
       "Frontend architecture and product-interface work",
       "Technical collaboration and consulting conversations",
     ]),
@@ -320,7 +322,7 @@ export function buildStructuredData(routeSeo) {
         "@type": "Person",
         "@id": personId,
         name: SITE_AUTHOR,
-        jobTitle: "Senior Frontend Engineer and Product Builder",
+        jobTitle: SITE_JOB_TITLE,
         url: routeSeo.homeUrl,
         image: routeSeo.profileImageUrl,
         description: homeDescription,
@@ -329,7 +331,9 @@ export function buildStructuredData(routeSeo) {
         affiliation: { "@id": organizationId },
         knowsAbout: [
           "React",
-          "Frontend engineering",
+          "Software engineering",
+          "Platform architecture",
+          "SDK and CLI development",
           "Design systems",
           "Accessible web interfaces",
           "Learning platforms",
@@ -339,7 +343,8 @@ export function buildStructuredData(routeSeo) {
       {
         "@type": "Organization",
         "@id": organizationId,
-        name: "Sanderson Technology Enterprises",
+        name: "Sanderson Technology Enterprises LLC",
+        logo: `${routeSeo.homeUrl}ste-corporate-logo.webp`,
         url: "https://sandersontechnologyenterprises.com/",
       },
       {

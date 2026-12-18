@@ -44,7 +44,7 @@ describe("Home dual-audience flow", () => {
 
     const main = screen.getByRole("main");
     expect(within(main).getByRole("heading", { level: 1, name: "Kyle Foster" })).toBeVisible();
-    expect(within(main).getByText("Senior Frontend Engineer & Product Builder")).toBeVisible();
+    expect(within(main).getByText("Senior Software Engineer | Platform Architect")).toBeVisible();
     expect(within(main).getByRole("link", { name: "Explore STE work" })).toHaveAttribute(
       "href",
       PageRoute.SANDERSON_TECHNOLOGY_ENTERPRISES
@@ -82,7 +82,7 @@ describe("Home dual-audience flow", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("features all four published interface-system packages", () => {
+  it("features all six published interface-system packages", () => {
     renderWithProviders(<Home />);
 
     const ecosystem = screen.getByRole("region", { name: "Open-source interface system" });
@@ -91,6 +91,8 @@ describe("Home dual-audience flow", () => {
     expect(within(ecosystem).getByText(/20 UI styles and 25 color schemes/iu)).toBeVisible();
     expect(within(ecosystem).getByText("ui-style-kit-icons")).toBeVisible();
     expect(within(ecosystem).getByText("interactive-surface-css")).toBeVisible();
+    expect(within(ecosystem).getByText("motion-style-css")).toBeVisible();
+    expect(within(ecosystem).getByText("STE-USK-React")).toBeVisible();
     expect(
       within(ecosystem).getByRole("link", { name: "Explore the Interface System" })
     ).toHaveAttribute("href", PageRoute.INTERFACE_SYSTEM);
@@ -162,14 +164,12 @@ describe("Home side-project highlights", () => {
     expect(JSON.stringify(enigmaItem)).toContain("zero-storage");
   });
 
-  it("names the Salvage Yard System in the STE product map", () => {
+  it("names the Salvage Yard System in flagship work", () => {
     renderWithProviders(<Home />);
 
-    const productMap = screen.getByRole("complementary", {
-      name: "STE product system overview",
-    });
-    expect(within(productMap).getByText("Salvage Yard System")).toBeVisible();
-    expect(within(productMap).queryByText("Scrap Yard System")).not.toBeInTheDocument();
+    const flagship = screen.getByRole("region", { name: "Flagship work" });
+    expect(within(flagship).getByText(/Salvage Yard System/)).toBeVisible();
+    expect(within(flagship).queryByText(/Scrap Yard System/)).not.toBeInTheDocument();
   });
 
   it("quantifies the current UI Style Kit CSS design range", () => {

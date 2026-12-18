@@ -5,7 +5,6 @@
  */
 
 import Surface from "components/ui/Surface";
-import { faHome } from "@fortawesome/free-solid-svg-icons";
 import { Btn } from "components/ui";
 import { Footer, UnifiedNavigation } from "components/navigation";
 import "./styles.css";
@@ -57,7 +56,7 @@ const NotFound = () => {
                 size="lg"
                 className="notFound-cta"
                 text="Home"
-                icon={faHome}
+                icon={"home"}
                 tooltip="Return to homepage"
               />
             </Surface>

@@ -7,6 +7,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
+import visualManifest from "ui-style-kit-css/manifest.json";
 import {
   getFaviconPath,
   getSystemTheme,
@@ -52,10 +53,10 @@ describe("favicon utilities", () => {
     document.head.appendChild(link);
 
     updateFavicon("dark");
-    expectFaviconHref(link.getAttribute("href"), "/favicons/favicon-ocean-steel-dark.png");
+    expectFaviconHref(link.getAttribute("href"), "/favicons/favicon-midnight-gold-dark.png");
 
     updateFavicon("light");
-    expectFaviconHref(link.getAttribute("href"), "/favicons/favicon-ocean-steel-light.png");
+    expectFaviconHref(link.getAttribute("href"), "/favicons/favicon-midnight-gold-light.png");
   });
 
   it("uses palette-specific themed favicon files when a palette variant exists", () => {
@@ -74,13 +75,27 @@ describe("favicon utilities", () => {
     expectFaviconHref(link.getAttribute("href"), "/favicons/favicon-midnight-gold-dark.png");
   });
 
+  it("provides distinct, real favicon assets for every published palette and mode", () => {
+    const paths = new Set();
+    for (const palette of visualManifest.themes) {
+      for (const mode of visualManifest.modes) {
+        const path = getFaviconPath(mode, palette);
+        expect(path).toBe(`/favicons/favicon-${palette}-${mode}.png`);
+        const bytes = readFileSync(resolve(process.cwd(), "public", path.slice(1)));
+        expect(bytes.subarray(0, 8).toString("hex")).toBe("89504e470d0a1a0a");
+        paths.add(path);
+      }
+    }
+    expect(paths.size).toBe(75);
+  });
+
   it("creates a favicon link when one does not exist", () => {
     expect(document.getElementById("app-favicon")).toBeNull();
     updateFavicon("dark");
 
     const link = document.getElementById("app-favicon");
     expect(link).not.toBeNull();
-    expectFaviconHref(link?.getAttribute("href"), "/favicons/favicon-ocean-steel-dark.png");
+    expectFaviconHref(link?.getAttribute("href"), "/favicons/favicon-midnight-gold-dark.png");
   });
 
   it("removes competing rel=icon tags so only app-favicon remains", () => {
@@ -107,7 +122,10 @@ describe("favicon utilities", () => {
     const iconLinks = [...document.head.querySelectorAll('link[rel~="icon"]')];
     expect(iconLinks).toHaveLength(1);
     expect(iconLinks[0].id).toBe("app-favicon");
-    expectFaviconHref(iconLinks[0].getAttribute("href"), "/favicons/favicon-ocean-steel-light.png");
+    expectFaviconHref(
+      iconLinks[0].getAttribute("href"),
+      "/favicons/favicon-midnight-gold-light.png"
+    );
   });
 
   it("resolves auto mode from system preference", () => {
@@ -167,16 +185,16 @@ describe("favicon utilities", () => {
   it("resolves palette aliases and falls back to the default favicon palette", () => {
     expect(resolvePalette("ocean")).toBe("ocean-steel");
     expect(resolvePalette("primary")).toBe("classic");
-    expect(resolvePalette("unknown")).toBe("ocean-steel");
-    expect(getFaviconPath("dark", "unknown")).toBe("/favicons/favicon-ocean-steel-dark.png");
-    expect(getFaviconPath("light", "unknown")).toBe("/favicons/favicon-ocean-steel-light.png");
+    expect(resolvePalette("unknown")).toBe("midnight-gold");
+    expect(getFaviconPath("dark", "unknown")).toBe("/favicons/favicon-midnight-gold-dark.png");
+    expect(getFaviconPath("light", "unknown")).toBe("/favicons/favicon-midnight-gold-light.png");
   });
 
   it("keeps every SVG favicon on the measured optical-center baseline", () => {
     const faviconDirectory = resolve(process.cwd(), "public", "favicons");
     const svgFiles = readdirSync(faviconDirectory).filter((fileName) => fileName.endsWith(".svg"));
 
-    expect(svgFiles).toHaveLength(22);
+    expect(svgFiles).toHaveLength(77);
     svgFiles.forEach((fileName) => {
       const svg = readFileSync(resolve(faviconDirectory, fileName), "utf8");
       expect(svg).toContain(`x="256.0" y="${FAVICON_OPTICAL_CENTER_BASELINE}"`);

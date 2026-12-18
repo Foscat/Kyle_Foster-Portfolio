@@ -17,6 +17,7 @@ A menu component for managing accessibility preferences.
 
 - `size` (`string`) - The size of the menu.
 - `enableHotkey` (`boolean`) - Whether to enable the hotkey for opening the menu.
+- `openRequest` (`number`) - Monotonic request for opening from the site navigation shortcut.
 - `showTooltip` (`boolean`) - Whether to show tooltips for the menu items.
 
 **Returns**
@@ -25,129 +26,79 @@ A menu component for managing accessibility preferences.
 
 ## components/features/ColorMenu
 
-Color preferences modal for theme mode, palette, and high
-contrast controls.
+Compact, manifest-driven appearance preferences for the portfolio.
 
-### ColorSwitch
+### module.exports()
 
-A custom switch component for toggling color preferences, with support for disabled state and ARIA labeling.
-
-**Parameters**
-
-- `props` (`Object`) - The props for the ColorSwitch component.
-- `props.labelledBy` (`string`) - The ID of the element that labels the switch.
-- `props.checked` (`boolean`) - Whether the switch is currently checked.
-- `props.onChange` (`function`) - Callback function to handle switch state changes.
-- `props.disabled` (`boolean`, optional, default: `false`) - Whether the switch is disabled.
-
-**Returns**
-
-- `JSX.Element` - The rendered ColorSwitch component.
-
-### ColorPreferenceRow
-
-A row component for displaying and managing color preferences, including high contrast mode.
+Presents persisted appearance choices and the optional high-contrast override.
 
 **Parameters**
 
-- `props` (`Object`) - The props for the ColorPreferenceRow component.
-- `props.id` (`string`) - The ID for the row, used for ARIA labeling.
-- `props.title` (`string`) - The title of the color preference.
-- `props.description` (`string`) - A description of the color preference.
-- `props.enabled` (`boolean`) - Whether the color preference is currently enabled.
-- `props.systemValue` (`boolean`) - The system's current value for the color preference.
-- `props.overrideValue` (`boolean | null`) - The user's override value for the color preference, or null if using system value.
-- `props.onToggle` (`function`) - Callback function to handle toggling the color preference.
-- `props.onUseSystem` (`function`) - Callback function to handle using the system value for the color preference.
-- `props.disabled` (`boolean`, optional, default: `false`) - Whether the row is disabled.
+- `props` (`Object`) - Trigger presentation.
+- `props.size` (`string`, optional, default: `"sm"`) - Trigger size.
+- `props.showTooltip` (`boolean`, optional, default: `true`) - Enables the trigger tooltip.
 
 **Returns**
 
-- `JSX.Element` - The rendered ColorPreferenceRow component.
-
-### ColorMenu
-
-A component for managing color preferences, including high contrast mode.
-
-**Parameters**
-
-- `props` (`Object`) - The props for the ColorMenu component.
-- `props.size` (`string`, optional, default: `Size.SM`) - The size of the color menu.
-- `props.showTooltip` (`boolean`, optional, default: `true`) - Whether to show tooltips.
-
-**Returns**
-
-- `JSX.Element` - The rendered ColorMenu component.
+- `JSX.Element` - Appearance settings trigger and modal.
 
 ## components/features/LayoutStyleToggle
 
-Selector for switching layout-style-css spatial systems.
+Selects the active layout style using the published STE catalog and form control.
 
-### LayoutStyleToggle()
+### module.exports()
 
-Compact select control for layout-style-css spatial systems.
+Renders the portfolio's layout style selector.
 
 **Parameters**
 
-- `props` (`Object`) - Component props.
-- `props.size` (`Size`, optional, default: `Size.MD`) - Visual size of the select control.
-- `props.showLabel` (`boolean`, optional, default: `true`) - Whether to render a visible label.
-- `props.className` (`string`, optional) - Optional root className.
-- `props.labelText` (`string`, optional, default: `"Layout Style"`) - Visible label text.
-- `props.ariaLabel` (`string`, optional, default: `"Layout style selector"`) - Accessible select label.
+- `props` (`Object`) - Control presentation options.
+- `props.showLabel` (`boolean`, optional, default: `true`) - Whether the label is visible.
+- `props.className` (`string`, optional, default: `""`) - Additional field wrapper class.
+- `props.labelText` (`string`, optional, default: `"Layout style"`) - Visible label text.
+- `props.ariaLabel` (`string`, optional, default: `"Layout style selector"`) - Accessible control name.
 
 **Returns**
 
-- `JSX.Element` - Rendered layout style selector.
+- `JSX.Element` - The shared native select.
 
-## components/PaletteToggle
+## components/features/MeetingScheduler
 
-In-app color palette selector for switching between supported
-palette themes.
+First-party meeting-request form for the portfolio Contact page.
 
-### PaletteToggle()
+### module.exports()
 
-PaletteToggle
-------------------------------------------------------------------
-Compact select control for switching app-level color palettes.
+Render a first-party meeting-request workflow without loading a scheduling vendor.
+Requests remain pending until Kyle confirms the proposed time by email.
 
 **Parameters**
 
 - `props` (`Object`) - Component props.
-- `props.size` (`Size`, optional, default: `Size.MD`) - Visual size of the select control.
-- `props.showLabel` (`boolean`, optional, default: `true`) - Whether to render a visible label.
-- `props.className` (`string`, optional) - Optional root className.
+- `props.onSubmit` (`function`) - Sends normalized request values and resolves a status message.
+
+**Returns**
+
+- `JSX.Element` - Accessible meeting-request section.
+
+## components/features/PaletteToggle
+
+Selects the active palette using the published STE catalog and form control.
+
+### module.exports()
+
+Renders the portfolio's palette selector.
+
+**Parameters**
+
+- `props` (`Object`) - Control presentation options.
+- `props.showLabel` (`boolean`, optional, default: `true`) - Whether the label is visible.
+- `props.className` (`string`, optional, default: `""`) - Additional field wrapper class.
 - `props.labelText` (`string`, optional, default: `"Palette"`) - Visible label text.
-- `props.ariaLabel` (`string`, optional, default: `"Color palette selector"`) - Accessible label for select.
+- `props.ariaLabel` (`string`, optional, default: `"Color palette selector"`) - Accessible control name.
 
 **Returns**
 
-- `JSX.Element`
-
-## components/ResumePreview/PreviewResume
-
-Modal-based resume preview and download component.
-
-### PreviewResume
-
-A modal component that allows users to preview the resume and generate a PDF download from the rendered document. It provides actions for downloading, printing, and closing the modal.
-
-Core responsibilities:
-- Renders the live resume document in a print-focused preview
-- Provides a generated PDF download action
-- Keeps the preview and PDF export aligned with the shared resume data source
-
-Technical notes:
-- Uses a native toolbar for action buttons
-- The component is styled to fit within the overall design system and maintain readability of the PDF content
-
-Accessibility:
-- The native dialog provides focus trapping and Escape-to-close behavior
-- Buttons include descriptive aria-labels and tooltips
-
-**Returns**
-
-- `JSX.Element` - Rendered resume preview modal and trigger button.
+- `JSX.Element` - The shared native select.
 
 ## components/ResumePreview
 
@@ -155,82 +106,48 @@ Main export for the resume preview feature.
 
 ## components/features/ResumePreview/resumePdfExport
 
-Browser-side resume PDF generation helpers.
-
-### getPdfOrientation()
-
-Determines PDF orientation from element dimensions.
-
-**Parameters**
-
-- `width` (`number`) - Element width in pixels.
-- `height` (`number`) - Element height in pixels.
-
-**Returns**
-
-- `"portrait" | "landscape"`
-
-### buildPageSlices()
-
-Builds a pagination plan for rendering a single source canvas across one or
-more PDF pages without distortion.
-
-**Parameters**
-
-- `options` (`Object`) - Pagination options.
-- `options.imageWidthPx` (`number`) - Source image width in pixels.
-- `options.imageHeightPx` (`number`) - Source image height in pixels.
-- `options.pageWidthPt` (`number`) - PDF page width in points.
-- `options.pageHeightPt` (`number`) - PDF page height in points.
-- `options.marginPt` (`number`, optional, default: `24`) - Per-page margin in points.
-- `options.rowComplexityScores` (`ArrayLike<number>`, optional) - Optional per-row visual complexity values.
-
-**Returns**
-
-- `Object`
-
-### trimTransparentCanvasMargins()
-
-Removes fully transparent outer margins from a rendered canvas.
-This prevents cloned layout offsets from creating blank PDF gutters.
-
-**Parameters**
-
-- `sourceCanvas` (`HTMLCanvasElement`) - Canvas to normalize.
-
-**Returns**
-
-- `HTMLCanvasElement` - Original or cropped canvas.
-
-### fillTransparentCanvasPixels()
-
-Flattens transparent pixels to an explicit solid background color.
-
-**Parameters**
-
-- `sourceCanvas` (`HTMLCanvasElement`) - Canvas to flatten.
-- `backgroundColor` (`string`) - Solid fill color.
-
-**Returns**
-
-- `HTMLCanvasElement` - Original or flattened canvas.
+Canonical resume asset contract for the original supplied master PDF.
 
 ### downloadResumePdf()
 
-Generates and downloads a PDF that mirrors the provided resume element's
-current browser styling (including active theme/palette variables).
-
-**Parameters**
-
-- `element` (`HTMLElement`) - Root resume element to export.
-- `options` (`Object`, optional) - Export options.
-- `options.fileName` (`string`, optional, default: `"resume.pdf"`) - Downloaded file name.
-- `options.marginPt` (`number`, optional, default: `24`) - PDF page margin in points.
-- `options.pixelRatio` (`number`, optional, default: `2`) - Capture quality scale.
+Start a native browser download of the canonical resume.
 
 **Returns**
 
-- `Promise<string>` - Resolved downloaded file name.
+- `void`
+
+### Original
+
+approved PDF filename.
+
+- Type: `string`
+
+### Public
+
+URL of the unchanged master PDF.
+
+- Type: `string`
+
+## components/features/ResumePreview/ResumePreviewModal
+
+Shared document preview with a canonical PDF download and accessible HTML print view.
+
+### module.exports()
+
+Render an HTML resume with actions for the original PDF and printing.
+
+**Parameters**
+
+- `props` (`object`) - Document preview options.
+- `props.open` (`boolean`) - Controlled visibility.
+- `props.onClose` (`function`) - Close request.
+- `props.title` (`string`) - Visible document heading.
+- `props.subtitle` (`string`) - Supporting preview text.
+- `props.children` (`React.ReactNode`) - Resume document.
+
+**Returns**
+
+- `JSX.Element | null` - Shared STE document preview.
 
 ## src\\components\\features\\ResumePreview\\ResumePreviewTrigger
 
@@ -247,7 +164,6 @@ Component that triggers the resume preview modal.
 - `props.title` (`string`) - The title of the resume preview.
 - `props.subtitle` (`string`) - The subtitle of the resume preview.
 - `props.resume` (`Object`) - The resume data object.
-- `props.downloadName` (`string`) - The name for the downloaded PDF file.
 - `props.buttonClassName` (`string`) - Additional class names for the trigger button.
 - `props.icon` (`any`, optional) - Optional icon shown inside the trigger button.
 - `props.tooltip` (`string`, optional) - Optional tooltip text for the trigger button.
@@ -260,64 +176,42 @@ Component that triggers the resume preview modal.
 
 - `JSX.Element` - The rendered trigger component.
 
-## components/ThemeToggle
+## components/features/ThemeToggle
 
-Compact theme selection control for switching between
-light and dark application themes.
+Accessible light and dark mode controls using shared STE buttons and artwork.
 
-### ThemeToggle()
+### module.exports()
 
-ThemeToggle
-------------------------------------------------------------------
-Compact, icon-only theme selector used to toggle between light and
-dark application themes.
-
-Design goals:
-- Minimal visual footprint
-- Clear active-state feedback
-- Keyboard and screen-reader accessible
-- Consistent with the frosted / glass UI system
-
-Behavior:
-- Highlights the currently active theme
-- Disables the active option to prevent redundant state updates
-- Delegates theme state management to ThemeContext
-
-Accessibility:
-- Toolbar includes an aria-label for screen readers
-- Each button includes descriptive aria-labels and tooltips
+Renders the two explicitly selectable color modes.
 
 **Parameters**
 
-- `props` (`Object`) - Component props.
-- `props.size` (`Size`, optional, default: `Size.SM`) - Size applied to the toggle buttons.
+- `props` (`Object`) - Control presentation.
+- `props.size` (`string`, optional, default: `"md"`) - Button size.
 
 **Returns**
 
-- `JSX.Element` - Rendered theme toggle control.
+- `JSX.Element` - Accessible theme selector.
 
-## components/UiStyleToggle
+## components/features/UiStyleToggle
 
-In-app selector for switching ui-style-kit-css visual systems.
+Selects the active ui style using the published STE catalog and form control.
 
-### UiStyleToggle()
+### module.exports()
 
-UiStyleToggle
-------------------------------------------------------------------
-Compact select control for switching ui-style-kit-css visual systems.
+Renders the portfolio's ui style selector.
 
 **Parameters**
 
-- `props` (`Object`) - Component props.
-- `props.size` (`Size`, optional, default: `Size.MD`) - Visual size of the select control.
-- `props.showLabel` (`boolean`, optional, default: `true`) - Whether to render a visible label.
-- `props.className` (`string`, optional) - Optional root className.
-- `props.labelText` (`string`, optional, default: `"UI Style"`) - Visible label text.
-- `props.ariaLabel` (`string`, optional, default: `"UI style selector"`) - Accessible label for select.
+- `props` (`Object`) - Control presentation options.
+- `props.showLabel` (`boolean`, optional, default: `true`) - Whether the label is visible.
+- `props.className` (`string`, optional, default: `""`) - Additional field wrapper class.
+- `props.labelText` (`string`, optional, default: `"UI style"`) - Visible label text.
+- `props.ariaLabel` (`string`, optional, default: `"UI style selector"`) - Accessible control name.
 
 **Returns**
 
-- `JSX.Element`
+- `JSX.Element` - The shared native select.
 
 ## components/features/VisitorEvidenceLogger
 
@@ -330,6 +224,7 @@ Load one privacy-noticed page-view beacon for the active client-side route.
 The remote client owns payload minimization and failure isolation. Replacing the
 script after pathname changes records SPA navigation without collecting queries,
 fragments, referrers, page contents, or form values.
+Local production previews skip the remote beacon to avoid rejected requests and test traffic.
 
 **Parameters**
 
@@ -590,32 +485,6 @@ Renders resume content as semantic, printable markup.
 
 - `JSX.Element`
 
-## collectDocumentStyles()
-
-Collects all styles from the current document to ensure that the print preview has consistent styling. This function gathers both inline styles and linked stylesheets, concatenating their outer HTML into a single string that can be injected into the print preview document.
-
-**Returns**
-
-- `string` - A concatenated string of all styles from the current document, used for ensuring consistent styling in the print preview.
-
-## PreviewResumeModal()
-
-Modal component for previewing the resume with print and download options.
-
-**Parameters**
-
-- `props` (`Object`) - The properties object.
-- `props.open` (`boolean`) - Whether the modal is open.
-- `props.onClose` (`function`) - Function to call when the modal is closed.
-- `props.title` (`string`) - The title of the resume.
-- `props.subtitle` (`string`) - The subtitle of the resume.
-- `props.downloadName` (`string`) - The name for the downloaded PDF file.
-- `props.children` (`React.ReactNode`) - The content of the modal.
-
-**Returns**
-
-- `JSX.Element` - The rendered modal component.
-
 ## VISITOR\_LOGGER\_SCRIPT\_URL
 
 Public client-script endpoint for the private evidence logger.
@@ -658,11 +527,56 @@ A single row in the accessibility menu for toggling a specific preference.
 
 - `JSX.Element` - The rendered preference row component.
 
+## getMinimumMeetingDate()
+
+Return tomorrow's calendar date in Central Time for the native date input.
+
+**Returns**
+
+- `string` - Minimum selectable date in `YYYY-MM-DD` format.
+
+## isWeekday()
+
+Determine whether a calendar date falls on a Monday-through-Friday workday.
+UTC construction keeps the result independent from the visitor's local offset.
+
+**Parameters**
+
+- `dateValue` (`string`) - Calendar date in `YYYY-MM-DD` format.
+
+**Returns**
+
+- `boolean` - Whether the date is a weekday.
+
+## readMeetingRequest()
+
+Read normalized meeting-request values from a submitted native form.
+
+**Parameters**
+
+- `formElement` (`HTMLFormElement`) - Submitted form element.
+
+**Returns**
+
+- `Object` - Meeting request values.
+
+## printResume()
+
+Open a print document displaying the semantic resume content.
+
+**Parameters**
+
+- `printable` (`HTMLElement`) - Resume markup to print.
+
+**Returns**
+
+- `void`
+
 ## VisitorEvidenceLoggerProps
 
 - Type: `Object`
 
 **Properties**
 
-- `enabled` (`boolean`, optional) - Overrides the production-only default for controlled tests.
+- `enabled` (`boolean`, optional) - Overrides the public production default for controlled tests.
 - `onScriptChange` (`function`, optional) - Optional lifecycle observer.

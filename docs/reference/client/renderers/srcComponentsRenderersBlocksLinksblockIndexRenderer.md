@@ -42,8 +42,8 @@ Rendering notes:
 ```js
 <LinksBlock
   items={[
-    { title: "GitHub", url: "https://github.com", icon: faGithub },
-    { title: "Resume", resumePreview: true, icon: faFile },
+    { title: "GitHub", url: "https://github.com", icon: "code" },
+    { title: "Resume", resumePreview: true, icon: "file-text" },
   ]}
 />
 ```

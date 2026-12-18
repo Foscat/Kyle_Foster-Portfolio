@@ -4,7 +4,7 @@
  * @module playwright\utils\pageTestTemplate
  */
 
-import { test, expect, Page } from "@playwright/test";
+import { test, expect } from "@playwright/test";
 import { preparePageForStableTests, stabilizePage } from "./stabilizePage";
 
 /**

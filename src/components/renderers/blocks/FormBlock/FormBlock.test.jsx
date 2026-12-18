@@ -36,5 +36,6 @@ describe("FormBlock", () => {
 
     expect(screen.getByRole("textbox", { name: /full name/i })).toBeRequired();
     expect(screen.getByRole("textbox", { name: /project details/i })).toBeRequired();
+    expect(screen.getByRole("form", { name: "Contact" })).toHaveClass("usk-form");
   });
 });

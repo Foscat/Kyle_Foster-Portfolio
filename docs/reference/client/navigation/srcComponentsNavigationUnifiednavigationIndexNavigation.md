@@ -22,3 +22,15 @@ primary information architecture.
 **Returns**
 
 - `boolean` - Whether the destination represents the current route.
+
+### renderLinks()
+
+Compose consistent native links for keyboard and modified-click navigation.
+
+**Parameters**
+
+- `dismiss` (`boolean`, default: `false`) - Whether selection should close the drawer.
+
+**Returns**
+
+- `Array<React.ReactNode>` - Navigation links.

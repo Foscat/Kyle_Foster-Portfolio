@@ -1,85 +1,36 @@
-/* ============================================================
-   Native Button Adapter
-
-   UI Style Kit CSS owns paint and contrast. Interactive Surface
-   CSS owns hover, focus, active, disabled, and reduced motion.
-   This file contains only content geometry.
-   ============================================================ */
-
-.btn.interactive-surface {
-  box-sizing: border-box;
-  display: inline-flex;
-  min-width: 0;
-  min-height: 2.5rem;
-  height: auto;
-  align-items: center;
-  justify-content: center;
-  gap: var(--mobile-gap);
-  padding: 0.625rem 0.875rem;
-  font-weight: 600;
-  line-height: 1.2;
-  text-align: center;
-  text-decoration: none;
-  white-space: normal;
-  overflow-wrap: normal;
-  word-break: normal;
-  user-select: none;
-}
-
-.btn.interactive-surface.is-block {
+/* Portfolio link geometry and full-width action composition. STE owns all control paint. */
+.btn.is-block {
   width: 100%;
 }
 
-.btn.interactive-surface .btn-icon,
-.btn.interactive-surface .btn-icon svg,
-.btn.interactive-surface .btn-icon path,
-.btn.interactive-surface .btn-icon .svg-inline--fa,
-.btn.interactive-surface .frosted-icon.btn-icon {
-  color: inherit !important;
-  fill: currentcolor;
-}
-
-.btn.interactive-surface .btn-label {
-  display: block;
+.btn.usk-link .usk-link__label {
+  display: inline-flex;
   min-width: 0;
-  line-height: 1.2;
-  white-space: normal;
-  overflow-wrap: normal;
-  word-break: normal;
+  align-items: center;
+  gap: var(--ly-space-2, 0.5rem);
 }
 
-.btn.interactive-surface.icon-only {
-  margin: 0 auto;
-  padding: 0.5rem;
+.btn.usk-link.icon-only {
+  display: inline-grid;
+  min-width: 44px;
+  min-height: 44px;
+  place-items: center;
 }
 
-.btn.interactive-surface.icon-only .frosted-icon {
-  margin: 0;
+/* Keep action links and native buttons on the same minimum target geometry. */
+.btn.usk-link[data-link-presentation="control"] {
+  display: inline-flex;
+  min-block-size: max(2.75rem, var(--usk-native-control-min-block-size, 2.75rem));
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
 }
 
-.btn.btn-xs.interactive-surface {
-  font-size: var(--font-xs);
+/* Native buttons inherit the surrounding type size from UI Style Kit's control reset. */
+.btn:where(.usk-link[data-link-presentation="control"]) {
+  font-size: inherit;
 }
 
-.btn.btn-sm.interactive-surface {
-  font-size: var(--font-sm);
-}
-
-.btn.btn-md.interactive-surface {
-  font-size: var(--font-md);
-}
-
-.btn.btn-lg.interactive-surface {
-  font-size: var(--font-lg);
-}
-
-.btn.btn-xl.interactive-surface {
-  font-size: var(--font-xl);
-}
-
-/* Transparent buttons retain only the geometry exception; shared tokens own the foreground. */
-.btn.interactive-surface.btn-noBG {
-  background: transparent;
-  border-color: transparent;
-  box-shadow: none;
+.btn.usk-link.icon-only {
+  min-inline-size: 2.75rem;
 }

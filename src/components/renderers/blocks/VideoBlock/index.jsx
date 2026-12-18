@@ -4,6 +4,7 @@
  * @module components/renderers/blocks/VideoBlock
  */
 
+import { Video } from "@sanderson-technology-enterprises/ste-usk-react";
 import Surface from "components/ui/Surface";
 import "./styles.css";
 
@@ -17,6 +18,8 @@ import "./styles.css";
  * @param {string} [props.src] - Bundled or public media source.
  * @param {string} [props.mimeType="video/mp4"] - Source MIME type.
  * @param {string} [props.caption] - Visible context below the media.
+ * @param {string} [props.captionSrc] - Optional English WebVTT caption asset.
+ * @param {string[]} [props.transcript] - Descriptive presentation outline.
  * @param {string} [props.ariaLabel] - Accessible name for the video element.
  * @returns {JSX.Element|null} The video block when a source is available.
  */
@@ -28,6 +31,8 @@ const VideoBlock = (props = {}) => {
     src,
     mimeType = "video/mp4",
     caption,
+    captionSrc,
+    transcript,
     ariaLabel = title || "Product demonstration video",
   } = block;
 
@@ -44,7 +49,7 @@ const VideoBlock = (props = {}) => {
       className="video-block blue-tile block scroll-anchor"
     >
       <figure className="video-block__figure">
-        <video
+        <Video
           className="video-block__media"
           controls
           playsInline
@@ -52,10 +57,23 @@ const VideoBlock = (props = {}) => {
           aria-label={ariaLabel}
         >
           <source data-testid="video-source" src={src} type={mimeType} />
+          {captionSrc ? (
+            <track kind="captions" src={captionSrc} srcLang="en" label="English" default />
+          ) : null}
           Your browser does not support embedded MP4 video.
-        </video>
+        </Video>
         {caption ? <figcaption className="video-block__caption">{caption}</figcaption> : null}
       </figure>
+      {transcript?.length ? (
+        <details className="video-block__transcript">
+          <summary>Presentation outline</summary>
+          <ul>
+            {transcript.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+        </details>
+      ) : null}
     </Surface>
   );
 };

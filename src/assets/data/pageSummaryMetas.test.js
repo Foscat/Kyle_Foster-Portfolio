@@ -36,11 +36,13 @@ describe("page summary metadata", () => {
     expect(sideProjects).toContain("Enigma");
     expect(sideProjects).toMatch(/message encryption/iu);
     expect(ste).toContain("Sanderson Technology Enterprises");
-    expect(ste).toContain("Content Creator Platform");
+    expect(ste).toContain("Digital Creator System");
     expect(ste).toContain("Salvage Yard System");
     expect(ste).toContain("Interface Systems Lab");
-    expect(ste).not.toMatch(/golden\s+goose|founder|co-founder|my company|owner-operated/iu);
-    expect(pageSummaryMetas.SandersonTechnologyEnterprises.jobTitle).toBe("Senior Developer");
+    expect(ste).toContain("STE-SDK / STE-Core");
+    expect(pageSummaryMetas.SandersonTechnologyEnterprises.jobTitle).toContain(
+      "Founder & Product Engineer"
+    );
   });
 
   it("keeps the Sanderson Technology Enterprises header metadata concise", () => {
@@ -49,15 +51,18 @@ describe("page summary metadata", () => {
     const techLabels = tech.map(({ label }) => label);
 
     expect(headerDescription).toBe(
-      "Flagship product engineering across the Content Creator Platform, Salvage Yard System, public delivery, and a three-library Interface System."
+      "Modular platform engineering, developer tooling, operational products, and the shared STE design system."
     );
     expect(headerDescription.length).toBeLessThan(description.length);
     expect(pageSummaryMetas.SandersonTechnologyEnterprises.techLabel).toBe("Focus Areas");
-    expect(tech).toHaveLength(5);
+    expect(tech).toHaveLength(8);
     expect(techLabels).toEqual([
       "React Architecture",
       "MERN Foundations",
-      "Content Creator Platform",
+      "Digital Creator System",
+      "STE-SDK / STE-Core",
+      "Payments / Workforce / Setup",
+      "Equipment Rental System",
       "Salvage Yard System",
       "Interface Systems Lab",
     ]);

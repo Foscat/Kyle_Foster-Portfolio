@@ -47,13 +47,13 @@ Design notes:
 
 ### InsightCard
 
-A card component for displaying insights with a header and body. The header can include an optional FontAwesome icon, title, and subtitle. The body can contain any content passed as children.
+A shared STE card for displaying insights with optional themed artwork, title, subtitle, preview media, and rich text.
 
 **Parameters**
 
 - `title` (`string`) - The title of the insight card.
-- `icon` (`object`, optional) - The FontAwesome icon to display in the card header.
-- `iconName` (`string`, optional) - Semantic UI Style Kit icon id used before Font Awesome fallback.
+- `icon` (`string`, optional) - Canonical UI Style Kit Icons identifier for the header.
+- `iconName` (`string`, optional) - Explicit semantic icon identifier that takes precedence over icon.
 - `subtitle` (`string`, optional) - The subtitle of the insight card.
 - `variant` (`Variant`, optional) - The accent color for the card (default is "primary").
 - `previewImage` (`FeatureImage`, optional) - Optional expandable preview image shown above card details.
@@ -69,7 +69,7 @@ A card component for displaying insights with a header and body. The header can 
 ```js
 <InsightCard
  title="Key Insight"
- icon={faLightbulb}
+ icon="lightbulb"
  subtitle="This is a subtitle"
  variant={Variant.SECONDARY}
  content="This is the main content of the insight card."
@@ -78,7 +78,7 @@ A card component for displaying insights with a header and body. The header can 
 
 Accessibility:
 - The card uses semantic HTML elements (e.g., `<h3>` for the title) to ensure proper structure and readability for screen readers.
-- The optional icon includes an `aria-label` for accessibility, describing the purpose of the icon when it is present.
+- The optional artwork is decorative because the visible title supplies the card's accessible meaning.
 - The card's color variant is purely decorative and does not convey additional information, so it does not affect accessibility attributes.
 
 Design notes:

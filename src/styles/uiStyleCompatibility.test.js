@@ -22,18 +22,6 @@ function getCssRule(css, selector) {
   return match?.[1] || "";
 }
 
-function expectVisualRulesDelegated(css, selector) {
-  const selectRule = getCssRule(css, selector);
-  const optionRule = getCssRule(css, `${selector} option`);
-  const focusRule = getCssRule(css, `${selector}:focus-visible`);
-  const libraryOwnedVisualProperties =
-    /(?:^|\n)\s*(?:color|background(?:-[\w-]+)?|border(?:-[\w-]+)?|box-shadow|outline|-webkit-backdrop-filter|backdrop-filter)\s*:/u;
-
-  expect(selectRule).not.toMatch(libraryOwnedVisualProperties);
-  expect(optionRule.trim()).toBe("");
-  expect(focusRule.trim()).toBe("");
-}
-
 describe("ui-style compatibility", () => {
   it("loads package CSS from the app entrypoint only", () => {
     const mainJs = readProjectFile("src/main.jsx");
@@ -42,12 +30,8 @@ describe("ui-style compatibility", () => {
     const packageLock = JSON.parse(readProjectFile("package-lock.json"));
 
     const packageStyleImports = [
-      'import "ui-style-kit-css/visual.css";',
-      'import "ui-style-kit-css/interactive-surface-theme.css";',
-      'import "interactive-surface-css/state-core.css";',
-      'import "layout-style-css";',
-      'import "ui-style-kit-icons/css.css";',
-      'import "ui-style-kit-icons/element";',
+      'import "@sanderson-technology-enterprises/ste-usk-react/styles.css";',
+      'import "@sanderson-technology-enterprises/motion-style-css/styles.css";',
     ];
 
     packageStyleImports.forEach((styleImport) => expect(mainJs).toContain(styleImport));
@@ -60,21 +44,23 @@ describe("ui-style compatibility", () => {
     expect(appJs).not.toContain("interactive-surface-css");
     expect(appJs).not.toContain("layout-style-css");
     expect(mainJs).toContain('import "./App.css";');
-    expect(packageManifest.dependencies).toHaveProperty("layout-style-css", "3.2.0");
-    expect(packageManifest.dependencies).toHaveProperty("ui-style-kit-css", "2.4.1");
-    expect(packageManifest.dependencies).toHaveProperty("ui-style-kit-icons", "1.0.0");
-    expect(packageManifest.dependencies).toHaveProperty("interactive-surface-css", "1.7.0");
-    expect(packageLock.packages[""].dependencies).toHaveProperty("layout-style-css", "3.2.0");
-    expect(packageLock.packages[""].dependencies).toHaveProperty("ui-style-kit-css", "2.4.1");
-    expect(packageLock.packages[""].dependencies).toHaveProperty("ui-style-kit-icons", "1.0.0");
-    expect(packageLock.packages[""].dependencies).toHaveProperty(
-      "interactive-surface-css",
-      "1.7.0"
-    );
-    expect(packageLock.packages["node_modules/layout-style-css"].version).toBe("3.2.0");
-    expect(packageLock.packages["node_modules/ui-style-kit-css"].version).toBe("2.4.1");
-    expect(packageLock.packages["node_modules/ui-style-kit-icons"].version).toBe("1.0.0");
-    expect(packageLock.packages["node_modules/interactive-surface-css"].version).toBe("1.7.0");
+    const expectedPackages = {
+      "@sanderson-technology-enterprises/ste-usk-react": "2.5.0",
+      "@sanderson-technology-enterprises/motion-style-css": "1.1.0",
+      "layout-style-css": "3.2.3",
+      "ui-style-kit-css": "2.9.0",
+      "ui-style-kit-icons": "2.0.1",
+      "interactive-surface-css": "1.7.3",
+    };
+    for (const [name, version] of Object.entries(expectedPackages)) {
+      expect(packageManifest.dependencies[name]).toBe(version);
+      expect(packageLock.packages[""].dependencies[name]).toBe(version);
+      expect(packageLock.packages[`node_modules/${name}`].version).toBe(version);
+    }
+    expect(mainJs).not.toContain('import "ui-style-kit-css/visual.css"');
+    expect(mainJs).not.toContain('import "interactive-surface-css/state-core.css"');
+    expect(mainJs).not.toContain('import "layout-style-css"');
+    expect(mainJs).not.toContain('import "ui-style-kit-icons/css.css"');
     expect(appJs).not.toContain('import "./App.css"');
   });
 
@@ -115,98 +101,51 @@ describe("ui-style compatibility", () => {
     expect(tokenCss).toContain("--mermaid-light-node-bg");
   });
 
-  it("routes shared app surfaces through ui-style-aware surface variables", () => {
+  it("keeps shared component paint and overlay containment in their responsible layers", () => {
     const tokens = readProjectFile("src/styles/tokens.css");
     const css = readProjectFile("src/App.css");
-
+    const surface = readProjectFile("src/components/ui/Surface/index.jsx");
+    const dialog = readProjectFile("src/components/ui/Dialog/index.jsx");
     expect(tokens).toContain("--app-surface-bg: rgb(var(--usk-surface-rgb");
     expect(tokens).toContain("--app-surface-strong-bg: rgb(var(--usk-surface-strong-rgb");
-    expect(tokens).toContain("--app-surface-primary: rgb(var(--usk-primary-rgb");
-    expect(tokens).not.toContain("--ui-kit-bg:");
-    expect(tokens).not.toContain("--interactive-surface-bg:");
-    expect(getCssRule(css, ".glass-card")).toContain("var(--app-surface-bg");
+    expect(tokens).not.toContain('body[data-ui="bento"]');
+    expect(tokens).not.toContain('html[data-palette="midnight-gold"]');
+    expect(surface).toContain("<Layout.Surface");
+    expect(dialog).toContain("Drawer, Modal");
+    expect(css).toContain(".portfolio-interface .usk-modal__body");
+    expect(css).not.toContain(".interactive-surface {");
   });
 
-  it("routes portfolio composition through layout-style-css primitives", () => {
-    const appShell = readProjectFile("src/App.jsx");
-    const pageMarkup = [
-      "src/pages/Home/index.jsx",
-      "src/pages/CodeStream/index.jsx",
-      "src/pages/SideProjects/index.jsx",
-      "src/pages/Hackathon/index.jsx",
-      "src/pages/SMU/index.jsx",
-      "src/pages/Docs/index.jsx",
-      "src/pages/Contact/index.jsx",
-      "src/components/layout/InfoSection/index.jsx",
-      "src/components/renderers/blocks/ImageGalleryBlock/index.jsx",
-      "src/components/renderers/blocks/LinksBlock/index.jsx",
-      "src/components/ui/InsightCard/index.jsx",
-    ]
-      .map(readProjectFile)
-      .join("\n");
-
-    expect(appShell).toContain("ly-page");
-    expect(pageMarkup).toContain("ly-wrapper");
-    expect(pageMarkup).toContain('className="page-layout"');
-    expect(pageMarkup).toContain("UnifiedNavigation");
-    expect(pageMarkup).not.toContain("page-sidebar");
-    expect(pageMarkup).not.toContain("ly-sidebar__content");
-    expect(pageMarkup).not.toContain("ly-sidebar__side");
-    expect(pageMarkup).not.toContain("ly-sidebar-layout");
-    expect(pageMarkup).not.toContain("ly-app-main");
-    expect(pageMarkup).toContain("ly-section");
-    expect(pageMarkup).toContain("ly-surface");
-    expect(pageMarkup).toContain("ly-stack");
-    expect(pageMarkup).toContain("ly-cluster");
-    expect(pageMarkup).toContain("ly-card-grid");
-    expect(pageMarkup).toContain('data-ly-recipe="card-grid"');
-    expect(pageMarkup).toContain("ly-gallery");
+  it("composes shared layout, navigation and content components", () => {
+    const home = readProjectFile("src/pages/Home/index.jsx");
+    const navigation = readProjectFile("src/components/navigation/UnifiedNavigation/index.jsx");
+    const section = readProjectFile("src/components/renderers/SectionRenderer/index.jsx");
+    const info = readProjectFile("src/components/layout/InfoSection/index.jsx");
+    const root = readProjectFile("src/assets/context/ThemeContext.jsx");
+    expect(home).toContain("<Layout.Wrapper");
+    expect(home).toContain("<ContentSection");
+    expect(navigation).toContain("<Navigation");
+    expect(navigation).toContain("<Drawer");
+    expect(navigation).toContain("<NavLink");
+    expect(section).toContain("<ContentRenderer");
+    expect(info).toContain("<ContentSection");
+    expect(root).toContain('iconVariant="themed"');
+    expect(root).toContain("personality={layoutStyle}");
+    expect(root).toContain("density={density}");
   });
 
-  it("keeps the unified route navigation contract local and breakpoint-aligned", () => {
-    const css = readProjectFile("src/App.css");
-    const stickyNavCss = readProjectFile("src/components/navigation/StickySectionNav/styles.css");
-    const unifiedNavCss = readProjectFile("src/components/navigation/UnifiedNavigation/styles.css");
-    const mobileNavCss = readProjectFile(
-      "src/components/navigation/MobileSectionNavTrigger/styles.css"
-    );
-
-    expect(css).toContain("@media (width >= 900px)");
-    expect(css).toContain("--portfolio-primary-nav-height");
-    expect(css).not.toContain(".page-sidebar");
-    expect(unifiedNavCss).toContain(".unified-navigation");
-    expect(unifiedNavCss).toContain("@media (width <= 480px)");
-    expect(unifiedNavCss).toContain('.mobile-nav-drawer[data-dialog-placement="right"]');
-    expect(css).not.toContain("--portfolio-route-sidebar-width");
-    expect(css).not.toContain("minmax(14.5rem, var(--portfolio-route-sidebar-width))");
-    expect(mobileNavCss).toContain(".route-section-nav");
-    expect(`${stickyNavCss}\n${mobileNavCss}`).not.toContain("overflow-wrap: anywhere");
-    expect(stickyNavCss).toContain("word-break: normal");
-    expect(stickyNavCss).toContain("hyphens: none");
-  });
-
-  it("keeps theme-menu select visuals delegated to shared component libraries", () => {
-    const selectorStyles = [
-      ["src/components/features/LayoutStyleToggle/styles.css", ".layout-style-toggle__select"],
-      ["src/components/features/UiStyleToggle/styles.css", ".ui-style-toggle__select"],
-      ["src/components/features/PaletteToggle/styles.css", ".palette-toggle__select"],
-    ];
-
-    selectorStyles.forEach(([relativePath, selector]) => {
-      expectVisualRulesDelegated(readProjectFile(relativePath), selector);
-    });
-  });
-
-  it("keeps color menu row and panel visuals delegated to semantic library surfaces", () => {
-    const css = readProjectFile("src/components/features/ColorMenu/styles.css");
-    const visualProperties =
-      /(?:^|\n)\s*(?:color|background(?:-[\w-]+)?|border(?:-[\w-]+)?|box-shadow|-webkit-backdrop-filter|backdrop-filter)\s*:/u;
-
-    expect(getCssRule(css, ".color-panel")).not.toMatch(visualProperties);
-    expect(getCssRule(css, ".color-row")).not.toMatch(visualProperties);
-    expect(css).not.toContain('html[data-theme="dark"] .color-row');
-    expect(css).not.toContain('html[data-theme="light"] .color-row');
-    expect(css).not.toContain('html[data-theme="light"] .color-panel');
+  it("uses the shared form controls for all appearance selectors", () => {
+    for (const feature of ["LayoutStyleToggle", "UiStyleToggle", "PaletteToggle"]) {
+      const source = readProjectFile(`src/components/features/${feature}/index.jsx`);
+      expect(source).toContain("<Form.Select");
+      expect(source).toContain("stesystem.config.js");
+    }
+    const menu = readProjectFile("src/components/features/ColorMenu/index.jsx");
+    const styles = readProjectFile("src/components/features/ColorMenu/styles.css");
+    expect(menu).toContain("<Modal");
+    expect(menu).toContain("Layout density");
+    expect(menu).toContain("Surface level");
+    expect(styles).not.toMatch(/(?:^|\n)\s*(?:color|background|border|box-shadow):/u);
   });
 
   it("keeps selected documentation jump-card text readable on active surfaces", () => {

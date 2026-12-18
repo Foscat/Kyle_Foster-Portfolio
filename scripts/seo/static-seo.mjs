@@ -9,6 +9,7 @@ import path from "node:path";
 import {
   SEO_ROUTE_REGISTRY,
   SITE_AUTHOR,
+  SITE_JOB_TITLE,
   SITE_LANGUAGE,
   SITE_LOCALE,
   SITE_NAME,
@@ -100,7 +101,7 @@ export function renderStaticRouteSnapshot(routeSeo) {
 
   return `    <main class="static-route-snapshot" data-static-route-snapshot data-route="${escapeHtml(routeSeo.path)}">
       <a class="static-route-snapshot__brand" href="/">Kyle Foster</a>
-      <p class="static-route-snapshot__eyebrow">Senior Frontend Engineer &amp; Product Builder</p>
+      <p class="static-route-snapshot__eyebrow">${escapeHtml(SITE_JOB_TITLE)}</p>
       <h1>${escapeHtml(routeSeo.snapshotHeading || routeSeo.breadcrumbLabel)}</h1>
       <p>${escapeHtml(routeSeo.description)}</p>
       ${highlights ? `<ul>\n${highlights}\n      </ul>` : ""}

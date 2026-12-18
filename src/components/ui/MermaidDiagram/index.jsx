@@ -7,15 +7,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Dialog from "components/ui/Dialog";
 import Surface from "components/ui/Surface";
-import {
-  faCompress,
-  faExpand,
-  faEye,
-  faFileDownload,
-  faMagnifyingGlassMinus,
-  faMagnifyingGlassPlus,
-  faRotateLeft,
-} from "@fortawesome/free-solid-svg-icons";
 import { toPng } from "html-to-image";
 import { Size, Theme, Variant } from "types/ui.types";
 import { RichText } from "components/renderers";
@@ -1007,14 +998,15 @@ function MermaidDiagram(props) {
   const [forceAlt, setForceAlt] = useState(false);
   const [isFullscreenOpen, setIsFullscreenOpen] = useState(false);
   const { isMobile } = useResponsive();
-  const { theme: appTheme, palette } = useTheme();
+  const { theme: appTheme, effectiveMode, palette } = useTheme();
   const { id, title, description, diagram, mobileDiagram, desktopDiagram, theme, className } =
     useMemo(() => normalizeProps(props), [props]);
   const hasBoth = Boolean(mobileDiagram?.diagram && desktopDiagram?.diagram);
   const baseDiagram = isMobile ? mobileDiagram : desktopDiagram;
   const altDiagram = isMobile ? desktopDiagram : mobileDiagram;
   const activeDiagram = forceAlt && hasBoth ? altDiagram : baseDiagram;
-  const resolvedTheme = theme === Theme.AUTO ? appTheme : theme;
+  const resolvedTheme =
+    theme === Theme.AUTO ? (effectiveMode === "contrast" ? Theme.DARK : appTheme) : theme;
   const renderId = useMemo(() => {
     const sourceId = id || title || "mermaid-diagram";
     return sourceId.toLowerCase().replace(/[^a-z0-9_-]+/g, "-");
@@ -1311,7 +1303,7 @@ function MermaidDiagram(props) {
       <div className="mermaid-actions mt-2" aria-label="Diagram actions">
         <Btn
           size={Size.XS}
-          icon={faFileDownload}
+          icon={"download"}
           onClick={handleExport}
           tooltip="Download diagram as PNG"
           ariaLabel="Export diagram as PNG"
@@ -1321,7 +1313,7 @@ function MermaidDiagram(props) {
         />
         <Btn
           size={Size.XS}
-          icon={faExpand}
+          icon={"expand"}
           onClick={() => setIsFullscreenOpen(true)}
           tooltip="View diagram full screen"
           ariaLabel="View diagram full screen"
@@ -1332,7 +1324,7 @@ function MermaidDiagram(props) {
         {hasBoth && !isMobile ? (
           <Btn
             size={Size.XS}
-            icon={faEye}
+            icon={"eye"}
             onClick={() => setForceAlt((prev) => !prev)}
             tooltip="View alternate diagram version"
             ariaLabel={`View ${forceAlt ? "desktop" : "mobile"} version`}
@@ -1350,7 +1342,6 @@ function MermaidDiagram(props) {
         keyboard={true}
         className="mermaid-fullscreen-modal"
         size="full"
-        aria-labelledby={`${renderId}-explorer-title`}
       >
         <Dialog.Header className="mermaid-fullscreen-modal__header">
           <Dialog.Title id={`${renderId}-explorer-title`} className="mermaid-explorer-title">
@@ -1363,7 +1354,7 @@ function MermaidDiagram(props) {
           >
             <Btn
               size={Size.SM}
-              icon={faMagnifyingGlassPlus}
+              icon={"zoom-in"}
               onClick={zoomIn}
               tooltip="Zoom in"
               ariaLabel="Zoom in"
@@ -1372,7 +1363,7 @@ function MermaidDiagram(props) {
             />
             <Btn
               size={Size.SM}
-              icon={faMagnifyingGlassMinus}
+              icon={"zoom-out"}
               onClick={zoomOut}
               tooltip="Zoom out"
               ariaLabel="Zoom out"
@@ -1381,7 +1372,7 @@ function MermaidDiagram(props) {
             />
             <Btn
               size={Size.SM}
-              icon={faCompress}
+              icon={"expand"}
               onClick={fitDiagram}
               tooltip="Fit diagram"
               ariaLabel="Fit diagram"
@@ -1390,7 +1381,7 @@ function MermaidDiagram(props) {
             />
             <Btn
               size={Size.SM}
-              icon={faRotateLeft}
+              icon={"undo"}
               onClick={resetDiagram}
               tooltip="Reset diagram"
               ariaLabel="Reset diagram"
@@ -1399,7 +1390,7 @@ function MermaidDiagram(props) {
             />
             <Btn
               size={Size.SM}
-              icon={faFileDownload}
+              icon={"download"}
               onClick={handleExport}
               tooltip="Download diagram as PNG"
               ariaLabel="Export diagram as PNG"

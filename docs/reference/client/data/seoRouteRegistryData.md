@@ -8,9 +8,15 @@
 
 Pure route-level SEO registry shared by React and build tooling.
 
+### SITE\_JOB\_TITLE
+
+Current professional position used in static and structured profile content.
+
+- Type: `string`
+
 ### PROFILE\_IMAGE\_PATH
 
-Public square brand asset used for the Person structured-data image.
+Actual professional portrait used for Person structured data.
 
 - Type: `string`
 

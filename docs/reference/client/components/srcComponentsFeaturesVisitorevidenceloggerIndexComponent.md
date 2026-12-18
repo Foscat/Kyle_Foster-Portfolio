@@ -15,6 +15,7 @@ Load one privacy-noticed page-view beacon for the active client-side route.
 The remote client owns payload minimization and failure isolation. Replacing the
 script after pathname changes records SPA navigation without collecting queries,
 fragments, referrers, page contents, or form values.
+Local production previews skip the remote beacon to avoid rejected requests and test traffic.
 
 **Parameters**
 
@@ -36,5 +37,5 @@ Public client-script endpoint for the private evidence logger.
 
 **Properties**
 
-- `enabled` (`boolean`, optional) - Overrides the production-only default for controlled tests.
+- `enabled` (`boolean`, optional) - Overrides the public production default for controlled tests.
 - `onScriptChange` (`function`, optional) - Optional lifecycle observer.

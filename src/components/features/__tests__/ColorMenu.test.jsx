@@ -45,16 +45,13 @@ describe("ColorMenu", () => {
     expect(screen.getByRole("heading", { name: /theme mode/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /light theme/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /dark theme/i })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: /ui style/i })).toBeInTheDocument();
     expect(screen.getByRole("combobox", { name: /ui style/i })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: /layout style/i })).toBeInTheDocument();
     expect(screen.getByRole("combobox", { name: /layout style/i })).toBeInTheDocument();
     expect(screen.getByRole("option", { name: /synthwave/i })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: /palette/i })).toBeInTheDocument();
     expect(screen.getByRole("combobox", { name: /color palette/i })).toBeInTheDocument();
   });
 
-  it("offers all 20 ui-style-kit-css styles and palettes", async () => {
+  it("offers the complete published appearance catalog", async () => {
     const user = userEvent.setup();
     renderWithProviders(<ColorMenu />);
 
@@ -63,13 +60,23 @@ describe("ColorMenu", () => {
 
     const uiStyleSelector = screen.getByRole("combobox", { name: /ui style/i });
     const paletteSelector = screen.getByRole("combobox", { name: /color palette/i });
+    const layoutSelector = screen.getByRole("combobox", { name: /layout style/i });
 
     expect(within(uiStyleSelector).getAllByRole("option")).toHaveLength(20);
-    expect(within(uiStyleSelector).getByRole("option", { name: /editorial luxe/i })).toBeVisible();
+    expect(within(uiStyleSelector).getByRole("option", { name: /editorial lux/i })).toBeVisible();
     expect(within(uiStyleSelector).getByRole("option", { name: /neo-noir/i })).toBeVisible();
-    expect(within(paletteSelector).getAllByRole("option")).toHaveLength(20);
+    expect(within(paletteSelector).getAllByRole("option")).toHaveLength(25);
     expect(within(paletteSelector).getByRole("option", { name: /chrome navy/i })).toBeVisible();
     expect(within(paletteSelector).getByRole("option", { name: /electric noir/i })).toBeVisible();
+    expect(within(paletteSelector).getByRole("option", { name: /walnut clay/i })).toBeVisible();
+    expect(within(layoutSelector).getAllByRole("option")).toHaveLength(20);
+    expect(within(layoutSelector).getByRole("option", { name: /industrial hmi/i })).toBeVisible();
+    expect(
+      within(screen.getByRole("combobox", { name: /layout density/i })).getAllByRole("option")
+    ).toHaveLength(3);
+    expect(
+      within(screen.getByRole("combobox", { name: /surface level/i })).getAllByRole("option")
+    ).toHaveLength(3);
   });
 
   it("changes the active UI style from the color modal", async () => {

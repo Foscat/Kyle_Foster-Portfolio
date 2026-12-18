@@ -4,8 +4,8 @@
  * @module src\components\ui\ProjectCard\index
  */
 
+import { Layout } from "@sanderson-technology-enterprises/ste-usk-react";
 import InfoSection from "components/layout/InfoSection";
-import { faCode } from "@fortawesome/free-solid-svg-icons";
 import { Btn, ClickableImg } from "..";
 
 /**
@@ -57,7 +57,7 @@ import { Btn, ClickableImg } from "..";
  * @param {string} [props.url]
  *   Optional live project URL.
  *
- * @param {*} [props.icon=faCode]
+ * @param {*} [props.icon="code"]
  *   Icon displayed alongside the project title.
  *
  * @param {string} [props.id]
@@ -71,29 +71,29 @@ const ProjectCard = ({
   images = [],
   repo = "",
   url = "",
-  icon = faCode,
+  icon = "code",
   id = "",
 }) => {
   return (
     <InfoSection className="fadeIn" title={title} subtitle={description} icon={icon} id={id}>
       {/* Images */}
       {images.length > 0 && (
-        <div className="projectCard-imageGrid">
-          {images.map((img, index) => (
+        <Layout.Grid minColumnWidth="16rem" gap={3} className="projectCard-imageGrid">
+          {images.map((img) => (
             <ClickableImg
               src={img.src}
               alt={img.alt}
               title={img.title}
               caption={img.caption}
               className="projectCard-imageBox glass-inner"
-              key={index}
+              key={img.id || img.src}
             />
           ))}
-        </div>
+        </Layout.Grid>
       )}
 
       {/* Buttons */}
-      <div className="link-box">
+      <Layout.Cluster className="link-box" gap={2}>
         {repo && (
           <Btn
             variant="ghost"
@@ -119,7 +119,7 @@ const ProjectCard = ({
             tooltip="View live project"
           />
         )}
-      </div>
+      </Layout.Cluster>
     </InfoSection>
   );
 };

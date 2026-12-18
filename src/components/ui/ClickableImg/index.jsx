@@ -6,6 +6,7 @@
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Button, Image } from "@sanderson-technology-enterprises/ste-usk-react";
 import Dialog from "components/ui/Dialog";
 import { useResponsive } from "assets/context/responsive/ResponsiveContext";
 import { Variant } from "types/ui.types";
@@ -327,16 +328,16 @@ const ClickableImg = ({
 
   return (
     <div id={id} className="frosted-tile clickable-img-container">
-      <button
+      <Button
         type="button"
+        variant="ghost"
+        surfaceVariant="subtle"
         aria-label={thumbnailLabel}
         aria-haspopup="dialog"
-        className="clickable-thumb-trigger interactive-surface"
-        data-surface-variant="subtle"
-        data-surface-level="1"
+        className="clickable-thumb-trigger"
         onClick={() => setOpen(true)}
       >
-        <img
+        <Image
           id={`${id}-img-${index + 1}`}
           src={src}
           alt={alt}
@@ -346,7 +347,7 @@ const ClickableImg = ({
           fetchPriority="low"
           className={`clickable-thumb glass-outline ${className}`}
         />
-      </button>
+      </Button>
 
       {/* Optional caption beneath thumbnail */}
       {caption && <p className="img-caption text-center">{caption}</p>}
@@ -390,7 +391,7 @@ const ClickableImg = ({
               role="group"
               aria-label={`${title || alt} zoom viewer`}
             >
-              <img
+              <Image
                 src={src}
                 alt={alt}
                 aria-label={ariaLabel}

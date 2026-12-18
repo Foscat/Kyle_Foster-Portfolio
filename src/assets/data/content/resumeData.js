@@ -1,38 +1,50 @@
 /**
- * @file src\assets\data\content\resumeData.js
- * @description Structured resume content used by the resume preview/export feature.
- * @module src\assets\data\content\resumeData
+ * @file resumeData.js
+ * @description Structured HTML resume reconciled from the December 2026 resume sources.
+ * @module assets/data/content/resumeData
  */
 
+/** @type {object} Current resume content and confirmed employment chronology. */
 const resumeData = {
   name: "Kyle Foster",
-  title: "Senior React / Frontend Engineer",
+  title: "Senior Software Engineer | Platform Architect",
   location: "Wills Point, TX",
   email: "fosterkyle6456@gmail.com",
   phone: "(469) 410-5286",
   website: "kyle-foster.com",
   github: "github.com/Foscat",
   linkedin: "linkedin.com/in/kylefoster-dev",
-  footer: "Kyle Foster | Senior React / Frontend Engineer | kyle-foster.com",
+  footer: "Kyle Foster | Senior Software Engineer | Platform Architect | kyle-foster.com",
   summary:
-    "Senior React / Frontend Engineer building software since 2018 across React applications, browser-based tools, role-based product systems, and custom web platforms. Strong in frontend architecture, reusable UI systems, responsive design, accessible interfaces, and maintainable product delivery for education platforms, custom business systems, admin dashboards, and service-based web products.",
-
+    "Senior software engineer building software since 2018, specializing in React, TypeScript, full-stack product development, modular platform architecture, and reusable design systems. Experienced in delivering configurable custom business systems, developer tooling, and maintainable education and business platforms.",
   experience: [
     {
       id: "sanderson-technology-enterprises",
+      role: "Founder & Product Engineer",
+      company: "Sanderson Technology Enterprises LLC",
+      location: "Remote",
+      dates: "May 2026 - Present",
+      summary:
+        "Lead platform architecture and full-stack product development at Sanderson Technology Enterprises LLC, including the Salvage Yard System (SYS), Digital Creator System (DCS), and reusable application infrastructure.",
+      bullets: [
+        "Built STE-SDK and CLI for read-only configuration validation, manifest inspection, package compatibility, installed-consumer diagnostics, and fleet evidence; published SDK/CLI 1.2.2.",
+        "Architected STE-Core as six published packages for runtime-validated contracts, configuration, execution context, module and provider lifecycle, and testing.",
+        "Developed STE-Payments for provider-neutral payment contracts, Stripe and PayPal integrations, idempotency, and webhook reconciliation.",
+        "Developed STE-Workforce release candidate for scheduling, time clocks, attendance, expenses, and payroll exports; built STE-Setup for versioned, resumable onboarding and configuration.",
+        "Built and deployed SYS, a configurable MERN platform for VIN-based vehicle and part intake, yard mapping, inventory, catalogs, point of sale, fulfillment, and payment reconciliation. Mapped an 11-acre yard and optimized intake database operations.",
+        "Built DCS, a demo-ready creator CMS supporting protected media, content authoring, memberships, subscriptions, role-based dashboards, entitlements, compliance operations, and configurable branding.",
+        "Built a reusable equipment-rental product architecture with independent dealer deployments, Cloudflare Workers, D1, and Stripe workflows.",
+        "Lead technical scoping, product architecture, versioned package distribution, CI verification, regression testing, release documentation, and compatibility gates across STE applications.",
+      ],
+    },
+    {
+      id: "ste-senior-developer",
       role: "Senior Developer",
       company: "Sanderson Technology Enterprises",
       location: "Remote",
-      dates: "2025 - Present",
+      dates: "2025 - April 2026",
       summary:
-        "Develop custom web platforms, marketing sites, admin tools, and digital business systems for STE business needs and public-facing product work.",
-      bullets: [
-        "Built Sanderson Technology Enterprises' web presence as a clean, SEO-focused business site with service positioning, brand assets, responsive layouts, theme support, and static hosting support.",
-        "Plan and implement platform concepts, including branded websites, private content systems, member-only areas, CMS workflows, admin dashboards, and storefront infrastructure.",
-        "Create reusable frontend patterns using HTML, CSS, JavaScript, React-compatible architecture, layout-style-css, ui-style-kit-css, and interactive-surface-css.",
-        "Lead technical scoping, information architecture, implementation planning, documentation, testing, and long-term maintenance strategy.",
-        "Translate business needs into clear technical requirements that balance brand control, scalability, performance, accessibility, and maintainability.",
-      ],
+        "Developed custom web platforms, business websites, reusable frontend architecture, and early product foundations for STE.",
     },
     {
       id: "codestream-studios",
@@ -41,24 +53,21 @@ const resumeData = {
       location: "Remote",
       dates: "2019 - 2025",
       summary:
-        "Served as the sole frontend engineer for CodeStream Online Studio, a React-based learning platform used by students, teachers, and administrators.",
+        "Served as the sole frontend engineer for CodeStream Online Studio, a multi-tenant React learning platform used by schools including Dallas ISD.",
       bullets: [
-        "Architected a browser-native coding platform with lesson rendering, project editing, three-panel IDE workflows, live preview, and in-browser code execution.",
-        "Built classroom, organization, licensing, and grading systems that supported admin, teacher, and student workflows through role-based UI design.",
-        "Developed reusable component patterns for content rendering, responsive navigation, documentation interfaces, and maintainable feature delivery.",
-        "Integrated cloud-backed project persistence so users could save, review, clone, grade, and continue work across sessions and devices.",
-        "Applied direct classroom feedback to improve workflow clarity, reduce friction, and refine feature design.",
+        "Architected a browser-based coding workspace with lesson rendering, project editing, three-panel IDE workflows, live preview, and HTML, CSS, JavaScript, and Python execution.",
+        "Built role-based organization licensing, classroom, curriculum, grading, and reporting workflows for students, teachers, and administrators.",
+        "Integrated cloud-backed project persistence and developed reusable components for content rendering and responsive navigation, improving usability through direct classroom feedback.",
       ],
     },
   ],
-
   projects: [
     {
       id: "css-library-systems",
-      name: "CSS Library Systems",
-      subtitle: "Layout Style CSS / UI Style Kit CSS / Interactive Surface CSS",
+      name: "STE Design System",
+      subtitle: "STE-USK-React / Layout Style CSS / UI Style Kit CSS / Interactive Surface CSS",
       bullets: [
-        "Published reusable CSS systems for responsive layout primitives, accessible interactions, theme palettes, design tokens, and polished interface patterns across static sites and application UIs.",
+        "Published reusable React components and CSS libraries (layout-style-css, ui-style-kit-css, and interactive-surface-css), with UI Style Kit Icons and Motion Style CSS for consistent, accessible, responsive interfaces.",
       ],
     },
     {
@@ -66,7 +75,7 @@ const resumeData = {
       name: "Portfolio System",
       subtitle: "kyle-foster.com",
       bullets: [
-        "Built a CMS-style React portfolio architecture with reusable page and section rendering, responsive navigation, rich text rendering, technical diagrams, and case study presentation.",
+        "Built a CMS-style React portfolio with reusable page and section rendering, responsive navigation, rich text rendering, technical diagrams, and case studies.",
       ],
     },
     {
@@ -74,25 +83,23 @@ const resumeData = {
       name: "Daimler Truck Hackathon Winner",
       subtitle: "Voice-powered technician assistant",
       bullets: [
-        "Helped build a hands-free repair workflow prototype using voice interaction, structured guidance, and backend-driven step retrieval. The project was selected as the winner among 20+ teams.",
+        "Contributed to the 2019 winning prototype among 20+ teams: a voice-guided technician assistant with structured repair guidance and backend-driven step retrieval.",
       ],
     },
   ],
-
   skills: [
     {
       id: "frontend",
-      label: "Frontend",
+      label: "Languages & Frontend",
       items: [
-        "React",
+        "TypeScript",
         "JavaScript (ES6+)",
+        "React",
         "HTML5",
         "CSS3",
-        "responsive UI",
-        "UI Style Kit CSS",
-        "Layout Style CSS",
-        "Interactive Surface CSS",
         "Vite",
+        "responsive design",
+        "accessibility",
       ],
     },
     {
@@ -101,9 +108,10 @@ const resumeData = {
       items: [
         "Component architecture",
         "design systems",
+        "STE-USK-React",
         "Context API",
         "state modeling",
-        "accessibility",
+        "theming",
         "navigation systems",
       ],
     },
@@ -111,32 +119,47 @@ const resumeData = {
       id: "platform-systems",
       label: "Platform Systems",
       items: [
-        "Role-based systems",
-        "content rendering",
-        "browser-based IDE workflows",
-        "admin dashboards",
+        "Modular architecture",
+        "SDK / CLI development",
+        "runtime validation",
+        "API contracts",
+        "package compatibility",
+        "role-based systems",
         "CMS workflows",
       ],
     },
     {
       id: "backend-services",
       label: "Backend / Services",
-      items: ["Node.js", "Express.js", "REST APIs", "MongoDB", "Mongoose", "AWS S3", "AWS Lambda"],
+      items: [
+        "Node.js",
+        "Express.js",
+        "REST APIs",
+        "MongoDB",
+        "Mongoose",
+        "AWS S3",
+        "AWS Lambda",
+        "Stripe",
+        "PayPal",
+        "webhooks",
+      ],
     },
     {
       id: "workflow",
-      label: "Workflow",
+      label: "Workflow & Testing",
       items: [
         "Git",
         "GitHub",
-        "debugging",
-        "testing",
+        "CI/CD",
+        "Jest",
+        "Playwright",
+        "regression testing",
+        "release verification",
         "technical documentation",
         "product planning",
       ],
     },
   ],
-
   education: [
     {
       id: "smu-coding-bootcamp",

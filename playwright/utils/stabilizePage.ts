@@ -18,7 +18,7 @@ export async function preparePageForStableTests(
   page: Page,
   opts: { theme?: "light" | "dark" } = {}
 ) {
-  const { theme = "dark" } = opts;
+  const { theme = "light" } = opts;
 
   await page.addInitScript(
     ({ nextTheme, themeStorageKey }) => {
@@ -30,34 +30,22 @@ export async function preparePageForStableTests(
       };
 
       try {
-        window.localStorage.clear();
-        window.sessionStorage.clear();
-        window.localStorage.setItem(themeStorageKey, nextTheme);
-        // Keep compatibility with older tests/components that may read this key.
-        window.localStorage.setItem("theme", nextTheme);
-        window.localStorage.setItem(
-          "portfolio-a11y-overrides",
-          JSON.stringify(stableA11yOverrides)
-        );
+        if (!sessionStorage.getItem("portfolio-test-primed")) {
+          window.localStorage.clear();
+          window.sessionStorage.clear();
+          window.sessionStorage.setItem("portfolio-test-primed", "true");
+          window.localStorage.setItem(themeStorageKey, nextTheme);
+          window.localStorage.setItem(
+            "portfolio-a11y-overrides",
+            JSON.stringify(stableA11yOverrides)
+          );
+        }
       } catch {
-        // Ignore storage issues in hardened browsers
+        // Ignore storage issues in hardened browsers.
       }
 
       // Disable route-level scroll restoration for deterministic screenshots.
       window.__DISABLE_RESTORE_SCROLL_POSITION__ = true;
-
-      const applyThemeAttribute = () => {
-        const root = document.documentElement;
-        if (!root) return;
-        root.setAttribute("data-theme", nextTheme);
-        root.dataset.theme = nextTheme;
-      };
-
-      if (document.documentElement) {
-        applyThemeAttribute();
-      } else {
-        document.addEventListener("DOMContentLoaded", applyThemeAttribute, { once: true });
-      }
     },
     { nextTheme: theme, themeStorageKey: THEME_STORAGE_KEY }
   );
@@ -67,14 +55,22 @@ export async function preparePageForStableTests(
  * @description stabilizePage --------------------------------------------------------------------------- Normalizes page state after navigation for snapshot + layout tests. /
  */
 export async function stabilizePage(page: Page, opts: { theme?: "light" | "dark" } = {}) {
-  const { theme = "dark" } = opts;
+  const { theme = "light" } = opts;
 
   await page.waitForLoadState("domcontentloaded");
   await page.waitForLoadState("networkidle");
 
+  // A direct navigation may use the application's default. Change saved state and
+  // reload once if needed so the React context and every STE scope stay aligned.
+  await page.locator(".portfolio-interface").waitFor();
+  if ((await page.evaluate(() => document.documentElement.dataset.mode)) !== theme) {
+    await page.evaluate((nextTheme) => localStorage.setItem("portfolio-theme", nextTheme), theme);
+    await page.reload({ waitUntil: "networkidle" });
+    await page.locator(".portfolio-interface").waitFor();
+  }
+
   // Let webfonts settle before taking visual snapshots.
   await page.evaluate(async () => {
-    // eslint-disable-next-line no-undef
     await document.fonts?.ready;
   });
 
@@ -100,28 +96,8 @@ export async function stabilizePage(page: Page, opts: { theme?: "light" | "dark"
       })
   );
 
-  // Apply theme deterministically.
-  await page.evaluate((t) => {
-    try {
-      localStorage.setItem("portfolio-theme", t);
-      localStorage.setItem("theme", t);
-      document.documentElement.setAttribute("data-theme", t);
-    } catch {
-      // Ignore storage issues in hardened browsers
-    }
-  }, theme);
-
-  // Keep React theme context in sync by using the actual toggle controls when present.
-  const themeButtonName = theme === "dark" ? "Dark theme" : "Light theme";
-  const themeButton = page.getByRole("button", { name: themeButtonName }).first();
-  if (await themeButton.isVisible().catch(() => false)) {
-    await themeButton.click();
-  }
-
   await expect
-    .poll(async () => {
-      return page.evaluate(() => document.documentElement.dataset.theme || "");
-    })
+    .poll(() => page.evaluate(() => document.documentElement.dataset.mode || ""))
     .toBe(theme);
 
   // Wait until visible images are fully loaded to reduce visual flake.

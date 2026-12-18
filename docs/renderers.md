@@ -142,6 +142,24 @@ Design notes:
 
 src\components\renderers\SectionRenderer\index module.
 
+### BLOCK\_RENDERERS
+
+Supported portfolio content renderers.
+
+- Type: `Record<string, React.ComponentType>`
+
+### blockRenderer()
+
+Adapt normalized portfolio block properties to STE's explicit renderer registry.
+
+**Parameters**
+
+- `Component` (`React.ComponentType`) - Concrete domain block renderer.
+
+**Returns**
+
+- `React.ComponentType` - Stable registry entry.
+
 ## components/SectionRenderer
 
 Central render orchestrator for feature sections composed of
@@ -202,7 +220,7 @@ const blockData = {
    {
     id: "1",
     title: "Insight One",
-    icon: "lightbulb",
+    icon: "sparkles",
     subtitle: "An important finding",
     variant: "blue",
     content: "This insight reveals that..."
@@ -485,8 +503,8 @@ Rendering notes:
 ```js
 <LinksBlock
   items={[
-    { title: "GitHub", url: "https://github.com", icon: faGithub },
-    { title: "Resume", resumePreview: true, icon: faFile },
+    { title: "GitHub", url: "https://github.com", icon: "code" },
+    { title: "Resume", resumePreview: true, icon: "file-text" },
   ]}
 />
 ```
@@ -562,6 +580,8 @@ Renders a self-hosted product demonstration with browser-native controls.
 - `props.src` (`string`, optional) - Bundled or public media source.
 - `props.mimeType` (`string`, optional, default: `"video/mp4"`) - Source MIME type.
 - `props.caption` (`string`, optional) - Visible context below the media.
+- `props.captionSrc` (`string`, optional) - Optional English WebVTT caption asset.
+- `props.transcript` (`Array<string>`, optional) - Descriptive presentation outline.
 - `props.ariaLabel` (`string`, optional) - Accessible name for the video element.
 
 **Returns**

@@ -5,7 +5,9 @@
  */
 
 import { version as reactVersion } from "react";
-import Surface from "components/ui/Surface";
+import { Card, Layout } from "@sanderson-technology-enterprises/ste-usk-react";
+import { Footer, UnifiedNavigation } from "components/navigation";
+import { PageRoute } from "types/navigation.types";
 
 /**
  * @file index.jsx
@@ -40,14 +42,25 @@ import Surface from "components/ui/Surface";
  */
 const Health = () => {
   return (
-    <Surface header="System Health">
-      <ul>
-        <li>React: {reactVersion}</li>
-        <li>Environment: {import.meta.env.MODE}</li>
-        <li>Build Tool: Vite</li>
-        <li>STE Interface Libraries: Loaded</li>
-      </ul>
-    </Surface>
+    <Layout.Wrapper className="page-shell ly-stack" measure="wide">
+      <UnifiedNavigation activePage={PageRoute.HEALTH} />
+      <Layout.Main className="app-main ly-stack">
+        <Card as="section" aria-labelledby="health-title">
+          <Card.Header>
+            <h1 id="health-title">System Health</h1>
+          </Card.Header>
+          <Card.Body>
+            <ul>
+              <li>React: {reactVersion}</li>
+              <li>Environment: {import.meta.env.MODE}</li>
+              <li>Build Tool: Vite</li>
+              <li>STE Interface Libraries: Loaded</li>
+            </ul>
+          </Card.Body>
+        </Card>
+      </Layout.Main>
+      <Footer />
+    </Layout.Wrapper>
   );
 };
 

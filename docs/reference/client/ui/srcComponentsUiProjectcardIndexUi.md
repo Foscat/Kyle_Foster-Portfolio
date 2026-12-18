@@ -36,7 +36,7 @@ Usage notes:
 - `props.images` (`Array<ProjectImage>`, optional, default: `[]`) - Optional list of project images to render.
 - `props.repo` (`string`, optional) - Optional GitHub repository URL.
 - `props.url` (`string`, optional) - Optional live project URL.
-- `props.icon` (`any`, optional, default: `faCode`) - Icon displayed alongside the project title.
+- `props.icon` (`any`, optional, default: `"code"`) - Icon displayed alongside the project title.
 - `props.id` (`string`, optional) - Optional DOM id used for section scrolling or deep linking.
 
 **Returns**

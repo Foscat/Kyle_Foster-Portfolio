@@ -49,6 +49,7 @@ describe("InfoSection", () => {
     expect(screen.getByRole("heading", { name: /About/i })).toBeInTheDocument();
     expect(screen.getByText(/What I build/i)).toBeInTheDocument();
     expect(screen.getByText(/Readable content/i)).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: /About/i })).toHaveClass("usk-content-section");
   });
 
   it("lets the collapsible panel own the section heading without nesting another heading", () => {

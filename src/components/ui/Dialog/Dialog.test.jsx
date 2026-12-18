@@ -21,6 +21,7 @@ describe("Dialog", () => {
     const dialog = screen.getByRole("dialog", { name: "Project preview" });
     expect(dialog.tagName).toBe("DIALOG");
     expect(dialog).toHaveAttribute("aria-modal", "true");
+    expect(dialog).toHaveClass("usk-modal");
     expect(dialog.className).not.toMatch(/\brs-/u);
   });
 

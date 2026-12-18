@@ -23,14 +23,9 @@ import { installChunkLoadRecovery } from "assets/chunkLoadRecovery.js";
 import App from "./App.jsx";
 // Reset
 import "./index.css";
-// Keep library ownership explicit: visual paint, interaction theme, state behavior, then layout.
-import "ui-style-kit-css/visual.css";
-import "ui-style-kit-css/interactive-surface-theme.css";
-import "interactive-surface-css/state-core.css";
-import "layout-style-css";
-// The icon stylesheet and custom element complete the shared STE interface-system contract.
-import "ui-style-kit-icons/css.css";
-import "ui-style-kit-icons/element";
+// STE-USK-React composes visual, layout, interaction, and icon styles in their published order.
+import "@sanderson-technology-enterprises/ste-usk-react/styles.css";
+import "@sanderson-technology-enterprises/motion-style-css/styles.css";
 // App styles compose package tokens into portfolio layout contracts.
 import "./styles/tokens.css";
 import "./App.css";

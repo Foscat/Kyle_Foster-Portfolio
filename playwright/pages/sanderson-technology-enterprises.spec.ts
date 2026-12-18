@@ -32,7 +32,7 @@ test.describe("Sanderson Technology Enterprises content", () => {
       websiteDialog.getByRole("navigation", { name: /primary navigation/i })
     ).toBeVisible();
     await expect(page.locator("main")).toBeVisible();
-    await expect(page.locator("footer")).toBeVisible();
+    await expect(page.getByRole("contentinfo", { name: "Site footer" })).toBeVisible();
   });
 
   test("renders the in-flow section navigation and drawer entries", async ({ page }) => {
@@ -76,36 +76,33 @@ test.describe("Sanderson Technology Enterprises content", () => {
     );
     await expect(
       page.getByRole("link", { name: "View Interface Systems Lab", exact: true })
-    ).toHaveAttribute(
-      "href",
-      "https://sanderson-technology-enterprises.github.io/interface-systems-lab/"
-    );
+    ).toHaveAttribute("href", "https://stesystems.com/lab");
     await expect(
       page.getByRole("link", { name: /view interface systems lab source/i })
-    ).toHaveAttribute(
-      "href",
-      "https://github.com/Sanderson-Technology-Enterprises/interface-systems-lab"
-    );
+    ).toHaveAttribute("href", "https://github.com/Sanderson-Technology-Enterprises/ste-systems");
     await expect(
-      page.getByRole("link", { name: /content creator platform product page/i })
+      page.getByRole("link", { name: /digital creator system product page/i })
     ).toHaveAttribute(
       "href",
-      "https://sandersontechnologyenterprises.com/content-creator-platform.html"
+      "https://sandersontechnologyenterprises.com/work/digital-creator-system"
     );
     await expect(
       page.getByRole("link", { name: /salvage yard system product page/i })
-    ).toHaveAttribute("href", "https://sandersontechnologyenterprises.com/scrap-yard-system.html");
+    ).toHaveAttribute(
+      "href",
+      "https://sandersontechnologyenterprises.com/work/salvage-yard-system"
+    );
 
     const pageText = await page.locator("body").innerText();
-    expect(pageText).toContain("Content Creator Platform");
+    expect(pageText).toContain("Digital Creator System");
     expect(pageText).toContain("Salvage Yard System");
     expect(pageText).toContain("practical white-label architecture");
-    expect(pageText).toContain("internal inventory management system");
-    expect(pageText).toContain("client-facing e-commerce platform");
-    expect(pageText).toContain("complete v1");
-    expect(pageText).toContain("first managed client");
-    expect(pageText).toContain("September 5, 2026");
-    expect(pageText).not.toMatch(/golden\s+goose|notion|docs\.notion|secret|token|private repo/iu);
+    expect(pageText).toContain("VIN-based vehicle and part intake");
+    expect(pageText).toContain("payment reconciliation");
+    expect(pageText).toContain("STE-SDK and CLI");
+    expect(pageText).toContain("11-acre yard");
+    expect(pageText).toContain("May 2026");
+    expect(pageText).not.toMatch(/notion|docs\.notion|secret|private repo/iu);
     await expect(page.locator('a[href*="notion"]')).toHaveCount(0);
     await expect(page.locator('a[href*="Golden"]')).toHaveCount(0);
   });
@@ -119,7 +116,7 @@ test.describe("Sanderson Technology Enterprises content", () => {
     await stabilizePage(page, { theme: "dark" });
 
     for (const label of [
-      "Content Creator Platform product demonstration",
+      "Digital Creator System product demonstration",
       "Salvage Yard System product demonstration",
     ]) {
       const video = page.getByLabel(label);
@@ -163,6 +160,7 @@ test.describe("Sanderson Technology Enterprises content", () => {
     test.setTimeout(120_000);
 
     const diagramIds = [
+      "diagram-ste-platform-composition",
       "diagram-ste-public-site-journey",
       "diagram-ste-content-creator-platform-flow",
       "diagram-ste-scrapyard-commerce-loop",

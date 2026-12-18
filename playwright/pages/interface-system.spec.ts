@@ -16,20 +16,22 @@ createPageTestSuite({
 });
 
 test.describe("Interface System package proof", () => {
-  test("links all four published packages to npm", async ({ page }) => {
+  test("links all six published packages to npm", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 720 });
     await preparePageForStableTests(page, { theme: "dark" });
     await page.goto(INTERFACE_SYSTEM_ROUTE);
     await stabilizePage(page, { theme: "dark" });
 
-    const packageLinks = page.getByRole("link", { name: /view on npm/i });
-    await expect(packageLinks).toHaveCount(4);
+    const packageLinks = page.getByRole("link", { name: /view .+ on npm/i });
+    await expect(packageLinks).toHaveCount(6);
 
     for (const packageName of [
       "layout-style-css",
       "ui-style-kit-css",
       "ui-style-kit-icons",
       "interactive-surface-css",
+      "motion-style-css",
+      "ste-usk-react",
     ]) {
       await expect(page.locator(`a[href$="/${packageName}"]`)).toBeVisible();
     }

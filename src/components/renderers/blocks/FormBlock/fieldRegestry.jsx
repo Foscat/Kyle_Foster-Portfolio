@@ -4,6 +4,7 @@
  * @module components/renderers/blocks/FormBlock/fieldRegestry
  */
 
+import { Form } from "@sanderson-technology-enterprises/ste-usk-react";
 import FIELD_TYPES from "types/field.types.js";
 
 /**
@@ -95,6 +96,7 @@ export function renderFieldControl(field, value, onChange) {
     id = name,
     type,
     label,
+    helpText,
     placeholder,
     options,
     componentProps,
@@ -109,11 +111,13 @@ export function renderFieldControl(field, value, onChange) {
     disabled,
     required,
     "aria-required": required || undefined,
+    label: label || name,
+    helpText,
   };
 
   if (type === FIELD_TYPES.SELECT) {
     return (
-      <select
+      <Form.Select
         {...sharedProps}
         value={value ?? ""}
         disabled={disabled || readOnly}
@@ -122,27 +126,28 @@ export function renderFieldControl(field, value, onChange) {
       >
         <option value="">{placeholder || "Select an option"}</option>
         {options.map((option) => (
-          <option key={`${name}-${String(option.value)}`} value={option.value} disabled={option.disabled}>
+          <option
+            key={`${name}-${String(option.value)}`}
+            value={option.value}
+            disabled={option.disabled}
+          >
             {option.label}
           </option>
         ))}
-      </select>
+      </Form.Select>
     );
   }
 
   if (type === FIELD_TYPES.CHECKBOX) {
     return (
-      <label className="form-block__choice" htmlFor={id}>
-        <input
-          {...sharedProps}
-          type="checkbox"
-          checked={Boolean(value)}
-          disabled={disabled || readOnly}
-          onChange={(event) => onChange(event.target.checked, event)}
-          {...componentProps}
-        />
-        <span>{field.checkboxLabel || label}</span>
-      </label>
+      <Form.Checkbox
+        {...sharedProps}
+        label={field.checkboxLabel || label || name}
+        checked={Boolean(value)}
+        disabled={disabled || readOnly}
+        onChange={(event) => onChange(event.target.checked, event)}
+        {...componentProps}
+      />
     );
   }
 
@@ -153,23 +158,21 @@ export function renderFieldControl(field, value, onChange) {
         {options.map((option) => {
           const optionId = `${id}-${String(option.value)}`;
           return (
-            <label className="form-block__choice" htmlFor={optionId} key={optionId}>
-              <input
-                id={optionId}
-                name={name}
-                type="checkbox"
-                value={option.value}
-                checked={selectedValues.includes(option.value)}
-                disabled={disabled || readOnly || option.disabled}
-                onChange={(event) => {
-                  const nextValues = event.target.checked
-                    ? [...selectedValues, option.value]
-                    : selectedValues.filter((selected) => selected !== option.value);
-                  onChange(nextValues, event);
-                }}
-              />
-              <span>{option.label}</span>
-            </label>
+            <Form.Checkbox
+              key={optionId}
+              label={option.label}
+              id={optionId}
+              name={name}
+              value={option.value}
+              checked={selectedValues.includes(option.value)}
+              disabled={disabled || readOnly || option.disabled}
+              onChange={(event) => {
+                const nextValues = event.target.checked
+                  ? [...selectedValues, option.value]
+                  : selectedValues.filter((selected) => selected !== option.value);
+                onChange(nextValues, event);
+              }}
+            />
           );
         })}
       </div>
@@ -182,43 +185,50 @@ export function renderFieldControl(field, value, onChange) {
         {options.map((option) => {
           const optionId = `${id}-${String(option.value)}`;
           return (
-            <label className="form-block__choice" htmlFor={optionId} key={optionId}>
-              <input
-                id={optionId}
-                name={name}
-                type="radio"
-                value={option.value}
-                checked={value === option.value}
-                disabled={disabled || readOnly || option.disabled}
-                required={required}
-                onChange={(event) => onChange(event.target.value, event)}
-              />
-              <span>{option.label}</span>
-            </label>
+            <Form.Radio
+              key={optionId}
+              label={option.label}
+              id={optionId}
+              name={name}
+              value={option.value}
+              checked={value === option.value}
+              disabled={disabled || readOnly || option.disabled}
+              required={required}
+              onChange={(event) => onChange(event.target.value, event)}
+            />
           );
         })}
       </div>
     );
   }
 
-  if (type === FIELD_TYPES.RANGE_SLIDER || type === FIELD_TYPES.DATE_RANGE || type === FIELD_TYPES.DATE_RANGE_INPUT) {
+  if (
+    type === FIELD_TYPES.RANGE_SLIDER ||
+    type === FIELD_TYPES.DATE_RANGE ||
+    type === FIELD_TYPES.DATE_RANGE_INPUT
+  ) {
     const isRangeSlider = type === FIELD_TYPES.RANGE_SLIDER;
     const rangeValue = Array.isArray(value) ? value : isRangeSlider ? [0, 100] : ["", ""];
     const inputType = isRangeSlider ? "range" : "date";
     return (
       <div className="form-block__range">
         {[0, 1].map((rangeIndex) => (
-          <input
+          <Form.Input
             key={`${id}-${rangeIndex}`}
             {...sharedProps}
+            label={rangeIndex === 0 ? "From" : "To"}
+            helpText={undefined}
             id={`${id}-${rangeIndex}`}
             name={`${name}-${rangeIndex}`}
             type={inputType}
+            disabled={disabled || (isRangeSlider && readOnly)}
             value={rangeValue[rangeIndex] ?? ""}
             readOnly={readOnly}
             onChange={(event) => {
               const nextValue = [...rangeValue];
-              nextValue[rangeIndex] = isRangeSlider ? Number(event.target.value) : event.target.value;
+              nextValue[rangeIndex] = isRangeSlider
+                ? Number(event.target.value)
+                : event.target.value;
               onChange(nextValue, event);
             }}
             {...componentProps}
@@ -236,11 +246,12 @@ export function renderFieldControl(field, value, onChange) {
         : type === FIELD_TYPES.DATE || type === FIELD_TYPES.DATE_INPUT
           ? "date"
           : componentProps.type || "text";
-  const Control = type === FIELD_TYPES.TEXTAREA ? "textarea" : "input";
+  const Control = type === FIELD_TYPES.TEXTAREA ? Form.TextArea : Form.Input;
   const control = (
     <Control
       {...sharedProps}
-      type={Control === "input" ? nativeType : undefined}
+      type={Control === Form.Input ? nativeType : undefined}
+      disabled={disabled || (nativeType === "range" && readOnly)}
       value={value ?? ""}
       placeholder={placeholder}
       readOnly={readOnly}
@@ -252,10 +263,10 @@ export function renderFieldControl(field, value, onChange) {
   if (type !== FIELD_TYPES.INPUT_GROUP_TEXT) return control;
 
   return (
-    <span className="form-block__input-group">
+    <div className="form-block__input-group">
       {inputGroup?.prefix ? <span className="form-block__addon">{inputGroup.prefix}</span> : null}
       {control}
       {inputGroup?.suffix ? <span className="form-block__addon">{inputGroup.suffix}</span> : null}
-    </span>
+    </div>
   );
 }

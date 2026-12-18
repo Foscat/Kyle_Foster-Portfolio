@@ -1,122 +1,75 @@
-/**
- * @file styles.css
- * @description Shared editorial case-study header for public portfolio routes.
- * @module components/layout/PageHeader/styles
- */
-
+/* Route title hierarchy within shared STE Layout.Surface. */
 .page-header {
-  position: relative;
-  padding: clamp(1.5rem, 5vw, 4.5rem) clamp(1rem, 4vw, 3.25rem);
-  overflow: hidden;
-  color: var(--app-surface-fg);
-  border: var(--app-surface-border);
-  border-color: color-mix(in srgb, var(--app-surface-accent) 42%, transparent);
-  border-radius: var(--app-surface-radius-md);
-  background: var(--app-surface-strong-bg);
+  min-inline-size: 0;
 }
 
-.page-header::after {
-  position: absolute;
-  width: 16rem;
-  height: 16rem;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--app-surface-accent) 10%, transparent);
-  content: "";
-  filter: blur(4rem);
-  pointer-events: none;
-  right: -6rem;
-  top: -7rem;
+.page-header-inner {
+  min-inline-size: 0;
+  padding: clamp(0.85rem, 2.6vw, 2rem);
 }
 
-.page-header-inner,
-.page-header-inner > .text-center {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-}
-
-.page-header-inner > .text-center {
-  text-align: left;
+.page-header-inner > div {
+  min-inline-size: 0;
+  inline-size: 100%;
+  text-align: start;
 }
 
 .page-header-eyebrow {
-  margin: 0 0 0.8rem;
-  color: var(--app-heading-color);
-  font-family: var(--app-control-font-family);
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.16em;
+  margin: 0 0 0.6rem;
+  font-size: 0.76rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 .page-header-title {
-  max-width: 17ch;
+  max-inline-size: 23ch;
   margin: 0;
-  color: var(--app-surface-fg);
-  font-size: clamp(2.6rem, 1.65rem + 4vw, 6rem);
-  font-weight: 800;
-  letter-spacing: -0.055em;
-  line-height: 0.98;
-  text-wrap: balance;
+  font-size: clamp(2.2rem, 4vw, 4.8rem);
+  line-height: 1.07;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
 }
 
 .page-header-subtitle {
-  margin: 1rem 0 0;
-  color: var(--app-heading-color);
-  font-family: var(--app-control-font-family);
-  font-size: clamp(0.78rem, 0.7rem + 0.3vw, 0.95rem);
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  line-height: 1.4;
-  text-transform: uppercase;
+  margin-block: 0.85rem 0;
+  font-size: 1rem;
+  font-weight: 700;
 }
 
 .page-header-description {
-  max-width: 65rem;
-  margin: 1rem 0 0;
-  color: var(--app-surface-muted-fg);
-  font-size: clamp(0.95rem, 0.88rem + 0.35vw, 1.12rem);
-  line-height: 1.7;
+  max-inline-size: 72ch;
+  margin-block: 0.85rem 0;
+  line-height: 1.6;
 }
 
 .page-header .tech-used {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
-  max-width: 68rem;
-  margin: 1.25rem 0 0;
-  color: var(--app-surface-muted-fg);
-  font-family: var(--app-control-font-family);
-  font-size: 0.76rem;
-  line-height: 1.55;
+  margin-block: 0.8rem 0;
+  font-size: 0.85rem;
 }
 
-.page-header .tech-used span {
-  color: var(--app-surface-fg);
+.page-header-inner.has-brand-image {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.5rem;
 }
 
-.page-header .tech-used em {
-  color: var(--app-heading-color);
-  font-style: normal;
+.page-header-brand {
+  inline-size: clamp(7rem, 19vw, 14rem);
+  block-size: auto;
+  object-fit: contain;
 }
 
-@media (width < 600px) {
-  .page-header {
-    padding: 1.4rem 1rem;
+@media (max-width: 640px) {
+  .page-header-inner.has-brand-image {
+    grid-template-columns: 1fr;
   }
 
-  .page-header-title {
-    font-size: clamp(2.35rem, 12vw, 3.6rem);
-  }
-
-  .page-header-description {
-    font-size: 0.9rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .page-header {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
+  .page-header-brand {
+    inline-size: 8rem;
   }
 }

@@ -15,6 +15,7 @@ node_modules/
 dist/
 dist-ssr/
 *.local
+public/vendor/ui-style-kit-icons/
 
 # Test and report artifacts (local-only)
 coverage/

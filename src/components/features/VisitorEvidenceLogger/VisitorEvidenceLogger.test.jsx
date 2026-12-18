@@ -31,6 +31,17 @@ function LoggerRouteHarness({ onScriptChange }) {
 }
 
 describe("VisitorEvidenceLogger", () => {
+  it("skips the live visitor logger for local production previews", () => {
+    vi.stubEnv("PROD", true);
+    try {
+      const onScriptChange = vi.fn();
+      renderWithProviders(<VisitorEvidenceLogger onScriptChange={onScriptChange} />);
+      expect(onScriptChange).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
   it("loads the scoped logger with disclosed browser correlation enabled", () => {
     const onScriptChange = vi.fn();
     const { unmount } = renderWithProviders(

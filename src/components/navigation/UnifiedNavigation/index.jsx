@@ -7,17 +7,15 @@
 
 import { Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
-import { faBars, faCircleDown, faXmark } from "@fortawesome/free-solid-svg-icons";
-import { Size, SurfaceLevel, Variant } from "types/ui.types";
+import { Drawer, NavLink, Navigation } from "@sanderson-technology-enterprises/ste-usk-react";
+import { Size, Variant } from "types/ui.types";
 import { Btn } from "components/ui";
 import "./styles.css";
 import { AccessibilityMenu, ColorMenu } from "components/features";
 import ResumePreviewTrigger from "components/features/ResumePreview/ResumePreviewTrigger";
 import resumeData from "assets/data/content/resumeData.js";
-import { useTheme } from "assets/context/ThemeContext.jsx";
 import { PageRoute } from "types/navigation.types";
 import StickySectionNav from "../StickySectionNav";
-import Dialog from "components/ui/Dialog";
 
 /*
  * @typedef {Object} NavItem
@@ -153,16 +151,12 @@ const handleNavClick = (event, { isActive, route, navigate, onAfterNavigate } = 
  */
 const UnifiedNavigation = ({ activePage, pageUrl = activePage, sections = [] }) => {
   const navigate = useNavigate();
-  const { theme, palette } = useTheme();
   const navigationRef = useRef(null);
   const [siteNavigationOpen, setSiteNavigationOpen] = useState(false);
+  const [accessibilityRequest, setAccessibilityRequest] = useState(0);
   const hasSections = Array.isArray(sections) && sections.length > 0;
-  const safeTheme = typeof theme === "string" ? theme : "auto";
-  const safePalette = typeof palette === "string" ? palette : "ocean";
-  const resumeDownloadName = `Kyle-Foster-Senior-React-Frontend-Engineer-Resume-${safeTheme}-${safePalette}.pdf`;
-  const resumePreviewTitle = "Kyle Foster - Senior React / Frontend Engineer Resume";
-  const resumePreviewSubtitle =
-    "A compact resume preview with PDF-style spacing and download options.";
+  const resumePreviewTitle = "Kyle Foster - Senior Software Engineer";
+  const resumePreviewSubtitle = "HTML resume and original downloadable PDF.";
 
   useLayoutEffect(() => {
     if (typeof window === "undefined" || typeof document === "undefined") return undefined;
@@ -244,11 +238,7 @@ const UnifiedNavigation = ({ activePage, pageUrl = activePage, sections = [] }) 
 
   const closeSiteNavigation = useCallback(() => {
     setSiteNavigationOpen(false);
-    if (typeof document === "undefined") return;
-    const activeElement = document.activeElement;
-    if (activeElement instanceof HTMLElement) {
-      activeElement.blur();
-    }
+    setAccessibilityRequest(0);
   }, []);
 
   useEffect(() => {
@@ -266,6 +256,19 @@ const UnifiedNavigation = ({ activePage, pageUrl = activePage, sections = [] }) 
 
       const normalizedKey =
         typeof event.key === "string" ? event.key.trim().toLowerCase() : String(event.key);
+      if (
+        normalizedKey === "a" &&
+        event.altKey &&
+        !event.ctrlKey &&
+        !event.metaKey &&
+        !event.shiftKey &&
+        !event.repeat
+      ) {
+        event.preventDefault();
+        setSiteNavigationOpen(true);
+        setAccessibilityRequest((request) => request + 1);
+        return;
+      }
       const hasPrimaryModifier = event.ctrlKey || event.metaKey;
       const isDrawerShortcut =
         normalizedKey === "m" && hasPrimaryModifier && event.shiftKey && !event.altKey;
@@ -279,6 +282,34 @@ const UnifiedNavigation = ({ activePage, pageUrl = activePage, sections = [] }) 
     return () => window.removeEventListener("keydown", handleGlobalNavKeys);
   }, [closeSiteNavigation, siteNavigationOpen]);
 
+  /**
+   * Compose consistent native links for keyboard and modified-click navigation.
+   * @param {boolean} dismiss - Whether selection should close the drawer.
+   * @returns {React.ReactNode[]} Navigation links.
+   */
+  const renderLinks = (dismiss = false) =>
+    NAV_ITEMS.map((item) => {
+      const isExactRoute = activePage === item.route;
+      return (
+        <NavLink
+          key={item.id}
+          href={item.route}
+          active={isRouteActive(activePage, item)}
+          aria-current={isExactRoute ? "page" : "false"}
+          onClick={(event) =>
+            handleNavClick(event, {
+              isActive: isExactRoute,
+              route: item.route,
+              navigate,
+              onAfterNavigate: dismiss ? closeSiteNavigation : undefined,
+            })
+          }
+        >
+          {item.label}
+        </NavLink>
+      );
+    });
+
   return (
     <>
       <header
@@ -290,9 +321,9 @@ const UnifiedNavigation = ({ activePage, pageUrl = activePage, sections = [] }) 
         <div className="unified-navigation__inner">
           <div className="unified-navigation__site-trigger">
             <Btn
-              icon={faBars}
+              icon="menu"
+              iconVariant="monochrome"
               variant={Variant.ACCENT}
-              surfaceLevel={SurfaceLevel.RAISED}
               size={Size.LG}
               ariaLabel="Open website navigation"
               ariaExpanded={siteNavigationOpen}
@@ -304,8 +335,19 @@ const UnifiedNavigation = ({ activePage, pageUrl = activePage, sections = [] }) 
             to={PageRoute.HOME}
             aria-label="Kyle Foster home"
           >
-            KF
+            <span className="portfolio-brand-mark" aria-hidden="true">
+              KF
+            </span>
+            <span className="portfolio-brand-name">Kyle Foster</span>
           </Link>
+          <Navigation
+            label="Primary site links"
+            sticky={false}
+            safeArea={false}
+            className="unified-navigation__desktop"
+          >
+            {renderLinks()}
+          </Navigation>
           {hasSections ? (
             <div className="unified-navigation__sections">
               <StickySectionNav pageUrl={pageUrl} sections={sections} />
@@ -315,86 +357,56 @@ const UnifiedNavigation = ({ activePage, pageUrl = activePage, sections = [] }) 
           )}
         </div>
       </header>
-      {/* Website destinations remain in one consistent drawer at every viewport. */}
       {siteNavigationOpen ? (
-        <Dialog
+        <Drawer
           placement="left"
           open={siteNavigationOpen}
-          onClose={closeSiteNavigation}
+          onOpenChange={(next) => {
+            if (!next) closeSiteNavigation();
+          }}
+          title="Website Navigation"
+          closeLabel="Close website navigation"
           className="mobile-nav-drawer"
-          ariaLabel="Website Navigation"
         >
-          <Dialog.Header closeButton={false}>
-            <Dialog.Title>Website Navigation</Dialog.Title>
-            <Btn
-              icon={faXmark}
-              variant={Variant.ACCENT}
-              surfaceLevel={SurfaceLevel.RAISED}
-              size={Size.LG}
-              ariaLabel="Close website navigation"
-              className="mobile-nav-drawer__close"
-              onClick={closeSiteNavigation}
-            />
-          </Dialog.Header>
-
-          <Dialog.Body>
-            <nav className="mobile-nav-list" aria-label="Primary navigation">
-              {NAV_ITEMS.map((item) => {
-                const { route, label, id } = item;
-                const isExactRoute = activePage === route;
-                const isGroupActive = isRouteActive(activePage, item);
-
-                return (
-                  <Link
-                    key={`${route}-${id}`}
-                    to={route}
-                    className={`interactive-surface ${isGroupActive ? "is-route-active" : ""}`}
-                    data-surface-variant={isGroupActive ? "primary" : "subtle"}
-                    data-surface-level={isGroupActive ? "2" : "1"}
-                    aria-current={isExactRoute ? "page" : undefined}
-                    onClick={(event) =>
-                      handleNavClick(event, {
-                        isActive: isExactRoute,
-                        route,
-                        navigate,
-                        onAfterNavigate: closeSiteNavigation,
-                      })
-                    }
-                  >
-                    {label}
-                  </Link>
-                );
-              })}
-              <div className="sticky-nav-mobile-utilities">
-                <Suspense fallback={<span role="status">Loading interface controls...</span>}>
-                  <div className="sticky-nav-mobile-color sticky-nav-mobile-trigger sticky-nav-mobile-trigger--utility sticky-nav-mobile-trigger--color">
-                    <ColorMenu size={Size.LG} showTooltip={false} />
-                  </div>
-                  <div className="sticky-nav-mobile-a11y sticky-nav-mobile-trigger sticky-nav-mobile-trigger--utility sticky-nav-mobile-trigger--a11y sticky-nav-mobile-trigger--scaled">
-                    <AccessibilityMenu size={Size.LG} showTooltip={false} />
-                  </div>
-                </Suspense>
-                <div
-                  className="sticky-nav-mobile-resume sticky-nav-mobile-trigger sticky-nav-mobile-trigger--utility sticky-nav-mobile-trigger--resume sticky-nav-mobile-trigger--scaled"
-                  data-testid="mobile-resume-trigger-wrapper"
-                >
-                  <ResumePreviewTrigger
-                    buttonText=""
-                    title={resumePreviewTitle}
-                    subtitle={resumePreviewSubtitle}
-                    resume={resumeData}
-                    downloadName={resumeDownloadName}
-                    buttonClassName="sticky-nav-mobile-resume-trigger"
-                    icon={faCircleDown}
-                    ariaLabel="Open resume preview and download options"
+          <Navigation
+            label="Primary navigation"
+            sticky={false}
+            safeArea={false}
+            className="mobile-nav-list"
+          >
+            {renderLinks(true)}
+            <div className="sticky-nav-mobile-utilities">
+              <Suspense fallback={<span role="status">Loading interface controls...</span>}>
+                <div className="sticky-nav-mobile-color sticky-nav-mobile-trigger sticky-nav-mobile-trigger--utility sticky-nav-mobile-trigger--color">
+                  <ColorMenu size={Size.LG} showTooltip={false} />
+                </div>
+                <div className="sticky-nav-mobile-a11y sticky-nav-mobile-trigger sticky-nav-mobile-trigger--utility sticky-nav-mobile-trigger--a11y sticky-nav-mobile-trigger--scaled">
+                  <AccessibilityMenu
                     size={Size.LG}
-                    variant={Variant.SECONDARY}
+                    showTooltip={false}
+                    openRequest={accessibilityRequest}
                   />
                 </div>
+              </Suspense>
+              <div
+                className="sticky-nav-mobile-resume sticky-nav-mobile-trigger sticky-nav-mobile-trigger--utility sticky-nav-mobile-trigger--resume sticky-nav-mobile-trigger--scaled"
+                data-testid="mobile-resume-trigger-wrapper"
+              >
+                <ResumePreviewTrigger
+                  buttonText=""
+                  title={resumePreviewTitle}
+                  subtitle={resumePreviewSubtitle}
+                  resume={resumeData}
+                  buttonClassName="sticky-nav-mobile-resume-trigger"
+                  icon={"download"}
+                  ariaLabel="Open resume preview and download options"
+                  size={Size.LG}
+                  variant={Variant.SECONDARY}
+                />
               </div>
-            </nav>
-          </Dialog.Body>
-        </Dialog>
+            </div>
+          </Navigation>
+        </Drawer>
       ) : null}
     </>
   );

@@ -4,25 +4,22 @@
 
 # srcComponentsFeaturesUistyletoggleIndexComponent
 
-## components/UiStyleToggle
+## components/features/UiStyleToggle
 
-In-app selector for switching ui-style-kit-css visual systems.
+Selects the active ui style using the published STE catalog and form control.
 
-### UiStyleToggle()
+### module.exports()
 
-UiStyleToggle
-------------------------------------------------------------------
-Compact select control for switching ui-style-kit-css visual systems.
+Renders the portfolio's ui style selector.
 
 **Parameters**
 
-- `props` (`Object`) - Component props.
-- `props.size` (`Size`, optional, default: `Size.MD`) - Visual size of the select control.
-- `props.showLabel` (`boolean`, optional, default: `true`) - Whether to render a visible label.
-- `props.className` (`string`, optional) - Optional root className.
-- `props.labelText` (`string`, optional, default: `"UI Style"`) - Visible label text.
-- `props.ariaLabel` (`string`, optional, default: `"UI style selector"`) - Accessible label for select.
+- `props` (`Object`) - Control presentation options.
+- `props.showLabel` (`boolean`, optional, default: `true`) - Whether the label is visible.
+- `props.className` (`string`, optional, default: `""`) - Additional field wrapper class.
+- `props.labelText` (`string`, optional, default: `"UI style"`) - Visible label text.
+- `props.ariaLabel` (`string`, optional, default: `"UI style selector"`) - Accessible control name.
 
 **Returns**
 
-- `JSX.Element`
+- `JSX.Element` - The shared native select.

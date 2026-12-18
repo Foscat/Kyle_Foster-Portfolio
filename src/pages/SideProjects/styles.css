@@ -19,7 +19,7 @@
 }
 
 .work-archive__header p {
-  color: var(--app-surface-accent);
+  color: var(--app-heading-color);
   font-family: var(--app-control-font-family);
   font-size: 0.72rem;
   font-weight: 800;

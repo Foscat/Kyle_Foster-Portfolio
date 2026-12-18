@@ -55,9 +55,11 @@ describe("CardGridBlock", () => {
 
   // Test that the CardGridBlock component returns nothing when there are no items, ensuring that it does not render any content or structure when the items array is empty. This verifies that the component handles the case of an empty items array correctly and does not produce any unintended output in this scenario.
   it("returns nothing when there are no items", () => {
-    const { container } = renderWithProviders(
-      <CardGridBlock block={{ title: "Empty", items: [] }} />
+    renderWithProviders(
+      <div data-testid="empty-card-grid">
+        <CardGridBlock block={{ title: "Empty", items: [] }} />
+      </div>
     );
-    expect(container).toBeEmptyDOMElement();
+    expect(screen.getByTestId("empty-card-grid")).toBeEmptyDOMElement();
   });
 });

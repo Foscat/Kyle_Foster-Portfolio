@@ -5,6 +5,7 @@
  */
 
 import { lazy, Suspense, useEffect, useId, useRef, useState } from "react";
+import { ContentRenderer, Skeleton, Layout } from "@sanderson-technology-enterprises/ste-usk-react";
 import { useSectionRegistry } from "assets/context/SectionRegistryProvider.jsx";
 import {
   BlockType,
@@ -34,6 +35,40 @@ import { AccordionList, MermaidDiagram } from "components/ui";
 import "./styles.css";
 
 const MarkdownDocsBlock = lazy(() => import("components/renderers/blocks/MarkdownDocs.Block"));
+
+/**
+ * Adapt normalized portfolio block properties to STE's explicit renderer registry.
+ * @param {React.ComponentType} Component - Concrete domain block renderer.
+ * @returns {React.ComponentType} Stable registry entry.
+ */
+const blockRenderer = (Component) =>
+  function RegisteredBlock({ block }) {
+    return <Component {...block.props} />;
+  };
+
+/** @type {Record<string, React.ComponentType>} Supported portfolio content renderers. */
+const BLOCK_RENDERERS = {
+  [BlockType.RICH_TEXT]: blockRenderer(RichTextBlock),
+  [BlockType.IMAGE_GALLERY]: blockRenderer(ImageGalleryBlock),
+  [BlockType.IMAGE_TEXT_SPLIT]: blockRenderer(ImageTextSplitBlock),
+  [BlockType.VIDEO]: blockRenderer(VideoBlock),
+  [BlockType.LINKS]: blockRenderer(LinksBlock),
+  [BlockType.BULLETED_LIST]: blockRenderer(AccordionList),
+  [BlockType.CARD_GRID]: blockRenderer(CardGridBlock),
+  [BlockType.FORM]: blockRenderer(FormBlock),
+  [BlockType.HERO]: blockRenderer(HeroBlock),
+  [BlockType.DIAGRAM]: function DiagramRenderer({ block }) {
+    const diagram = <MermaidDiagram {...block.props} className="scroll-anchor" />;
+    return block.defer ? <DeferredMount {...block.defer}>{diagram}</DeferredMount> : diagram;
+  },
+  [BlockType.MARKDOWN_DOCS]: function MarkdownRenderer({ block }) {
+    return (
+      <Suspense fallback={<p className="mermaid-deferred-status-text">Loading documentation...</p>}>
+        <MarkdownDocsBlock block={block.raw} />
+      </Suspense>
+    );
+  },
+};
 
 const MAX_DEFER_FALLBACK_DELAY_MS = 15000;
 const MAX_SECTION_BLOCK_COUNT = 2000;
@@ -275,8 +310,8 @@ function DeferredMount({
       {shouldMount ? (
         children
       ) : (
-        <div
-          className="frosted blue-tile block scroll-anchor mermaid-container mermaid-deferred-placeholder"
+        <Layout.Surface
+          className="block scroll-anchor mermaid-container mermaid-deferred-placeholder"
           role={statusRole}
           aria-busy="true"
           aria-atomic={isLiveRegionEnabled ? "true" : undefined}
@@ -285,17 +320,19 @@ function DeferredMount({
           aria-label={isLiveRegionEnabled ? statusLabel : undefined}
           style={{ minHeight: placeholderMinHeight }}
         >
-          <div className="mermaid-deferred-header-skeleton" aria-hidden="true" />
+          <Skeleton
+            className="mermaid-deferred-header-skeleton"
+            shape="text"
+            width="48%"
+            height="1.2rem"
+          />
           <p className="mermaid-deferred-status-text" id={statusTextId}>
             {statusCaption}
           </p>
           <div className="mermaid-deferred-canvas-skeleton" aria-hidden="true">
-            <span className="mermaid-deferred-line w-90" />
-            <span className="mermaid-deferred-line w-65" />
-            <span className="mermaid-deferred-line w-80" />
-            <span className="mermaid-deferred-line w-70" />
+            <Skeleton lines={4} shape="text" />
           </div>
-        </div>
+        </Layout.Surface>
       )}
     </div>
   );
@@ -488,6 +525,86 @@ const SectionRenderer = ({ section = {}, deferDiagrams = false }) => {
     };
   }, [sectionId, sectionTitle, registerSection, unregisterSection]);
 
+  let diagramIndex = 0;
+  const normalizedBlocks = blocks.map((block, index) => {
+    const type = getBlockType(block);
+    const currentDiagramIndex = type === BlockType.DIAGRAM ? diagramIndex++ : -1;
+    const id = `${getBlockKeySegment(type, "unknown")}-${index}-${getBlockKeySegment(getBlockField(block, "id"), "missing-id")}`;
+    const fallback = { id, type: "unsupported", label: getUnknownBlockLabel(block) };
+    let props;
+
+    try {
+      switch (type) {
+        case BlockType.RICH_TEXT:
+          props = createRichTextBlock(block);
+          break;
+        case BlockType.IMAGE_GALLERY:
+          props = createImageGalleryBlock(block);
+          break;
+        case BlockType.IMAGE_TEXT_SPLIT:
+          props = createImageTextSplitBlock(block);
+          break;
+        case BlockType.VIDEO:
+          props = createVideoBlock(block);
+          break;
+        case BlockType.LINKS:
+          props = createLinkListBlock(block);
+          break;
+        case BlockType.BULLETED_LIST:
+          props = { ...createBulletListBlock(block), className: "scroll-anchor" };
+          break;
+        case BlockType.CARD_GRID:
+          props = createCardGridBlock(block);
+          break;
+        case BlockType.DIAGRAM:
+          return {
+            type,
+            id,
+            props: createDiagramBlock(block),
+            defer: shouldDeferDiagramBlock(block, index, currentDiagramIndex, totalDiagramCount)
+              ? {
+                  rootMargin: diagramDeferRootMargin,
+                  threshold: diagramDeferThreshold,
+                  placeholderMinHeight: diagramDeferPlaceholderMinHeight,
+                  fallbackDelayMs: diagramDeferFallbackDelayMs,
+                  statusLabel: diagramDeferStatusLabel,
+                  statusCaption: diagramDeferStatusCaption,
+                  statusLive: diagramDeferStatusLive,
+                }
+              : undefined,
+          };
+        case BlockType.FORM: {
+          const normalized = createFormBlock(block);
+          props = {
+            className: normalized.className,
+            schema:
+              normalized.schema && typeof normalized.schema === "object"
+                ? normalized.schema
+                : normalized,
+            model: normalized.model,
+            fluid: normalized.fluid,
+            layout: normalized.layout,
+            disabled: normalized.disabled,
+            readOnly: normalized.readOnly,
+            onChange: normalized.onChange,
+            onSubmit: normalized.onSubmit,
+          };
+          break;
+        }
+        case BlockType.HERO:
+          props = createHeroBlock(block);
+          break;
+        case BlockType.MARKDOWN_DOCS:
+          return { type, id, raw: block };
+        default:
+          return fallback;
+      }
+      return { type, id, props };
+    } catch {
+      return fallback;
+    }
+  });
+
   return (
     <InfoSection
       id={sectionId}
@@ -498,130 +615,11 @@ const SectionRenderer = ({ section = {}, deferDiagrams = false }) => {
       className="section-renderer"
       data-section-renderer
     >
-      {(() => {
-        let diagramIndex = 0;
-
-        return blocks.map((block, i) => {
-          const blockType = getBlockType(block);
-          const currentDiagramIndex = blockType === BlockType.DIAGRAM ? diagramIndex++ : -1;
-          const blockTypeKey = getBlockKeySegment(blockType, "unknown");
-          const blockIdKey = getBlockKeySegment(getBlockField(block, "id"), "missing-id");
-          const blockKey = `${blockTypeKey}-${i}-${blockIdKey}`;
-          const fallbackBlock = (
-            <p key={blockKey} role="alert">
-              {getUnknownBlockLabel(block)} data is corrupted.
-            </p>
-          );
-
-          try {
-            switch (blockType) {
-              case BlockType.RICH_TEXT: {
-                return <RichTextBlock key={blockKey} {...createRichTextBlock(block)} />;
-              }
-
-              case BlockType.IMAGE_GALLERY:
-                return <ImageGalleryBlock key={blockKey} {...createImageGalleryBlock(block)} />;
-
-              case BlockType.IMAGE_TEXT_SPLIT:
-                return <ImageTextSplitBlock key={blockKey} {...createImageTextSplitBlock(block)} />;
-
-              case BlockType.VIDEO:
-                return <VideoBlock key={blockKey} {...createVideoBlock(block)} />;
-
-              case BlockType.LINKS:
-                return <LinksBlock key={blockKey} {...createLinkListBlock(block)} />;
-
-              case BlockType.BULLETED_LIST:
-                return (
-                  <AccordionList
-                    key={blockKey}
-                    {...createBulletListBlock(block)}
-                    className="scroll-anchor"
-                  />
-                );
-
-              case BlockType.CARD_GRID:
-                return <CardGridBlock key={blockKey} {...createCardGridBlock(block)} />;
-
-              case BlockType.DIAGRAM:
-                if (!shouldDeferDiagramBlock(block, i, currentDiagramIndex, totalDiagramCount)) {
-                  return (
-                    <MermaidDiagram
-                      key={blockKey}
-                      {...createDiagramBlock(block)}
-                      className="scroll-anchor"
-                    />
-                  );
-                }
-
-                return (
-                  <DeferredMount
-                    key={blockKey}
-                    rootMargin={diagramDeferRootMargin}
-                    threshold={diagramDeferThreshold}
-                    placeholderMinHeight={diagramDeferPlaceholderMinHeight}
-                    fallbackDelayMs={diagramDeferFallbackDelayMs}
-                    statusLabel={diagramDeferStatusLabel}
-                    statusCaption={diagramDeferStatusCaption}
-                    statusLive={diagramDeferStatusLive}
-                  >
-                    <MermaidDiagram
-                      key={blockKey}
-                      {...createDiagramBlock(block)}
-                      className="scroll-anchor"
-                    />
-                  </DeferredMount>
-                );
-
-              case BlockType.FORM: {
-                const normalizedFormBlock = createFormBlock(block);
-                const schema =
-                  normalizedFormBlock.schema && typeof normalizedFormBlock.schema === "object"
-                    ? normalizedFormBlock.schema
-                    : normalizedFormBlock;
-
-                return (
-                  <FormBlock
-                    key={blockKey}
-                    className={normalizedFormBlock.className}
-                    schema={schema}
-                    model={normalizedFormBlock.model}
-                    fluid={normalizedFormBlock.fluid}
-                    layout={normalizedFormBlock.layout}
-                    disabled={normalizedFormBlock.disabled}
-                    readOnly={normalizedFormBlock.readOnly}
-                    onChange={normalizedFormBlock.onChange}
-                    onSubmit={normalizedFormBlock.onSubmit}
-                  />
-                );
-              }
-
-              case BlockType.HERO:
-                return <HeroBlock key={blockKey} {...createHeroBlock(block)} />;
-
-              case BlockType.MARKDOWN_DOCS:
-                return (
-                  <Suspense
-                    key={blockKey}
-                    fallback={
-                      <p key={`${blockKey}-fallback`} className="mermaid-deferred-status-text">
-                        Loading documentation...
-                      </p>
-                    }
-                  >
-                    <MarkdownDocsBlock key={block.id} block={block} />
-                  </Suspense>
-                );
-
-              // Defensive fallback for malformed or unsupported block payloads.
-              default:
-                return fallbackBlock;
-            }
-          } catch {
-            return fallbackBlock;
-          }
-        });
-      })()}
+      <ContentRenderer
+        blocks={normalizedBlocks}
+        registry={BLOCK_RENDERERS}
+        renderUnsupported={(block) => <p role="alert">{block.label} data is corrupted.</p>}
+      />
     </InfoSection>
   );
 };

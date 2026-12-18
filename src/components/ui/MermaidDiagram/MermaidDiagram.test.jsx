@@ -442,9 +442,9 @@ describe("MermaidDiagram (unit)", () => {
       ).toBeInTheDocument();
     });
 
-    expect(within(dialog).getByText(/fullscreen title diagram explorer/i)).toHaveClass(
-      "mermaid-explorer-title"
-    );
+    expect(
+      within(dialog).getByRole("heading", { name: /fullscreen title diagram explorer/i })
+    ).toHaveClass("usk-modal__title");
     expect(within(dialog).queryByText(/fullscreen description text/i)).not.toBeInTheDocument();
     const explorerControls = within(dialog).getByRole("toolbar", {
       name: /diagram explorer controls/i,

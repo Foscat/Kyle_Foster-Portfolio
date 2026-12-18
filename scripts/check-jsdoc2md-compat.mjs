@@ -34,6 +34,8 @@ const collectFiles = async () => {
     cwd: ROOT,
     absolute: true,
     ignore: IGNORE_GLOBS,
+    // Match the Linux CI scan on case-insensitive development filesystems.
+    nocase: false,
     nodir: true,
   });
 
@@ -307,6 +309,7 @@ const main = async () => {
   );
 
   if (filesWithIssues.length > 0 && STRICT) {
+    console.error(reportText);
     process.exitCode = 1;
   }
 };

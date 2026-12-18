@@ -20,8 +20,7 @@
  */
 
 import { useCallback, useEffect, useState } from "react";
-import { faCaretDown, faCaretRight, faListUl, faXmark } from "@fortawesome/free-solid-svg-icons";
-import Dialog from "components/ui/Dialog";
+import { Drawer, Navigation } from "@sanderson-technology-enterprises/ste-usk-react";
 import { BlockType, Size, SurfaceLevel, Variant } from "types/ui.types";
 import { Btn } from "components/ui";
 import "./styles.css";
@@ -155,7 +154,8 @@ const MobileSectionNavTrigger = ({
     <>
       <div className="route-section-nav">
         <Btn
-          icon={faListUl}
+          icon="list"
+          iconVariant="monochrome"
           size={Size.LG}
           surfaceLevel={SurfaceLevel.RAISED}
           onClick={openSectionNavigation}
@@ -165,111 +165,105 @@ const MobileSectionNavTrigger = ({
           variant={Variant.ACCENT}
         />
       </div>
-      <Dialog
+      <Drawer
         placement="right"
         open={open}
-        onClose={closeDrawer}
+        onOpenChange={(next) => {
+          if (!next) closeDrawer();
+        }}
         className="mobile-nav-drawer mobile-section-nav-drawer"
-        ariaLabel={`${title} page navigation`}
+        title={`${title} Page`}
+        aria-label={`${title} page navigation`}
+        closeLabel="Close section navigation"
       >
-        <Dialog.Header closeButton={false}>
-          <Dialog.Title>{title} Page</Dialog.Title>
-          <Btn
-            icon={faXmark}
-            size={Size.LG}
-            surfaceLevel={SurfaceLevel.RAISED}
-            className="mobile-section-nav-drawer__close"
-            ariaLabel="Close section navigation"
-            variant={Variant.ACCENT}
-            onClick={closeDrawer}
-          />
-        </Dialog.Header>
+        <Navigation
+          sticky={false}
+          safeArea={false}
+          className="mobile-section-list"
+          label="On this page"
+        >
+          {navigableSections.map((section, sectionIndex) => {
+            const expanded = isExpanded(section.id);
+            const sectionActive = activeChain.includes(section.id);
+            const navigableBlocks = getNavigableBlocks(section);
+            const hasBlocks = navigableBlocks.length > 0;
+            const sectionNavLabel = section.navLabel || section.title;
 
-        <Dialog.Body>
-          <nav className="mobile-section-list" aria-label="On this page">
-            {navigableSections.map((section, sectionIndex) => {
-              const expanded = isExpanded(section.id);
-              const sectionActive = activeChain.includes(section.id);
-              const navigableBlocks = getNavigableBlocks(section);
-              const hasBlocks = navigableBlocks.length > 0;
-              const sectionNavLabel = section.navLabel || section.title;
+            return (
+              <div
+                key={`mobile-section-${section.id}-${sectionIndex}`}
+                className={`mobile-section-group ${sectionActive ? "is-active" : ""}`}
+              >
+                {/* SECTION ROW */}
+                <div key={`${section.id}-row`} className="mobile-section-row">
+                  {/* Title → Navigate */}
+                  <Btn
+                    key={`${section.id}-title`}
+                    type="button"
+                    text={sectionNavLabel}
+                    size={Size.MD}
+                    variant={Variant.SUBTLE}
+                    surfaceLevel={sectionActive ? SurfaceLevel.RAISED : SurfaceLevel.QUIET}
+                    className="mobile-section-title"
+                    ariaCurrent={sectionActive ? "location" : undefined}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigate(e, section.id);
+                      closeDrawer();
+                    }}
+                  />
 
-              return (
-                <div
-                  key={`mobile-section-${section.id}-${sectionIndex}`}
-                  className={`mobile-section-group ${sectionActive ? "is-active" : ""}`}
-                >
-                  {/* SECTION ROW */}
-                  <div key={`${section.id}-row`} className="mobile-section-row">
-                    {/* Title → Navigate */}
+                  {/* Caret → Toggle */}
+                  {hasBlocks && (
                     <Btn
-                      key={`${section.id}-title`}
+                      key={`${section.id}-caret`}
                       type="button"
-                      text={sectionNavLabel}
-                      size={Size.MD}
+                      className="mobile-section-caret"
+                      size={Size.SM}
                       variant={Variant.SUBTLE}
-                      surfaceLevel={sectionActive ? SurfaceLevel.RAISED : SurfaceLevel.QUIET}
-                      className="mobile-section-title"
-                      ariaCurrent={sectionActive ? "location" : undefined}
+                      surfaceLevel={SurfaceLevel.QUIET}
+                      icon={expanded ? "chevron-down" : "chevron-right"}
+                      ariaLabel={`Toggle ${sectionNavLabel} subsections`}
+                      aria-expanded={expanded}
                       onClick={(e) => {
                         e.preventDefault();
-                        navigate(e, section.id);
-                        closeDrawer();
+                        e.stopPropagation();
+                        onToggleSection(section.id);
                       }}
                     />
-
-                    {/* Caret → Toggle */}
-                    {hasBlocks && (
-                      <Btn
-                        key={`${section.id}-caret`}
-                        type="button"
-                        className="mobile-section-caret"
-                        size={Size.SM}
-                        variant={Variant.SUBTLE}
-                        surfaceLevel={SurfaceLevel.QUIET}
-                        icon={expanded ? faCaretDown : faCaretRight}
-                        ariaLabel={`Toggle ${sectionNavLabel} subsections`}
-                        aria-expanded={expanded}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          e.stopPropagation();
-                          onToggleSection(section.id);
-                        }}
-                      />
-                    )}
-                  </div>
-                  {/* Subsections */}
-                  {hasBlocks && expanded && (
-                    <div key={`${section.id}-subsections`} className="mobile-subsection-list">
-                      {navigableBlocks.map((block, blockIndex) => {
-                        const blockActive = activeLeafId === block.id;
-                        const blockLabel = block.title;
-
-                        return (
-                          <Btn
-                            key={`mobile-block-${section.id}-${block.id}-${blockIndex}`}
-                            text={blockLabel}
-                            size={Size.SM}
-                            variant={Variant.SUBTLE}
-                            surfaceLevel={blockActive ? SurfaceLevel.RAISED : SurfaceLevel.QUIET}
-                            type="button"
-                            className={`mobile-subsection ${blockActive ? "is-active" : ""}`}
-                            onClick={(e) => {
-                              e.preventDefault();
-                              navigate(e, block.id);
-                              closeDrawer();
-                            }}
-                          />
-                        );
-                      })}
-                    </div>
                   )}
                 </div>
-              );
-            })}
-          </nav>
-        </Dialog.Body>
-      </Dialog>
+                {/* Subsections */}
+                {hasBlocks && expanded && (
+                  <div key={`${section.id}-subsections`} className="mobile-subsection-list">
+                    {navigableBlocks.map((block, blockIndex) => {
+                      const blockActive = activeLeafId === block.id;
+                      const blockLabel = block.title;
+
+                      return (
+                        <Btn
+                          key={`mobile-block-${section.id}-${block.id}-${blockIndex}`}
+                          text={blockLabel}
+                          size={Size.SM}
+                          variant={Variant.SUBTLE}
+                          surfaceLevel={blockActive ? SurfaceLevel.RAISED : SurfaceLevel.QUIET}
+                          type="button"
+                          className={`mobile-subsection ${blockActive ? "is-active" : ""}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            navigate(e, block.id);
+                            closeDrawer();
+                          }}
+                        />
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </Navigation>
+      </Drawer>
     </>
   );
 };
