@@ -377,6 +377,8 @@ describe("SectionRenderer", () => {
   it("renders a RichTextBlock for RICH_TEXT blocks", () => {
     renderWithProviders(<SectionRenderer section={SECTION} />);
     expect(screen.getByTestId("rich-text-block")).toBeInTheDocument();
+    // eslint-disable-next-line testing-library/no-node-access -- The shared primitive itself has no accessible name.
+    expect(screen.getByTestId("rich-text-block").closest(".usk-content-renderer")).not.toBeNull();
   });
 
   it("renders an ImageGalleryBlock for IMAGE_GALLERY blocks", () => {
@@ -591,9 +593,11 @@ describe("SectionRenderer", () => {
   it("hides decorative deferred skeleton header from assistive technology", () => {
     renderWithProviders(<SectionRenderer section={SECTION} deferDiagrams />);
 
-    expect(screen.getByRole("status", { name: /loading diagram/i })).toContainHTML(
-      '<div class="mermaid-deferred-header-skeleton" aria-hidden="true"></div>'
-    );
+    const status = screen.getByRole("status", { name: /loading diagram/i });
+    // eslint-disable-next-line testing-library/no-node-access -- The decorative skeleton has no accessible role.
+    const header = status.querySelector(".mermaid-deferred-header-skeleton");
+    expect(header).toHaveClass("usk-skeleton");
+    expect(header).toHaveAttribute("aria-hidden", "true");
   });
 
   it("describes the deferred status region with the visible loading copy", () => {

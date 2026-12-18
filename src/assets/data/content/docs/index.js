@@ -3,7 +3,6 @@
  * @description Data-driven documentation page sections built from generated Markdown references.
  * @module assets/data/content/docs
  */
-import { faBookOpenReader } from "@fortawesome/free-solid-svg-icons";
 import { BlockType } from "types/ui.types";
 
 const REFERENCE_PREFIXES = {
@@ -66,7 +65,7 @@ const docsSections = [
     sourceTag: "Generated Docs",
     navItems: createReferenceNavItems(["components", "layout", "ui"]),
     subtitle: "Feature, layout, and reusable UI component references generated from JSDoc.",
-    icon: faBookOpenReader,
+    icon: "file-text",
     isScroller: true,
     blocks: [
       createReferenceBlock({
@@ -93,7 +92,7 @@ const docsSections = [
     sourceTag: "Generated Docs",
     navItems: createReferenceNavItems(["navigation", "renderers"]),
     subtitle: "Route navigation, scroll-spy behavior, markdown rendering, and block renderers.",
-    icon: faBookOpenReader,
+    icon: "file-text",
     isScroller: true,
     blocks: [
       createReferenceBlock({
@@ -115,7 +114,7 @@ const docsSections = [
     sourceTag: "Generated Docs",
     navItems: createReferenceNavItems(["pages", "data"]),
     subtitle: "Route-level pages and content registries that drive the portfolio experience.",
-    icon: faBookOpenReader,
+    icon: "file-text",
     isScroller: true,
     blocks: [
       createReferenceBlock({
@@ -137,7 +136,7 @@ const docsSections = [
     sourceTag: "Generated Docs",
     navItems: createReferenceNavItems(["hooks", "context", "types"]),
     subtitle: "Shared hooks, context providers, and typed runtime contracts.",
-    icon: faBookOpenReader,
+    icon: "file-text",
     isScroller: true,
     blocks: [
       createReferenceBlock({
@@ -164,7 +163,7 @@ const docsSections = [
     sourceTag: "Generated Docs",
     navItems: createReferenceNavItems(["tests", "scripts", "playwright"]),
     subtitle: "Generated docs for test helpers, automation scripts, and browser-test fixtures.",
-    icon: faBookOpenReader,
+    icon: "file-text",
     isScroller: true,
     blocks: [
       createReferenceBlock({
@@ -196,7 +195,7 @@ const docsSections = [
       { id: "doc-testing-guidelines", title: "Testing Guidelines" },
     ],
     subtitle: "Contributor-focused authoring and process guides from the dev-guides directory.",
-    icon: faBookOpenReader,
+    icon: "file-text",
     isScroller: true,
     blocks: [
       {

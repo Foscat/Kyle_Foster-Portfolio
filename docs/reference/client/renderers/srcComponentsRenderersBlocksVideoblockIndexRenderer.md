@@ -21,6 +21,8 @@ Renders a self-hosted product demonstration with browser-native controls.
 - `props.src` (`string`, optional) - Bundled or public media source.
 - `props.mimeType` (`string`, optional, default: `"video/mp4"`) - Source MIME type.
 - `props.caption` (`string`, optional) - Visible context below the media.
+- `props.captionSrc` (`string`, optional) - Optional English WebVTT caption asset.
+- `props.transcript` (`Array<string>`, optional) - Descriptive presentation outline.
 - `props.ariaLabel` (`string`, optional) - Accessible name for the video element.
 
 **Returns**

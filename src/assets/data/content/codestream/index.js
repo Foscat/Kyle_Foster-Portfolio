@@ -4,57 +4,6 @@
  * @module src\assets\data\content\codestream\index
  */
 
-import {
-  faArrowsToCircle,
-  faBinoculars,
-  faBook,
-  faBookAtlas,
-  faBoxArchive,
-  faBugSlash,
-  faChalkboardTeacher,
-  faChartDiagram,
-  faCircleExclamation,
-  faCode,
-  faCommentDots,
-  faDatabase,
-  faDesktop,
-  faEye,
-  faFileCircleCheck,
-  faFileLines,
-  faFilePdf,
-  faFileShield,
-  faGear,
-  faHandHoldingMedical,
-  faHouseLaptop,
-  faIdCard,
-  faIndustry,
-  faLayerGroup,
-  faLightbulb,
-  faMagnifyingGlass,
-  faObjectUngroup,
-  faPenFancy,
-  faPeopleGroup,
-  faPersonChalkboard,
-  faRoute,
-  faSchool,
-  faSchoolCircleCheck,
-  faSchoolFlag,
-  faScissors,
-  faServer,
-  faStar,
-  faTable,
-  faTableColumns,
-  faTableList,
-  faTowerObservation,
-  faTriangleExclamation,
-  faTrowelBricks,
-  faTruckFast,
-  faUserGraduate,
-  faUserGroup,
-  faUserXmark,
-  faWandMagicSparkles,
-} from "@fortawesome/free-solid-svg-icons";
-import { faBlackTie } from "@fortawesome/free-brands-svg-icons";
 import { BlockType } from "types/ui.types.js";
 import imgObj from "assets/images/codestream";
 import diagrams from "./diagrams.js";
@@ -69,7 +18,7 @@ const codestreamSections = [
   // ============================================================
   {
     id: "overview",
-    icon: faTowerObservation,
+    icon: "eye",
     title: "What I Built",
     subtitle:
       "A learning platform that began as an urgent internal fix and grew into the company's most important product asset.",
@@ -82,7 +31,7 @@ const codestreamSections = [
       {
         id: "what-I-did",
         title: "My Role at CodeStream Studios LLC",
-        icon: faHouseLaptop,
+        icon: "home",
         type: BlockType.RICH_TEXT,
         content: [
           {
@@ -120,7 +69,7 @@ const codestreamSections = [
       {
         id: "teaching-platform",
         title: "Building a Teaching Platform",
-        icon: faSchoolFlag,
+        icon: "building",
         type: BlockType.RICH_TEXT,
         content: [
           {
@@ -179,7 +128,7 @@ const codestreamSections = [
             id: "overview-who-it-served",
             title: "Who It Served",
             subtitle: "Students, teachers, and program administrators",
-            icon: faPeopleGroup,
+            icon: "users",
             content: [
               {
                 type: "p",
@@ -196,7 +145,7 @@ const codestreamSections = [
             id: "overview-problem-solved",
             title: "Main Challenge",
             subtitle: "Core teaching flows were fragmented",
-            icon: faCircleExclamation,
+            icon: "warning",
             content: [
               {
                 type: "p",
@@ -213,7 +162,7 @@ const codestreamSections = [
             id: "overview-solution",
             title: "Custom Software Response",
             subtitle: "Unified platform with role-specific workflows",
-            icon: faArrowsToCircle,
+            icon: "target",
             content: [
               {
                 type: "p",
@@ -230,7 +179,7 @@ const codestreamSections = [
             id: "overview-what-i-owned",
             title: "What I Owned",
             subtitle: "End-to-end frontend delivery",
-            icon: faHouseLaptop,
+            icon: "home",
             content: [
               {
                 type: "p",
@@ -247,7 +196,7 @@ const codestreamSections = [
             id: "overview-what-changed",
             title: "What Changed",
             subtitle: "From short-term fix to durable platform",
-            icon: faChartDiagram,
+            icon: "network",
             content: [
               {
                 type: "p",
@@ -276,7 +225,7 @@ const codestreamSections = [
           {
             title: "Visit CodeStream Online Studio",
             url: "https://codestreamonlinestudio.com",
-            icon: faDesktop,
+            icon: "monitor",
             ariaLabel: "Visit CodeStream Online Studio website",
             tooltip: "Visit CodeStream Online Studio",
             local: false,
@@ -293,13 +242,13 @@ const codestreamSections = [
   // ============================================================
   {
     id: "key-features",
-    icon: faStar,
+    icon: "star",
     title: "Key Features",
     isScroller: true,
     blocks: [
       {
         title: "Platform at a Glance",
-        icon: faTowerObservation,
+        icon: "eye",
         id: "kf-overview",
         type: BlockType.RICH_TEXT,
         content: [
@@ -355,7 +304,7 @@ const codestreamSections = [
         title: "Core Pillars",
         subtitle:
           "The platform was built around a set of core pillars required to support the full teaching lifecycle.",
-        icon: faTrowelBricks,
+        icon: "building",
         // Reordered to match real user flow:
         // classroom → curriculum → project → grading → admin → licensing
 
@@ -365,7 +314,7 @@ const codestreamSections = [
             title: "Virtual Classrooms",
             subtitle:
               "The operational hub where instruction, projects, and progress visibility came together.",
-            icon: faChalkboardTeacher,
+            icon: "monitor",
             content: [
               {
                 type: "p",
@@ -391,7 +340,7 @@ const codestreamSections = [
             id: "kp-p-curriculum-builder",
             title: "Curriculum Builder",
             subtitle: "Reusable course architecture built from modular units and lessons.",
-            icon: faLayerGroup,
+            icon: "layers",
             content: [
               {
                 type: "p",
@@ -417,7 +366,7 @@ const codestreamSections = [
             id: "kp-p-editor-system",
             title: "3-Panel Editor System",
             subtitle: "Project-level coding environment designed for instructional clarity.",
-            icon: faTableColumns,
+            icon: "grid",
             content: [
               {
                 type: "p",
@@ -444,7 +393,7 @@ const codestreamSections = [
             id: "kp-p-grades-reports",
             title: "Grading & Reporting",
             subtitle: "Evaluation embedded directly into the project lifecycle.",
-            icon: faUserGraduate,
+            icon: "user",
             content: [
               {
                 type: "p",
@@ -471,7 +420,7 @@ const codestreamSections = [
             id: "kp-p-admin-monitoring",
             title: "Admin Monitoring",
             subtitle: "Scoped oversight without direct database access.",
-            icon: faMagnifyingGlass,
+            icon: "search",
             content: [
               {
                 type: "p",
@@ -498,7 +447,7 @@ const codestreamSections = [
             id: "kp-p-orgs-licensing",
             title: "Organizations & Licensing",
             subtitle: "Role and capacity rules for multiple organizations.",
-            icon: faPeopleGroup,
+            icon: "users",
             content: [
               {
                 type: "p",
@@ -530,7 +479,7 @@ const codestreamSections = [
   // ============================================================
   {
     id: "panel-editor",
-    icon: faCode,
+    icon: "code",
     title: "3 Panel Editor System",
     subtitle:
       "A browser-based coding workspace designed for students and teachers, not only professional developers.",
@@ -540,7 +489,7 @@ const codestreamSections = [
         id: "pe-problem",
         type: BlockType.RICH_TEXT,
         title: "Challenge: In-Class Project Review Friction",
-        icon: faCircleExclamation,
+        icon: "warning",
         content: [
           {
             type: "p",
@@ -583,7 +532,7 @@ const codestreamSections = [
         id: "pe-solution",
         type: BlockType.RICH_TEXT,
         title: "Solution: Integrated Project Review Workflow",
-        icon: faLightbulb,
+        icon: "sparkles",
         content: [
           {
             type: "p",
@@ -638,7 +587,7 @@ const codestreamSections = [
   // ============================================================
   {
     id: "organizations",
-    icon: faPeopleGroup,
+    icon: "users",
     title: "Organizations & Licensing",
     subtitle:
       "Organization-aware roles and licensing rules that scale from a single classroom to multiple schools.",
@@ -648,7 +597,7 @@ const codestreamSections = [
         id: "org-problem",
         type: BlockType.RICH_TEXT,
         title: "Challenge: Multi-Organization Access Control",
-        icon: faTriangleExclamation,
+        icon: "warning",
         content: [
           {
             type: "p",
@@ -732,7 +681,7 @@ const codestreamSections = [
       diagrams.organizationLicenseModel, // Organization & License Model
       {
         id: "org-solution",
-        icon: faLightbulb,
+        icon: "sparkles",
         type: BlockType.RICH_TEXT,
         title: "Solution: Role-Scoped Organization Model",
         content: [
@@ -831,7 +780,7 @@ const codestreamSections = [
         title: "Outcomes",
         subtitle:
           "By modeling organizations as core entities with scoped roles and access rules, the platform could scale from a single school to multiple institutions without compromising data integrity or user experience.",
-        icon: faRoute,
+        icon: "map",
         items: [
           {
             id: "org-o-scalable-multi-tenancy",
@@ -1022,7 +971,7 @@ const codestreamSections = [
   // ============================================================
   {
     id: "virtual-classrooms",
-    icon: faPersonChalkboard,
+    icon: "monitor",
     title: "Virtual Classrooms",
     subtitle:
       "A centralized space where teachers deliver lessons and students access projects, resources, and grades.",
@@ -1453,7 +1402,7 @@ const codestreamSections = [
   // ============================================================
   {
     id: "grades-and-reports",
-    icon: faUserGraduate,
+    icon: "user",
     title: "Grades & Reports",
     subtitle:
       "Integrated grading flows and exportable reports that align with how real classrooms operate.",
@@ -1720,7 +1669,7 @@ const codestreamSections = [
                 ],
               },
             ],
-            icon: faFileShield,
+            icon: "shield-check",
           },
           {
             id: "gr-f-inline-feedback",
@@ -1762,7 +1711,7 @@ const codestreamSections = [
                 ],
               },
             ],
-            icon: faSchoolCircleCheck,
+            icon: "clipboard-check",
           },
           {
             id: "gr-f-flexible-grading-models",
@@ -1799,7 +1748,7 @@ const codestreamSections = [
                 children: [{ type: "text", text: "Normalize storage; adapt presentation." }],
               },
             ],
-            icon: faFileCircleCheck,
+            icon: "clipboard-check",
           },
           {
             id: "gr-f-real-time-feedback",
@@ -1831,7 +1780,7 @@ const codestreamSections = [
                 children: [{ type: "text", text: "Timely feedback reinforces learning cycles." }],
               },
             ],
-            icon: faSchool,
+            icon: "building",
           },
           {
             id: "gr-f-student-visibility",
@@ -1872,13 +1821,13 @@ const codestreamSections = [
                 ],
               },
             ],
-            icon: faCommentDots,
+            icon: "message",
           },
         ],
       },
       {
         id: "gr-reports",
-        icon: faChartDiagram,
+        icon: "network",
         title: "Reporting Layer",
         type: BlockType.RICH_TEXT,
         content: [
@@ -1966,7 +1915,7 @@ const codestreamSections = [
                 children: [{ type: "text", text: "Normalize data first; visualize second." }],
               },
             ],
-            icon: faTable,
+            icon: "table",
           },
           {
             id: "gr-c-automated-averages",
@@ -2008,7 +1957,7 @@ const codestreamSections = [
                 ],
               },
             ],
-            icon: faTableList,
+            icon: "list",
           },
           {
             id: "gr-c-export-reports",
@@ -2052,7 +2001,7 @@ const codestreamSections = [
                 ],
               },
             ],
-            icon: faFileLines,
+            icon: "file-text",
           },
           {
             id: "gr-c-presentation-ready-pdfs",
@@ -2098,7 +2047,7 @@ const codestreamSections = [
                 children: [{ type: "text", text: "Data clarity reduces interpretation overhead." }],
               },
             ],
-            icon: faFilePdf,
+            icon: "file-text",
           },
         ],
       },
@@ -2110,7 +2059,7 @@ const codestreamSections = [
   // ============================================================
   {
     id: "admin-monitoring",
-    icon: faBinoculars,
+    icon: "search",
     title: "Admin Monitoring & Super Admin",
     subtitle:
       "Role-based oversight tools that let coordinators and platform staff manage classrooms without touching the database.",
@@ -2310,7 +2259,7 @@ const codestreamSections = [
                 children: [{ type: "text", text: "Broad visibility. Scoped authority." }],
               },
             ],
-            icon: faEye,
+            icon: "eye",
           },
           {
             id: "am-r-view-rosters",
@@ -2344,7 +2293,7 @@ const codestreamSections = [
                 children: [{ type: "text", text: "Clarity without disruption." }],
               },
             ],
-            icon: faPersonChalkboard,
+            icon: "monitor",
           },
           {
             id: "am-r-manage-classrooms",
@@ -2383,7 +2332,7 @@ const codestreamSections = [
                 children: [{ type: "text", text: "Operational changes without structural drift." }],
               },
             ],
-            icon: faGear,
+            icon: "settings",
           },
           {
             id: "am-r-edit-students",
@@ -2420,7 +2369,7 @@ const codestreamSections = [
                 ],
               },
             ],
-            icon: faUserXmark,
+            icon: "ban",
           },
           {
             id: "am-r-override-grades",
@@ -2454,7 +2403,7 @@ const codestreamSections = [
                 ],
               },
             ],
-            icon: faWandMagicSparkles,
+            icon: "sparkles",
           },
           {
             id: "am-r-retrieve-reports",
@@ -2486,7 +2435,7 @@ const codestreamSections = [
                 children: [{ type: "text", text: "Continuity beyond the classroom lifecycle." }],
               },
             ],
-            icon: faBoxArchive,
+            icon: "archive",
           },
           {
             id: "am-r-troubleshoot-projects",
@@ -2524,7 +2473,7 @@ const codestreamSections = [
                 children: [{ type: "text", text: "Inspect directly. Diagnose precisely." }],
               },
             ],
-            icon: faMagnifyingGlass,
+            icon: "search",
           },
           {
             id: "am-r-logistical-support",
@@ -2568,7 +2517,7 @@ const codestreamSections = [
                 ],
               },
             ],
-            icon: faTruckFast,
+            icon: "truck",
           },
         ],
       },
@@ -2661,7 +2610,7 @@ const codestreamSections = [
                 children: [{ type: "text", text: "Broad visibility with deliberate action." }],
               },
             ],
-            icon: faIdCard,
+            icon: "user",
           },
           {
             id: "am-s-organization-management",
@@ -2707,7 +2656,7 @@ const codestreamSections = [
                 ],
               },
             ],
-            icon: faPenFancy,
+            icon: "pen-tool",
           },
           {
             id: "am-s-classroom-inspection",
@@ -2740,7 +2689,7 @@ const codestreamSections = [
                 children: [{ type: "text", text: "Support without destabilization." }],
               },
             ],
-            icon: faBugSlash,
+            icon: "bug",
           },
           {
             id: "am-s-license-adjustments",
@@ -2779,7 +2728,7 @@ const codestreamSections = [
                 children: [{ type: "text", text: "More access requires more traceability." }],
               },
             ],
-            icon: faDatabase,
+            icon: "database",
           },
           {
             id: "am-s-auditability-security",
@@ -2817,7 +2766,7 @@ const codestreamSections = [
                 ],
               },
             ],
-            icon: faScissors,
+            icon: "edit",
           },
         ],
       },
@@ -2832,7 +2781,7 @@ const codestreamSections = [
             id: "am-a-platform-oversight",
             title: "Centralized Visibility",
             subtitle: "A single view for organization health, licensing, and support signals.",
-            icon: faIdCard,
+            icon: "user",
             variant: "primary",
             content: [
               {
@@ -2909,7 +2858,7 @@ const codestreamSections = [
                 ],
               },
             ],
-            icon: faUserGroup,
+            icon: "users",
           },
           {
             id: "am-a-super-admin-ui",
@@ -2949,7 +2898,7 @@ const codestreamSections = [
                 children: [{ type: "text", text: "More access requires more traceability." }],
               },
             ],
-            icon: faBlackTie,
+            icon: "briefcase",
           },
           {
             id: "am-a-api-driven-modifications",
@@ -2989,7 +2938,7 @@ const codestreamSections = [
                 ],
               },
             ],
-            icon: faServer,
+            icon: "server",
           },
         ],
       },
@@ -3001,7 +2950,7 @@ const codestreamSections = [
   // ============================================================
   {
     id: "curriculum-builder",
-    icon: faBook,
+    icon: "file-text",
     title: "Curriculum Builder",
     subtitle:
       "A modular system for creating and reusing courses, units, lessons, and resources across organizations.",
@@ -3157,11 +3106,11 @@ const codestreamSections = [
         title: "Feature Benefits",
         subtitle:
           "The Curriculum Builder’s modular design and centralized management provided clear benefits for content teams, instructors, and students.",
-        icon: faHandHoldingMedical,
+        icon: "heart",
         items: [
           {
             id: "cb-b-reusable-curriculum",
-            icon: faBookAtlas,
+            icon: "map",
             title: "Reusable Curriculum Architecture",
             content: [
               {
@@ -3200,7 +3149,7 @@ const codestreamSections = [
           },
           {
             id: "cb-b-separation-of-concerns",
-            icon: faObjectUngroup,
+            icon: "tile",
             title: "Separation of Concerns",
             content: [
               {
@@ -3244,7 +3193,7 @@ const codestreamSections = [
           },
           {
             id: "cb-b-centralized-management",
-            icon: faArrowsToCircle,
+            icon: "target",
             title: "Centralized Management",
             content: [
               {
@@ -3283,7 +3232,7 @@ const codestreamSections = [
           },
           {
             id: "cb-b-efficiency-gains",
-            icon: faIndustry,
+            icon: "building",
             title: "Operational Efficiency",
             content: [
               {

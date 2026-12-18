@@ -8,15 +8,13 @@ Production-focused React portfolio application built around section-driven conte
 - Docs route: [https://kyle-foster.com/docs](https://kyle-foster.com/docs)
 - Health route: [https://kyle-foster.com/health](https://kyle-foster.com/health)
 
-## Current State (July 2026)
+## Current Implementation (December 2026)
 
-- The Color menu now exposes palette, light/dark mode, high-contrast mode, and `ui-style-kit-css` visual style switching from one UI surface.
-- The app supports 10 color palettes and 11 UI styles: Minimal SaaS, Bento, Maximalist, Bauhaus, Tactile, Neumorphism, Retrofuturism, Brutalism, Cyberpunk, Y2K, and Retro Glass.
-- Palette values are applied at runtime from `src/assets/themePalettes.js`, while CSS consumes semantic variables from `src/styles/tokens.css`. This keeps contrast coverage intact and keeps the initial CSS bundle under budget.
-- `src/styles/ui-style-kit-tokens.css` imports only the `ui-style-kit-css` tokens the app consumes, so package utility CSS does not block app styling or inflate the main stylesheet.
-- Mermaid diagrams, shared buttons, the back-to-top control, navigation triggers, and content surfaces were reviewed for readable foreground/background contrast across light, dark, and cyber-lime-heavy combinations.
-- Theme-aware favicon assets now cover the active palette set through `public/favicons/favicon-manifest.json` and `src/assets/favicon.js`.
-- Large portrait and social-card assets now ship optimized WebP derivatives to keep image budgets within the stage 1 limits.
+- The portfolio uses STE-USK-React 2.5.0, Motion Style CSS 1.1.0, UI Style Kit CSS 2.9.0, Layout Style CSS 3.2.3, Interactive Surface CSS 1.7.3, and UI Style Kit Icons 2.0.1.
+- The appearance menu provides 25 palettes, 20 visual presets, 20 layout personalities, light/dark/high-contrast modes, three densities, and three surface levels. Catalogs and default preferences are defined in `stesystem.config.js`.
+- The icon asset build prepares the installed themed and monochrome collection under `public/vendor/ui-style-kit-icons/`. The theme-aware favicon manifest covers every published palette in light, dark, and contrast modes.
+- The STE case study covers platform tooling, Core, Payments, Workforce, Setup, SYS, DCS, equipment rental, and the shared interface system.
+- The HTML resume is maintained in `src/assets/data/content/resumeData.js`. Its download uses the original supplied `public/resume/Kyle-Foster-Resume-2026-12.pdf`.
 
 ## Project Goals
 
@@ -32,15 +30,16 @@ The app is organized around declarative page content modules and shared renderer
 - Page content data lives under `src/assets/data/content/**`.
 - Reusable rendering and layout primitives live under `src/components/**`.
 - Route composition is centralized in `src/App.jsx`.
-- Runtime palette tokens live in `src/assets/themePalettes.js`; semantic surface/style tokens live in `src/styles/tokens.css`.
+- The shared STE packages own responsive structure, semantic paint, interaction feedback, icons, and motion. `stesystem.config.js` controls appearance and `src/styles/tokens.css` provides aliases for portfolio-specific content.
 - Generated technical docs are built into `docs/**`.
 - Route metadata and static HTML shells are generated from `src/assets/data/seoRouteRegistry.js`.
 
 Reference docs:
 
+- Candidate release evidence: [Changelog](CHANGELOG.md), [December 2026 portfolio quality review](design-qa.md)
 - Core systems: [Components](docs/components.md), [Navigation](docs/navigation.md), [Types](docs/types.md)
 - Tooling: [Scripts](docs/scripts.md), [Playwright](docs/playwright.md), [Tests](docs/tests.md)
-- API and audits: [Full API Reference](docs/api.md), [JSDoc Audit](docs/jsdoc-audit.md)
+- API and audits: [Granular API Reference](docs/reference/README.md), [JSDoc Audit](docs/jsdoc-audit.md)
 - Developer guides: [Diagram Guidelines](dev-guides/Diagram-Guidelines.md), [RichText Author Guidelines](dev-guides/RichText-Author-Guidelines.md), [Scripts Tooling Overview](dev-guides/Scripts-Tooling-Overview.md), [Testing Guidelines](dev-guides/Testing-Guidelines.md)
 
 ## Routes
@@ -48,11 +47,13 @@ Reference docs:
 - `/` - Home
 - `/codestream` - CodeStream case study
 - `/sanderson-technology-enterprises` - Sanderson Technology Enterprises case study
+- `/interface-system` - Published STE interface libraries
 - `/side-projects` - Side projects overview
 - `/hackathon` - Hackathon projects overview
 - `/smu` - Southern Methodist University case study
-- `/contact` - Contact information and message form
+- `/contact` - Contact information, message form, resume, and meeting requests
 - `/docs` - Generated technical documentation
+- `/privacy` - Visitor privacy details
 - `/health` - Runtime diagnostics panel (UI route)
 - `/**` - Not Found
 
@@ -64,14 +65,13 @@ The app runs without custom `.env` values, but these variables are supported:
 - `VITE_CONTACT_API_URL`: Contact service base URL or full `/api/contact` endpoint.
 - `VITE_WEB_VITALS_ENDPOINT`: Production endpoint for metrics ingestion.
 - `VITE_LOG_WEB_VITALS`: Set to `"true"` to log web vitals in development.
-- `VITE_RESPONSIVE_TOKENS_THEME`: Responsive token theme selector.
 
 ## Quick Start
 
 Prerequisites:
 
 - Node.js `>=22.22.0 <23`
-- npm `>=10 <11`
+- npm `>=10 <12`
 
 Install and run:
 
@@ -92,21 +92,29 @@ npm run preview
 Primary checks:
 
 ```sh
+npm run docs:build
 npm run lint:all
 npm run quality:route-tests
+npm run docs:jsdoc:enforce
+npm run docs:reference:test
+npm run test-functions
+npm run build
 npm run quality:bundle-budgets
 npm run seo:check
-npm run test
-npm run quality:check
+npm run test-ui:dev-smoke
+npm run test-ui:a11y
+npm run test-ui:route-budgets
 ```
 
 Focused theme and contrast checks:
 
 ```sh
-npx playwright test playwright/color-contrast.spec.ts playwright/ui-style-visual-distinction.spec.ts
+npx playwright test playwright/color-contrast.spec.ts playwright/ui-style-visual-distinction.spec.ts playwright/theme-palette.stability.spec.ts
 ```
 
-`npm run test-ui` uses local visual baselines under `playwright/test-results/snapshots`. If those ignored local baselines are missing, the first run writes them and the next run verifies against them.
+`npm run test-ui` verifies tracked visual baselines under `playwright/snapshots`. Review updated screenshots when intentionally changing UI. Route payload tests run against the production build; run `npm run build` first.
+
+`npm run docs:diff` regenerates the references and checks for modified or new documentation files relative to the committed tree. Run it on a committed candidate to validate the generated-documentation workflow.
 
 CI-equivalent gate:
 
@@ -154,7 +162,6 @@ Diagrams:
 npm run diagrams:check
 npm run diagrams:assets
 npm run diagrams:test
-npm run diagrams:run-all
 ```
 
 Documentation:
@@ -162,17 +169,19 @@ Documentation:
 ```sh
 npm run docs:build
 npm run docs:verify
-npm run docs:api
+npm run docs:reference
 npm run docs:jsdoc:audit
 npm run docs:jsdoc:enforce
 ```
 
 ## Technology Stack
 
-- [React 18](https://18.react.dev)
+- [React 19](https://react.dev)
 - [Vite 8](https://vitejs.dev)
-- [RSuite 5](https://v5.rsuitejs.com)
-- [Font Awesome](https://fontawesome.com)
+- [STE-USK-React](https://www.npmjs.com/package/@sanderson-technology-enterprises/ste-usk-react)
+- [Motion Style CSS](https://www.npmjs.com/package/@sanderson-technology-enterprises/motion-style-css)
+- [Layout Style CSS](https://www.npmjs.com/package/layout-style-css)
+- [UI Style Kit Icons](https://www.npmjs.com/package/ui-style-kit-icons)
 - [Mermaid 11](https://mermaid-js.github.io/mermaid/#/)
 - [Interactive Surface CSS](https://github.com/Foscat/Interactive-Surface-CSS)
 - [ui-style-kit-css](https://www.npmjs.com/package/ui-style-kit-css)

@@ -68,11 +68,9 @@ describe("side projects content", () => {
     expect(sectionContent).toContain("layout-style-css");
     expect(sectionContent).toContain("ui-style-kit-css");
     expect(sectionContent).toContain("interactive-surface-css");
-    expect(urlsByTitle.get("View Live Lab")).toBe(
-      "https://sanderson-technology-enterprises.github.io/interface-systems-lab/"
-    );
+    expect(urlsByTitle.get("View Live Lab")).toBe("https://stesystems.com/lab");
     expect(urlsByTitle.get("View Source Code")).toBe(
-      "https://github.com/Sanderson-Technology-Enterprises/interface-systems-lab"
+      "https://github.com/Sanderson-Technology-Enterprises/ste-systems"
     );
   });
 

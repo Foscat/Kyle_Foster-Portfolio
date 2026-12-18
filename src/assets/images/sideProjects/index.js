@@ -6,7 +6,7 @@
 
 import d20Dash from "./d20-dashboard.png";
 import enigmaLive from "./enigma-live.png";
-import oppEdit from "./d20-opp-editor.png";
+import oppEdit from "./d20-opp-editor.webp";
 import greCon from "./greenhouse-controls.jpg";
 import greHook from "./greenhouse-hooked-up.jpg";
 import interactiveSurfaceSocialCard from "./interactive-surface-social-card.webp";

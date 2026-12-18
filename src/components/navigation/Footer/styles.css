@@ -1,108 +1,25 @@
-﻿/* ============================================================
-   Site Footer
-   ============================================================
-   Purpose:
-   - Provide quiet closure to the page
-   - Offer secondary actions only
-   - Stay compact on all viewports
-*/
-
-/* ------------------------------------------------------------
-   Root
-   ------------------------------------------------------------ */
-
+/* Brand artwork is decorative inside named shared links. */
 .site-footer {
-  padding: 20px 0;
-  font-size: var(--font-sm);
-  color: var(--app-surface-muted-fg, var(--text-secondary));
-  background: var(--app-surface-bg, var(--bg-gradient));
-  margin-top: 1rem;
-  border-top: var(--app-surface-border, var(--mini-dark));
-}
-
-/* ------------------------------------------------------------
-   Inner layout
-   ------------------------------------------------------------ */
-
-.site-footer_inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 0 auto;
-  max-width: var(--page-max-width);
-  gap: var(--page-gap);
-  text-align: center;
-}
-
-/* ------------------------------------------------------------
-   Left / Right
-   ------------------------------------------------------------ */
-
-.site-footer_right {
-  display: flex;
-  gap: 0.25rem;
-}
-
-.site-footer_left {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
+  margin-block-start: 2rem;
 }
 
 .site-footer_notice {
   margin: 0;
-  max-width: 36rem;
-  font-size: var(--font-xs);
-  line-height: 1.45;
+  max-inline-size: 65ch;
 }
 
-.site-footer_notice a {
-  color: inherit;
-  font-weight: 700;
-  text-underline-offset: 0.2em;
+.portfolio-social-mark {
+  display: inline-block;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  background-color: currentColor;
+  mask: var(--brand-icon) center / contain no-repeat;
 }
 
-.site-footer_phone {
-  --site-footer-phone-bg: var(--app-surface-strong-bg, rgba(var(--white-rgb), 0.08));
-  --site-footer-phone-fg: var(--app-surface-fg, var(--text-primary));
-  --site-footer-phone-border-color: var(--app-surface-border-color, rgba(var(--white-rgb), 0.22));
-
-  padding: 0.35rem 0.55rem;
-  font-size: var(--font-xs);
-  color: var(--site-footer-phone-fg);
-  background: var(--site-footer-phone-bg);
-  border: 1px solid var(--site-footer-phone-border-color);
-  border-radius: var(--app-surface-radius-sm, var(--radius-sm));
-  cursor: pointer;
-  text-decoration: none;
+.portfolio-social-mark--github {
+  --brand-icon: url("/github.svg");
 }
 
-/* ------------------------------------------------------------ 
-  Very small screen enhancement 
-  ------------------------------------------------------------- */
-
-@media (width <= 360px) {
-  .site-footer__right {
-    display: none;
-  }
-}
-
-/* ------------------------------------------------------------
-   Desktop enhancement
-   ------------------------------------------------------------ */
-
-@media (width >= 900px) {
-  .site-footer {
-    padding: 0.75rem 2rem;
-  }
-
-  .site-footer_inner {
-    flex-direction: row;
-    justify-content: space-between;
-    text-align: left;
-  }
-
-  .site-footer_left {
-    align-items: flex-start;
-  }
+.portfolio-social-mark--linkedin {
+  --brand-icon: url("/linkedin.svg");
 }

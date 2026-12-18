@@ -6,7 +6,6 @@
 
 import { describe, expect, it } from "vitest";
 import { screen } from "@testing-library/react";
-import { faHouse } from "@fortawesome/free-solid-svg-icons";
 
 import { renderWithProviders } from "tests/renderWithProviders";
 import FrostedIcon from "./index";
@@ -40,7 +39,7 @@ describe("FrostedIcon", () => {
    * @description Verifies that the component renders with `role="img"` when not configured as clickable. /
    */
   it("renders an image role when not clickable", () => {
-    renderWithProviders(<FrostedIcon icon={faHouse} ariaLabel="Home" clickable={false} />);
+    renderWithProviders(<FrostedIcon icon="home" ariaLabel="Home" clickable={false} />);
 
     expect(screen.getByRole("img", { name: "Home" })).toBeInTheDocument();
   });
@@ -48,7 +47,7 @@ describe("FrostedIcon", () => {
    * @description Verifies that the component renders with `role="button"` when the `clickable` prop is enabled. /
    */
   it("renders a button role when clickable", () => {
-    renderWithProviders(<FrostedIcon icon={faHouse} ariaLabel="Home" clickable />);
+    renderWithProviders(<FrostedIcon icon="home" ariaLabel="Home" clickable />);
 
     expect(screen.getByRole("button", { name: "Home" })).toBeInTheDocument();
   });
@@ -57,9 +56,7 @@ describe("FrostedIcon", () => {
    * @description Verifies that the correct size class is applied to the rendered element. /
    */
   it("applies size class on the rendered element", () => {
-    renderWithProviders(
-      <FrostedIcon icon={faHouse} ariaLabel="Home" clickable={false} size="xl" />
-    );
+    renderWithProviders(<FrostedIcon icon="home" ariaLabel="Home" clickable={false} size="xl" />);
 
     expect(screen.getByRole("img", { name: "Home" })).toHaveClass("fi-size-xl");
   });
@@ -67,20 +64,22 @@ describe("FrostedIcon", () => {
    * @description Verifies that the loading state is exposed via `aria-busy` for accessibility tooling. /
    */
   it("exposes aria-busy when loading", () => {
-    renderWithProviders(<FrostedIcon icon={faHouse} ariaLabel="Home" loading />);
+    renderWithProviders(<FrostedIcon icon="home" ariaLabel="Home" loading />);
 
     expect(screen.getByRole("img", { name: "Home" })).toHaveAttribute("aria-busy", "true");
   });
 
   it("keeps embedded button icons decorative and out of tab order", () => {
-    renderWithProviders(
-      <FrostedIcon icon={faHouse} ariaLabel="Button icon" clickable className="btn-icon" />
+    const { container } = renderWithProviders(
+      <FrostedIcon icon="home" ariaLabel="Button icon" clickable className="btn-icon" />
     );
 
-    const embeddedIcon = screen.getByRole("img", { hidden: true });
+    // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access -- Decorative custom elements deliberately have no accessible role.
+    const embeddedIcon = container.querySelector("usk-icon");
 
     expect(embeddedIcon).toHaveAttribute("aria-hidden", "true");
     expect(embeddedIcon).not.toHaveAttribute("tabindex");
+    expect(screen.queryByRole("img", { hidden: true })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /button icon/i })).not.toBeInTheDocument();
   });
 });

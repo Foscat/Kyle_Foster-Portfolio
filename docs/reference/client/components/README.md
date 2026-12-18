@@ -1,7 +1,7 @@
 # Feature Components Reference
 
 - Aggregate reference: [components.md](../../../components.md)
-- Generated docs in this folder: 25
+- Generated docs in this folder: 24
 
 ## Modules
 
@@ -11,7 +11,6 @@
 - [srcComponentsFeaturesLayoutstyletoggleIndexComponent.md](./srcComponentsFeaturesLayoutstyletoggleIndexComponent.md) - `src/components/features/LayoutStyleToggle/index.jsx`
 - [srcComponentsFeaturesMeetingschedulerIndexComponent.md](./srcComponentsFeaturesMeetingschedulerIndexComponent.md) - `src/components/features/MeetingScheduler/index.jsx`
 - [srcComponentsFeaturesPalettetoggleIndexComponent.md](./srcComponentsFeaturesPalettetoggleIndexComponent.md) - `src/components/features/PaletteToggle/index.jsx`
-- [indexPreviewComponent.md](./indexPreviewComponent.md) - `src/components/features/ResumePreview/index-preview.jsx`
 - [srcComponentsFeaturesResumepreviewIndexComponent.md](./srcComponentsFeaturesResumepreviewIndexComponent.md) - `src/components/features/ResumePreview/index.jsx`
 - [resumeDocumentComponent.md](./resumeDocumentComponent.md) - `src/components/features/ResumePreview/ResumeDocument.jsx`
 - [resumePdfExportComponent.md](./resumePdfExportComponent.md) - `src/components/features/ResumePreview/resumePdfExport.js`

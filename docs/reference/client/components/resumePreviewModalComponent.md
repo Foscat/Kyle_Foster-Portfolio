@@ -4,28 +4,35 @@
 
 # resumePreviewModalComponent
 
-## collectDocumentStyles()
+## components/features/ResumePreview/ResumePreviewModal
 
-Collects all styles from the current document to ensure that the print preview has consistent styling. This function gathers both inline styles and linked stylesheets, concatenating their outer HTML into a single string that can be injected into the print preview document.
+Shared document preview with a canonical PDF download and accessible HTML print view.
 
-**Returns**
+### module.exports()
 
-- `string` - A concatenated string of all styles from the current document, used for ensuring consistent styling in the print preview.
-
-## PreviewResumeModal()
-
-Modal component for previewing the resume with print and download options.
+Render an HTML resume with actions for the original PDF and printing.
 
 **Parameters**
 
-- `props` (`Object`) - The properties object.
-- `props.open` (`boolean`) - Whether the modal is open.
-- `props.onClose` (`function`) - Function to call when the modal is closed.
-- `props.title` (`string`) - The title of the resume.
-- `props.subtitle` (`string`) - The subtitle of the resume.
-- `props.downloadName` (`string`) - The name for the downloaded PDF file.
-- `props.children` (`React.ReactNode`) - The content of the modal.
+- `props` (`object`) - Document preview options.
+- `props.open` (`boolean`) - Controlled visibility.
+- `props.onClose` (`function`) - Close request.
+- `props.title` (`string`) - Visible document heading.
+- `props.subtitle` (`string`) - Supporting preview text.
+- `props.children` (`React.ReactNode`) - Resume document.
 
 **Returns**
 
-- `JSX.Element` - The rendered modal component.
+- `JSX.Element | null` - Shared STE document preview.
+
+## printResume()
+
+Open a print document displaying the semantic resume content.
+
+**Parameters**
+
+- `printable` (`HTMLElement`) - Resume markup to print.
+
+**Returns**
+
+- `void`

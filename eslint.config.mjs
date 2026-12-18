@@ -6,13 +6,23 @@ import reactHooks from "eslint-plugin-react-hooks";
 import jsxA11y from "eslint-plugin-jsx-a11y";
 import unusedImports from "eslint-plugin-unused-imports";
 import jsdoc from "eslint-plugin-jsdoc";
+import tseslint from "typescript-eslint";
 
 export default [
   // ---------------------------------------------
   // Ignore noise
   // ---------------------------------------------
   {
-    ignores: ["dist/**", "docs/**", "node_modules/**"],
+    ignores: [
+      "dist/**",
+      "docs/**",
+      "node_modules/**",
+      "coverage/**",
+      "codemods/**",
+      "vite.config.js",
+      "vitest.config.js",
+      "playwright.config.js",
+    ],
   },
   {
     files: ["**/*.test.{js,jsx,ts,tsx}"],
@@ -122,6 +132,23 @@ export default [
         ...globals.node,
         ...globals.browser,
       },
+    },
+  },
+  // Playwright tests use TypeScript and browser APIs in page callbacks.
+  {
+    files: ["playwright/**/*.{js,ts}"],
+    languageOptions: {
+      globals: { ...globals.browser, ...globals.node },
+    },
+  },
+  {
+    files: ["playwright/**/*.ts"],
+    languageOptions: { parser: tseslint.parser },
+    plugins: { "@typescript-eslint": tseslint.plugin },
+    rules: {
+      "no-undef": "off",
+      "no-unused-vars": "off",
+      "@typescript-eslint/no-unused-vars": "error",
     },
   },
 ];

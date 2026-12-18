@@ -31,51 +31,25 @@ const LazyComponent = withLazySuspense(() => import("./MyComponent"), "MyCompone
 
 ## components/navigation/BackToTopButton
 
-Floating back-to-top action that appears after the user scrolls away from the top.
+Shared return-to-top control respecting the current motion preference.
 
 ### module.exports()
 
 **Returns**
 
-- `JSX.Element`
+- `JSX.Element` - Responsive return-to-top control.
 
-## components/Footer
+## components/navigation/Footer
 
-Compact application footer providing quiet page closure,
-secondary social actions, and copyright information.
+Shared STE footer with profile links, clipboard contact, and visit privacy.
 
-### currentYear
+### module.exports()
 
-Current year used for copyright display. Computed at render time to avoid manual updates. /
-
-### Footer()
-
-Footer
----------------------------------------------------------------------------
-Minimal, mobile-first application footer.
-
-Responsibilities:
-- Provide visual closure at the end of each page
-- Offer secondary social/profile actions
-- Display copyright information
-
-Design philosophy:
-- Footer should be unobtrusive and visually calm
-- Avoid heavy glassmorphism and large vertical padding
-- Never compete with page content or navigation
-
-Layout behavior:
-- Mobile: stacked, centered, minimal height
-- Desktop: inline, horizontally distributed
-
-Accessibility:
-- All interactive controls use the custom `Btn` component
-- Icon-only buttons include `aria-label` attributes
-- No hover-only affordances required for usability
+Provide consistent site closure and accessible contact actions.
 
 **Returns**
 
-- `JSX.Element` - Rendered application footer.
+- `JSX.Element` - Shared footer landmark.
 
 ## components/navigation/Head
 
@@ -354,3 +328,15 @@ primary information architecture.
 **Returns**
 
 - `boolean` - Whether the destination represents the current route.
+
+### renderLinks()
+
+Compose consistent native links for keyboard and modified-click navigation.
+
+**Parameters**
+
+- `dismiss` (`boolean`, default: `false`) - Whether selection should close the drawer.
+
+**Returns**
+
+- `Array<React.ReactNode>` - Navigation links.

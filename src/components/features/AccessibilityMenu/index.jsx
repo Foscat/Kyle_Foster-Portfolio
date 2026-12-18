@@ -5,15 +5,14 @@
  * @module components/features/AccessibilityMenu
  */
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Form, Slider } from "@sanderson-technology-enterprises/ste-usk-react";
 import Dialog from "components/ui/Dialog";
-import { faArrowsRotate, faUniversalAccess } from "@fortawesome/free-solid-svg-icons";
 import { useResponsive } from "assets/context/responsive/ResponsiveContext";
 import { THEME_CYCLE_HOTKEY } from "assets/context/ThemeContext";
 import Btn from "components/ui/Btn";
 import { Size, Variant } from "types/ui.types";
 import "../shared/modal-controls.css";
-import "../shared/switch.css";
 import "./styles.css";
 
 const asOnOff = (value) => (value ? "On" : "Off");
@@ -61,26 +60,13 @@ const formatTextScale = (value) => `${Math.round(clampTextScale(value) * 100)}%`
  */
 function A11ySwitch({ labelledBy, checked, onChange, disabled = false }) {
   return (
-    <label
-      className={`a11y-switch ui-switch interactive-surface ${checked ? "is-on" : ""} ${
-        disabled ? "is-disabled" : ""
-      }`}
-      data-surface-variant="subtle"
-      data-surface-level="1"
-    >
-      <input
-        className="a11y-switch__input ui-switch__input"
-        type="checkbox"
-        role="switch"
-        checked={checked}
-        disabled={disabled}
-        onChange={(event) => onChange(event.target.checked)}
-        aria-labelledby={labelledBy}
-      />
-      <span className="a11y-switch__track ui-switch__track" aria-hidden="true">
-        <span className="a11y-switch__thumb ui-switch__thumb" />
-      </span>
-    </label>
+    <Form.Toggle
+      label=""
+      aria-labelledby={labelledBy}
+      checked={checked}
+      disabled={disabled}
+      onChange={(event) => onChange(event.target.checked)}
+    />
   );
 }
 
@@ -167,13 +153,9 @@ function TextScaleRow({ id, title, description, value, onChange, disabled = fals
 
       <div className="a11y-row__actions feature-settings-row__actions a11y-row__actions--scale">
         <div className="a11y-scale">
-          <label className="a11y-sr-only" htmlFor={`${id}-input`}>
-            {title}
-          </label>
-          <input
+          <Slider
             id={`${id}-input`}
-            type="range"
-            className="a11y-scale__input"
+            label={<span className="sr-only">{title}</span>}
             min={TEXT_SCALE_MIN}
             max={TEXT_SCALE_MAX}
             step={TEXT_SCALE_STEP}
@@ -197,6 +179,7 @@ function TextScaleRow({ id, title, description, value, onChange, disabled = fals
  * @description A menu component for managing accessibility preferences.
  * @prop {string} size - The size of the menu.
  * @prop {boolean} enableHotkey - Whether to enable the hotkey for opening the menu.
+ * @prop {number} openRequest - Monotonic request for opening from the site navigation shortcut.
  * @prop {boolean} showTooltip - Whether to show tooltips for the menu items.
  * @returns {JSX.Element} The rendered accessibility menu component.
  */
@@ -204,8 +187,10 @@ export default function AccessibilityMenu({
   size = Size.SM,
   enableHotkey = false,
   showTooltip = true,
+  openRequest = 0,
 }) {
   const [open, setOpen] = useState(false);
+  const handledOpenRequest = useRef(0);
   const [isApplying, setIsApplying] = useState(false);
   const [announcement, setAnnouncement] = useState("");
   const [isTouchFirstDevice, setIsTouchFirstDevice] = useState(false);
@@ -282,6 +267,12 @@ export default function AccessibilityMenu({
     },
     [syncDraftFromCurrent]
   );
+
+  useEffect(() => {
+    if (openRequest <= handledOpenRequest.current) return;
+    handledOpenRequest.current = openRequest;
+    openMenu();
+  }, [openMenu, openRequest]);
 
   const closeMenu = useCallback(() => {
     if (isApplying) return;
@@ -530,7 +521,7 @@ export default function AccessibilityMenu({
       </span>
 
       <Btn
-        icon={faUniversalAccess}
+        icon={"contrast"}
         size={size}
         variant={Variant.PRIMARY}
         noBG
@@ -648,7 +639,7 @@ export default function AccessibilityMenu({
         <Dialog.Footer className="a11y-modal__footer feature-settings-modal__footer">
           <Btn
             text="Reset changes"
-            icon={faArrowsRotate}
+            icon={"refresh"}
             size={Size.SM}
             variant={Variant.ACCENT}
             ariaLabel="Reset accessibility changes"

@@ -73,7 +73,7 @@
   border: 1px solid rgba(var(--white-rgb), 0.18);
 }
 
-html[data-theme="light"] .ui-switch.is-on .ui-switch__thumb {
+html[data-mode="light"] .ui-switch.is-on .ui-switch__thumb {
   background: rgba(var(--primary-dark-rgb), 0.95);
   border-color: rgba(var(--white-rgb), 0.32);
 }

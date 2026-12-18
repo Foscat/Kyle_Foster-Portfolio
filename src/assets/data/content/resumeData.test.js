@@ -9,7 +9,7 @@ import resumeData from "./resumeData.js";
 
 describe("resume data", () => {
   it("uses an evergreen developer experience claim", () => {
-    expect(resumeData.title).toBe("Senior React / Frontend Engineer");
+    expect(resumeData.title).toBe("Senior Software Engineer | Platform Architect");
     expect(resumeData.summary).toContain("building software since 2018");
     expect(resumeData.summary).not.toMatch(/\d+\+ years/u);
   });
@@ -22,7 +22,7 @@ describe("resume data", () => {
     expect(JSON.stringify(resumeData)).toContain("Sanderson Technology Enterprises");
   });
 
-  it("positions STE and CSS library work without founder-style language", () => {
+  it("reflects the confirmed two-role STE history and current library work", () => {
     const resumeContent = JSON.stringify(resumeData);
     const cssLibraryProject = resumeData.projects.find(
       (project) => project.id === "css-library-systems"
@@ -33,10 +33,17 @@ describe("resume data", () => {
     expect(cssLibraryProject?.subtitle).toContain("Layout Style CSS");
     expect(cssLibraryProject?.subtitle).toContain("UI Style Kit CSS");
     expect(cssLibraryProject?.subtitle).toContain("Interactive Surface CSS");
-    expect(resumeContent).not.toMatch(/founder|co-founder|my company|owner-operated/iu);
+    expect(resumeContent).toContain("SDK/CLI 1.2.2");
     expect(
       resumeData.experience.find(({ id }) => id === "sanderson-technology-enterprises")?.role
-    ).toBe("Senior Developer");
+    ).toBe("Founder & Product Engineer");
+    expect(
+      resumeData.experience.find(({ id }) => id === "sanderson-technology-enterprises")?.dates
+    ).toBe("May 2026 - Present");
+    expect(resumeData.experience.find(({ id }) => id === "ste-senior-developer")).toMatchObject({
+      role: "Senior Developer",
+      dates: "2025 - April 2026",
+    });
     expect(resumeData.experience.find(({ id }) => id === "codestream-studios")?.role).toBe(
       "Senior Frontend Engineer"
     );

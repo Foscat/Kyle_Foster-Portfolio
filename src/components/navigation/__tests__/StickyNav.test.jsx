@@ -84,7 +84,7 @@ describe("StickyNav", () => {
     vi.clearAllMocks();
   });
 
-  it("keeps both navigation systems behind opposed icon triggers", () => {
+  it("renders both compact controls along with the desktop primary links", () => {
     renderWithProviders(
       <StickyNav
         activePage={PageRoute.INTERFACE_SYSTEM}
@@ -105,7 +105,9 @@ describe("StickyNav", () => {
       "href",
       PageRoute.HOME
     );
-    expect(within(shell).queryByRole("link", { name: "Work" })).not.toBeInTheDocument();
+    expect(
+      within(shell).getByRole("navigation", { name: "Primary site links", hidden: true })
+    ).toBeInTheDocument();
     expect(within(shell).queryByText("1 / 2")).not.toBeInTheDocument();
   });
 
@@ -137,10 +139,13 @@ describe("StickyNav", () => {
     renderWithProviders(<StickyNav activePage={PageRoute.PROFESSIONAL} />);
     await user.click(screen.getByRole("button", { name: "Open website navigation" }));
 
-    const workLink = screen.getByRole("link", { name: /^work$/i });
+    const workLink = within(screen.getByRole("dialog", { name: "Website Navigation" })).getByRole(
+      "link",
+      { name: /^work$/i }
+    );
     expect(workLink).toHaveAttribute("href", PageRoute.SIDE_PROJECTS);
-    expect(workLink).toHaveClass("is-route-active");
-    expect(workLink).not.toHaveAttribute("aria-current");
+    expect(workLink).toHaveAttribute("data-active", "true");
+    expect(workLink).toHaveAttribute("aria-current", "false");
     expect(screen.queryByRole("link", { name: /codestream studios/i })).not.toBeInTheDocument();
   });
 
@@ -152,7 +157,7 @@ describe("StickyNav", () => {
     await user.click(screen.getByRole("button", { name: "Open website navigation" }));
 
     const dialog = await screen.findByRole("dialog", { name: "Website Navigation" });
-    expect(dialog).toHaveAttribute("data-dialog-placement", "left");
+    expect(dialog).toHaveClass("usk-drawer--left");
     expect(within(dialog).getByRole("navigation", { name: "Primary navigation" })).toBeVisible();
   });
 
@@ -242,10 +247,11 @@ describe("StickyNav", () => {
     renderWithProviders(<StickyNav activePage={PageRoute.HOME} />);
     await user.click(screen.getByRole("button", { name: "Open website navigation" }));
 
-    expect(screen.getByRole("link", { name: /^ste$/i })).toHaveAttribute(
-      "href",
-      PageRoute.SANDERSON_TECHNOLOGY_ENTERPRISES
-    );
+    expect(
+      within(screen.getByRole("dialog", { name: "Website Navigation" })).getByRole("link", {
+        name: /^ste$/i,
+      })
+    ).toHaveAttribute("href", PageRoute.SANDERSON_TECHNOLOGY_ENTERPRISES);
   });
 
   it("includes the dedicated Interface System and curated Work destinations", async () => {
@@ -253,14 +259,16 @@ describe("StickyNav", () => {
     renderWithProviders(<StickyNav activePage={PageRoute.HOME} />);
     await user.click(screen.getByRole("button", { name: "Open website navigation" }));
 
-    expect(screen.getByRole("link", { name: /^interface system$/i })).toHaveAttribute(
-      "href",
-      PageRoute.INTERFACE_SYSTEM
-    );
-    expect(screen.getByRole("link", { name: /^work$/i })).toHaveAttribute(
-      "href",
-      PageRoute.SIDE_PROJECTS
-    );
+    expect(
+      within(screen.getByRole("dialog", { name: "Website Navigation" })).getByRole("link", {
+        name: /^interface system$/i,
+      })
+    ).toHaveAttribute("href", PageRoute.INTERFACE_SYSTEM);
+    expect(
+      within(screen.getByRole("dialog", { name: "Website Navigation" })).getByRole("link", {
+        name: /^work$/i,
+      })
+    ).toHaveAttribute("href", PageRoute.SIDE_PROJECTS);
     expect(screen.queryByRole("link", { name: /^education$/i })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /^docs$/i })).not.toBeInTheDocument();
   });

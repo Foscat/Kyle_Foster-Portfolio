@@ -6,12 +6,12 @@
 
 ## pages/InterfaceSystem
 
-First-class case study for Kyle Foster's published interface libraries.
+Portfolio case study for the published STE interface system.
 
-### InterfaceSystem()
+### module.exports()
 
-Dedicated interface-system route.
+Render the package versions consumed by this portfolio and their responsibility boundaries.
 
 **Returns**
 
-- `JSX.Element` - Published library case study.
+- `JSX.Element` - Interface system case study.

@@ -45,7 +45,7 @@ to move the surrounding document during initial or observer-driven state changes
 
 **Returns**
 
-- `JSX.Element` - A fully accessible accordion and section navigation component. --------------------------------------------------------------------------- EXAMPLE USAGE ----------------------------------------------------------------------- <AccordionList   title="Sections"   variant="dark"   items={[     {       id: "editor",       isScroller: true,       icon: faCode,       title: "3-Panel Editor",       text: "Details about the editor system..."     },     {       id: "organizations",       isScroller: true,       icon: faPeopleGroup,       title: "Organizations",       text: "How orgs and licenses work..."     }   ]} /> ----------------------------------------------------------------------- NOTES ----------------------------------------------------------------------- • Designed to integrate with Sticky Section Nav for a unified navigation system • Automatically syncs open item with page scroll position • Accessible to screen readers and keyboard-only users • Uses native buttons and regions for disclosure behavior
+- `JSX.Element` - A fully accessible accordion and section navigation component. --------------------------------------------------------------------------- EXAMPLE USAGE ----------------------------------------------------------------------- <AccordionList   title="Sections"   variant="dark"   items={[     {       id: "editor",       isScroller: true,       icon: "code",       title: "3-Panel Editor",       text: "Details about the editor system..."     },     {       id: "organizations",       isScroller: true,       icon: "users",       title: "Organizations",       text: "How orgs and licenses work..."     }   ]} /> ----------------------------------------------------------------------- NOTES ----------------------------------------------------------------------- • Designed to integrate with Sticky Section Nav for a unified navigation system • Automatically syncs open item with page scroll position • Accessible to screen readers and keyboard-only users • Uses native buttons and regions for disclosure behavior
 
 ### focusHeader()
 
@@ -58,10 +58,6 @@ Smooth scroll to section ID in the page
 ### togglePanel()
 
 Toggle accordion panel open/closed
-
-### moveFocus()
-
-Move keyboard focus up/down
 
 ### moveAndOpen()
 
@@ -89,173 +85,36 @@ Describes a single entry rendered within the AccordionList.
 - `icon` (`any`, optional) - Optional icon passed to FrostedIcon.
 - `isScroller` (`boolean`, optional, default: `false`) - Enables scroll-to-section behavior when activated.
 
-## components/Btn
+## components/ui/Btn
 
-Unified frosted-glass button component implementing the
-Midnight Gold UI system with accessibility, animation, async handling,
-and controlled prop passthrough to native elements and FontAwesome.
+Portfolio action adapter for STE-USK-React buttons, themed icons, and accessible links.
 
-### Btn
+### module.exports()
 
-A unified, accessible, animated button component that conforms to the
-Midnight Gold + Frosted UI system.
-
-Core responsibilities:
-- Normalizes native button, anchor, and React Router link behavior
-- Keeps icon and label composition consistent across element types
-- Enforces accessibility for icon-only buttons
-- Supports async click handlers with visual feedback
-- Provides dependency-free native tooltip text
-- Can render as:
-  - Native button
-  - React Router link
-  - External anchor
-
-Accessibility:
-- Requires an accessible label for icon-only buttons
-- Applies `aria-busy` during loading/async states
-- Applies `aria-disabled` consistently
+Renders a shared interactive action while retaining the portfolio's established link and async contracts.
 
 **Parameters**
 
-- `props` (`Object`) - Component props.
-- `props.variant` (`Variant`, optional, default: `"primary"`) - Visual style variant aligned with the frosted theme.
-- `props.surfaceLevel` (`SurfaceLevel`, optional, default: `"2"`) - Interactive Surface depth. Buttons default to the raised library surface so   variant foreground and background tokens remain paired for readable contrast.
-- `props.size` (`Size`, optional, default: `"md"`) - Size variant applied to both button and icon.
-- `props.text` (`string`, optional) - Text label rendered inside the button.
-- `props.children` (`React.ReactNode`, optional) - Nested button content used when a simple text label is not sufficient.
-- `props.type` (`"button" | "submit" | "reset"`, optional, default: `"button"`) - Native button type forwarded to the underlying element.
-- `props.icon` (`string`, optional) - FontAwesome icon name. When provided, renders an IconButton.
-- `props.onClick` (`function`, optional) - Click handler. May return a Promise to enable async loading state.
-- `props.clickable` (`boolean`, optional, default: `true`) - Indicates whether the button/icon is clickable or not.
-- `props.ariaLabel` (`string`, optional) - Accessible label. Required for icon-only buttons if no tooltip is provided.
-- `props.ariaExpanded` (`boolean | string`, optional) - Convenience alias mapped to `aria-expanded`.
-- `props.ariaCurrent` (`string`, optional) - Convenience alias mapped to `aria-current`.
-- `props.tooltip` (`string`, optional) - Tooltip text displayed on hover.
-- `props.tooltipFollowCursor` (`boolean`, optional, default: `true`) - When true, the tooltip will follow the cursor.
-- `props.tooltipPlacement` (`TooltipPlacement`, optional, default: `"right"`) - Placement of the tooltip relative to the button.
-- `props.animation` (`HoverAnimation`, optional, default: `"scale"`) - Optional hover animation preset.
-- `props.href` (`string`, optional) - Converts the button into a link when provided.
-- `props.hrefLocal` (`boolean`, optional, default: `false`) - When true, renders a React Router `<Link>` instead of an anchor.
-- `props.target` (`string`, optional) - Anchor target value (e.g., "_blank").
-- `props.tabIndex` (`number`, optional) - Explicit tabIndex for the button. By default, it will be focusable when visible and not disabled.
-- `props.rel` (`string`, optional) - Anchor `rel` attribute.
-- `props.className` (`string`, optional) - Additional CSS class names.
-- `props.noBG` (`boolean`, optional, default: `false`) - Disables the frosted background treatment.
-- `props.*` (`NativeButtonProps`, optional) - Supported native element props are forwarded directly.
-- `props.*` (`FontAwesomeButtonIconProps`, optional) - FontAwesome-related props forwarded to the internal `FrostedIcon`.
+- `props` (`Object`) - Action configuration and native element attributes.
+- `props.variant` (`string`, optional, default: `"primary"`) - Semantic action variant.
+- `props.surfaceLevel` (`number | string`, optional) - Explicit depth override; otherwise inherits the appearance preference.
+- `props.size` (`string`, optional, default: `"md"`) - Control size.
+- `props.text` (`React.ReactNode`, optional) - Visible action label.
+- `props.children` (`React.ReactNode`, optional) - Custom label content.
+- `props.icon` (`string`, optional) - Canonical themed icon identifier.
+- `props.iconVariant` (`"themed" | "monochrome"`, optional) - Optional artwork override for a high-contrast control.
+- `props.onClick` (`function`, optional) - Activation handler, optionally returning a promise.
+- `props.href` (`string`, optional) - Optional navigation destination.
+- `props.hrefLocal` (`boolean`, optional, default: `false`) - Uses client-side routing for a local destination.
+- `props.ariaLabel` (`string`, optional) - Accessible action name.
+- `props.tooltip` (`string`, optional) - Additional control description.
+- `props.loading` (`boolean`, optional, default: `false`) - Controlled loading state.
+- `props.disabled` (`boolean`, optional, default: `false`) - Prevents activation.
+- `props.noBG` (`boolean`, optional, default: `false`) - Requests the shared quiet control style.
 
 **Returns**
 
-- `JSX.Element` - Rendered button component.
-
-**Examples**
-
-```js
-```js
-<Btn
-variant="accent"
-size="lg"
-text="Click Me"
-icon="fa-solid fa-thumbs-up"
-onClick={() => alert("Button clicked!")}
-tooltip="This is a button"
-ariaLabel="Click Me"
-/>
-```
-In this example, the `Btn` component renders a large, accent-styled button with both text and an icon. It includes a tooltip that appears on hover and an accessible label for screen readers. When clicked, it triggers an alert dialog.
-```
-
-### isIconOnly
-
-True when the button renders only an icon with no text label
-
-### nativeAriaLabel
-
-Resolve an accessible aria-label for the button. Falls back to tooltip text or a humanized icon name.
-
-### resolvedSurfaceVariant
-
-Transparent controls use the shared subtle foreground token because their
-final background comes from the surrounding surface rather than variant paint.
-
-### classes
-
-Variant intent remains explicit for existing component hooks while the shared
-libraries own the rendered paint, depth, and interaction states.
-
-### handleClick()
-
-Async-aware click handler.
-Automatically manages loading state when a Promise is returned.
-
-**Parameters**
-
-- `e` (`React.MouseEvent`) - Click event.
-
-**Returns**
-
-- `void`
-
-### NativeButtonProps
-
-Native element and compatibility props accepted by the shared button.
-
-- Type: `Object`
-
-**Properties**
-
-- `active` (`boolean`, optional, default: `true`) - Whether the button is in an active state.
-- `as` (`string | React.ElementType`, optional, default: `"button"`) - Render element type.
-- `block` (`boolean`, optional, default: `false`) - Makes the button full-width.
-- `disabled` (`boolean`, optional, default: `false`) - Disables the button.
-- `startIcon` (`React.ReactNode`, optional) - Icon rendered before content.
-- `endIcon` (`React.ReactNode`, optional) - Icon rendered after content.
-- `loading` (`boolean`, optional, default: `false`) - Shows loading state.
-- `href` (`string`, optional) - If provided, renders an anchor instead of a button.
-- `target` (`string`, optional) - Anchor target (e.g., "_blank").
-- `rel` (`string`, optional) - Anchor rel attribute.
-- `download` (`string`, optional) - Anchor download attribute.
-- `className` (`string`, optional) - Additional CSS class names.
-- `noBG` (`boolean`, optional, default: `false`) - If true, disables the frosted background.
-- `variant` (`Variant`, optional, default: `"primary"`) - Visual style variant.
-- `surfaceLevel` (`SurfaceLevel`, optional, default: `"2"`) - Interactive Surface visual depth.
-- `size` (`Size`, optional, default: `"md"`) - Size variant applied to both button and icon.
-- `text` (`React.ReactNode`, optional) - Label rendered inside the button.
-- `type` (`"button" | "submit" | "reset"`, optional, default: `"button"`) - Native button type.
-- `icon` (`string`, optional) - FontAwesome icon name. When provided, renders an IconButton.
-- `onClick` (`function`, optional) - Click handler. May return a Promise to enable async loading state.
-
-### FontAwesomeButtonIconProps
-
-FontAwesome-related props forwarded to the internal `FrostedIcon`
-instance rendered inside the button. These allow for fine-grained control over
-the icon's appearance and behavior, including animation, flipping, masking, and more.
-
-- Type: `Object`
-
-**Properties**
-
-- `border` (`boolean`, optional, default: `false`)
-- `mask` (`any`, optional)
-- `maskId` (`string`, optional)
-- `inverse` (`boolean`, optional, default: `false`)
-- `flip` (`string | boolean`, optional, default: `false`)
-- `pull` (`string`, optional)
-- `rotation` (`number`, optional)
-- `rotateBy` (`boolean | number`, optional, default: `false`)
-- `spinPulse` (`boolean`, optional, default: `false`)
-- `spinReverse` (`boolean`, optional, default: `false`)
-- `fade` (`boolean`, optional, default: `false`)
-- `beatFade` (`boolean`, optional, default: `false`)
-- `bounce` (`boolean`, optional, default: `false`)
-- `shake` (`boolean`, optional, default: `false`)
-- `symbol` (`boolean | string`, optional, default: `false`)
-- `title` (`string`, optional)
-- `titleId` (`string`, optional)
-- `transform` (`string | Object`, optional)
-- `swapOpacity` (`boolean`, optional, default: `false`)
-- `widthAuto` (`boolean`, optional, default: `false`)
+- `JSX.Element` - Native shared button or anchor.
 
 ## components/ClickableImg
 
@@ -312,195 +171,91 @@ In this example, the `ClickableImg` component renders a thumbnail of a project s
 
 ## components/ui/Dialog
 
-Accessible native dialog primitive used by portfolio features.
-
-### Dialog()
-
-Render an accessible modal using the platform dialog element.
-
-**Parameters**
-
-- `props` (`Object`) - Dialog configuration.
-- `props.open` (`boolean`) - Whether the dialog is visible.
-- `props.onClose` (`function`, optional) - Close request handler.
-- `props.ariaLabel` (`string`, optional) - Accessible label for titleless dialogs.
-- `props.size` (`"sm" | "md" | "lg" | "full"`, optional, default: `"md"`) - Dialog size contract.
-- `props.backdrop` (`"static" | boolean`, optional, default: `true`) - Backdrop dismissal behavior.
-- `props.keyboard` (`boolean`, optional, default: `true`) - Whether Escape requests closure.
-- `props.className` (`string`, optional, default: `""`) - Additional dialog classes.
-- `props.children` (`React.ReactNode`) - Dialog content.
-
-**Returns**
-
-- `JSX.Element` - Native dialog element.
-
-### handleCancel()
-
-Forward the native cancel event through the controlled close callback.
-
-**Parameters**
-
-- `event` (`React.SyntheticEvent<HTMLDialogElement>`) - Native dialog cancel event.
-
-**Returns**
-
-- `void`
-
-### handleBackdropClick()
-
-Close on a direct backdrop click while preserving static dialogs.
-
-**Parameters**
-
-- `event` (`React.MouseEvent<HTMLDialogElement>`) - Native pointer event.
-
-**Returns**
-
-- `void`
+Adapts portfolio compound dialog slots to STE's accessible overlays.
 
 ### DialogHeader()
 
-Render a dialog header and its native close control.
-
 **Parameters**
 
-- `props` (`Object`) - Header configuration.
-- `props.closeButton` (`boolean`, optional, default: `true`) - Whether to render the close button.
-- `props.className` (`string`, optional, default: `""`) - Additional header classes.
-- `props.children` (`React.ReactNode`) - Header content.
-
-**Returns**
-
-- `JSX.Element` - Dialog header.
+- `props` (`Object`) - Legacy header slot.
 
 ### DialogTitle()
 
-Render the accessible title associated with the parent dialog.
-
 **Parameters**
 
-- `props` (`Object`) - Title configuration.
-- `props.className` (`string`, optional, default: `""`) - Additional title classes.
-- `props.children` (`React.ReactNode`) - Title content.
-
-**Returns**
-
-- `JSX.Element` - Dialog heading.
+- `props` (`Object`) - Visible dialog title.
 
 ### DialogBody()
 
-Render the scrollable dialog body.
+Render a dialog body slot with optional local geometry.
 
 **Parameters**
 
-- `props` (`Object`) - Body configuration.
-- `props.className` (`string`, optional, default: `""`) - Additional body classes.
+- `props` (`Object`) - Body slot properties.
 - `props.children` (`React.ReactNode`) - Body content.
+- `props.className` (`string`, optional, default: `""`) - Additional layout classes.
 
 **Returns**
 
-- `JSX.Element` - Dialog body.
+- `JSX.Element` - Body slot content.
 
 ### DialogFooter()
 
-Render the dialog action footer.
+Group dialog actions inside the shared modal footer.
 
 **Parameters**
 
-- `props` (`Object`) - Footer configuration.
-- `props.className` (`string`, optional, default: `""`) - Additional footer classes.
-- `props.children` (`React.ReactNode`) - Footer content.
+- `props` (`Object`) - Footer slot properties.
+- `props.children` (`React.ReactNode`) - Action content.
+- `props.className` (`string`, optional, default: `""`) - Additional layout classes.
 
 **Returns**
 
-- `JSX.Element` - Dialog footer.
+- `JSX.Element` - Footer action group.
 
-## components/FrostedIcon
+### Dialog()
 
-Styled FontAwesome icon component integrated with the
-Midnight Gold frosted UI system.
-
-### FrostedIcon
-
-A styled wrapper around {@link FontAwesomeIcon} that conforms to the
-Midnight Gold + Frosted UI system.
-
-Core responsibilities:
-- Applies frosted-glass theming and size variants
-- Manages loading and animation states
-- Uses a native button when click interaction is requested
-- Exposes dependency-free native tooltip text
-- Forwards supported FontAwesome props directly to the SVG renderer
-
-Accessibility:
-- Uses `role="button"` when clickable
-- Applies `aria-label` when provided
-- Uses `aria-busy` during loading states
+Render the compound content in a shared modal or edge-anchored drawer.
 
 **Parameters**
 
-- `props` (`Object`) - Component props.
-- `props.icon` (`string`) - FontAwesome icon definition to render.
-- `props.size` (`Size`, optional, default: `"md"`) - Icon size variant (xs | sm | md | lg | xl).
-- `props.variant` (`string`, optional, default: `"primary"`) - Visual style variant applied via CSS.
-- `props.clickable` (`boolean`, optional, default: `false`) - Enables pointer and keyboard interaction.
-- `props.onClick` (`function`, optional, default: `()=>{}`) - Click handler invoked when clickable.
-- `props.loading` (`boolean`, optional, default: `false`) - Displays a loading spinner and sets aria-busy.
-- `props.spin` (`boolean`, optional, default: `false`) - Forces spin animation regardless of loading state.
-- `props.tooltip` (`string`, optional) - Optional tooltip text displayed on hover.
-- `props.ariaLabel` (`string`, optional) - Accessible label for screen readers.
-- `props.noBG` (`boolean`, optional, default: `false`) - Disables the frosted background circle.
-- `props.className` (`string`, optional) - Additional CSS class names.
-- `props.*` (`FontAwesomeIconProps`, optional) - Any supported FontAwesomeIcon props are forwarded directly to the   underlying SVG renderer.
+- `props` (`object`) - Overlay options and child slots.
+- `props.open` (`boolean`) - Controlled visibility.
+- `props.onClose` (`function`, optional) - Close request.
+- `props.ariaLabel` (`string`, optional) - Accessible name for a titleless overlay.
+- `props.size` (`"sm" | "md" | "lg" | "full"`, optional, default: `"md"`) - Width constraint.
+- `props.backdrop` (`"static" | boolean`, optional, default: `true`) - Backdrop closing behavior.
+- `props.keyboard` (`boolean`, optional, default: `true`) - Whether Escape closes the overlay.
+- `props.placement` (`string`, optional) - Optional drawer edge.
+- `props.children` (`React.ReactNode`) - Content and compound slots.
 
 **Returns**
 
-- `JSX.Element` - Rendered frosted icon.
+- `JSX.Element | null` - Shared STE overlay.
 
-**Examples**
+## components/ui/FrostedIcon
 
-```js
-```js
-<FrostedIcon
-icon={faCoffee}
-size={Size.LG}
-variant={Variant.ACCENT}
-clickable
-onClick={() => alert("Icon clicked!")}
-/>
-```
-```
+Portfolio icon adapter that uses published, theme-aware STE artwork.
 
-### FontAwesomeIconProps
+### module.exports()
 
-Subset of props forwarded directly to the underlying `FontAwesomeIcon`
-component. These align with the official `@fortawesome/react-fontawesome`
-API and are documented here for completeness.
+Presents semantic themed artwork or an accessible icon-only action.
 
-- Type: `Object`
+**Parameters**
 
-**Properties**
+- `props` (`Object`) - Icon configuration.
+- `props.icon` (`string`) - Canonical published icon identifier.
+- `props.size` (`string`, optional, default: `"md"`) - Artwork dimension.
+- `props.ariaLabel` (`string`, optional) - Accessible name when the artwork is meaningful.
+- `props.clickable` (`boolean`, optional, default: `false`) - Renders a native button when activated.
+- `props.onClick` (`function`, optional) - Optional activation handler.
+- `props.loading` (`boolean`, optional, default: `false`) - Exposes the busy state.
+- `props.className` (`string`, optional, default: `""`) - Additional composition classes.
+- `props.tooltip` (`string`, optional) - Accessible action description.
 
-- `border` (`boolean`, optional, default: `false`) - Renders a border around the icon.
-- `mask` (`any`, optional) - Icon used as a mask.
-- `maskId` (`string`, optional) - Optional ID for the SVG mask.
-- `inverse` (`boolean`, optional, default: `false`) - Inverts icon color.
-- `flip` (`string | boolean`, optional, default: `false`) - Flips the icon ("horizontal", "vertical", or "both").
-- `pull` (`string`, optional) - Pulls icon left or right.
-- `rotation` (`number`, optional) - Rotates icon (90, 180, 270).
-- `rotateBy` (`boolean | number`, optional, default: `false`) - Arbitrary rotation value.
-- `spinPulse` (`boolean`, optional, default: `false`) - Enables pulse-style spinning.
-- `spinReverse` (`boolean`, optional, default: `false`) - Reverses spin direction.
-- `fade` (`boolean`, optional, default: `false`) - Enables fade animation.
-- `beatFade` (`boolean`, optional, default: `false`) - Enables beat-fade animation.
-- `bounce` (`boolean`, optional, default: `false`) - Enables bounce animation.
-- `shake` (`boolean`, optional, default: `false`) - Enables shake animation.
-- `symbol` (`boolean | string`, optional, default: `false`) - Exports icon as SVG symbol.
-- `title` (`string`, optional) - SVG `<title>` content.
-- `titleId` (`string`, optional) - ID applied to SVG title element.
-- `transform` (`string | Object`, optional) - SVG transform definition.
-- `swapOpacity` (`boolean`, optional, default: `false`) - Swaps opacity layers.
-- `widthAuto` (`boolean`, optional, default: `false`) - Enables automatic width calculation.
+**Returns**
+
+- `JSX.Element` - The shared themed icon or icon action.
 
 ## src\\components\\ui\\InsightCard\\index
 
@@ -545,13 +300,13 @@ Design notes:
 
 ### InsightCard
 
-A card component for displaying insights with a header and body. The header can include an optional FontAwesome icon, title, and subtitle. The body can contain any content passed as children.
+A shared STE card for displaying insights with optional themed artwork, title, subtitle, preview media, and rich text.
 
 **Parameters**
 
 - `title` (`string`) - The title of the insight card.
-- `icon` (`object`, optional) - The FontAwesome icon to display in the card header.
-- `iconName` (`string`, optional) - Semantic UI Style Kit icon id used before Font Awesome fallback.
+- `icon` (`string`, optional) - Canonical UI Style Kit Icons identifier for the header.
+- `iconName` (`string`, optional) - Explicit semantic icon identifier that takes precedence over icon.
 - `subtitle` (`string`, optional) - The subtitle of the insight card.
 - `variant` (`Variant`, optional) - The accent color for the card (default is "primary").
 - `previewImage` (`FeatureImage`, optional) - Optional expandable preview image shown above card details.
@@ -567,7 +322,7 @@ A card component for displaying insights with a header and body. The header can 
 ```js
 <InsightCard
  title="Key Insight"
- icon={faLightbulb}
+ icon="lightbulb"
  subtitle="This is a subtitle"
  variant={Variant.SECONDARY}
  content="This is the main content of the insight card."
@@ -576,7 +331,7 @@ A card component for displaying insights with a header and body. The header can 
 
 Accessibility:
 - The card uses semantic HTML elements (e.g., `<h3>` for the title) to ensure proper structure and readability for screen readers.
-- The optional icon includes an `aria-label` for accessibility, describing the purpose of the icon when it is present.
+- The optional artwork is decorative because the visible title supplies the card's accessible meaning.
 - The card's color variant is purely decorative and does not convey additional information, so it does not affect accessibility attributes.
 
 Design notes:
@@ -702,7 +457,7 @@ Usage notes:
 - `props.images` (`Array<ProjectImage>`, optional, default: `[]`) - Optional list of project images to render.
 - `props.repo` (`string`, optional) - Optional GitHub repository URL.
 - `props.url` (`string`, optional) - Optional live project URL.
-- `props.icon` (`any`, optional, default: `faCode`) - Icon displayed alongside the project title.
+- `props.icon` (`any`, optional, default: `"code"`) - Icon displayed alongside the project title.
 - `props.id` (`string`, optional) - Optional DOM id used for section scrolling or deep linking.
 
 **Returns**
@@ -758,16 +513,14 @@ Toggle the disclosure and notify controlled consumers.
 
 - `void`
 
-## handleWindowKeyDown()
+## RouterSurfaceLink()
 
-Close the active dialog when Escape is pressed anywhere within the window.
-This keeps keyboard dismissal reliable when focus is moved by native dialog
-behavior, an embedded control, or a browser accessibility feature.
+Maintains React Router link semantics using the shared native anchor primitive.
 
 **Parameters**
 
-- `event` (`KeyboardEvent`) - Window keyboard event.
+- `props` (`Object`) - Native anchor attributes and route destination.
 
 **Returns**
 
-- `void`
+- `JSX.Element` - Client-side navigation link.

@@ -107,13 +107,14 @@ describe("PageHeader", () => {
   it("renders a semantic header without declaring another page banner", () => {
     renderWithProviders(<PageHeader title="Home" />);
 
-    const header = screen.getByRole("banner");
-    expect(header).not.toHaveAttribute("role");
+    const header = screen.getByRole("group");
+    expect(header.tagName).toBe("HEADER");
+    expect(screen.queryByRole("banner")).not.toBeInTheDocument();
   });
 
   it("applies custom className to the root element", () => {
     renderWithProviders(<PageHeader title="Title" subTitle="Subtitle" className="custom-class" />);
 
-    expect(screen.getByRole("banner")).toHaveClass("custom-class");
+    expect(screen.getByRole("group")).toHaveClass("custom-class");
   });
 });

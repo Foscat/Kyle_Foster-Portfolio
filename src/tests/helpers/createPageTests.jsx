@@ -97,12 +97,12 @@ export function createPageTests({
           .find((link) => link.getAttribute("href") === primaryNavigationRoute);
 
         expect(primaryPageLink).toBeDefined();
-        expect(primaryPageLink).toHaveClass("is-route-active");
+        expect(primaryPageLink).toHaveAttribute("data-active", "true");
         if (primaryNavigationRoute === pageRoute) {
           expect(primaryPageLink).toHaveAttribute("aria-current", "page");
         } else {
           // Archive children highlight Work without claiming that /side-projects is the current URL.
-          expect(primaryPageLink).not.toHaveAttribute("aria-current");
+          expect(primaryPageLink).toHaveAttribute("aria-current", "false");
         }
       },
       PAGE_TEST_TIMEOUT_MS

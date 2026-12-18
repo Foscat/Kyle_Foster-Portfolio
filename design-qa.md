@@ -1,91 +1,82 @@
-# Portfolio Design QA
+# December 2026 portfolio quality review
 
-## Evidence
+## Appearance and responsive behavior
 
-- Desktop source visual truth: `C:/Users/Foscat Laptop/.codex/generated_images/019fead2-5582-7cb3-a9ef-de62aa73abd6/exec-06469ae3-115a-43f2-b1f2-d66a055d8718.png`
-- Mobile source visual truth: `C:/Users/Foscat Laptop/.codex/generated_images/019fead2-5582-7cb3-a9ef-de62aa73abd6/exec-f2ea8d82-5a56-4a5d-b3ce-78f204f448a9.png`
-- Desktop implementation: `tmp/design-qa/home-desktop-1430x900-final.png`
-- Mobile implementation: `tmp/design-qa/home-mobile-426x923-final.png`
-- Mobile full-page implementation: `tmp/design-qa/home-mobile-426x923-full-final.png`
-- Desktop combined comparison: `tmp/design-qa/desktop-comparison-final.png`
-- Mobile combined comparison: `tmp/design-qa/mobile-comparison-final.png`
-- Route and state: `/`, dark mode, `cyberpunk` UI theme, `synthwave` layout theme, `arctic-indigo` palette, navigation closed.
-- Primary interactions tested: compact navigation open/close, navigation links, Color Settings open/close, Accessibility Settings open, skip-link focus transfer, and no-reload drawer behavior.
-- Console/runtime evidence: the Chrome inspection reported no console errors or warnings; Playwright's mobile interaction checks reported no page errors or post-stabilization reloads; the dev-runtime smoke suite found no framework error overlay.
+The current portfolio uses the published STE interface packages, the technical-blueprint visual and layout presets, and the Midnight Gold palette by default. The homepage presents Kyle's engineering experience, featured work, resume actions, and contact options. The STE case study uses the supplied modern corporate logo. The original December 2026 resume PDF is served directly alongside the HTML resume.
 
-## Viewports and Density Normalization
+The rendered review used Gnomie Browser Commander. Evidence is available locally under `tmp/design-qa/december-2026/`.
 
-- Desktop source: `1536 x 1024` pixels. The comparison source was normalized to `1430 x 900` pixels to match the implementation capture.
-- Desktop implementation: `1430 x 900` CSS pixels and screenshot pixels at `deviceScaleFactor: 1`.
-- Mobile source: `852 x 1846` pixels, representing a `426 x 923` CSS target at 2x density.
-- Mobile implementation: `426 x 923` CSS pixels and screenshot pixels at `deviceScaleFactor: 1`.
-- Mobile normalization: the 2x source was downsampled to `426 x 923` pixels before being combined with the implementation. The comparison therefore uses equal pixel dimensions without density-induced findings.
+| Evidence | Observed state |
+| --- | --- |
+| `home-desktop.png` | Homepage at 1440 × 900, default light appearance |
+| `home-mobile-320.png` | Homepage at 320 × 780, four individually readable actions |
+| `ste-desktop.png` | STE case study with the modern corporate logo |
+| `settings-organic-320.png` | Appearance dialog at 320 pixels, Organic Modern style |
+| `mobile-route-observations.json` | Mobile route measurements and the repaired Health landmark |
+| `production-route-observations.json` | Final production homepage and STE case-study measurements |
 
-## Findings
+The initial 390 × 844 browser sweep covered Home, CodeStream, STE, Interface System, Work Archive, Hackathon, SMU, Contact, Docs, Privacy, Health, and the missing-page fallback. All twelve had no document-level horizontal overflow or observed broken images. Health lacked the main landmark and primary heading. The repair introduced the shared page structure, a single H1, and the footer, and the subsequent browser inspection confirmed all three.
 
-No actionable P0, P1, or P2 visual mismatch remains.
+### Interaction repairs and checks
 
-- [P3] The production mobile page is taller than the concept.
-  - Location: homepage mobile full-page composition.
-  - Evidence: the concept compresses the full experience into a `426 x 923` normalized frame, while the production page is `426 x 1633` pixels.
-  - Impact: visitors scroll farther, but text remains readable, case-study links retain practical targets, the supplied portfolio footer remains available, and no content clips or overlaps.
-  - Classification: acceptable intentional deviation for accessibility, real content, and preserved portfolio functionality.
+- Native buttons and router links now use the authored STE button preset, consistent text size and weight, and themed icons. New-tab links retain their target and opener protection.
+- Homepage actions fit individually on a 320-pixel device.
+- Settings dialogs use a flexible scrollable body. The 320-pixel regression selects each of the 20 UI presets and 20 layout personalities and confirms that dialog controls remain accessible.
+- Deferred route content has a centered loading indicator.
+- Fullscreen diagrams use the available viewport dimensions, including phone portrait and landscape orientations. Diagram descriptions and SVG output were checked on five mobile case-study routes and in both light and dark mode.
+- The contact form requests a phone number for phone or text replies, clears that requirement for email, and handles a timed-out submission with retry feedback. Meeting dates are validated against the Central time calendar.
+- The resume viewer opens the supplied PDF. Keyboard navigation, media viewers, nested dialogs, mobile navigation, section links, and repeated appearance changes have focused browser regression coverage.
 
-- [P3] Product imagery and navigation differ from the conceptual mock interfaces.
-  - Location: hero media and global navigation.
-  - Evidence: the concept uses generated interface art and simplified text navigation; the implementation uses repository-owned CodeStream images and the existing icon navigation powered by the custom libraries.
-  - Impact: exact decorative fidelity is lower, but the production result is truthful, sharper, route-complete, and consistent with the approved library architecture.
-  - Classification: acceptable intentional deviation; real supplied assets and established navigation contracts take precedence over generated placeholders.
+The seven page screenshot baselines and two rich-text baselines were regenerated following the design and interaction changes.
 
-## Required Fidelity Surfaces
+## Content, accessibility, and SEO
 
-- Fonts and typography: the implementation preserves the approved oversized name, restrained uppercase role label, clear display/body contrast, stable wrapping, and readable optical weights. Mobile text remains larger than the concept where necessary for legibility.
-- Spacing and layout rhythm: the hero and selected-work spacing were tightened after comparison. Desktop uses compact media rows; mobile reduces them to three concise numbered rows with practical arrow targets and no overflow.
-- Colors and visual tokens: the production page uses the approved `arctic-indigo`, `cyberpunk`, and `synthwave` library combination. Light- and dark-mode primary CTA foregrounds now map to contrast-safe colors.
-- Image quality and asset fidelity: CodeStream, Daimler, and Sanderson Technology Enterprises use real repository images with appropriate crops. No placeholder, CSS-drawn, emoji, inline-SVG, or handcrafted-SVG substitute was introduced.
-- Copy and content: the hero, project descriptions, proof points, and contact prompt are hiring-oriented, concise, specific, and consistent with the underlying case studies.
-- Icons and controls: Font Awesome and existing library icons remain consistent. The mobile navigation uses the familiar bars icon and retains visible focus and practical target sizes.
-- Accessibility: route scans cover WCAG 2.2 AA tags, serious/critical axe violations, one main landmark, one page heading, target sizing, exact mobile overflow, and keyboard skip-link behavior.
-- Responsiveness: desktop and exact `426 x 923` mobile captures show stable hierarchy, non-overlapping media, readable wrapping, compact project rows, and usable calls to action.
+- STE experience begins in 2025, with Founder & Product Engineer from May 2026. The case study covers the SDK, Core, Payments, Workforce, Setup, DCS, equipment rental, SYS, and the interface libraries.
+- The supplied resume PDF has SHA-256 `B740680269C8B930434615721365DC0B03088738413D2D8263E8D56B6D913061`.
+- Static metadata, canonical URLs, sitemap, social sharing metadata, fallback page, and client-route metadata have regression checks.
+- All 28 external content links were reached successfully. Enigma required an individual retry after a timeout.
+- Check Engine SEO returned 100/100 for the currently deployed homepage and STE case study. Its results describe the older public deployment. The review also checked the candidate homepage search snippet length.
+- The public contact endpoint responded to the CORS preflight with HTTP 204 and allowed the production origin. The visitor-logging script responded with HTTP 200. Browser tests exercise contact and meeting request behavior using controlled responses.
+- A local production preview produced an HTTP 403 from the live visitor endpoint. The logger now skips loopback previews, and the focused regression confirms that the production-mode default avoids loading the remote script on localhost.
+- The candidate Render configuration specifies HSTS and Referrer-Policy headers.
 
-## Comparison History
+## Dependency and release readiness
 
-### Pass 1: Desktop hierarchy and density
+The review updated the dependency tree to address the verified Router, DOMPurify, Vite, and tooling advisories. The remaining KaTeX advisory is inherited through Mermaid and its CLI, and requires an already polluted prototype and attacker-controlled math. The portfolio renders repository-authored diagram definitions. Mermaid 13 introduces a substantially revised implementation and requires its own compatibility migration.
 
-- Earlier findings: [P2] selected-work cards were oversized; [P2] the hero and section intro consumed too much vertical space; [P2] the role/title order and mobile-menu icon drifted from the approved direction.
-- Fixes made: converted selected work to compact media rows, shortened project copy, removed the redundant hero summary, reduced hero height and section spacing, moved the role below the name, and replaced the signpost icon with the standard menu-bars icon.
-- Post-fix evidence: `tmp/design-qa/desktop-comparison-final.png`.
+The CI workflows now target the repository's default `master` branch. The quality gate includes JavaScript and TypeScript linting, route mapping, JSDoc enforcement, unit and tooling tests, production build, asset budgets, static SEO, browser smoke, accessibility, and production route budgets. Documentation generation checks both modified and new files.
 
-### Pass 2: Exact mobile composition
+- [React Router advisory](https://github.com/advisories/GHSA-x8j4-g9rr-8j87)
+- [DOMPurify advisory](https://github.com/advisories/GHSA-hrxw-jjj6-2g2j)
+- [Vite advisory](https://github.com/advisories/GHSA-p4f5-76q4-ffq7)
+- [KaTeX advisory](https://github.com/advisories/GHSA-238p-pmpm-9mq7)
+- [Mermaid 13 release](https://github.com/mermaid-js/mermaid/releases/tag/mermaid%4013.0.0)
 
-- Earlier findings: [P2] the mobile project area expanded into three image-and-metadata cards, making the page substantially denser than the mobile concept; [P2] navigation, proof rows, and section gaps were too tall.
-- Fixes made: hid desktop-only project media and metadata below 720px, introduced compact numbered case-study rows, visually collapsed the redundant section intro while preserving its accessible heading, reduced mobile navigation and hero spacing, and compacted the contact panel.
-- Post-fix evidence: `tmp/design-qa/mobile-comparison-final.png` and `tmp/design-qa/home-mobile-426x923-full-final.png`.
+## Final candidate verification
 
-### Pass 3: Accessibility polish
+All stages of the local CI-equivalent gate passed on the final source and dependency tree on December 18, 2026.
 
-- Earlier findings: [P1] light-theme primary CTA text measured 2.86:1 against its background; [P1] Contact number steppers measured `20 x 17` pixels; [P2] the mobile menu test could click through a closing Color Settings transition.
-- Fixes made: added mode-aware CTA foreground colors, set number-stepper targets to at least `24 x 24` pixels, and waited for the Color Settings dialog to close before the next drawer interaction.
-- Post-fix evidence: all ten route/mobile WCAG tests pass, including the exact `426 x 923` dark-mode scan, and the focused mobile interaction regressions pass.
+| Check | Result |
+| --- | --- |
+| JavaScript, TypeScript, CSS, rich-text, and diagram lint | Passed with zero lint findings |
+| Route mapping | 11 registered routes and 32 mapped test references |
+| JSDoc enforcement | 287 files scanned, zero issues |
+| Granular reference generation | 157 module references across 13 sections |
+| Unit and component tests | 525 passed across 76 test files |
+| Documentation, SEO, link, and workflow tooling tests | 29 passed |
+| Visual reference checks | Nine passed |
+| WCAG 2.2 AA route and keyboard regression checks | 14 passed |
+| Development runtime checks | Four passed |
+| Production route payload budgets | Three passed |
+| Favicon validation | 75 palette and mode pairs verified |
+| Static SEO artifacts | Passed |
+| External content links | 28 verified, including the Enigma retry |
+| npm dependency audit | Zero critical, high, or moderate findings. Two low findings in production and three in the complete dependency tree, all tied to the KaTeX advisory |
 
-## Focused Region Comparison
+The production bundle satisfies the established budgets. JavaScript totals 4,699.7 KiB (limit 6,000), with a largest general chunk of 644.4 KiB (limit 650). Stylesheets total 2,843.5 KiB (limit 3,584) and 380.4 KiB compressed (limit 450). Budgeted images total 7,823 KiB (limit 8,000). The separately budgeted STE icon registry compresses to 132.6 KiB (limit 180).
 
-Separate focused crops were not necessary in the final pass. The equal-size `426 x 923` mobile comparison keeps the navigation, name treatment, role, actions, proof rows, hero imagery, and first case-study row readable. The `1430 x 900` desktop comparison keeps the hero typography, navigation, actions, proof strip, media crop, and selected-work boundary readable. The full mobile capture was inspected separately for row, contact-panel, footer, and overflow behavior.
+Gnomie Browser Commander independently inspected the final built homepage and STE case study. The homepage had a single H1 and main landmark, zero broken images, zero horizontal overflow, zero live logger scripts, and zero console errors or warnings. The STE case study loaded the supplied 640 × 633 logo and five diagram SVGs without document-level horizontal overflow.
 
-## Implementation Checklist
+## Release boundary
 
-1. Desktop reference and implementation compared at equal dimensions: complete.
-2. Mobile source normalized from 2x and compared at exact `426 x 923`: complete.
-3. Compact navigation, settings dialogs, skip link, route semantics, overflow, and target sizing verified: complete.
-4. WCAG 2.2 AA route and exact-mobile suite: complete.
-5. Repository lint, tests, build, bundle budgets, and route performance budgets: complete.
-
-## Follow-up Polish
-
-- [P3] A future asset pass could replace the bright CodeStream homepage capture with a darker first-party product image if one becomes available, reducing the tonal difference without inventing interface art.
-
-## Final Result
-
-The approved art direction is implemented with intentional accessibility and truthful-asset deviations. No actionable P0, P1, or P2 issue remains in the compared desktop or mobile states.
-
-final result: passed
+This review concerns the local release candidate. The quality review took place during the meeting-scheduler branch rebase. GitHub CI, live deployment, public header verification on the candidate, and actual delivery of contact or meeting messages require the corresponding release or delivery action. The public STE standards reference requires authentication.

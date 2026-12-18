@@ -5,8 +5,7 @@
  */
 
 import { useEffect } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
+import { Icon } from "@sanderson-technology-enterprises/ste-usk-react";
 import { Link } from "react-router";
 import SectionRegistryProvider from "assets/context/SectionRegistryProvider";
 import pageSummaryMetas from "assets/data/pageSummaryMetas";
@@ -160,7 +159,7 @@ const SideProjects = () => {
                       <strong>{item.label}</strong>
                       <small>{item.description}</small>
                     </span>
-                    <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
+                    <Icon name={"arrow-right"} aria-hidden="true" />
                   </Link>
                 ))}
               </div>

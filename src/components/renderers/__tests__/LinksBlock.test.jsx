@@ -23,12 +23,13 @@ vi.mock("components/ui", async () => {
 });
 
 vi.mock("components/features/ResumePreview/ResumePreviewTrigger", () => ({
-  default: ({ buttonText, downloadName, buttonClassName, pdfHref }) => (
+  default: ({ buttonText, buttonClassName, resume, subtitle }) => (
     <button
       type="button"
       data-testid="resume-preview-trigger"
-      data-download-name={downloadName}
-      data-pdf-href={pdfHref}
+      data-resume-name={resume.name}
+      data-resume-title={resume.title}
+      data-preview-subtitle={subtitle}
       className={buttonClassName}
     >
       {buttonText}
@@ -178,7 +179,7 @@ describe("LinksBlock", () => {
     );
   });
 
-  it("renders resume preview trigger links with theme and palette aware download names", () => {
+  it("passes the current resume and original PDF description to the preview in light mode", () => {
     window.localStorage.setItem("portfolio-theme", "light");
     window.localStorage.setItem("portfolio-palette", "ocean-steel");
 
@@ -195,15 +196,19 @@ describe("LinksBlock", () => {
 
     const trigger = screen.getByTestId("resume-preview-trigger");
     expect(trigger).toHaveTextContent("View Resume");
-    const downloadName = trigger.getAttribute("data-download-name") || "";
-    expect(downloadName).toMatch(
-      /^Kyle-Foster-Senior-React-Frontend-Engineer-Resume-light-[a-z0-9-]+\.pdf$/
+    expect(trigger).toHaveAttribute("data-resume-name", "Kyle Foster");
+    expect(trigger).toHaveAttribute(
+      "data-resume-title",
+      "Senior Software Engineer | Platform Architect"
     );
-    expect(trigger).not.toHaveAttribute("data-pdf-href");
+    expect(trigger).toHaveAttribute(
+      "data-preview-subtitle",
+      "HTML resume and original downloadable PDF."
+    );
     expect(trigger).toHaveClass("links-block-item");
   });
 
-  it("does not attach a static PDF asset to resume preview links when dark theme is active", () => {
+  it("passes the same resume and original PDF description to the preview in dark mode", () => {
     window.localStorage.setItem("portfolio-theme", "dark");
 
     renderWithProviders(
@@ -218,9 +223,14 @@ describe("LinksBlock", () => {
     );
 
     const trigger = screen.getByTestId("resume-preview-trigger");
-    expect(trigger).not.toHaveAttribute("data-pdf-href");
-    expect(trigger.getAttribute("data-download-name") || "").toMatch(
-      /^Kyle-Foster-Senior-React-Frontend-Engineer-Resume-dark-[a-z0-9-]+\.pdf$/
+    expect(trigger).toHaveAttribute("data-resume-name", "Kyle Foster");
+    expect(trigger).toHaveAttribute(
+      "data-resume-title",
+      "Senior Software Engineer | Platform Architect"
+    );
+    expect(trigger).toHaveAttribute(
+      "data-preview-subtitle",
+      "HTML resume and original downloadable PDF."
     );
   });
 });

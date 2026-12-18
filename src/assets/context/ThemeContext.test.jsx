@@ -22,6 +22,11 @@ function ThemeContextProbe() {
     layoutStyle,
     setLayoutStyle,
     layoutStyles,
+    density,
+    setDensity,
+    surfaceLevel,
+    setSurfaceLevel,
+    resetAppearance,
   } = useTheme();
 
   return (
@@ -33,6 +38,17 @@ function ThemeContextProbe() {
       <p data-testid="ui-style-options">{uiStyles.join(",")}</p>
       <p data-testid="layout-style-value">{layoutStyle}</p>
       <p data-testid="layout-style-options">{layoutStyles.join(",")}</p>
+      <p data-testid="density-value">{density}</p>
+      <p data-testid="surface-level-value">{surfaceLevel}</p>
+      <button type="button" onClick={() => setDensity("compact")}>
+        Set compact density
+      </button>
+      <button type="button" onClick={() => setSurfaceLevel(3)}>
+        Set floating surfaces
+      </button>
+      <button type="button" onClick={resetAppearance}>
+        Reset appearance
+      </button>
       <button type="button" onClick={() => setTheme("light")}>
         Set light theme
       </button>
@@ -84,7 +100,7 @@ describe("ThemeContext", () => {
     document.body.removeAttribute("layout-style");
   });
 
-  test("falls back to dark theme when storage read fails", async () => {
+  test("falls back to the configured light theme when storage read fails", async () => {
     window.localStorage.setItem("portfolio-theme", "light");
     vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
       throw new Error("Storage read blocked");
@@ -92,21 +108,47 @@ describe("ThemeContext", () => {
 
     renderWithProviders(<ThemeContextProbe />);
 
-    expect(screen.getByTestId("theme-value")).toHaveTextContent("dark");
+    expect(screen.getByTestId("theme-value")).toHaveTextContent("light");
   });
 
-  test("starts with the selected cyberpunk, synthwave, and Arctic Indigo direction", () => {
+  test("starts with the approved Technical Blueprint direction", () => {
     renderWithProviders(<ThemeContextProbe />);
 
-    expect(screen.getByTestId("palette-value")).toHaveTextContent("arctic-indigo");
-    expect(screen.getByTestId("ui-style-value")).toHaveTextContent("cyberpunk");
-    expect(screen.getByTestId("layout-style-value")).toHaveTextContent("synthwave");
-    expect(document.documentElement.dataset.palette).toBe("arctic-indigo");
-    expect(document.documentElement.dataset.ui).toBe("cyberpunk");
-    expect(document.documentElement.dataset.lyLayout).toBe("synthwave");
+    expect(screen.getByTestId("theme-value")).toHaveTextContent("light");
+    expect(screen.getByTestId("palette-value")).toHaveTextContent("midnight-gold");
+    expect(screen.getByTestId("ui-style-value")).toHaveTextContent("technical-blueprint");
+    expect(screen.getByTestId("layout-style-value")).toHaveTextContent("technical-blueprint");
+    expect(screen.getByTestId("density-value")).toHaveTextContent("normal");
+    expect(screen.getByTestId("surface-level-value")).toHaveTextContent("2");
+    expect(document.documentElement.dataset.theme).toBe("midnight-gold");
+    expect(document.documentElement.dataset.mode).toBe("light");
+    expect(document.documentElement.dataset.ui).toBe("technical-blueprint");
+    expect(document.documentElement.dataset.lyLayout).toBe("technical-blueprint");
+    expect(document.documentElement.dataset.lyDensity).toBe("normal");
   });
 
-  test("exposes every ui-style-kit-css 2.4.1 style and palette", () => {
+  test("restores saved preferences, persists new controls, and resets the appearance", async () => {
+    window.localStorage.setItem("portfolio-theme", "dark");
+    window.localStorage.setItem("portfolio-palette", "walnut-clay");
+    window.localStorage.setItem("portfolio-ui-style", "clay");
+    window.localStorage.setItem("portfolio-layout-style", "editorial");
+    const user = userEvent.setup();
+    renderWithProviders(<ThemeContextProbe />);
+    expect(document.documentElement.dataset.theme).toBe("walnut-clay");
+    expect(document.documentElement.dataset.mode).toBe("dark");
+    expect(document.documentElement.dataset.lyLayout).toBe("editorial");
+    await user.click(screen.getByRole("button", { name: "Set compact density" }));
+    await user.click(screen.getByRole("button", { name: "Set floating surfaces" }));
+    expect(document.documentElement.dataset.lyDensity).toBe("compact");
+    expect(window.localStorage.getItem("portfolio-layout-density")).toBe("compact");
+    expect(window.localStorage.getItem("portfolio-surface-level")).toBe("3");
+    await user.click(screen.getByRole("button", { name: "Reset appearance" }));
+    expect(document.documentElement.dataset.theme).toBe("midnight-gold");
+    expect(document.documentElement.dataset.lyDensity).toBe("normal");
+    expect(screen.getByTestId("surface-level-value")).toHaveTextContent("2");
+  });
+
+  test("exposes every ui-style-kit-css 2.9.0 style and palette", () => {
     renderWithProviders(<ThemeContextProbe />);
 
     expect(screen.getByTestId("ui-style-options")).toHaveTextContent(
@@ -122,19 +164,19 @@ describe("ThemeContext", () => {
 
     renderWithProviders(<ThemeContextProbe />);
 
-    expect(screen.getByTestId("theme-value")).toHaveTextContent("dark");
+    expect(screen.getByTestId("theme-value")).toHaveTextContent("light");
     await user.click(screen.getByRole("button", { name: /set invalid theme/i }));
-    expect(screen.getByTestId("theme-value")).toHaveTextContent("dark");
+    expect(screen.getByTestId("theme-value")).toHaveTextContent("light");
   });
 
-  test("applies a 2.4.1 UI style and palette to package-owned data attributes", async () => {
+  test("applies a published UI style and palette to package-owned data attributes", async () => {
     const user = userEvent.setup();
 
     renderWithProviders(<ThemeContextProbe />);
 
-    expect(screen.getByTestId("ui-style-value")).toHaveTextContent("cyberpunk");
-    expect(document.documentElement.dataset.ui).toBe("cyberpunk");
-    expect(document.body.dataset.ui).toBe("cyberpunk");
+    expect(screen.getByTestId("ui-style-value")).toHaveTextContent("technical-blueprint");
+    expect(document.documentElement.dataset.ui).toBe("technical-blueprint");
+    expect(document.body.dataset.ui).toBe("technical-blueprint");
 
     await user.click(screen.getByRole("button", { name: /set neo-noir ui style/i }));
     await user.click(screen.getByRole("button", { name: /set electric noir palette/i }));
@@ -156,12 +198,12 @@ describe("ThemeContext", () => {
 
     renderWithProviders(<ThemeContextProbe />);
 
-    expect(screen.getByTestId("layout-style-value")).toHaveTextContent("synthwave");
-    expect(document.documentElement.dataset.layout).toBe("synthwave");
-    expect(document.documentElement.dataset.lyLayout).toBe("synthwave");
-    expect(document.body.dataset.layout).toBe("synthwave");
-    expect(document.body.dataset.lyLayout).toBe("synthwave");
-    expect(document.body.getAttribute("layout-style")).toBe("synthwave");
+    expect(screen.getByTestId("layout-style-value")).toHaveTextContent("technical-blueprint");
+    expect(document.documentElement.dataset.layout).toBe("technical-blueprint");
+    expect(document.documentElement.dataset.lyLayout).toBe("technical-blueprint");
+    expect(document.body.dataset.layout).toBe("technical-blueprint");
+    expect(document.body.dataset.lyLayout).toBe("technical-blueprint");
+    expect(document.body.getAttribute("layout-style")).toBe("technical-blueprint");
     expect(document.body).toHaveClass("ly-root");
 
     await user.click(screen.getByRole("button", { name: /set maximalist layout style/i }));
@@ -177,13 +219,13 @@ describe("ThemeContext", () => {
     });
   });
 
-  test("exposes layout-style-css 3.2.0 layout styles", async () => {
+  test("exposes layout-style-css 3.2.3 layout styles", async () => {
     const user = userEvent.setup();
 
     renderWithProviders(<ThemeContextProbe />);
 
     expect(screen.getByTestId("layout-style-options")).toHaveTextContent(
-      "minimal-saas,bento,maximalist,bauhaus,tactile,neumorphism,retrofuturism,brutalism,cyberpunk,y2k,retro-glass,f-pattern,z-pattern,split-screen,mondrian,synthwave"
+      "minimal-saas,bento,maximalist,bauhaus,tactile,neumorphism,retrofuturism,brutalism,cyberpunk,y2k,retro-glass,f-pattern,z-pattern,split-screen,mondrian,synthwave,technical-blueprint,data-terminal,industrial-hmi,editorial"
     );
 
     await user.click(screen.getByRole("button", { name: /set synthwave layout style/i }));
@@ -199,9 +241,9 @@ describe("ThemeContext", () => {
   test("uses package-owned palette roles instead of inline palette custom properties", async () => {
     renderWithProviders(<ThemeContextProbe />);
 
-    expect(document.documentElement.dataset.palette).toBe("arctic-indigo");
-    expect(document.body.dataset.theme).toBe("arctic-indigo");
-    expect(document.body.dataset.mode).toBe("dark");
+    expect(document.documentElement.dataset.palette).toBe("midnight-gold");
+    expect(document.body.dataset.theme).toBe("midnight-gold");
+    expect(document.body.dataset.mode).toBe("light");
     expect(document.documentElement.style.getPropertyValue("--bg")).toBe("");
     expect(document.documentElement.style.getPropertyValue("--bg-rgb")).toBe("");
     expect(document.documentElement.style.getPropertyValue("--primary")).toBe("");
@@ -213,9 +255,9 @@ describe("ThemeContext", () => {
 
     renderWithProviders(<ThemeContextProbe />);
 
-    expect(screen.getByTestId("ui-style-value")).toHaveTextContent("cyberpunk");
+    expect(screen.getByTestId("ui-style-value")).toHaveTextContent("technical-blueprint");
     await user.click(screen.getByRole("button", { name: /set invalid ui style/i }));
-    expect(screen.getByTestId("ui-style-value")).toHaveTextContent("cyberpunk");
+    expect(screen.getByTestId("ui-style-value")).toHaveTextContent("technical-blueprint");
   });
 
   test("ignores invalid layout style updates", async () => {
@@ -223,9 +265,9 @@ describe("ThemeContext", () => {
 
     renderWithProviders(<ThemeContextProbe />);
 
-    expect(screen.getByTestId("layout-style-value")).toHaveTextContent("synthwave");
+    expect(screen.getByTestId("layout-style-value")).toHaveTextContent("technical-blueprint");
     await user.click(screen.getByRole("button", { name: /set invalid layout style/i }));
-    expect(screen.getByTestId("layout-style-value")).toHaveTextContent("synthwave");
+    expect(screen.getByTestId("layout-style-value")).toHaveTextContent("technical-blueprint");
   });
 
   test("applies theme changes even when storage writes fail", async () => {
@@ -238,19 +280,19 @@ describe("ThemeContext", () => {
 
     await user.click(screen.getByRole("button", { name: /set light theme/i }));
     expect(screen.getByTestId("theme-value")).toHaveTextContent("light");
-    expect(document.documentElement.dataset.theme).toBe("light");
+    expect(document.documentElement.dataset.mode).toBe("light");
   });
 
   test("cycles theme with Alt+Shift+T hotkey", async () => {
     renderWithProviders(<ThemeContextProbe />);
 
-    expect(screen.getByTestId("theme-value")).toHaveTextContent("dark");
-
-    fireEvent.keyDown(window, { key: "T", altKey: true, shiftKey: true });
     expect(screen.getByTestId("theme-value")).toHaveTextContent("light");
 
     fireEvent.keyDown(window, { key: "T", altKey: true, shiftKey: true });
     expect(screen.getByTestId("theme-value")).toHaveTextContent("dark");
+
+    fireEvent.keyDown(window, { key: "T", altKey: true, shiftKey: true });
+    expect(screen.getByTestId("theme-value")).toHaveTextContent("light");
   });
 
   test("ignores theme hotkey while typing in editable controls", async () => {
@@ -265,6 +307,6 @@ describe("ThemeContext", () => {
     input.focus();
 
     fireEvent.keyDown(input, { key: "T", altKey: true, shiftKey: true });
-    expect(screen.getByTestId("theme-value")).toHaveTextContent("dark");
+    expect(screen.getByTestId("theme-value")).toHaveTextContent("light");
   });
 });

@@ -153,6 +153,17 @@ export const ROUTE_TEST_MAPPING = Object.freeze({
       },
     ],
   },
+  "/privacy": {
+    vitest: [
+      { file: "src/pages/Privacy/Privacy.test.jsx", mustInclude: ['describe("Privacy page"'] },
+    ],
+    playwright: [
+      {
+        file: "playwright/accessibility.routes.spec.ts",
+        mustInclude: ['route: "/privacy"', 'name: "Visitor Privacy"'],
+      },
+    ],
+  },
   "/health": {
     vitest: [{ file: "src/pages/Health/Health.test.jsx", mustInclude: ['describe("Health page"'] }],
     playwright: [{ file: "playwright/pages/health.spec.ts", mustInclude: ['toUrl("/health")'] }],

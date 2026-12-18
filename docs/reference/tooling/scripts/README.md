@@ -1,7 +1,7 @@
 # Scripts Reference
 
 - Aggregate reference: [scripts.md](../../../scripts.md)
-- Generated docs in this folder: 27
+- Generated docs in this folder: 30
 
 ## Modules
 
@@ -9,6 +9,8 @@
 - [cssTokenValidatorScript.md](./cssTokenValidatorScript.md) - `scripts/css-token-validator.cjs`
 - [richtextLintScript.md](./richtextLintScript.md) - `scripts/richtext-lint.cjs`
 - [validateRichtextScript.md](./validateRichtextScript.md) - `scripts/validate-richtext.cjs`
+- [buildIconAssetsScript.md](./buildIconAssetsScript.md) - `scripts/assets/build-icon-assets.mjs`
+- [generateFaviconsScript.md](./generateFaviconsScript.md) - `scripts/assets/generate-favicons.mjs`
 - [addReactKeysScript.md](./addReactKeysScript.md) - `scripts/codemods/add-react-keys.js`
 - [fixJsdocImportTypesScript.md](./fixJsdocImportTypesScript.md) - `scripts/codemods/fix-jsdoc-import-types.js`
 - [fixJsdoc2mdCompatScript.md](./fixJsdoc2mdCompatScript.md) - `scripts/codemods/fix-jsdoc2md-compat.mjs`
@@ -27,6 +29,7 @@
 - [checkContentLinksScript.md](./checkContentLinksScript.md) - `scripts/quality/check-content-links.mjs`
 - [checkContentLinksNodeTestScript.md](./checkContentLinksNodeTestScript.md) - `scripts/quality/check-content-links.node-test.mjs`
 - [checkRouteTestMappingScript.md](./checkRouteTestMappingScript.md) - `scripts/quality/check-route-test-mapping.mjs`
+- [ciWorkflowNodeTestScript.md](./ciWorkflowNodeTestScript.md) - `scripts/quality/ci-workflow.node-test.mjs`
 - [routeTestMappingConfigScript.md](./routeTestMappingConfigScript.md) - `scripts/quality/route-test-mapping.config.mjs`
 - [checkStaticSeoScript.md](./checkStaticSeoScript.md) - `scripts/seo/check-static-seo.mjs`
 - [generateStaticSeoScript.md](./generateStaticSeoScript.md) - `scripts/seo/generate-static-seo.mjs`

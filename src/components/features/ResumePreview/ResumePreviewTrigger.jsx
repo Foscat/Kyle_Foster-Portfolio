@@ -5,6 +5,7 @@
  */
 
 import { lazy, Suspense, useState } from "react";
+import { Loader } from "@sanderson-technology-enterprises/ste-usk-react";
 import { Btn } from "components/ui/index.jsx";
 import { ResumeDocument } from "./ResumeDocument.jsx";
 import "./PreviewResume.css";
@@ -19,7 +20,6 @@ const ResumePreviewModal = lazy(() => import("./ResumePreviewModal.jsx"));
  * @param {string} props.title - The title of the resume preview.
  * @param {string} props.subtitle - The subtitle of the resume preview.
  * @param {Object} props.resume - The resume data object.
- * @param {string} props.downloadName - The name for the downloaded PDF file.
  * @param {string} props.buttonClassName - Additional class names for the trigger button.
  * @param {*} [props.icon] - Optional icon shown inside the trigger button.
  * @param {string} [props.tooltip] - Optional tooltip text for the trigger button.
@@ -32,9 +32,8 @@ const ResumePreviewModal = lazy(() => import("./ResumePreviewModal.jsx"));
 const ResumePreviewTrigger = ({
   buttonText = "Preview Resume",
   title = "Resume Preview",
-  subtitle = "A cleaner, document-focused preview with real page proportions.",
+  subtitle = "Read the HTML resume, print it, or download the original December 2026 PDF.",
   resume,
-  downloadName = "resume.pdf",
   buttonClassName = "",
   icon,
   tooltip,
@@ -66,13 +65,12 @@ const ResumePreviewTrigger = ({
       />
 
       {shouldMountModal ? (
-        <Suspense fallback={null}>
+        <Suspense fallback={<Loader label="Loading resume preview..." showLabel />}>
           <ResumePreviewModal
             open={open}
             onClose={() => setOpen(false)}
             title={title}
             subtitle={subtitle}
-            downloadName={downloadName}
           >
             <ResumeDocument resume={resume} />
           </ResumePreviewModal>

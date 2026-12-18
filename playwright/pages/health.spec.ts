@@ -16,7 +16,8 @@ test.describe("Health page", () => {
     await page.goto(toUrl("/health"));
     await page.waitForLoadState("networkidle");
 
-    await expect(page.getByText(/system health/i)).toBeVisible();
+    await expect(page.getByRole("main")).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "System Health" })).toBeVisible();
     await expect(page.getByText(`React: ${reactVersion}`, { exact: true })).toBeVisible();
   });
 });

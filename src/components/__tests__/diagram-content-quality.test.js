@@ -79,11 +79,11 @@ const variantEntries = diagramEntries.flatMap(({ route, diagramBlock }) =>
 );
 
 describe("Portfolio diagram product-story quality", () => {
-  it("inventories all 24 stable diagram IDs", () => {
+  it("inventories all 25 stable diagram IDs", () => {
     const ids = diagramEntries.map(({ diagramBlock }) => diagramBlock.id);
 
-    expect(ids).toHaveLength(24);
-    expect(new Set(ids).size).toBe(24);
+    expect(ids).toHaveLength(25);
+    expect(new Set(ids).size).toBe(25);
   });
 
   it("maps every diagram into rendered browser coverage", () => {

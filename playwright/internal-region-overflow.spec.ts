@@ -158,7 +158,7 @@ test("426x923 internal regions stay reachable without leaking document overflow"
   );
   await expectUsableInternalRegions(
     page,
-    ".mobile-nav-drawer:not(.mobile-section-nav-drawer) .native-dialog__body",
+    ".mobile-nav-drawer:not(.mobile-section-nav-drawer) .usk-modal__body",
     "website navigation scroll region",
     { required: true, scrollable: true }
   );
@@ -166,20 +166,35 @@ test("426x923 internal regions stay reachable without leaking document overflow"
   await websiteDrawer.getByRole("button", { name: /open color settings/i }).click();
   const colorDialog = page.getByRole("dialog", { name: /color settings/i });
   await expect(colorDialog).toBeVisible();
-  await expectUsableInternalRegions(page, ".color-modal", "settings dialog", { required: true });
+  await expectUsableInternalRegions(page, ".portfolio-settings", "settings dialog", {
+    required: true,
+  });
   await expectUsableInternalRegions(
     page,
-    ".color-modal .native-dialog__body",
+    ".portfolio-settings .usk-modal__body",
     "settings dialog scroll region",
     { required: true, scrollable: true }
   );
   await page.keyboard.press("Escape");
   await expect(colorDialog).toBeHidden();
+  await websiteDrawer.getByRole("button", { name: "Close website navigation" }).click();
+  await expect(websiteDrawer).toBeHidden();
 
   const sectionTrigger = page.getByRole("button", { name: /open section navigation/i });
   await sectionTrigger.click();
   const sectionDrawer = page.locator(".mobile-section-nav-drawer");
   await expect(sectionDrawer).toBeVisible();
+  await expect
+    .poll(
+      async () => {
+        const bounds = await sectionDrawer.boundingBox();
+        return Boolean(
+          bounds && bounds.x >= -1 && bounds.x + bounds.width <= page.viewportSize()!.width + 1
+        );
+      },
+      { message: "section drawer completes its entrance within the viewport" }
+    )
+    .toBe(true);
   await expectUsableInternalRegions(
     page,
     ".mobile-section-nav-drawer",
@@ -188,7 +203,7 @@ test("426x923 internal regions stay reachable without leaking document overflow"
   );
   await expectUsableInternalRegions(
     page,
-    ".mobile-section-nav-drawer .native-dialog__body",
+    ".mobile-section-nav-drawer .usk-modal__body",
     "section navigation scroll region",
     { required: true, scrollable: true }
   );
@@ -197,13 +212,13 @@ test("426x923 internal regions stay reachable without leaking document overflow"
   await page.goto("/contact");
   await stabilizePage(page, { theme: "light" });
   await page.getByRole("button", { name: /preview resume/i }).click();
-  await expect(page.locator(".resume-preview__viewport")).toBeVisible();
+  await expect(page.locator(".usk-document-preview__viewport")).toBeVisible();
   await expectUsableInternalRegions(page, ".resume-preview-modal", "resume dialog", {
     required: true,
   });
   await expectUsableInternalRegions(
     page,
-    ".resume-preview-modal .native-dialog__body, .resume-preview__viewport",
+    ".resume-preview-modal .usk-modal__body, .usk-document-preview__viewport",
     "resume scroll regions",
     { required: true, scrollable: true }
   );

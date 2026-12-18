@@ -4,33 +4,6 @@
  * @module src\assets\data\content\home\index
  */
 
-import {
-  faArrowsToEye,
-  faBookOpenReader,
-  faBuildingUser,
-  faChartDiagram,
-  faChartLine,
-  faCode,
-  faDesktop,
-  faEnvelope,
-  faFileArrowDown,
-  faFlask,
-  faFlaskVial,
-  faGraduationCap,
-  faHeadset,
-  faIdBadge,
-  faLaptopCode,
-  faLayerGroup,
-  faLock,
-  faMicrophone,
-  faMobileScreenButton,
-  faPaperPlane,
-  faPeopleGroup,
-  faPlug,
-  faTrophy,
-  faUniversalAccess,
-} from "@fortawesome/free-solid-svg-icons";
-import { faCss3Alt, faGitSquare } from "@fortawesome/free-brands-svg-icons";
 import { BlockType, PageRoute } from "types/ui.types.js";
 import diagrams from "./diagrams.js";
 import sideProjectSocialCards from "assets/images/sideProjects/socialCards";
@@ -39,7 +12,7 @@ const homeSections = [
   {
     id: "hero",
     slug: "hero",
-    icon: faCode,
+    icon: "code",
     title: "About Me",
     subtitle:
       "I build React interfaces for content-heavy products, from browser-based learning tools to portfolio platforms, with a focus on clear workflows, dependable behavior, and long-term maintainability.",
@@ -97,7 +70,7 @@ const homeSections = [
             id: "hero-proof-sole-frontend-engineer",
             title: "Sole Frontend Engineer",
             subtitle: "Production education platform",
-            icon: faBuildingUser,
+            icon: "building",
             content: [
               {
                 type: "p",
@@ -114,7 +87,7 @@ const homeSections = [
             id: "hero-proof-browser-ide-workflows",
             title: "Browser IDE + Grading Workflows",
             subtitle: "Zero-install coding and evaluation tooling",
-            icon: faLaptopCode,
+            icon: "code",
             content: [
               {
                 type: "p",
@@ -131,7 +104,7 @@ const homeSections = [
             id: "hero-proof-daimler-hackathon",
             title: "Daimler Trucking Hackathon Winner",
             subtitle: "Austin, Texas",
-            icon: faTrophy,
+            icon: "star",
             content: [
               {
                 type: "p",
@@ -148,7 +121,7 @@ const homeSections = [
             id: "hero-proof-reusable-systems-docs",
             title: "Reusable Systems + Technical Docs",
             subtitle: "Frontend standards that scale",
-            icon: faBookOpenReader,
+            icon: "file-text",
             content: [
               {
                 type: "p",
@@ -171,7 +144,7 @@ const homeSections = [
     slug: "professional-work",
     title: "CodeStream Studios",
     subtitle: "Senior React / Frontend Engineer at CodeStream Studios LLC (2019-2025)",
-    icon: faBuildingUser,
+    icon: "building",
     isScroller: true,
     blocks: [
       {
@@ -282,7 +255,7 @@ const homeSections = [
                 ],
               },
             ],
-            icon: faChartLine,
+            icon: "chart-bar",
             url: `${PageRoute.PROFESSIONAL}/#grades-and-reports`,
             ariaLabel: "View Teacher Tools Section",
           },
@@ -333,7 +306,7 @@ const homeSections = [
                 ],
               },
             ],
-            icon: faIdBadge,
+            icon: "user",
             url: `${PageRoute.PROFESSIONAL}/#organizations`,
             ariaLabel: "View Organizations and Licensing Section",
           },
@@ -379,7 +352,7 @@ const homeSections = [
                 ],
               },
             ],
-            icon: faLaptopCode,
+            icon: "code",
             url: `${PageRoute.PROFESSIONAL}/#panel-editor`,
             ariaLabel: "View 3 Panel Browser-Based IDE Section",
           },
@@ -395,7 +368,7 @@ const homeSections = [
             id: "pro-case-study",
             title: "View CodeStream Case Study",
             url: PageRoute.PROFESSIONAL,
-            icon: faLayerGroup,
+            icon: "layers",
             size: "md",
             ariaLabel: "View CodeStream Case Study",
             local: true,
@@ -404,7 +377,7 @@ const homeSections = [
             id: "pro-website-link",
             title: "Visit CodeStream Studios Website",
             url: "https://codestreamonlinestudio.com",
-            icon: faDesktop,
+            icon: "monitor",
             size: "md",
             ariaLabel: "Visit CodeStream Studios Website",
             local: false,
@@ -417,7 +390,7 @@ const homeSections = [
     id: "hackathon",
     title: "Daimler Trucking Hackathon",
     isScroller: true,
-    icon: faTrophy,
+    icon: "star",
     blocks: [
       {
         id: "hackathon-overview",
@@ -466,7 +439,7 @@ const homeSections = [
             id: "h-kf-mvp-solution",
             title: "Voice-Driven MVP Architecture",
             subtitle: "Focused on repair processes and technician needs",
-            icon: faHeadset,
+            icon: "microphone",
             url: `${PageRoute.HACKATHON}/#reinforce`,
             local: true,
             content: [
@@ -508,7 +481,7 @@ const homeSections = [
             id: "h-kf-voice-interface",
             title: "Hands-Free Voice Interface",
             subtitle: "Designed for repair shop environments with limited space and attention.",
-            icon: faMicrophone,
+            icon: "microphone",
             accent: "success",
             url: `${PageRoute.HACKATHON}/#hackathon-solution`,
             local: true,
@@ -549,7 +522,7 @@ const homeSections = [
             title: "Post-Hackathon Productization",
             subtitle:
               "Moving from a winning prototype toward a mobile product built for accessibility, affordability, and durability.",
-            icon: faMobileScreenButton,
+            icon: "smartphone",
             accent: "warning",
             url: `${PageRoute.HACKATHON}/#tech_assist`,
             local: true,
@@ -628,7 +601,7 @@ const homeSections = [
             url: PageRoute.HACKATHON,
             isScroller: false,
             local: true,
-            icon: faCode,
+            icon: "code",
           },
         ],
       },
@@ -638,7 +611,7 @@ const homeSections = [
     id: "side-projects",
     slug: "side-projects",
     title: "Side Projects",
-    icon: faFlaskVial,
+    icon: "gauge",
     isScroller: true,
     blocks: [
       {
@@ -681,7 +654,7 @@ const homeSections = [
         type: BlockType.CARD_GRID,
         title: "Focus Areas",
         subtitle: "Themes that run through my side projects and reflect my engineering values",
-        icon: faArrowsToEye,
+        icon: "locate",
         items: [
           {
             id: "sp-agile-robust-programs",
@@ -723,7 +696,7 @@ const homeSections = [
                 ],
               },
             ],
-            icon: faLayerGroup,
+            icon: "layers",
           },
           {
             id: "sp-practical-applications",
@@ -772,7 +745,7 @@ const homeSections = [
                 ],
               },
             ],
-            icon: faUniversalAccess,
+            icon: "contrast",
           },
           {
             id: "sp-full-sdlc-experiance",
@@ -823,7 +796,7 @@ const homeSections = [
                 ],
               },
             ],
-            icon: faLayerGroup,
+            icon: "layers",
           },
         ],
       },
@@ -832,14 +805,14 @@ const homeSections = [
         type: BlockType.CARD_GRID,
         title: "Programs of Note",
         subtitle: "Selected projects demonstrating technical range and end-to-end ownership",
-        icon: faBookOpenReader,
+        icon: "file-text",
         items: [
           {
             id: "sp-interactive-surface",
             title: "Interactive Surface CSS",
             subtitle:
               "Framework-agnostic CSS system for interactive surfaces with consistent depth, motion, and state handling",
-            icon: faCss3Alt,
+            icon: "palette",
             url: `${PageRoute.SIDE_PROJECTS}/#interactive-surface-css`,
             isScroller: false,
             previewImage: sideProjectSocialCards.interactiveSurface,
@@ -892,7 +865,7 @@ const homeSections = [
             title: "UI Style Kit CSS",
             subtitle:
               "Reusable CSS library with 20 UI styles and 25 color schemes for flexible frontend delivery",
-            icon: faCss3Alt,
+            icon: "palette",
             url: `${PageRoute.SIDE_PROJECTS}/#ui-style-kit-css`,
             isScroller: false,
             previewImage: sideProjectSocialCards.uiStyleKit,
@@ -945,7 +918,7 @@ const homeSections = [
             title: "Enigma",
             subtitle:
               "Private, zero-storage message encryption with layered client and server work",
-            icon: faLock,
+            icon: "lock",
             url: `${PageRoute.SIDE_PROJECTS}/#enigma`,
             isScroller: false,
             previewImage: sideProjectSocialCards.enigma,
@@ -992,7 +965,7 @@ const homeSections = [
             title: "MERN App Template with Authentication",
             subtitle:
               "Custom MERN boilerplate with built-in authentication and deployment tooling for rapid prototyping",
-            icon: faLock,
+            icon: "lock",
             url: `${PageRoute.SIDE_PROJECTS}/#mern-template`,
             isScroller: false,
             previewImage: sideProjectSocialCards.mernTemplate,
@@ -1045,7 +1018,7 @@ const homeSections = [
             title: "Layout Style CSS",
             subtitle:
               "Layout layer for my UI bundle, providing reusable wrappers, grids, stacks, sidebars, and switchable spatial systems.",
-            icon: faLayerGroup,
+            icon: "layers",
             url: `${PageRoute.SIDE_PROJECTS}/#layout-style-css`,
             isScroller: false,
             previewImage: sideProjectSocialCards.layoutStyle,
@@ -1104,13 +1077,13 @@ const homeSections = [
             id: "sp-explore-side-projects",
             title: "View Side Projects",
             url: `${PageRoute.SIDE_PROJECTS}`,
-            icon: faFlask,
+            icon: "gauge",
           },
           {
             id: "sp-github-profile",
             title: "View GitHub Profile",
             url: "https://github.com/Foscat",
-            icon: faGitSquare,
+            icon: "network",
           },
         ],
       },
@@ -1121,7 +1094,7 @@ const homeSections = [
     slug: "education",
     title: "Education & Foundations",
     subtitle: "Formal training and early projects that shaped my development journey",
-    icon: faGraduationCap,
+    icon: "file-text",
     isScroller: true,
     blocks: [
       {
@@ -1162,7 +1135,7 @@ const homeSections = [
             title: "API-Driven Interfaces",
             subtitle:
               "Early experience designing interfaces that consume and react to the nuances of external data sources",
-            icon: faPlug,
+            icon: "api",
             url: `${PageRoute.EDUCATION}/#gif-freak`,
             isScroller: false,
             content: [
@@ -1215,7 +1188,7 @@ const homeSections = [
             title: "Collaborative Development",
             subtitle:
               "Early experience working in a team setting with shared code ownership and coordination",
-            icon: faPeopleGroup,
+            icon: "users",
             url: `${PageRoute.EDUCATION}/#stock-memer`,
             isScroller: false,
             content: [
@@ -1268,7 +1241,7 @@ const homeSections = [
             title: "Matching Algorithms",
             subtitle:
               "Early experience designing algorithms to translate qualitative inputs into structured outputs",
-            icon: faChartDiagram,
+            icon: "network",
             url: `${PageRoute.EDUCATION}/#scion-matches`,
             isScroller: false,
             content: [
@@ -1326,7 +1299,7 @@ const homeSections = [
             id: "ed-explore-smu-projects",
             title: "View SMU Projects",
             url: `${PageRoute.EDUCATION}`,
-            icon: faGraduationCap,
+            icon: "file-text",
           },
         ],
       },
@@ -1337,7 +1310,7 @@ const homeSections = [
     slug: "approach",
     title: "Problem-Solving Approach",
     subtitle: "How I apply custom software thinking across environments",
-    icon: faChartLine,
+    icon: "chart-bar",
     isScroller: true,
     blocks: [
       {
@@ -1405,7 +1378,7 @@ const homeSections = [
     slug: "contact",
     title: "Let's Connect",
     subtitle: "I'm always open to new opportunities and collaborations",
-    icon: faPaperPlane,
+    icon: "send",
     isScroller: true,
     blocks: [
       {
@@ -1443,14 +1416,14 @@ const homeSections = [
             id: "cta-contact-me",
             title: "Open Contact Form",
             url: PageRoute.CONTACT,
-            icon: faEnvelope,
+            icon: "mail",
             tooltip: "View contact page",
           },
           {
             id: "cta-download-resume",
             title: "Open Resume Preview",
             resumePreview: true,
-            icon: faFileArrowDown,
+            icon: "download",
             tooltip: "Open resume preview and download a PDF",
           },
         ],

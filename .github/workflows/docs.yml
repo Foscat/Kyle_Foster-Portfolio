@@ -2,14 +2,18 @@ name: Docs Validation
 
 on:
   pull_request:
-  push:
     branches: [master]
+
+permissions:
+  contents: read
 
 jobs:
   docs:
     runs-on: ubuntu-latest
     env:
       PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+      PUPPETEER_SKIP_DOWNLOAD: "true"
+      HUSKY: "0"
 
     steps:
       - uses: actions/checkout@v4
@@ -17,11 +21,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
 
       - run: npm ci
 
-      - name: Lint JSDoc
-        run: npm run lint
+      - name: Validate JSDoc
+        run: npm run docs:jsdoc:enforce
 
-      - name: Build docs
-        run: npm run docs:verify
+      - name: Test documentation generation
+        run: npm run docs:reference:test
+
+      - name: Verify committed reference documentation
+        run: npm run docs:diff

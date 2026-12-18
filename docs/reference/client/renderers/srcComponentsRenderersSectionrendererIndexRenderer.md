@@ -8,6 +8,24 @@
 
 src\components\renderers\SectionRenderer\index module.
 
+### BLOCK\_RENDERERS
+
+Supported portfolio content renderers.
+
+- Type: `Record<string, React.ComponentType>`
+
+### blockRenderer()
+
+Adapt normalized portfolio block properties to STE's explicit renderer registry.
+
+**Parameters**
+
+- `Component` (`React.ComponentType`) - Concrete domain block renderer.
+
+**Returns**
+
+- `React.ComponentType` - Stable registry entry.
+
 ## components/SectionRenderer
 
 Central render orchestrator for feature sections composed of

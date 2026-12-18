@@ -1,11 +1,12 @@
 # Data and Content Reference
 
 - Aggregate reference: [data.md](../../../data.md)
-- Generated docs in this folder: 23
+- Generated docs in this folder: 24
 
 ## Modules
 
 - [indexData.md](./indexData.md) - `src/assets/data/index.js`
+- [interfacePackagesData.md](./interfacePackagesData.md) - `src/assets/data/interfacePackages.js`
 - [pageMetasData.md](./pageMetasData.md) - `src/assets/data/pageMetas.js`
 - [pageSummaryMetasData.md](./pageSummaryMetasData.md) - `src/assets/data/pageSummaryMetas.js`
 - [projectMetasData.md](./projectMetasData.md) - `src/assets/data/projectMetas.js`

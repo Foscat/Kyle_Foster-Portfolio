@@ -19,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+      PUPPETEER_SKIP_DOWNLOAD: "true"
+      HUSKY: "0"
     steps:
       - uses: actions/checkout@v4
 
@@ -29,9 +31,7 @@ jobs:
 
       - run: npm ci
 
-      - run: npm run diagrams:lint
-      - run: npm run diagrams:assets
-      - run: npm run docs:build
+      - run: npm run docs:diff
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

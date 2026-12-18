@@ -6,21 +6,20 @@
 
 ## components/features/LayoutStyleToggle
 
-Selector for switching layout-style-css spatial systems.
+Selects the active layout style using the published STE catalog and form control.
 
-### LayoutStyleToggle()
+### module.exports()
 
-Compact select control for layout-style-css spatial systems.
+Renders the portfolio's layout style selector.
 
 **Parameters**
 
-- `props` (`Object`) - Component props.
-- `props.size` (`Size`, optional, default: `Size.MD`) - Visual size of the select control.
-- `props.showLabel` (`boolean`, optional, default: `true`) - Whether to render a visible label.
-- `props.className` (`string`, optional) - Optional root className.
-- `props.labelText` (`string`, optional, default: `"Layout Style"`) - Visible label text.
-- `props.ariaLabel` (`string`, optional, default: `"Layout style selector"`) - Accessible select label.
+- `props` (`Object`) - Control presentation options.
+- `props.showLabel` (`boolean`, optional, default: `true`) - Whether the label is visible.
+- `props.className` (`string`, optional, default: `""`) - Additional field wrapper class.
+- `props.labelText` (`string`, optional, default: `"Layout style"`) - Visible label text.
+- `props.ariaLabel` (`string`, optional, default: `"Layout style selector"`) - Accessible control name.
 
 **Returns**
 
-- `JSX.Element` - Rendered layout style selector.
+- `JSX.Element` - The shared native select.

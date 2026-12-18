@@ -43,6 +43,7 @@ Accessibility:
 - `props.tech` (`Array<TechItem>`, optional) - List of technologies associated with the page or project.
 - `props.techLabel` (`string`, optional) - Visible label for the optional technology or focus-area list.
 - `props.className` (`string`, optional) - Optional additional CSS class names.
+- `props.brandImage` (`Object`, optional) - Optional authentic company artwork.
 
 **Returns**
 

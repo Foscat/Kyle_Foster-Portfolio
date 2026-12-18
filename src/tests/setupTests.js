@@ -138,7 +138,6 @@ Object.defineProperty(window, "scrollTo", {
 });
 
 if (!HTMLElement.prototype.scrollIntoView) {
-  // eslint-disable-next-line no-extend-native
   HTMLElement.prototype.scrollIntoView = () => {};
 }
 

@@ -30,6 +30,9 @@ const ROUTE_CASES: RouteAccessibilityCase[] = [
   { route: "/smu", name: "Education" },
   { route: "/contact", name: "Contact" },
   { route: "/docs", name: "Docs" },
+  { route: "/privacy", name: "Visitor Privacy" },
+  { route: "/health", name: "Health" },
+  { route: "/missing-page-qa", name: "Not Found" },
 ];
 
 const formatViolations = (
@@ -68,6 +71,25 @@ async function findUndersizedTargets(page: Page): Promise<UndersizedTarget[]> {
           bounds.height > 0;
         if (!isVisible || element.matches(":disabled, [aria-disabled='true']")) return [];
         if (bounds.width >= 24 && bounds.height >= 24) return [];
+
+        // Shared choice controls retain native keyboard inputs and delegate pointer activation to their labels.
+        if (
+          element instanceof HTMLInputElement &&
+          ["checkbox", "radio"].includes(element.type) &&
+          Array.from(element.labels ?? []).some((label) => {
+            const labelStyle = window.getComputedStyle(label);
+            const labelBounds = label.getBoundingClientRect();
+            return (
+              labelStyle.visibility === "visible" &&
+              labelStyle.display !== "none" &&
+              labelStyle.pointerEvents !== "none" &&
+              labelBounds.width >= 24 &&
+              labelBounds.height >= 24
+            );
+          })
+        ) {
+          return [];
+        }
 
         return [
           {

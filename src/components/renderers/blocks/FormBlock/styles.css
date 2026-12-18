@@ -49,10 +49,13 @@
   margin-top: var(--ly-space-4, 1rem);
 }
 
-/* Keep native choice controls large enough to meet the WCAG 2.2 target-size minimum. */
-.form-block__choice input:is([type="checkbox"], [type="radio"]) {
-  width: 1.5rem;
-  min-width: 1.5rem;
-  height: 1.5rem;
-  min-height: 1.5rem;
+/* Keep each visible choice label large enough for pointer activation across layout presets. */
+.form-block .usk-form-choice {
+  min-width: 24px;
+  min-height: 24px;
+}
+
+.form-block__input-group > .usk-form-field {
+  flex: 1;
+  min-inline-size: 0;
 }

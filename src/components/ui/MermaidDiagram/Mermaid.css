@@ -354,12 +354,12 @@
   fill: var(--mermaid-cluster-fg);
 }
 
-html[data-theme="light"] .mermaid .mermaid-svg-host g.clusters g.cluster rect {
+html[data-mode="light"] .mermaid .mermaid-svg-host g.clusters g.cluster rect {
   fill: var(--mermaid-cluster-bg) !important;
   stroke: var(--mermaid-surface-border-color) !important;
 }
 
-html[data-theme="light"] .mermaid .mermaid-svg-host .cluster text {
+html[data-mode="light"] .mermaid .mermaid-svg-host .cluster text {
   fill: var(--mermaid-cluster-fg) !important;
 }
 
@@ -794,46 +794,46 @@ html[data-theme="light"] .mermaid .mermaid-svg-host .cluster text {
   stroke: var(--mermaid-light-chip-bg) !important;
 }
 
-html[data-theme="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host.dark g.node rect,
-html[data-theme="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host.dark g.node polygon,
-html[data-theme="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host.dark g.node circle,
-html[data-theme="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host.dark g.node ellipse {
+html[data-mode="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host.dark g.node rect,
+html[data-mode="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host.dark g.node polygon,
+html[data-mode="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host.dark g.node circle,
+html[data-mode="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host.dark g.node ellipse {
   fill: var(--mermaid-node-bg) !important;
   stroke: var(--mermaid-edge) !important;
 }
 
-html[data-theme="dark"][data-palette="cyber-lime"]
+html[data-mode="dark"][data-palette="cyber-lime"]
   .mermaid
   .mermaid-svg-host.dark
   g.node.layerDomain
   rect,
-html[data-theme="dark"][data-palette="cyber-lime"]
+html[data-mode="dark"][data-palette="cyber-lime"]
   .mermaid
   .mermaid-svg-host.dark
   g.node.layerDomain
   polygon,
-html[data-theme="dark"][data-palette="cyber-lime"]
+html[data-mode="dark"][data-palette="cyber-lime"]
   .mermaid
   .mermaid-svg-host.dark
   g.node.layerDomain
   circle,
-html[data-theme="dark"][data-palette="cyber-lime"]
+html[data-mode="dark"][data-palette="cyber-lime"]
   .mermaid
   .mermaid-svg-host.dark
   g.node.layerDomain
   ellipse,
-html[data-theme="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host.dark g.node.core rect,
-html[data-theme="dark"][data-palette="cyber-lime"]
+html[data-mode="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host.dark g.node.core rect,
+html[data-mode="dark"][data-palette="cyber-lime"]
   .mermaid
   .mermaid-svg-host.dark
   g.node.core
   polygon,
-html[data-theme="dark"][data-palette="cyber-lime"]
+html[data-mode="dark"][data-palette="cyber-lime"]
   .mermaid
   .mermaid-svg-host.dark
   g.node.core
   circle,
-html[data-theme="dark"][data-palette="cyber-lime"]
+html[data-mode="dark"][data-palette="cyber-lime"]
   .mermaid
   .mermaid-svg-host.dark
   g.node.core
@@ -842,40 +842,36 @@ html[data-theme="dark"][data-palette="cyber-lime"]
   stroke: rgba(213, 255, 89, 0.82) !important;
 }
 
-html[data-theme="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host.dark g.node,
-html[data-theme="dark"][data-palette="cyber-lime"]
-  .mermaid
-  .mermaid-svg-host.dark
-  g.node
-  .nodeLabel,
-html[data-theme="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host.dark g.node .label,
-html[data-theme="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host.dark g.node .label p,
-html[data-theme="dark"][data-palette="cyber-lime"]
+html[data-mode="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host.dark g.node,
+html[data-mode="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host.dark g.node .nodeLabel,
+html[data-mode="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host.dark g.node .label,
+html[data-mode="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host.dark g.node .label p,
+html[data-mode="dark"][data-palette="cyber-lime"]
   .mermaid
   .mermaid-svg-host.dark
   g.node
   .nodeLabel
   p,
-html[data-theme="dark"][data-palette="cyber-lime"]
+html[data-mode="dark"][data-palette="cyber-lime"]
   .mermaid
   .mermaid-svg-host.dark
   g.node
   foreignObject
   div,
-html[data-theme="dark"][data-palette="cyber-lime"]
+html[data-mode="dark"][data-palette="cyber-lime"]
   .mermaid
   .mermaid-svg-host.dark
   g.node
   foreignObject
   span,
-html[data-theme="dark"][data-palette="cyber-lime"]
+html[data-mode="dark"][data-palette="cyber-lime"]
   .mermaid
   .mermaid-svg-host.dark
   g.node
   foreignObject
   p,
-html[data-theme="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host.dark g.node text,
-html[data-theme="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host.dark g.node tspan {
+html[data-mode="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host.dark g.node text,
+html[data-mode="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host.dark g.node tspan {
   fill: var(--mermaid-node-fg) !important;
   color: var(--mermaid-node-fg) !important;
   stroke: transparent !important;
@@ -950,43 +946,38 @@ html[data-theme="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host.da
    Fullscreen Diagram Viewer
    ------------------------------------------------------------ */
 
-.mermaid-fullscreen-modal {
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-  /* Fullscreen geometry intentionally overrides the shared dialog content cap. */
-  width: 100dvw !important;
-  max-width: none !important;
-  height: 100dvh !important;
+/* Give the fullscreen canvas the entire available viewport while keeping the toolbar inset. */
+.mermaid-fullscreen-modal.usk-modal {
+  inline-size: 100dvw;
+  max-inline-size: 100dvw;
+  block-size: 100dvh;
+  max-block-size: 100dvh;
   margin: 0;
   padding: 0;
-  overflow: hidden;
-  border: 0 !important;
-  border-radius: 0 !important;
-}
-
-.mermaid-fullscreen-modal__header {
-  position: relative;
-  z-index: 40;
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
-  min-height: 3.75rem;
-  padding: 0.55rem 4rem 0.55rem 0.65rem;
-  border-bottom: var(--app-surface-border);
-  background: var(--app-surface-strong-bg);
-  pointer-events: auto;
-}
-
-.mermaid-explorer-title {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
   border: 0;
+  border-radius: 0;
+}
+
+.mermaid-fullscreen-modal .usk-modal__surface {
+  block-size: 100%;
+  max-block-size: 100%;
+}
+
+.mermaid-fullscreen-modal .usk-modal__body {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.mermaid-fullscreen-modal .portfolio-dialog-actions {
+  flex: 0 0 auto;
+  justify-content: flex-start;
+  margin-block-end: 0.4rem;
+  padding-inline: 0.5rem;
+}
+
+.mermaid-fullscreen-modal .usk-modal__title {
+  font-size: 1rem;
 }
 
 .mermaid-explorer-toolbar {
@@ -1001,7 +992,7 @@ html[data-theme="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host.da
   height: 2.65rem;
 }
 
-.mermaid-fullscreen-modal .native-dialog__close {
+.mermaid-fullscreen-modal .usk-modal__close {
   width: 2.35rem;
   height: 2.35rem;
   margin: 0;
@@ -1011,12 +1002,12 @@ html[data-theme="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host.da
 .mermaid-fullscreen-modal__body {
   width: 100%;
   min-width: 0;
-  height: 100%;
+  flex: 1 1 auto;
   min-height: 0;
   margin: 0;
   padding: 0;
   overflow: hidden;
-  background: var(--app-kit-bg, var(--bg-primary)) !important;
+  background: var(--app-kit-bg, var(--bg-primary));
 }
 
 .mermaid-fullscreen-stage,
@@ -1058,7 +1049,7 @@ html[data-theme="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host.da
   overflow: visible;
 }
 
-html[data-theme="light"] .mermaid-fullscreen-modal__body {
+html[data-mode="light"] .mermaid-fullscreen-modal__body {
   background: var(--app-kit-bg, var(--bg-primary)) !important;
 }
 
@@ -1076,7 +1067,7 @@ html[data-theme="light"] .mermaid-fullscreen-modal__body {
     padding: 0.4rem 3.5rem 0.4rem 0.45rem;
   }
 
-  .mermaid-fullscreen-modal .native-dialog__close {
+  .mermaid-fullscreen-modal .usk-modal__close {
     width: 2.1rem;
     height: 2.1rem;
   }
@@ -1126,64 +1117,59 @@ html[data-theme="light"] .mermaid-fullscreen-modal__body {
   }
 }
 
-html[data-theme="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host g.node rect,
-html[data-theme="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host g.node polygon,
-html[data-theme="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host g.node circle,
-html[data-theme="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host g.node ellipse {
+html[data-mode="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host g.node rect,
+html[data-mode="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host g.node polygon,
+html[data-mode="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host g.node circle,
+html[data-mode="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host g.node ellipse {
   fill: rgba(36, 72, 22, 0.96) !important;
   stroke: rgba(202, 255, 127, 0.84) !important;
 }
 
-html[data-theme="dark"][data-palette="cyber-lime"]
+html[data-mode="dark"][data-palette="cyber-lime"]
   .mermaid
   .mermaid-svg-host
   g.node.layerDomain
   rect,
-html[data-theme="dark"][data-palette="cyber-lime"]
+html[data-mode="dark"][data-palette="cyber-lime"]
   .mermaid
   .mermaid-svg-host
   g.node.layerDomain
   polygon,
-html[data-theme="dark"][data-palette="cyber-lime"]
+html[data-mode="dark"][data-palette="cyber-lime"]
   .mermaid
   .mermaid-svg-host
   g.node.layerDomain
   circle,
-html[data-theme="dark"][data-palette="cyber-lime"]
+html[data-mode="dark"][data-palette="cyber-lime"]
   .mermaid
   .mermaid-svg-host
   g.node.layerDomain
   ellipse,
-html[data-theme="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host g.node.core rect,
-html[data-theme="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host g.node.core polygon,
-html[data-theme="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host g.node.core circle,
-html[data-theme="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host g.node.core ellipse {
+html[data-mode="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host g.node.core rect,
+html[data-mode="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host g.node.core polygon,
+html[data-mode="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host g.node.core circle,
+html[data-mode="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host g.node.core ellipse {
   fill: rgba(58, 88, 20, 0.96) !important;
   stroke: rgba(213, 255, 89, 0.84) !important;
 }
 
-html[data-theme="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host g.node .nodeLabel,
-html[data-theme="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host g.node .label,
-html[data-theme="dark"][data-palette="cyber-lime"]
+html[data-mode="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host g.node .nodeLabel,
+html[data-mode="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host g.node .label,
+html[data-mode="dark"][data-palette="cyber-lime"]
   .mermaid
   .mermaid-svg-host
   g.node
   foreignObject
   div,
-html[data-theme="dark"][data-palette="cyber-lime"]
+html[data-mode="dark"][data-palette="cyber-lime"]
   .mermaid
   .mermaid-svg-host
   g.node
   foreignObject
   span,
-html[data-theme="dark"][data-palette="cyber-lime"]
-  .mermaid
-  .mermaid-svg-host
-  g.node
-  foreignObject
-  p,
-html[data-theme="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host g.node text,
-html[data-theme="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host g.node tspan {
+html[data-mode="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host g.node foreignObject p,
+html[data-mode="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host g.node text,
+html[data-mode="dark"][data-palette="cyber-lime"] .mermaid .mermaid-svg-host g.node tspan {
   fill: rgba(var(--white-rgb), 0.96) !important;
   color: rgba(var(--white-rgb), 0.96) !important;
   stroke: transparent !important;

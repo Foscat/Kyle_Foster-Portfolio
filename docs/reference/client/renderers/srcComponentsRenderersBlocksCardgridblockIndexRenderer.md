@@ -44,7 +44,7 @@ const blockData = {
    {
     id: "1",
     title: "Insight One",
-    icon: "lightbulb",
+    icon: "sparkles",
     subtitle: "An important finding",
     variant: "blue",
     content: "This insight reveals that..."

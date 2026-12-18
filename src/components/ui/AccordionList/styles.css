@@ -1,96 +1,20 @@
-﻿/* ============================================================
-   AccordionList - Frosted UI + Accessibility
-   ============================================================ */
-
-.frosted-accordion {
-  padding: 1rem;
+/* Accordion markup, paint and disclosure controls are provided by STE-USK-React. */
+.portfolio-accordion {
+  min-inline-size: 0;
 }
 
-.fa_accordion-item {
-  border-bottom: var(--mini-dark);
-}
-
-.fa-accordion-content hr {
-  margin: 12px 0 24px;
-}
-
-/* Header */
-.fa-accordion-header {
-  display: flex;
-  flex-direction: column;
-  padding: 0.75rem 0;
-  font-weight: 500;
+.portfolio-accordion-label {
+  display: grid;
   gap: 0.25rem;
-  font-size: var(--font-md);
+  text-align: start;
+  scroll-margin-block-start: var(--portfolio-primary-nav-height, 5rem);
 }
 
-/* Content */
-.fa-accordion-content {
-  padding-bottom: 0.75rem;
-  font-size: var(--font-sm);
+.portfolio-accordion-label small {
+  font-weight: 400;
 }
 
-/* Optional title is handled by Panel header */
-.block-key {
-  color: var(--text-accent);
-  margin-bottom: 0.5rem;
-  font-size: var(--font-sm);
-}
-
-/* Screen reader only content */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  border: 0;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-}
-
-/* List container */
-.fa-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding-right: 4px;
-}
-
-/* Individual item */
-.fa-list-item {
-  padding: 0.75rem 1.5rem;
-  border: var(--frost-border);
-  border-radius: var(--radius-sm);
-}
-
-.fa-list-item .block-key {
-  font-size: var(--font-md);
-  font-weight: 600;
-}
-
-.fa-list-item .block-subkey {
-  font-size: var(--font-sm);
-  color: var(--text-secondary);
-}
-
-/* Open state */
-.fa-list-item.open {
-  background: var(--glass-bg);
-  border-color: var(--glass-border);
-  box-shadow: var(--shadow-soft);
-}
-
-/* Content area of accordion */
-.fa-content {
-  padding: 0.85rem 1rem;
-  font-size: var(--font-md);
-  line-height: 1.6;
-  font-weight: 500;
-  color: var(--text-secondary);
-  background: var(--frost-bg);
-  border: var(--frost-border);
-  border-radius: var(--radius-sm);
-  margin-top: 0.75rem;
+.portfolio-accordion .usk-accordion__trigger {
+  min-inline-size: 0;
+  white-space: normal;
 }

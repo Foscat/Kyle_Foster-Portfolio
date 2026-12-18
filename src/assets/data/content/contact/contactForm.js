@@ -8,6 +8,18 @@
 
 import FIELD_TYPES from "types/field.types.js";
 
+/**
+ * Determine whether a visitor selected a contact method that requires a telephone number.
+ * @param {Object} [values={}] - Current contact form values.
+ * @returns {boolean} Whether the callback-number field must be available.
+ */
+export function requiresPhoneContact(values = {}) {
+  return (
+    Array.isArray(values.contactMethods) &&
+    values.contactMethods.some((method) => ["phone", "text"].includes(method))
+  );
+}
+
 export const contactForm = {
   id: "contact-form",
   title: "Get in Touch",
@@ -80,6 +92,18 @@ export const contactForm = {
         { label: "Phone", value: "phone" },
         { label: "Text", value: "text" },
       ],
+    },
+    {
+      id: "cf_pi",
+      name: "phone",
+      type: FIELD_TYPES.TEXT,
+      label: "Phone number",
+      defaultValue: "",
+      placeholder: "Include your country or area code",
+      helpText: "Required for phone calls or text messages.",
+      required: true,
+      renderWhen: requiresPhoneContact,
+      componentProps: { type: "tel", autoComplete: "tel", inputMode: "tel", maxLength: 40 },
     },
     {
       id: "cf_ti",

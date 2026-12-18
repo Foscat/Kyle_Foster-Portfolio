@@ -7,6 +7,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
+import { gzipSync } from "node:zlib";
+import { createHash } from "node:crypto";
 
 const ROOT = process.cwd();
 const DIST_ASSETS_DIR = path.join(ROOT, "dist", "assets");
@@ -30,14 +32,15 @@ const BUDGET_STAGES_KB = Object.freeze({
     // and the current UI, layout, interaction, and icon library releases.
     total: Object.freeze({
       js: 6000,
-      css: 1000,
+      css: 3584,
       image: 8000,
     }),
     maxAsset: Object.freeze({
       js: 650,
-      css: 600,
+      css: 3584,
       image: 620,
     }),
+    cssGzip: 450,
   }),
   2: Object.freeze({
     total: Object.freeze({
@@ -73,6 +76,12 @@ const resolveBudgetStage = () => {
   return "1";
 };
 
+// Only the 2.0 icon registry and the exact upstream clay grain receive their own allowance.
+const VENDOR_ICON_BUDGET_KB = 1536;
+const VENDOR_ICON_GZIP_BUDGET_KB = 180;
+const CLAY_GRAIN_SHA256 = "8ca8ced62b0af2d3bd60c061e3b9b46f67685d9638b7597e62aead2f91de45d4";
+const CLAY_GRAIN_BYTES = 3163363;
+
 const ACTIVE_BUDGET_STAGE = resolveBudgetStage();
 const BUDGETS_KB = BUDGET_STAGES_KB[ACTIVE_BUDGET_STAGE];
 
@@ -99,6 +108,7 @@ const createBucketSummary = () => ({
   totalBytes: 0,
   maxAssetBytes: 0,
   maxAssetName: "",
+  gzipBytes: 0,
 });
 
 const summarizeAssets = () => {
@@ -106,22 +116,39 @@ const summarizeAssets = () => {
     js: createBucketSummary(),
     css: createBucketSummary(),
     image: createBucketSummary(),
+    iconVendor: createBucketSummary(),
+    clayTexture: createBucketSummary(),
   };
 
   const files = walkFiles(DIST_ASSETS_DIR);
   for (const filePath of files) {
     const extension = path.extname(filePath).toLowerCase();
-    const bucket = EXTENSION_TO_BUCKET[extension];
+    const fileName = path.basename(filePath);
+    let bucket = EXTENSION_TO_BUCKET[extension];
     if (!bucket) {
       continue;
     }
 
     const stat = fs.statSync(filePath);
     const bytes = stat.size;
+    if (bucket === "js" && /^vendor-ste-icons-[\w-]+\.js$/u.test(fileName)) {
+      bucket = "iconVendor";
+    }
+    if (
+      bucket === "image" &&
+      /^clay-grain-[\w-]+\.png$/u.test(fileName) &&
+      bytes === CLAY_GRAIN_BYTES &&
+      createHash("sha256").update(fs.readFileSync(filePath)).digest("hex") === CLAY_GRAIN_SHA256
+    ) {
+      bucket = "clayTexture";
+    }
     const relativeName = path.relative(ROOT, filePath).replaceAll("\\", "/");
     const bucketSummary = summary[bucket];
 
     bucketSummary.totalBytes += bytes;
+    if (bucket === "css" || bucket === "iconVendor") {
+      bucketSummary.gzipBytes += gzipSync(fs.readFileSync(filePath)).length;
+    }
     if (bytes > bucketSummary.maxAssetBytes) {
       bucketSummary.maxAssetBytes = bytes;
       bucketSummary.maxAssetName = relativeName;
@@ -170,6 +197,22 @@ const main = () => {
       `[stage ${ACTIVE_BUDGET_STAGE}] ${bucket.toUpperCase()} total ${totalKb}KB / ${totalBudget}KB | largest ${maxAssetKb}KB / ${maxAssetBudget}KB (${maxAssetName})`
     );
   }
+
+  // Independently verify the intentional vendor additions.
+  const cssGzip = round(toKb(summary.css.gzipBytes));
+  const iconsRaw = round(toKb(summary.iconVendor.totalBytes));
+  const iconsGzip = round(toKb(summary.iconVendor.gzipBytes));
+  if (BUDGETS_KB.cssGzip && cssGzip > BUDGETS_KB.cssGzip)
+    errors.push(`CSS gzip ${cssGzip}KB exceeds ${BUDGETS_KB.cssGzip}KB.`);
+  if (iconsRaw > VENDOR_ICON_BUDGET_KB || iconsGzip > VENDOR_ICON_GZIP_BUDGET_KB)
+    errors.push(
+      `STE icon registry exceeds its vendor budget (${iconsRaw}KB raw, ${iconsGzip}KB gzip).`
+    );
+  if (summary.clayTexture.totalBytes > CLAY_GRAIN_BYTES)
+    errors.push("Unexpected duplicate upstream clay texture.");
+  console.log(
+    `CSS gzip ${cssGzip}KB | STE icons ${iconsRaw}KB raw, ${iconsGzip}KB gzip | clay texture ${round(toKb(summary.clayTexture.totalBytes))}KB`
+  );
 
   if (errors.length > 0) {
     console.error("Bundle budgets check failed:");

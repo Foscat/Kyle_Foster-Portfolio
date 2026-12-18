@@ -44,7 +44,14 @@ test("renderRouteHtml writes route-specific canonical and crawler metadata", () 
   assert.match(html, /<script type="application\/ld\+json"[^>]*>/u);
   assert.match(html, /data-static-route-snapshot/u);
   assert.match(html, /<h1>Contact Kyle Foster<\/h1>/u);
-  assert.match(html, /Contact Kyle Foster about senior frontend roles/u);
+  assert.match(
+    html,
+    /Contact Kyle Foster about senior software engineering, React and platform architecture/u
+  );
+  assert.match(
+    html,
+    /<p class="static-route-snapshot__eyebrow">Senior Software Engineer \| Platform Architect<\/p>/u
+  );
   assert.match(html, /href="\/codestream"/u);
   assert.doesNotMatch(html, /<div id="root"><\/div>/u);
   assert.doesNotMatch(html, /name="keywords"/u);
@@ -54,7 +61,7 @@ test("createSitemapXml includes only indexable registry routes", () => {
   const sitemap = createSitemapXml(SEO_ROUTE_REGISTRY, SITE_ORIGIN);
 
   assert.match(sitemap, /<loc>https:\/\/kyle-foster\.com\/side-projects<\/loc>/u);
-  assert.match(sitemap, /<lastmod>2026-09-02<\/lastmod>/u);
+  assert.match(sitemap, /<lastmod>2026-12-18<\/lastmod>/u);
   assert.doesNotMatch(sitemap, /\/health/u);
 });
 
@@ -62,7 +69,8 @@ test("source home metadata stays synchronized with the registry", async () => {
   const sourceHtml = await readFile(path.resolve("index.html"), "utf8");
   const home = resolveRouteSeo(PageRoute.HOME, SITE_ORIGIN);
 
-  assert.match(sourceHtml, new RegExp(`<title[^>]*>${home.title}</title>`, "u"));
+  const sourceTitle = sourceHtml.match(/<title[^>]*>([^<]+)<\/title>/u);
+  assert.equal(sourceTitle?.[1], home.title.replaceAll("&", "&amp;"));
   assert.ok(sourceHtml.includes(`content="${home.description}"`));
   assert.ok(sourceHtml.includes(`rel="canonical" href="${home.canonicalUrl}"`));
   assert.doesNotMatch(sourceHtml, /name="keywords"/u);
@@ -74,8 +82,8 @@ test("source home metadata stays synchronized with the registry", async () => {
   assert.deepEqual(JSON.parse(sourceJsonLd[1]), buildStructuredData(home));
 });
 
-test("structured profile image resolves to the shipped branded asset", async () => {
-  const expectedProfileImagePath = "/favicons/favicon-classic-dark.png";
+test("structured profile image resolves to the shipped professional portrait", async () => {
+  const expectedProfileImagePath = "/profile-portrait.webp";
   const publicAssetPath = path.resolve("public", expectedProfileImagePath.slice(1));
   const home = resolveRouteSeo(PageRoute.HOME, SITE_ORIGIN);
   const structuredData = buildStructuredData(home);
@@ -113,9 +121,9 @@ test("generateSeoArtifacts creates indexable, health, and noindex fallback shell
     assert.match(homeHtml, /href="https:\/\/kyle-foster\.com\/"/u);
     assert.match(
       homeHtml,
-      /<h1>Kyle Foster - Senior Frontend Engineer &amp; Product Builder<\/h1>/u
+      /<h1>Kyle Foster - Senior Software Engineer \| Platform Architect<\/h1>/u
     );
-    assert.match(homeHtml, /Sanderson Technology Enterprises product engineering/u);
+    assert.match(homeHtml, /Founder and Product Engineer at Sanderson Technology Enterprises LLC/u);
     assert.match(contactHtml, /href="https:\/\/kyle-foster\.com\/contact"/u);
     assert.match(contactHtml, /name="description"/u);
     assert.match(contactHtml, /"url":"https:\/\/kyle-foster\.com\/contact"/u);

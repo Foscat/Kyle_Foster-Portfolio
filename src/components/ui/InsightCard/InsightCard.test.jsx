@@ -23,7 +23,7 @@ describe("InsightCard", () => {
     const icon = screen.getByTestId("insight-card-semantic-icon");
 
     expect(icon).toHaveAttribute("name", "grid");
-    expect(icon).toHaveAttribute("frame", "soft");
+    expect(icon).toHaveAttribute("data-variant", "themed");
     expect(icon).toHaveAttribute("aria-hidden", "true");
   });
 });

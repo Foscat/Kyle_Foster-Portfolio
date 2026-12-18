@@ -1,155 +1,31 @@
-.color-modal {
-  color: var(--app-surface-fg, var(--text-primary));
-  border: var(--app-surface-border, 1px solid rgba(var(--accent-rgb), 0.32));
-  border-radius: var(--app-surface-radius-xl, var(--radius-xl));
-  background: var(--app-surface-strong-bg, var(--surface-overlay-strong));
-  box-shadow: var(--app-surface-shadow, var(--shadow-soft));
-  -webkit-backdrop-filter: var(--app-surface-backdrop-filter, var(--slight-blur));
-  backdrop-filter: var(--app-surface-backdrop-filter, var(--slight-blur));
+/* Settings-specific arrangement. Modal, controls, and paint are provided by STE-USK-React. */
+.portfolio-settings__mode,
+.portfolio-settings__contrast,
+.portfolio-settings__actions {
+  justify-content: space-between;
 }
 
-.color-modal .native-dialog__header,
-.color-modal .native-dialog__footer {
-  border-color: var(--app-surface-border-color, rgba(var(--white-rgb), 0.12));
-}
-
-.color-modal .native-dialog__title {
-  color: var(--app-heading-color, var(--text-accent));
-}
-
-.color-modal .native-dialog__close {
-  color: var(--app-surface-muted-fg, var(--text-secondary));
-}
-
-.color-modal__body {
-  display: grid;
-  gap: 0.9rem;
-}
-
-.color-modal__intro {
+.portfolio-settings__mode h3 {
   margin: 0;
 }
 
-.color-panel {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.color-panel--ui-style .ui-style-toggle,
-.color-panel--layout-style .layout-style-toggle,
-.color-panel--palette .palette-toggle {
+.portfolio-settings__actions {
   justify-content: flex-end;
 }
 
-.color-panel--ui-style .ui-style-toggle__select,
-.color-panel--layout-style .layout-style-toggle__select,
-.color-panel--palette .palette-toggle__select {
-  min-width: 168px;
+.portfolio-settings__contrast {
+  align-items: center;
 }
 
-.color-row {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.color-row__content {
-  display: grid;
-  gap: 0.2rem;
-}
-
-.color-row__title {
-  margin: 0;
-  font-size: var(--font-sm);
-}
-
-.color-row__description {
-  margin: 0;
-  font-size: var(--font-xs);
-}
-
-.color-row__mode {
-  margin: 0;
-  font-size: var(--font-xxs);
-}
-
-.color-row__system {
-  margin: 0;
-  font-size: var(--font-xxs);
-}
-
-html[data-theme="light"] .color-modal {
-  border-color: var(--app-surface-border-color, rgba(var(--primary-dark-rgb), 0.28));
-  background: var(--app-surface-strong-bg, var(--surface-overlay-strong));
-  box-shadow: var(--app-surface-shadow, 0 12px 36px rgba(var(--primary-dark-rgb), 0.14));
-}
-
-html[data-theme="light"] .color-modal .native-dialog__header,
-html[data-theme="light"] .color-modal .native-dialog__footer {
-  border-color: var(--app-surface-border-color, rgba(var(--primary-dark-rgb), 0.2));
-}
-
-html[data-theme="light"] .color-modal .native-dialog__title {
-  color: var(--app-heading-color, rgba(var(--primary-darkest-rgb), 0.95));
-}
-
-html[data-theme="light"] .color-modal .native-dialog__close,
-html[data-theme="light"] .color-modal__intro {
-  color: var(--app-surface-muted-fg, rgba(var(--primary-dark-rgb), 0.92));
-}
-
-html[data-theme="light"] .color-switch__track {
-  border-color: rgba(var(--primary-dark-rgb), 0.36);
-  background: rgba(var(--primary-light-rgb), 0.42);
-}
-
-html[data-theme="light"] .color-switch.is-on .color-switch__track {
-  border-color: rgba(var(--accent-dark-rgb), 0.82);
-  background: rgba(var(--accent-rgb), 0.52);
-}
-
-@media (width <= 640px) {
-  .color-row,
-  .color-panel {
-    padding: 0.6rem;
+@media (width < 480px) {
+  .portfolio-settings__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    inline-size: 100%;
+    place-items: stretch stretch;
   }
 
-  .color-row {
-    flex-direction: column;
-    align-items: stretch;
+  .portfolio-settings__actions > :last-child {
+    grid-column: 1 / -1;
   }
-
-  .color-row__actions {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .color-panel--ui-style .ui-style-toggle,
-  .color-panel--layout-style .layout-style-toggle,
-  .color-panel--palette .palette-toggle {
-    width: 100%;
-  }
-
-  .color-panel--ui-style .ui-style-toggle__select,
-  .color-panel--layout-style .layout-style-toggle__select,
-  .color-panel--palette .palette-toggle__select {
-    width: 100%;
-    min-width: 0;
-  }
-}
-
-.color-sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  border: 0;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
 }

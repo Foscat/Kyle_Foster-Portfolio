@@ -149,40 +149,27 @@ Notes:
 
 ## pages/Home
 
-Portfolio landing page for hiring teams and STE product clients.
+Personal portfolio landing page for hiring teams and STE product clients.
 
-### ProjectRow()
+### module.exports()
 
-Render one proof-rich project row with a single descriptive destination.
-
-**Parameters**
-
-- `props` (`object`) - Component properties.
-- `props.project` (`object`) - Curated project summary.
+Render the current portfolio with an editorial introduction and evidence from delivered work.
 
 **Returns**
 
-- `JSX.Element` - Project article.
-
-### Home()
-
-Portfolio home page.
-
-**Returns**
-
-- `JSX.Element` - Dual-audience portfolio landing page.
+- `JSX.Element` - Portfolio landing page.
 
 ## pages/InterfaceSystem
 
-First-class case study for Kyle Foster's published interface libraries.
+Portfolio case study for the published STE interface system.
 
-### InterfaceSystem()
+### module.exports()
 
-Dedicated interface-system route.
+Render the package versions consumed by this portfolio and their responsibility boundaries.
 
 **Returns**
 
-- `JSX.Element` - Published library case study.
+- `JSX.Element` - Interface system case study.
 
 ## pages/NotFound
 
@@ -270,3 +257,16 @@ scripts, tests, and shared type systems.
 **Returns**
 
 - `JSX.Element`
+
+## ProjectRow()
+
+Display a case study with the original project artwork, role and direct destination.
+
+**Parameters**
+
+- `props` (`object`) - Curated case-study summary.
+- `props.project` (`object`) - Project contents and destination.
+
+**Returns**
+
+- `JSX.Element` - Shared case-study card.

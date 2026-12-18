@@ -16,10 +16,10 @@ test.describe("AccordionList keyboard smoke", () => {
     await page.goto("/codestream");
     await stabilizePage(page, { theme: "dark" });
 
-    const accordion = page.locator(".frosted-accordion .fa-list").first();
+    const accordion = page.locator(".frosted-accordion .portfolio-accordion").first();
     await expect(accordion).toBeVisible();
 
-    const headers = accordion.locator(".fa-list-item .fa-list-item__toggle");
+    const headers = accordion.locator(".usk-accordion__item .usk-accordion__trigger");
     await expect(headers.first()).toBeVisible();
 
     const count = await headers.count();

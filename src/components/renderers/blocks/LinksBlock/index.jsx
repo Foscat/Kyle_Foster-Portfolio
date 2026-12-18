@@ -4,7 +4,6 @@
  * @module src\components\renderers\blocks\LinksBlock\index
  */
 
-import { faLink } from "@fortawesome/free-solid-svg-icons";
 import Surface from "components/ui/Surface";
 import { Btn } from "components/ui";
 import ResumePreviewTrigger from "components/features/ResumePreview/ResumePreviewTrigger";
@@ -44,14 +43,14 @@ import "./styles.css";
  * ```js
  * <LinksBlock
  *   items={[
- *     { title: "GitHub", url: "https://github.com", icon: faGithub },
- *     { title: "Resume", resumePreview: true, icon: faFile },
+ *     { title: "GitHub", url: "https://github.com", icon: "code" },
+ *     { title: "Resume", resumePreview: true, icon: "file-text" },
  *   ]}
  * />
  * ```
  */
 const LinksBlock = ({ items = [] }) => {
-  const { theme, palette } = useTheme();
+  const { effectiveMode } = useTheme();
 
   if (!Array.isArray(items) || items.length === 0) return null;
 
@@ -60,21 +59,13 @@ const LinksBlock = ({ items = [] }) => {
       <div className="links-block-list ly-cluster ly-gap-3">
         {items.map((link, i) => {
           if (link?.resumePreview) {
-            const safeTheme = typeof theme === "string" ? theme : "auto";
-            const safePalette = typeof palette === "string" ? palette : "ocean";
-            const downloadName = `Kyle-Foster-Senior-React-Frontend-Engineer-Resume-${safeTheme}-${safePalette}.pdf`;
-
             return (
               <ResumePreviewTrigger
                 key={link.id || i}
                 buttonText={link.title || "View Resume"}
-                title={link.previewTitle || "Kyle Foster - Senior React / Frontend Engineer Resume"}
-                subtitle={
-                  link.previewSubtitle ||
-                  "A compact resume preview with PDF-style spacing and download options."
-                }
+                title={link.previewTitle || "Kyle Foster - Senior Software Engineer Resume"}
+                subtitle={link.previewSubtitle || "HTML resume and original downloadable PDF."}
                 resume={resumeData}
-                downloadName={downloadName}
                 buttonClassName="links-block-item"
                 icon={link.icon}
                 tooltip={link.tooltip}
@@ -86,7 +77,7 @@ const LinksBlock = ({ items = [] }) => {
           }
 
           const resolvedUrl =
-            theme === "light" ? link.urlLight || link.url : link.urlDark || link.url;
+            effectiveMode === "light" ? link.urlLight || link.url : link.urlDark || link.url;
           const href = typeof resolvedUrl === "string" ? resolvedUrl.trim() : "";
 
           if (!href) return null;
@@ -102,7 +93,7 @@ const LinksBlock = ({ items = [] }) => {
               className="links-block-item"
               href={href}
               hrefLocal={link.local}
-              icon={link.icon || faLink}
+              icon={link.icon || "link"}
               size={link.size || Size.MD}
               variant={link.variant || Variant.SECONDARY}
               target={target}

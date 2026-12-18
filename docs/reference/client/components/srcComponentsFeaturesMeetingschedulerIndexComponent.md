@@ -24,7 +24,7 @@ Requests remain pending until Kyle confirms the proposed time by email.
 
 ## getMinimumMeetingDate()
 
-Return tomorrow's local calendar date for the native date input.
+Return tomorrow's calendar date in Central Time for the native date input.
 
 **Returns**
 

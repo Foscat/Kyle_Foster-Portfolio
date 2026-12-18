@@ -4,7 +4,8 @@
  * @module components/renderers/blocks/FormBlock
  */
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Form, Alert } from "@sanderson-technology-enterprises/ste-usk-react";
 import Surface from "components/ui/Surface";
 import Btn from "components/ui/Btn";
 import FIELD_TYPES from "types/field.types.js";
@@ -12,7 +13,13 @@ import { Variant } from "types/ui.types";
 import { buildInitialValues, normalizeField, renderFieldControl } from "./fieldRegestry.jsx";
 import "./styles.css";
 
-const GROUP_FIELD_TYPES = new Set([FIELD_TYPES.CHECKBOX_GROUP, FIELD_TYPES.RADIO_GROUP]);
+const GROUP_FIELD_TYPES = new Set([
+  FIELD_TYPES.CHECKBOX_GROUP,
+  FIELD_TYPES.RADIO_GROUP,
+  FIELD_TYPES.RANGE_SLIDER,
+  FIELD_TYPES.DATE_RANGE,
+  FIELD_TYPES.DATE_RANGE_INPUT,
+]);
 
 /**
  * Render a controlled native form from CMS-compatible field definitions.
@@ -48,6 +55,9 @@ const FormBlock = ({
     [normalizedFields, schema]
   );
   const [formValue, setFormValue] = useState(derivedInitialValues);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
+  const submittingRef = useRef(false);
 
   useEffect(() => {
     setFormValue(derivedInitialValues);
@@ -82,9 +92,20 @@ const FormBlock = ({
    * @param {React.FormEvent<HTMLFormElement>} event - Native submit event.
    * @returns {void}
    */
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    onSubmit(formValue);
+    if (disabled || submittingRef.current) return;
+    submittingRef.current = true;
+    setSubmitting(true);
+    setSubmitError(false);
+    try {
+      await onSubmit(formValue);
+    } catch {
+      setSubmitError(true);
+    } finally {
+      submittingRef.current = false;
+      setSubmitting(false);
+    }
   };
 
   /** @description Reset the controlled form to its schema-derived initial values. */
@@ -97,40 +118,39 @@ const FormBlock = ({
       className={["form-block", className].filter(Boolean).join(" ")}
       header={schema.title || null}
     >
-      <form
+      <Form
         className={`form-block__form form-block__form--${layout} ${fluid ? "is-fluid" : ""}`}
         aria-label={schema.title || "Dynamic form"}
         onSubmit={handleSubmit}
+        aria-busy={submitting}
       >
         {visibleFields.map((field) => {
           const nativeField = {
             ...field,
-            disabled: disabled || field.disabled,
+            disabled: disabled || submitting || field.disabled,
             readOnly: readOnly || field.readOnly,
           };
-          const control = renderFieldControl(
-            nativeField,
-            formValue[field.name],
-            (value, event) => handleFieldChange(field.name, value, event)
+          const control = renderFieldControl(nativeField, formValue[field.name], (value, event) =>
+            handleFieldChange(field.name, value, event)
           );
 
           if (GROUP_FIELD_TYPES.has(field.type)) {
             return (
-              <fieldset className="form-block__field" key={field.name} disabled={nativeField.disabled}>
-                {field.label ? <legend>{field.label}</legend> : null}
+              <Form.Fieldset
+                className="form-block__field"
+                key={field.name}
+                disabled={nativeField.disabled}
+              >
+                {field.label ? <Form.Legend>{field.label}</Form.Legend> : null}
                 {control}
                 {field.helpText ? <small>{field.helpText}</small> : null}
-              </fieldset>
+              </Form.Fieldset>
             );
           }
 
           return (
             <div className="form-block__field" key={field.name}>
-              {field.type !== FIELD_TYPES.CHECKBOX && field.label ? (
-                <label htmlFor={field.id || field.name}>{field.label}</label>
-              ) : null}
               {control}
-              {field.helpText ? <small>{field.helpText}</small> : null}
             </div>
           );
         })}
@@ -141,7 +161,8 @@ const FormBlock = ({
             text={schema.submitLabel || "Submit"}
             className="form-block__action-btn"
             variant={Variant.PRIMARY}
-            disabled={disabled}
+            disabled={disabled || submitting}
+            loading={submitting}
           />
           {schema.resetLabel ? (
             <Btn
@@ -150,11 +171,14 @@ const FormBlock = ({
               onClick={handleReset}
               className="form-block__action-btn"
               variant={Variant.SUBTLE}
-              disabled={disabled}
+              disabled={disabled || submitting}
             />
           ) : null}
         </div>
-      </form>
+        {submitError ? (
+          <Alert variant="danger">The request could not be submitted. Please try again.</Alert>
+        ) : null}
+      </Form>
     </Surface>
   );
 };

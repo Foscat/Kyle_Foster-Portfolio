@@ -4,6 +4,7 @@
  * @module src\components\layout\PageHeader\index
  */
 
+import { Image } from "@sanderson-technology-enterprises/ste-usk-react";
 import Surface from "components/ui/Surface";
 import "./styles.css";
 
@@ -70,6 +71,7 @@ import "./styles.css";
  * @param {string} [props.className]
  *   Optional additional CSS class names.
  *
+ * @param {{src: string, alt: string}} [props.brandImage] - Optional authentic company artwork.
  * @returns {JSX.Element} Rendered page header.
  */
 const PageHeader = ({
@@ -80,6 +82,7 @@ const PageHeader = ({
   tech = [],
   techLabel = "Tech Used",
   className = "",
+  brandImage,
 }) => {
   const renderedTechLabel =
     typeof techLabel === "string" && techLabel.trim() ? techLabel.trim() : "Tech Used";
@@ -116,8 +119,8 @@ const PageHeader = ({
   };
 
   return (
-    <Surface className={`page-header page-header--top blue-tile ${className}`} as="header">
-      <div className="page-header-inner ly-cluster ly-justify-center ly-items-center">
+    <Surface className={`page-header page-header--top ${className}`} as="header" role="group">
+      <div className={`page-header-inner ${brandImage ? "has-brand-image" : ""}`}>
         <div className="text-center">
           <p className="page-header-eyebrow">Portfolio / Kyle Foster</p>
           <h1 className="page-header-title">{title}</h1>
@@ -131,6 +134,15 @@ const PageHeader = ({
           {subTitle && <p className="page-header-description">{subTitle}</p>}
           {tech.length > 0 && renderTechUsedString(tech)}
         </div>
+        {brandImage ? (
+          <Image
+            className="page-header-brand"
+            src={brandImage.src}
+            alt={brandImage.alt}
+            width={640}
+            height={640}
+          />
+        ) : null}
       </div>
     </Surface>
   );

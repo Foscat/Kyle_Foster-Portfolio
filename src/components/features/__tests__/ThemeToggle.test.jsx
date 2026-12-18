@@ -22,7 +22,7 @@ import { Theme } from "types/ui.types";
  * Testing philosophy:
  * - Verifies observable behavior only
  * - Avoids asserting internal DOM structure or library implementation details
- * - Treats theme state as a global side effect via `data-theme`
+ * - Treats theme state as a global side effect via `data-mode`
  *
  * @module tests/components/ThemeToggle
  */
@@ -53,7 +53,7 @@ describe("ThemeToggle", () => {
     await user.click(await screen.findByRole("button", { name: /dark theme/i }));
 
     await waitFor(() => {
-      expect(document.documentElement.dataset.theme).toBe(Theme.DARK);
+      expect(document.documentElement.dataset.mode).toBe(Theme.DARK);
     });
   });
 
@@ -70,7 +70,7 @@ describe("ThemeToggle", () => {
     await user.click(await screen.findByRole("button", { name: /light theme/i }));
 
     await waitFor(() => {
-      expect(document.documentElement.dataset.theme).toBe(Theme.LIGHT);
+      expect(document.documentElement.dataset.mode).toBe(Theme.LIGHT);
     });
   });
 });

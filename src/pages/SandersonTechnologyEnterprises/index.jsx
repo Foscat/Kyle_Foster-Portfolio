@@ -53,6 +53,10 @@ const SandersonTechnologyEnterprises = () => {
           timespan={sandersonTechnologyEnterprises.timespan}
           tech={sandersonTechnologyEnterprises.tech}
           techLabel={sandersonTechnologyEnterprises.techLabel}
+          brandImage={{
+            src: "/ste-corporate-logo.webp",
+            alt: "Sanderson Technology Enterprises corporate logo",
+          }}
         />
         <div className="page-layout">
           <main className="page-content app-main" role="main">

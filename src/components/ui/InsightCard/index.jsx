@@ -5,9 +5,10 @@
  */
 
 import clsx from "clsx";
+import { Card, Icon, Layout, Divider } from "@sanderson-technology-enterprises/ste-usk-react";
 import { Children } from "react";
 import { Size, Variant } from "types/ui.types";
-import { Btn, ClickableImg, FrostedIcon } from "..";
+import { Btn, ClickableImg } from "..";
 import { RichText } from "components/renderers";
 import "./style.css";
 
@@ -50,7 +51,9 @@ export function CardGrid({ columns = 3, children }) {
   const shouldCenterOrphan = normalizedColumns > 1 && cardCount > 1 && cardCount % 2 === 1;
 
   return (
-    <div
+    <Layout.Grid
+      minColumnWidth="min(100%, 16rem)"
+      gap={3}
       className={clsx("card-grid ly-card-grid", {
         "card-grid--center-orphan": shouldCenterOrphan,
       })}
@@ -64,7 +67,7 @@ export function CardGrid({ columns = 3, children }) {
       }}
     >
       {children}
-    </div>
+    </Layout.Grid>
   );
 }
 
@@ -72,11 +75,11 @@ export function CardGrid({ columns = 3, children }) {
  * @public
  * @component
  * @name InsightCard
- * @description A card component for displaying insights with a header and body. The header can include an optional FontAwesome icon, title, and subtitle. The body can contain any content passed as children.
+ * @description A shared STE card for displaying insights with optional themed artwork, title, subtitle, preview media, and rich text.
  *
  * @param {string} title - The title of the insight card.
- * @param {object} [icon] - The FontAwesome icon to display in the card header.
- * @param {string} [iconName] - Semantic UI Style Kit icon id used before Font Awesome fallback.
+ * @param {string} [icon] - Canonical UI Style Kit Icons identifier for the header.
+ * @param {string} [iconName] - Explicit semantic icon identifier that takes precedence over icon.
  * @param {string} [subtitle] - The subtitle of the insight card.
  * @param {Variant} [variant] - The accent color for the card (default is "primary").
  * @param {FeatureImage} [previewImage] - Optional expandable preview image shown above card details.
@@ -87,7 +90,7 @@ export function CardGrid({ columns = 3, children }) {
  * ```js
  * <InsightCard
  *  title="Key Insight"
- *  icon={faLightbulb}
+ *  icon="lightbulb"
  *  subtitle="This is a subtitle"
  *  variant={Variant.SECONDARY}
  *  content="This is the main content of the insight card."
@@ -96,7 +99,7 @@ export function CardGrid({ columns = 3, children }) {
  *
  * Accessibility:
  * - The card uses semantic HTML elements (e.g., `<h3>` for the title) to ensure proper structure and readability for screen readers.
- * - The optional icon includes an `aria-label` for accessibility, describing the purpose of the icon when it is present.
+ * - The optional artwork is decorative because the visible title supplies the card's accessible meaning.
  * - The card's color variant is purely decorative and does not convey additional information, so it does not affect accessibility attributes.
  *
  * Design notes:
@@ -129,35 +132,32 @@ export function InsightCard({
   const hasPreviewImage = Boolean(previewImage?.src);
 
   return (
-    <article
+    <Card
+      as="article"
       className={clsx("insight-card", `insight-card--${variant}`, {
         "insight-card--with-preview": hasPreviewImage,
       })}
       role="listitem"
     >
-      <div className="insight-card__header">
+      <Card.Header className="insight-card__header">
         {(iconName || icon) && (
           <div className="insight-card__icon">
-            {iconName ? (
-              <usk-icon
-                data-testid="insight-card-semantic-icon"
-                name={iconName}
-                frame="soft"
-                aria-hidden="true"
-              />
-            ) : (
-              <FrostedIcon noBG clickable={false} icon={icon} />
-            )}
+            <Icon
+              data-testid={iconName ? "insight-card-semantic-icon" : undefined}
+              name={iconName || icon}
+              size="1.75rem"
+              aria-hidden="true"
+            />
           </div>
         )}
         <div className="insight-card__title-group">
           <h3 className="insight-card__title">{title}</h3>
           {subtitle && <p className="insight-card__subtitle">{subtitle}</p>}
         </div>
-      </div>
-      <div className="insight-card__divider" />
+      </Card.Header>
+      <Divider className="insight-card__divider" />
 
-      <div className="insight-card__body">
+      <Card.Body className="insight-card__body">
         {hasPreviewImage ? (
           <figure
             className="insight-card__preview"
@@ -194,7 +194,7 @@ export function InsightCard({
             />
           </div>
         ) : null}
-      </div>
-    </article>
+      </Card.Body>
+    </Card>
   );
 }

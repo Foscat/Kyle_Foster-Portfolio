@@ -4,7 +4,8 @@
  * @module components/features/MeetingScheduler
  */
 
-import { useMemo, useState } from "react";
+import { useRef, useState } from "react";
+import { Card, Form, Layout } from "@sanderson-technology-enterprises/ste-usk-react";
 import Btn from "components/ui/Btn";
 import { Variant } from "types/ui.types";
 import "./styles.css";
@@ -16,19 +17,23 @@ const MEETING_TIME_OPTIONS = Object.freeze([
 ]);
 
 /**
- * Return tomorrow's local calendar date for the native date input.
+ * Return tomorrow's calendar date in Central Time for the native date input.
  *
  * @returns {string} Minimum selectable date in `YYYY-MM-DD` format.
  */
 function getMinimumMeetingDate() {
-  const tomorrow = new Date();
-  tomorrow.setDate(tomorrow.getDate() + 1);
-
-  const year = tomorrow.getFullYear();
-  const month = String(tomorrow.getMonth() + 1).padStart(2, "0");
-  const day = String(tomorrow.getDate()).padStart(2, "0");
-
-  return `${year}-${month}-${day}`;
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Chicago",
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+  }).formatToParts(new Date());
+  const calendar = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+  return new Date(
+    Date.UTC(Number(calendar.year), Number(calendar.month) - 1, Number(calendar.day) + 1)
+  )
+    .toISOString()
+    .slice(0, 10);
 }
 
 /**
@@ -82,18 +87,29 @@ function readMeetingRequest(formElement) {
 export default function MeetingScheduler({ onSubmit }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [statusMessage, setStatusMessage] = useState("");
-  const minimumDate = useMemo(getMinimumMeetingDate, []);
+  const requestPending = useRef(false);
+  const minimumDate = getMinimumMeetingDate();
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    if (requestPending.current) return;
     const form = event.currentTarget;
     const meetingRequest = readMeetingRequest(form);
 
+    if (!meetingRequest.fullName || !meetingRequest.email || !meetingRequest.discussion) {
+      setStatusMessage("Please provide your name, email address, and discussion details.");
+      return;
+    }
+    if (meetingRequest.preferredDate < getMinimumMeetingDate()) {
+      setStatusMessage("Please choose a date starting tomorrow in Central Time.");
+      return;
+    }
     if (!isWeekday(meetingRequest.preferredDate)) {
       setStatusMessage("Please choose a Monday-through-Friday meeting date.");
       return;
     }
 
+    requestPending.current = true;
     setIsSubmitting(true);
     setStatusMessage("Sending meeting request...");
 
@@ -101,110 +117,95 @@ export default function MeetingScheduler({ onSubmit }) {
       const responseMessage = await onSubmit(meetingRequest);
       setStatusMessage(responseMessage || "Meeting request sent. I will confirm by email.");
       form.reset();
-    } catch {
-      setStatusMessage("Meeting request could not be sent. Please use email or phone instead.");
+    } catch (error) {
+      setStatusMessage(
+        error?.name === "TimeoutError"
+          ? "The meeting request timed out. Please contact me directly to confirm delivery."
+          : "Meeting request could not be sent. Please use email or phone instead."
+      );
     } finally {
+      requestPending.current = false;
       setIsSubmitting(false);
     }
   };
 
   return (
-    <section className="contact-meeting-section" aria-labelledby="contact-meeting-title">
-      <div className="contact-meeting-intro">
+    <Card as="section" className="contact-meeting-section" aria-labelledby="contact-meeting-title">
+      <Card.Header className="contact-meeting-intro">
         <h2 id="contact-meeting-title">Schedule a conversation</h2>
         <p>
-          Choose a preferred 30-minute time. This sends a request directly through my portfolio; the
-          meeting is reserved after I confirm it by email.
+          Choose a preferred 30-minute time. The meeting is reserved after I confirm it by email.
         </p>
-      </div>
-
-      <form
-        className="contact-meeting-form"
-        aria-label="Schedule a conversation"
-        onSubmit={handleSubmit}
-      >
-        <div className="contact-meeting-grid">
-          <div className="contact-meeting-field">
-            <label htmlFor="meeting-full-name">Your name</label>
-            <input
+      </Card.Header>
+      <Card.Body>
+        <Form
+          className="contact-meeting-form"
+          aria-label="Schedule a conversation"
+          aria-busy={isSubmitting}
+          onSubmit={handleSubmit}
+        >
+          <Layout.Grid minColumnWidth="15rem" gap={3}>
+            <Form.Input
               id="meeting-full-name"
               name="fullName"
+              label="Your name"
               autoComplete="name"
               required
               disabled={isSubmitting}
             />
-          </div>
-          <div className="contact-meeting-field">
-            <label htmlFor="meeting-email">Your email</label>
-            <input
+            <Form.Input
               id="meeting-email"
               name="email"
+              label="Your email"
               type="email"
               autoComplete="email"
               required
               disabled={isSubmitting}
             />
-          </div>
-          <div className="contact-meeting-field">
-            <label htmlFor="meeting-date">Preferred date</label>
-            <input
+            <Form.DatePicker
               id="meeting-date"
               name="preferredDate"
-              type="date"
+              label="Preferred date"
               min={minimumDate}
+              helpText="Weekdays only, in Central Time."
               required
               disabled={isSubmitting}
-              aria-describedby="meeting-date-help"
             />
-            <small id="meeting-date-help">Weekdays only.</small>
-          </div>
-          <div className="contact-meeting-field">
-            <label htmlFor="meeting-time">Preferred time (Central Time)</label>
-            <select
+            <Form.Select
               id="meeting-time"
               name="preferredTime"
+              label="Preferred time (Central Time)"
+              placeholder="Choose a time"
+              options={MEETING_TIME_OPTIONS}
+              defaultValue=""
               required
               disabled={isSubmitting}
-              defaultValue=""
-            >
-              <option value="" disabled>
-                Choose a time
-              </option>
-              {MEETING_TIME_OPTIONS.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-        <div className="contact-meeting-field">
-          <label htmlFor="meeting-discussion">What would you like to discuss?</label>
-          <textarea
+            />
+          </Layout.Grid>
+          <Form.TextArea
             id="meeting-discussion"
             name="discussion"
+            label="What would you like to discuss?"
             rows={4}
             maxLength={1200}
             required
             disabled={isSubmitting}
-            aria-describedby="meeting-discussion-help"
+            helpText="A short agenda helps me prepare for the conversation."
           />
-          <small id="meeting-discussion-help">
-            A short agenda helps me prepare for the conversation.
-          </small>
-        </div>
-        <div className="contact-meeting-actions">
-          <Btn
-            type="submit"
-            text={isSubmitting ? "Sending request..." : "Request meeting"}
-            variant={Variant.PRIMARY}
-            disabled={isSubmitting}
-          />
-          <p className="contact-meeting-status" role="status" aria-live="polite">
-            {statusMessage}
-          </p>
-        </div>
-      </form>
-    </section>
+          <Layout.Cluster gap={3} className="contact-meeting-actions">
+            <Btn
+              type="submit"
+              text={isSubmitting ? "Sending request..." : "Request meeting"}
+              variant={Variant.PRIMARY}
+              disabled={isSubmitting}
+              loading={isSubmitting}
+            />
+            <p className="contact-meeting-status" role="status" aria-live="polite">
+              {statusMessage}
+            </p>
+          </Layout.Cluster>
+        </Form>
+      </Card.Body>
+    </Card>
   );
 }

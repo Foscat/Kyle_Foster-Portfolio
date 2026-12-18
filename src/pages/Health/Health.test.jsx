@@ -6,6 +6,7 @@
 
 import { describe, it, expect } from "vitest";
 import { screen } from "@testing-library/react";
+import { version as reactVersion } from "react";
 
 import Health from "./index";
 import renderWithProviders from "tests/renderWithProviders";
@@ -14,8 +15,9 @@ describe("Health page", () => {
   it("surfaces runtime health details", () => {
     renderWithProviders(<Health />);
 
-    expect(screen.getByText(/system health/i)).toBeInTheDocument();
-    expect(screen.getByText(/react: 19\.2\.8/i)).toBeInTheDocument();
+    expect(screen.getByRole("main")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "System Health" })).toBeInTheDocument();
+    expect(screen.getByText(`React: ${reactVersion}`, { exact: true })).toBeInTheDocument();
     expect(screen.getByText(/build tool: vite/i)).toBeInTheDocument();
     expect(screen.getByText(/ste interface libraries: loaded/i)).toBeInTheDocument();
   });

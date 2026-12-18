@@ -106,6 +106,9 @@ async function setLayoutStyle(page: Page, layoutStyle: string) {
     document.body.dataset.layout = nextLayoutStyle;
     document.body.dataset.lyLayout = nextLayoutStyle;
     document.body.setAttribute("layout-style", nextLayoutStyle);
+    document
+      .querySelector<HTMLElement>(".portfolio-interface")
+      ?.setAttribute("data-ly-layout", nextLayoutStyle);
     window.localStorage.setItem("portfolio-layout-style", nextLayoutStyle);
   }, layoutStyle);
 
@@ -155,7 +158,7 @@ async function getRouteLayoutMeasurement(page: Page) {
 
     const root = document.documentElement;
     const body = document.body;
-    const layout = document.querySelector(".page-layout");
+    const layout = document.querySelector(".page-layout, .interface-main");
     const layoutStyles = layout ? window.getComputedStyle(layout) : null;
     const gridTrackCount = layoutStyles ? countGridTracks(layoutStyles.gridTemplateColumns) : 0;
     const routeSectionNav = document.querySelector(".route-section-nav");
@@ -167,8 +170,8 @@ async function getRouteLayoutMeasurement(page: Page) {
       ),
       gridTrackCount,
       layoutPaddingStart: Number.parseFloat(layoutStyles?.paddingInlineStart || "0") || 0,
-      layout: box(".page-layout"),
-      main: box(".page-content"),
+      layout: box(".page-layout") ?? box(".interface-main"),
+      main: box(".page-content") ?? box(".interface-main"),
       navigationShell: box('[data-testid="unified-navigation"]'),
       routeSectionNav: box(".route-section-nav"),
       routeSectionNavPosition: routeSectionNav
@@ -209,7 +212,7 @@ async function getPersistentLayerMeasurement(page: Page) {
     };
 
     const navigationShell = box(document.querySelector('[data-testid="unified-navigation"]'));
-    const desktopNavigation = box(document.querySelector(".sticky-nav-pages-group"));
+    const desktopNavigation = box(document.querySelector(".unified-navigation__desktop"));
     const websiteTrigger = box(document.querySelector(".unified-navigation__site-trigger button"));
     const brand = box(document.querySelector(".unified-navigation__brand"));
     const sectionNavigation = box(document.querySelector(".route-section-nav"));
@@ -297,7 +300,7 @@ test.describe("route section navigation responsive behavior", () => {
             body.scrollWidth - body.clientWidth
           ),
           brand: box(document.querySelector(".unified-navigation__brand")),
-          desktopNavigation: box(document.querySelector(".sticky-nav-pages-group")),
+          desktopNavigation: box(document.querySelector(".unified-navigation__desktop")),
           pageSidebarCount: document.querySelectorAll(".page-sidebar").length,
           sectionNavigation: box(document.querySelector(".route-section-nav")),
           shell,
@@ -319,7 +322,8 @@ test.describe("route section navigation responsive behavior", () => {
       ).toBeLessThanOrEqual(1);
       expect(measurement.shell?.top, label).toBe(0);
       expect(measurement.horizontalOverflow, label).toBeLessThanOrEqual(1);
-      expect(measurement.desktopNavigation, label).toBeNull();
+      if (viewport.width >= 1050) expect(measurement.desktopNavigation, label).not.toBeNull();
+      else expect(measurement.desktopNavigation, label).toBeNull();
       expect(measurement.sectionNavigation, label).not.toBeNull();
       expect(measurement.sectionNavigation?.top || 0, label).toBeGreaterThanOrEqual(
         (measurement.shell?.top || 0) - 1
@@ -330,13 +334,21 @@ test.describe("route section navigation responsive behavior", () => {
       expect(Math.max(...centerValues) - Math.min(...centerValues), label).toBeLessThanOrEqual(2);
       const shellCenter = ((measurement.shell?.left || 0) + (measurement.shell?.right || 0)) / 2;
       const brandCenter = ((measurement.brand?.left || 0) + (measurement.brand?.right || 0)) / 2;
-      expect(Math.abs(brandCenter - shellCenter), `${label}: centered brand`).toBeLessThanOrEqual(
-        1
-      );
+      if (viewport.width < 1050) {
+        expect(Math.abs(brandCenter - shellCenter), `${label}: centered brand`).toBeLessThanOrEqual(
+          1
+        );
+      } else {
+        expect(brandCenter, `${label}: brand precedes desktop navigation`).toBeLessThan(
+          measurement.desktopNavigation?.left || 0
+        );
+      }
     }
   });
 
-  test("keeps the home brand centered when a route has no sections", async ({ page }) => {
+  test("positions the home brand appropriately for compact and wide navigation", async ({
+    page,
+  }) => {
     await preparePageForStableTests(page, { theme: "dark" });
 
     for (const viewport of [
@@ -359,7 +371,9 @@ test.describe("route section navigation responsive behavior", () => {
         return Math.abs(brand.left + brand.width / 2 - (shell.left + shell.width / 2));
       });
 
-      expect(centerDelta, `centered home brand at ${viewport.width}px`).toBeLessThanOrEqual(1);
+      if (viewport.width < 1050)
+        expect(centerDelta, `centered home brand at ${viewport.width}px`).toBeLessThanOrEqual(1);
+      else await expect(page.getByRole("navigation", { name: "Primary site links" })).toBeVisible();
     }
   });
 
@@ -401,7 +415,9 @@ test.describe("route section navigation responsive behavior", () => {
       }
     });
 
-    test("keeps opposed icon triggers and the centered brand at every width", async ({ page }) => {
+    test("keeps opposed icon triggers and the centered brand at compact widths", async ({
+      page,
+    }) => {
       await preparePageForStableTests(page, { theme: "dark" });
 
       for (const width of [390, 844, 900, 939, 940, 1024]) {
@@ -559,7 +575,9 @@ test.describe("route section navigation responsive behavior", () => {
     expect(settledOffset).toBeGreaterThanOrEqual(-1);
   });
 
-  test("drawer section labels use the shared control font weight consistently", async ({ page }) => {
+  test("drawer section labels use the shared control font weight consistently", async ({
+    page,
+  }) => {
     await preparePageForStableTests(page, { theme: "dark" });
     await prepareRoute(page, 1280, "retro-glass", "/sanderson-technology-enterprises");
 
@@ -622,9 +640,7 @@ test.describe("route section navigation responsive behavior", () => {
       await stabilizePage(page, { theme: "dark" });
 
       await page.getByRole("button", { name: "Open website navigation" }).click();
-      const websiteDrawer = page.locator(
-        ".mobile-nav-drawer:not(.mobile-section-nav-drawer)"
-      );
+      const websiteDrawer = page.locator(".mobile-nav-drawer:not(.mobile-section-nav-drawer)");
       await expect(websiteDrawer).toBeVisible();
       const websiteBox = await websiteDrawer.boundingBox();
       expect(Math.round(websiteBox?.x || 0), `website drawer at ${viewport.width}px`).toBe(0);
@@ -634,18 +650,25 @@ test.describe("route section navigation responsive behavior", () => {
       await page.getByRole("button", { name: /open section navigation/i }).click();
       const sectionDrawer = page.locator(".mobile-section-nav-drawer");
       await expect(sectionDrawer).toBeVisible();
-      const sectionBox = await sectionDrawer.boundingBox();
-      const viewportBounds = await page.evaluate(() => ({
-        layoutRight: Math.round(document.body.getBoundingClientRect().right),
-        windowRight: Math.round(window.innerWidth),
-      }));
-      const sectionRight = Math.round((sectionBox?.x || 0) + (sectionBox?.width || 0));
-      expect(sectionRight, `section drawer at ${viewport.width}px`).toBeGreaterThanOrEqual(
-        viewportBounds.layoutRight
-      );
-      expect(sectionRight, `section drawer at ${viewport.width}px`).toBeLessThanOrEqual(
-        viewportBounds.windowRight
-      );
+      // A visible native dialog may still be completing its shared drawer entrance.
+      await expect
+        .poll(
+          async () => {
+            const sectionBox = await sectionDrawer.boundingBox();
+            const viewportBounds = await page.evaluate(() => ({
+              layoutRight: Math.round(document.body.getBoundingClientRect().right),
+              windowRight: Math.round(window.innerWidth),
+            }));
+            if (!sectionBox) return false;
+            const sectionRight = Math.round(sectionBox.x + sectionBox.width);
+            return (
+              sectionRight >= viewportBounds.layoutRight &&
+              sectionRight <= viewportBounds.windowRight
+            );
+          },
+          { message: `section drawer settles against the viewport edge at ${viewport.width}px` }
+        )
+        .toBe(true);
       await page.keyboard.press("Escape");
       await expect(sectionDrawer).toBeHidden();
     }

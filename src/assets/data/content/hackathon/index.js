@@ -4,18 +4,6 @@
  * @module src\assets\data\content\hackathon\index
  */
 
-import {
-  faCircleExclamation,
-  faCommentNodes,
-  faHeadset,
-  faLightbulb,
-  faMobileScreenButton,
-  faRoute,
-  faTicket,
-  faTowerObservation,
-  faTruckFast,
-  faTruckFront,
-} from "@fortawesome/free-solid-svg-icons";
 import { BlockType } from "types/ui.types.js";
 import diagrams from "./diagrams.js";
 import imageObjs from "assets/images/hackathon";
@@ -30,13 +18,13 @@ const hackathonSections = [
     title: "How We Won",
     subtitle:
       "How a junior developer team won Daimler's 2019 Hackathon by solving the practical repair problem first.",
-    icon: faTruckFront,
+    icon: "truck",
     isScroller: true,
     blocks: [
       {
         id: "overview-text",
         type: BlockType.RICH_TEXT,
-        icon: faTowerObservation,
+        icon: "eye",
         title: "My Hackathon Journey",
         content: [
           {
@@ -127,7 +115,7 @@ const hackathonSections = [
             id: "hackathon-who-it-served",
             title: "Who It Served",
             subtitle: "Fleet technicians and repair teams",
-            icon: faTruckFast,
+            icon: "truck",
             content: [
               {
                 type: "p",
@@ -144,7 +132,7 @@ const hackathonSections = [
             id: "hackathon-problem-solved",
             title: "Main Challenge",
             subtitle: "Instruction delivery disrupted repair flow",
-            icon: faCircleExclamation,
+            icon: "warning",
             content: [
               {
                 type: "p",
@@ -161,7 +149,7 @@ const hackathonSections = [
             id: "hackathon-solution",
             title: "Custom Software Response",
             subtitle: "Voice-first, hands-free repair guidance",
-            icon: faLightbulb,
+            icon: "sparkles",
             content: [
               {
                 type: "p",
@@ -178,7 +166,7 @@ const hackathonSections = [
             id: "hackathon-what-i-owned",
             title: "What I Owned",
             subtitle: "Core implementation and post-event continuation",
-            icon: faHeadset,
+            icon: "microphone",
             content: [
               {
                 type: "p",
@@ -195,7 +183,7 @@ const hackathonSections = [
             id: "hackathon-what-changed",
             title: "What Changed",
             subtitle: "Winning prototype with durable lessons",
-            icon: faRoute,
+            icon: "map",
             content: [
               {
                 type: "p",
@@ -218,7 +206,7 @@ const hackathonSections = [
             id: "org-event-link",
             title: "See Event Info",
             url: "https://www.eventbrite.com/e/mobilityx-hr-hackathon-presented-by-daimler-financial-services-tickets-49355982071",
-            icon: faTicket,
+            icon: "receipt",
             ariaLabel: "View the original event information",
             local: false,
             isScroller: false,
@@ -227,7 +215,7 @@ const hackathonSections = [
             id: "overview-tech-assist-link",
             title: "View Tech Assist Build",
             url: "https://github.com/Foscat/TechAssist_Public",
-            icon: faHeadset,
+            icon: "microphone",
             ariaLabel: "View the post-hackathon mobile app project",
             local: false,
             isScroller: false,
@@ -238,7 +226,7 @@ const hackathonSections = [
         id: "overview-image",
         type: BlockType.IMAGE_GALLERY,
         title: "Building with the Team",
-        icon: faCommentNodes,
+        icon: "message",
         items: [imageObjs.focused],
       },
     ],
@@ -249,14 +237,14 @@ const hackathonSections = [
     title: "Reinforce App",
     navLabel: "Reinforce App",
     subtitle: "A hands-free, voice-powered repair assistant.",
-    icon: faTruckFast,
+    icon: "truck",
     isScroller: true,
     blocks: [
       {
         id: "problem-statement",
         type: BlockType.RICH_TEXT,
         title: "Challenge: Hands-Busy Repair Workflows",
-        icon: faCircleExclamation,
+        icon: "warning",
         content: [
           {
             type: "p",
@@ -396,7 +384,7 @@ const hackathonSections = [
         id: "the-solution",
         type: BlockType.RICH_TEXT,
         title: "Solution: Voice-First Repair Assistant",
-        icon: faLightbulb,
+        icon: "sparkles",
         content: [
           {
             type: "p",
@@ -639,7 +627,7 @@ const hackathonSections = [
     title: "Post-Hackathon Work (Tech Assist)",
     subtitle:
       "Turning the hackathon prototype into a mobile app designed for real repair environments.",
-    icon: faMobileScreenButton,
+    icon: "smartphone",
     isScroller: true,
     blocks: [
       {
@@ -968,7 +956,7 @@ const hackathonSections = [
         id: "tech-assist-outcome-text",
         type: BlockType.RICH_TEXT,
         title: "Outcome",
-        icon: faRoute,
+        icon: "map",
         content: [
           {
             type: "p",

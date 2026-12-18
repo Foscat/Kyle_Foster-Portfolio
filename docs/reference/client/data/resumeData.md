@@ -4,6 +4,12 @@
 
 # resumeData
 
-## src\\assets\\data\\content\\resumeData
+## assets/data/content/resumeData
 
-Structured resume content used by the resume preview/export feature.
+Structured HTML resume reconciled from the December 2026 resume sources.
+
+### resumeData
+
+Current resume content and confirmed employment chronology.
+
+- Type: `object`

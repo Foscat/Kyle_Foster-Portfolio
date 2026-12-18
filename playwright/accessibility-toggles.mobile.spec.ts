@@ -28,9 +28,12 @@ test.describe("Accessibility Toggles (mobile)", () => {
     await a11yTrigger.click();
     await expect(page.getByRole("dialog", { name: /accessibility settings/i })).toBeVisible();
 
-    await page.getByRole("switch", { name: /reduce motion/i }).click();
-    await page.getByRole("switch", { name: /reduce transparency/i }).click();
-    await page.getByRole("switch", { name: /high contrast/i }).click();
+    for (const name of [/reduce motion/i, /reduce transparency/i, /high contrast/i]) {
+      const control = page.getByRole("switch", { name });
+      await control.focus();
+      await control.press("Space");
+      await expect(control).toBeChecked();
+    }
     await page.getByRole("button", { name: /apply accessibility changes/i }).click();
 
     await expect

@@ -15,10 +15,11 @@ import ResumePreviewTrigger from "components/features/ResumePreview/ResumePrevie
 import MeetingScheduler from "components/features/MeetingScheduler";
 import "./styles.css";
 import { contactSections } from "@/assets/data";
-import contactForm from "@/assets/data/content/contact/contactForm.js";
+import contactForm, { requiresPhoneContact } from "@/assets/data/content/contact/contactForm.js";
 import { BlockType, Size, Variant } from "types/ui.types";
 
 const CONTACT_ENDPOINT_PATH = "/api/contact";
+const CONTACT_REQUEST_TIMEOUT_MS = 60_000;
 
 /**
  * Resolve the contact API endpoint from Vite configuration.
@@ -62,6 +63,9 @@ const buildContactMessage = (formValue) => {
     formValue.budget ? `Estimated budget: ${formatContactMessageValue(formValue.budget)}` : null,
     Array.isArray(formValue.contactMethods) && formValue.contactMethods.length
       ? `Preferred contact method: ${formValue.contactMethods.map(formatContactMessageValue).join(", ")}`
+      : null,
+    requiresPhoneContact(formValue) && formatContactMessageValue(formValue.phone)
+      ? `Phone number: ${formatContactMessageValue(formValue.phone)}`
       : null,
     formValue.timeline ? `Timeline: ${formatContactMessageValue(formValue.timeline)}` : null,
     formValue.wantsNda ? "NDA required: Yes" : null,
@@ -126,20 +130,31 @@ export function buildMeetingRequestPayload(meetingRequest = {}) {
  * @returns {Promise<string>} Service confirmation message.
  */
 async function postContactRequest(requestPayload) {
-  const response = await fetch(resolveContactApiUrl(), {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(requestPayload),
-  });
-  const payload = await response.json().catch(() => ({}));
+  const controller = new AbortController();
+  const timeout = setTimeout(
+    () => controller.abort(new DOMException("The request timed out.", "TimeoutError")),
+    CONTACT_REQUEST_TIMEOUT_MS
+  );
+  try {
+    const response = await fetch(resolveContactApiUrl(), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(requestPayload),
+      signal: controller.signal,
+    });
+    const payload = await response.json().catch(() => ({}));
+    if (controller.signal.aborted) throw controller.signal.reason;
 
-  if (!response.ok) {
-    throw new Error(payload?.message || "Contact request failed.");
+    if (!response.ok) {
+      throw new Error(payload?.message || "Contact request failed.");
+    }
+    return payload?.message || "Request sent successfully.";
+  } catch (error) {
+    if (controller.signal.aborted) throw controller.signal.reason;
+    throw error;
+  } finally {
+    clearTimeout(timeout);
   }
-
-  return payload?.message || "Request sent successfully.";
 }
 
 /**
@@ -155,15 +170,27 @@ async function postContactRequest(requestPayload) {
  */
 export default function Contact() {
   const [statusMessage, setStatusMessage] = useState("");
-  const resumeDownloadName = `Kyle-Foster-Senior-React-Frontend-Engineer-Resume.pdf`;
   const handleContactSubmit = useCallback(async (formValue) => {
+    const request = buildContactRequestPayload(formValue);
+    if (!request.name || !request.email || !formatContactMessageValue(formValue.message)) {
+      setStatusMessage("Please provide your name, email address, and project details.");
+      return;
+    }
+    if (requiresPhoneContact(formValue) && !formatContactMessageValue(formValue.phone)) {
+      setStatusMessage("Please provide a phone number for your preferred contact method.");
+      return;
+    }
     setStatusMessage("Sending message...");
 
     try {
-      const responseMessage = await postContactRequest(buildContactRequestPayload(formValue));
+      const responseMessage = await postContactRequest(request);
       setStatusMessage(responseMessage || "Message sent successfully.");
-    } catch {
-      setStatusMessage("Message could not be sent. Please use email or phone instead.");
+    } catch (error) {
+      setStatusMessage(
+        error?.name === "TimeoutError"
+          ? "The request timed out. Please contact me directly to confirm delivery."
+          : "Message could not be sent. Please use email or phone instead."
+      );
     }
   }, []);
   const handleMeetingSubmit = useCallback(
@@ -197,14 +224,13 @@ export default function Contact() {
             <PageHeader
               className="contact-page-header"
               title="Contact Kyle Foster"
-              subTitle="Have a React or frontend role, product challenge, or collaboration in mind? Tell me what you are building and where you need help."
+              subTitle="Have a software engineering role, platform challenge, or collaboration in mind? Tell me what you are building and where you need help."
             />
             <SectionRenderer section={contactSections[0]} />
             <div className="contact-resume-actions">
               <ResumePreviewTrigger
                 buttonText="Preview Resume"
                 resume={resumeData}
-                downloadName={resumeDownloadName}
                 variant={Variant.PRIMARY}
                 size={Size.MD}
               />

@@ -77,6 +77,7 @@ describe("AccordionList", () => {
   it("renders the panel title", () => {
     renderAccordion();
     expect(screen.getByText("Test Sections")).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Test Sections" })).toHaveClass("usk-accordion");
   });
 
   it("renders all item titles", () => {
@@ -150,7 +151,7 @@ describe("AccordionList", () => {
 
   it("renders the accordion container with an accessible label", () => {
     renderAccordion();
-    expect(screen.getByLabelText("Test Sections", { selector: ".fa-list" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Test Sections" })).toBeInTheDocument();
   });
 
   it("updates screen reader live region on interaction", async () => {

@@ -4,6 +4,14 @@
 
 Barrel export for shared content data modules.
 
+## assets/data/interfacePackages
+
+Published STE interface package catalog for portfolio case studies.
+
+### interfacePackages
+
+- Type: `Array<{name: string, layer: string, description: string, version: string, npmUrl: string}>`
+
 ## assets/data/pageMetas
 
 Backward-compatible page metadata registry with sections.
@@ -35,9 +43,15 @@ Static registry of project metadata for portfolio cards and detail surfaces.
 
 Pure route-level SEO registry shared by React and build tooling.
 
+### SITE\_JOB\_TITLE
+
+Current professional position used in static and structured profile content.
+
+- Type: `string`
+
 ### PROFILE\_IMAGE\_PATH
 
-Public square brand asset used for the Person structured-data image.
+Actual professional portrait used for Person structured data.
 
 - Type: `string`
 
@@ -168,9 +182,15 @@ Load hydrated portfolio docs for a category, including raw markdown `content`.
 
 - `Promise<Array<{slug: string, fileName: string, path: string, title: string, category: string, summary: string, order: number, content: string}>>`
 
-## src\\assets\\data\\content\\resumeData
+## assets/data/content/resumeData
 
-Structured resume content used by the resume preview/export feature.
+Structured HTML resume reconciled from the December 2026 resume sources.
+
+### resumeData
+
+Current resume content and confirmed employment chronology.
+
+- Type: `object`
 
 ## assets/data/content/codestream/diagrams
 
@@ -235,3 +255,15 @@ src\assets\data\content\smu\index module.
 ### smuSections
 
 SMU – Page Section Data ------------------------------------------------------------ Academic projects demonstrating early-stage growth, teamwork, and problem-solving progression. /
+
+## requiresPhoneContact()
+
+Determine whether a visitor selected a contact method that requires a telephone number.
+
+**Parameters**
+
+- `values` (`Object`, optional, default: `{}`) - Current contact form values.
+
+**Returns**
+
+- `boolean` - Whether the callback-number field must be available.

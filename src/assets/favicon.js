@@ -4,91 +4,39 @@
  * @module assets/favicon
  */
 
-export const FAVICON_THEME_MODE = {
+import { DEFAULT_APPEARANCE, PALETTE_IDS } from "../../stesystem.config.js";
+
+/** @type {Readonly<Record<string, string>>} Supported favicon color modes. */
+export const FAVICON_THEME_MODE = Object.freeze({
   LIGHT: "light",
   DARK: "dark",
   AUTO: "auto",
   CONTRAST: "contrast",
-};
+});
 
-export const FAVICON_PALETTES = {
+/** @type {Readonly<Record<string, string>>} Published palette identifiers and the historical classic mark. */
+export const FAVICON_PALETTES = Object.freeze({
   CLASSIC: "classic",
-  MIDNIGHT_GOLD: "midnight-gold",
-  OCEAN_STEEL: "ocean-steel",
-  FOREST_MOSS: "forest-moss",
-  SUNSET_EMBER: "sunset-ember",
-  ROYAL_PLUM: "royal-plum",
-  GRAPHITE_CYAN: "graphite-cyan",
-  DESERT_SAGE: "desert-sage",
-  ROSE_QUARTZ: "rose-quartz",
-  CYBER_LIME: "cyber-lime",
-  ARCTIC_INDIGO: "arctic-indigo",
-};
+  ...Object.fromEntries(
+    PALETTE_IDS.map((palette) => [palette.replaceAll("-", "_").toUpperCase(), palette])
+  ),
+});
 
-const DEFAULT_FAVICON_PALETTE = FAVICON_PALETTES.OCEAN_STEEL;
+const DEFAULT_FAVICON_PALETTE = DEFAULT_APPEARANCE.palette;
 const FAVICON_ID = "app-favicon";
-
-const PALETTE_ALIASES = {
-  classic: FAVICON_PALETTES.CLASSIC,
-  primary: FAVICON_PALETTES.CLASSIC,
-
-  midnight: FAVICON_PALETTES.MIDNIGHT_GOLD,
-  "midnight-gold": FAVICON_PALETTES.MIDNIGHT_GOLD,
-
-  ocean: FAVICON_PALETTES.OCEAN_STEEL,
-  "ocean-steel": FAVICON_PALETTES.OCEAN_STEEL,
-
-  forest: FAVICON_PALETTES.FOREST_MOSS,
-  "forest-moss": FAVICON_PALETTES.FOREST_MOSS,
-
-  sunset: FAVICON_PALETTES.SUNSET_EMBER,
-  "sunset-ember": FAVICON_PALETTES.SUNSET_EMBER,
-
-  amethyst: FAVICON_PALETTES.ROYAL_PLUM,
-  alt: FAVICON_PALETTES.ROYAL_PLUM,
-  "royal-plum": FAVICON_PALETTES.ROYAL_PLUM,
-
-  cyan: FAVICON_PALETTES.GRAPHITE_CYAN,
-  "graphite-cyan": FAVICON_PALETTES.GRAPHITE_CYAN,
-
-  slate: FAVICON_PALETTES.DESERT_SAGE,
-  "desert-sage": FAVICON_PALETTES.DESERT_SAGE,
-
-  rose: FAVICON_PALETTES.ROSE_QUARTZ,
-  "rose-quartz": FAVICON_PALETTES.ROSE_QUARTZ,
-
-  "cyber-lime": FAVICON_PALETTES.CYBER_LIME,
-  "arctic-indigo": FAVICON_PALETTES.ARCTIC_INDIGO,
-};
-
-const FAVICON_PATHS = {
-  light: {
-    [FAVICON_PALETTES.CLASSIC]: "/favicons/favicon-classic-light.png",
-    [FAVICON_PALETTES.MIDNIGHT_GOLD]: "/favicons/favicon-midnight-gold-light.png",
-    [FAVICON_PALETTES.OCEAN_STEEL]: "/favicons/favicon-ocean-steel-light.png",
-    [FAVICON_PALETTES.FOREST_MOSS]: "/favicons/favicon-forest-moss-light.png",
-    [FAVICON_PALETTES.SUNSET_EMBER]: "/favicons/favicon-sunset-ember-light.png",
-    [FAVICON_PALETTES.ROYAL_PLUM]: "/favicons/favicon-royal-plum-light.png",
-    [FAVICON_PALETTES.GRAPHITE_CYAN]: "/favicons/favicon-graphite-cyan-light.png",
-    [FAVICON_PALETTES.DESERT_SAGE]: "/favicons/favicon-desert-sage-light.png",
-    [FAVICON_PALETTES.ROSE_QUARTZ]: "/favicons/favicon-rose-quartz-light.png",
-    [FAVICON_PALETTES.CYBER_LIME]: "/favicons/favicon-cyber-lime-light.png",
-    [FAVICON_PALETTES.ARCTIC_INDIGO]: "/favicons/favicon-arctic-indigo-light.png",
-  },
-  dark: {
-    [FAVICON_PALETTES.CLASSIC]: "/favicons/favicon-classic-dark.png",
-    [FAVICON_PALETTES.MIDNIGHT_GOLD]: "/favicons/favicon-midnight-gold-dark.png",
-    [FAVICON_PALETTES.OCEAN_STEEL]: "/favicons/favicon-ocean-steel-dark.png",
-    [FAVICON_PALETTES.FOREST_MOSS]: "/favicons/favicon-forest-moss-dark.png",
-    [FAVICON_PALETTES.SUNSET_EMBER]: "/favicons/favicon-sunset-ember-dark.png",
-    [FAVICON_PALETTES.ROYAL_PLUM]: "/favicons/favicon-royal-plum-dark.png",
-    [FAVICON_PALETTES.GRAPHITE_CYAN]: "/favicons/favicon-graphite-cyan-dark.png",
-    [FAVICON_PALETTES.DESERT_SAGE]: "/favicons/favicon-desert-sage-dark.png",
-    [FAVICON_PALETTES.ROSE_QUARTZ]: "/favicons/favicon-rose-quartz-dark.png",
-    [FAVICON_PALETTES.CYBER_LIME]: "/favicons/favicon-cyber-lime-dark.png",
-    [FAVICON_PALETTES.ARCTIC_INDIGO]: "/favicons/favicon-arctic-indigo-dark.png",
-  },
-};
+const PALETTE_ALIASES = Object.freeze({
+  classic: "classic",
+  primary: "classic",
+  midnight: "midnight-gold",
+  ocean: "ocean-steel",
+  forest: "forest-moss",
+  sunset: "sunset-ember",
+  amethyst: "royal-plum",
+  alt: "royal-plum",
+  cyan: "graphite-cyan",
+  slate: "desert-sage",
+  rose: "rose-quartz",
+});
 
 export function getSystemTheme() {
   if (
@@ -113,13 +61,15 @@ export function resolvePalette(palette = DEFAULT_FAVICON_PALETTE) {
     .trim()
     .toLowerCase();
 
-  return PALETTE_ALIASES[normalized] || DEFAULT_FAVICON_PALETTE;
+  return PALETTE_IDS.includes(normalized)
+    ? normalized
+    : PALETTE_ALIASES[normalized] || DEFAULT_FAVICON_PALETTE;
 }
 
 export function resolveFaviconTheme(themeMode = FAVICON_THEME_MODE.AUTO) {
   if (themeMode === FAVICON_THEME_MODE.LIGHT) return FAVICON_THEME_MODE.LIGHT;
   if (themeMode === FAVICON_THEME_MODE.DARK) return FAVICON_THEME_MODE.DARK;
-  if (themeMode === FAVICON_THEME_MODE.CONTRAST) return FAVICON_THEME_MODE.DARK;
+  if (themeMode === FAVICON_THEME_MODE.CONTRAST) return FAVICON_THEME_MODE.CONTRAST;
 
   return getSystemTheme();
 }
@@ -152,13 +102,20 @@ function pruneCompetingFaviconLinks(canonicalLink) {
   });
 }
 
+/**
+ * Resolves the generated favicon for a published palette and effective color mode.
+ * @param {string} [themeMode="auto"] - Light, dark, contrast, or automatic system mode.
+ * @param {string} [palette] - Palette identifier or historical alias.
+ * @returns {string} Same-origin PNG asset path.
+ */
 export function getFaviconPath(themeMode = FAVICON_THEME_MODE.AUTO, palette) {
   const resolvedTheme = resolveFaviconTheme(themeMode);
   const resolvedPalette = resolvePalette(palette || getDocumentPalette());
-
-  return (
-    FAVICON_PATHS[resolvedTheme]?.[resolvedPalette] || FAVICON_PATHS.dark[DEFAULT_FAVICON_PALETTE]
-  );
+  const assetPalette =
+    resolvedPalette === "classic" && resolvedTheme === "contrast"
+      ? DEFAULT_FAVICON_PALETTE
+      : resolvedPalette;
+  return `/favicons/favicon-${assetPalette}-${resolvedTheme}.png`;
 }
 
 export function updateFavicon(themeMode = FAVICON_THEME_MODE.AUTO, palette) {

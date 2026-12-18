@@ -97,7 +97,7 @@ describe("CardGrid", () => {
     const grid = screen.getByRole("list");
     expect(grid).toBeInTheDocument();
     expect(grid).toHaveClass("ly-card-grid");
-    expect(grid).not.toHaveClass("ly-grid");
+    expect(grid).toHaveClass("ly-grid");
   });
 
   it("sets CSS custom property for column count", () => {

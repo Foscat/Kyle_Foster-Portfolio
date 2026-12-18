@@ -46,7 +46,7 @@ describe("ResumePreview", () => {
   });
 
   // Test that clicking the trigger button opens the modal and exposes generated resume actions.
-  it("opens the modal and renders generated resume actions", async () => {
+  it("opens the shared document preview with the master PDF action", async () => {
     renderWithProviders(<ResumePreview buttonText="Preview Resume" resume={mockResume} />);
 
     await waitFor(() => {
@@ -56,10 +56,10 @@ describe("ResumePreview", () => {
 
     await waitFor(() => {
       const dialog = screen.getByRole("dialog");
-      expect(dialog).toBeInTheDocument();
+      expect(dialog).toHaveClass("usk-document-preview");
       // The modal should contain the Close button from the PreviewResume component
       expect(screen.getByRole("button", { name: /close/i })).toBeInTheDocument();
-      expect(screen.getByRole("button", { name: /download resume\.pdf/i })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: /download pdf/i })).toBeInTheDocument();
       expect(screen.queryByRole("button", { name: /open pdf/i })).not.toBeInTheDocument();
     });
   });

@@ -15,6 +15,7 @@ export const DIAGRAM_ENTRIES = [
   { id: "diagram-hands-free-repair-workflow", route: "/hackathon" },
   { id: "diagram-voice-command-lifecycle", route: "/hackathon" },
   // /sanderson-technology-enterprises
+  { id: "diagram-ste-platform-composition", route: "/sanderson-technology-enterprises" },
   { id: "diagram-ste-public-site-journey", route: "/sanderson-technology-enterprises" },
   {
     id: "diagram-ste-content-creator-platform-flow",

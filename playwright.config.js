@@ -37,7 +37,10 @@ export default defineConfig({
   },
   webServer: {
     // Keep Playwright's managed server aligned with explicit non-default test URLs.
-    command: `npm run dev -- --host 127.0.0.1 --port ${PLAYWRIGHT_PORT}`,
+    command:
+      process.env.PLAYWRIGHT_PRODUCTION_PREVIEW === "true"
+        ? `npm run preview -- --host 127.0.0.1 --port ${PLAYWRIGHT_PORT} --strictPort`
+        : `npm run dev -- --host 127.0.0.1 --port ${PLAYWRIGHT_PORT}`,
     port: PLAYWRIGHT_PORT,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,

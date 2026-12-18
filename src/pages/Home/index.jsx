@@ -1,23 +1,33 @@
 /**
  * @file index.jsx
- * @description Portfolio landing page for hiring teams and STE product clients.
+ * @description Personal portfolio landing page for hiring teams and STE product clients.
  * @module pages/Home
  */
-
 import { useEffect } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowRight, faArrowUpRightFromSquare } from "@fortawesome/free-solid-svg-icons";
-import { Link } from "react-router";
-import pageSummaryMetas from "assets/data/pageSummaryMetas";
+import {
+  Card,
+  ContentSection,
+  Icon,
+  Image,
+  Layout,
+} from "@sanderson-technology-enterprises/ste-usk-react";
+import { Motion } from "@sanderson-technology-enterprises/ste-usk-react/motion";
+import { useResponsive } from "assets/context/responsive/ResponsiveContext";
 import codeStreamImages from "assets/images/codestream";
 import hackathonImages from "assets/images/hackathon";
 import { enigmaLive } from "assets/images/sideProjects";
-import steLogo from "assets/images/sideProjects/chris_sanderson_enterprises_logo.jpg";
+import portrait from "assets/images/home/suit-sitting.webp";
+import resumeData from "assets/data/content/resumeData.js";
+import { interfacePackages } from "assets/data/interfacePackages.js";
 import { Footer, helpers, UnifiedNavigation } from "components/navigation";
+import Btn from "components/ui/Btn";
+import ResumePreviewTrigger from "components/features/ResumePreview/ResumePreviewTrigger";
+import {
+  RESUME_PDF_FILENAME,
+  RESUME_PDF_URL,
+} from "components/features/ResumePreview/resumePdfExport";
 import { PageRoute } from "types/navigation.types";
 import "./styles.css";
-
-const home = pageSummaryMetas.Home;
 
 const selectedProjects = [
   {
@@ -26,11 +36,12 @@ const selectedProjects = [
     title: "Sanderson Technology Enterprises",
     featuredLabel: "Flagship case study",
     description:
-      "Product platforms, public sites, and shared interface libraries built around specialized business workflows.",
-    context: "Applied product engineering for niche business operations.",
-    role: "Senior developer, product designer, and frontend engineer",
+      "Modular business platforms, developer tooling, and design systems for specialized operations.",
+    context:
+      "STE-SDK and Core, Salvage Yard System, Digital Creator System, Equipment Rental System, Payments, Workforce, and Setup.",
+    role: "Founder & Product Engineer, May 2026-present",
     image: {
-      src: steLogo,
+      src: "/ste-corporate-logo.webp",
       alt: "Sanderson Technology Enterprises logo.",
     },
     route: PageRoute.SANDERSON_TECHNOLOGY_ENTERPRISES,
@@ -77,255 +88,203 @@ const selectedProjects = [
   },
 ];
 
-const interfacePackages = [
-  {
-    name: "layout-style-css",
-    responsibility: "Responsive layout primitives and page topology",
-    accent: "STRUCTURE",
-  },
-  {
-    name: "ui-style-kit-css",
-    responsibility: "20 UI styles and 25 color schemes for theme-ready visual identity",
-    accent: "THEME",
-  },
-  {
-    name: "ui-style-kit-icons",
-    responsibility: "A consistent icon vocabulary for interface controls",
-    accent: "ICONS",
-  },
-  {
-    name: "interactive-surface-css",
-    responsibility: "Interaction states, feedback, and accessible affordances",
-    accent: "BEHAVIOR",
-  },
-];
-
 /**
- * Render one proof-rich project row with a single descriptive destination.
- *
- * @param {object} props - Component properties.
- * @param {object} props.project - Curated project summary.
- * @returns {JSX.Element} Project article.
+ * Display a case study with the original project artwork, role and direct destination.
+ * @param {object} props - Curated case-study summary.
+ * @param {object} props.project - Project contents and destination.
+ * @returns {JSX.Element} Shared case-study card.
  */
 function ProjectRow({ project }) {
+  const featured = Boolean(project.featuredLabel);
   return (
-    <article
+    <Card
+      as="article"
       id={project.id === "codestream" ? "professional-experience" : undefined}
-      className={`home-project-row ${project.featuredLabel ? "is-flagship" : ""}`}
+      className={`home-project-row ${featured ? "is-flagship" : ""}`}
       data-project={project.id}
     >
-      <span className="home-project-row__index" aria-hidden="true">
-        {project.index}
-      </span>
-      <div className="home-project-row__copy">
-        {project.featuredLabel ? (
-          <span className="home-project-row__featured">{project.featuredLabel}</span>
-        ) : null}
-        <h3>{project.title}</h3>
-        <p>{project.description}</p>
-      </div>
-      <figure className="home-project-row__media">
-        <img
+      <Card.Media className="home-project-row__media">
+        <Image
           src={project.image.src}
           alt={project.image.alt}
-          width="640"
-          height="360"
-          loading={project.featuredLabel ? "eager" : "lazy"}
+          width={640}
+          height={360}
+          loading="lazy"
+          decoding="async"
         />
-      </figure>
-      <dl className="home-project-row__meta">
-        <div>
-          <dt>Context</dt>
-          <dd>{project.context}</dd>
-        </div>
-        <div>
-          <dt>My role</dt>
-          <dd>{project.role}</dd>
-        </div>
-      </dl>
-      <Link
-        className="home-project-row__link interactive-surface"
-        data-surface-variant={project.featuredLabel ? "primary" : "subtle"}
-        data-surface-level={project.featuredLabel ? "2" : "1"}
-        to={project.route}
-        aria-label={project.linkLabel}
-      >
-        <span>Case study</span>
-        <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
-      </Link>
-    </article>
+      </Card.Media>
+      <Card.Body className="home-project-row__copy">
+        {featured ? <p className="portfolio-eyebrow">{project.featuredLabel}</p> : null}
+        <h3>{project.title}</h3>
+        <p className="home-project-description">{project.description}</p>
+        <dl className="home-project-row__meta">
+          <div>
+            <dt>Context</dt>
+            <dd>{project.context}</dd>
+          </div>
+          <div>
+            <dt>My role</dt>
+            <dd>{project.role}</dd>
+          </div>
+        </dl>
+        <Btn
+          text="Case study"
+          href={project.route}
+          hrefLocal
+          variant={featured ? "primary" : "subtle"}
+          ariaLabel={project.linkLabel}
+          endIcon={<Icon name="arrow-right" variant={featured ? "monochrome" : undefined} />}
+        />
+      </Card.Body>
+    </Card>
   );
 }
 
 /**
- * Portfolio home page.
- *
- * @returns {JSX.Element} Dual-audience portfolio landing page.
+ * Render the current portfolio with an editorial introduction and evidence from delivered work.
+ * @returns {JSX.Element} Portfolio landing page.
  */
-const Home = () => {
+export default function Home() {
+  const { reducedMotion } = useResponsive();
   useEffect(() => {
     helpers.restoreScrollPosition();
   }, []);
 
-  return (
-    <div className="home-page page-shell ly-wrapper ly-wrapper--wide ly-stack">
-      <UnifiedNavigation activePage={home.url} />
-      <main className="home-showcase app-main ly-stack">
-        <section className="home-hero ly-section" aria-labelledby="home-title">
-          <div className="home-hero__copy">
-            <p className="home-eyebrow">Portfolio / 2026</p>
-            <h1 id="home-title">Kyle Foster</h1>
-            <p className="home-hero__role">Senior Frontend Engineer &amp; Product Builder</p>
-            <p className="home-hero__lead">Clear interfaces for complex product work.</p>
-            <p className="home-hero__summary">
-              I build accessible React products, reusable interface systems, and practical software
-              for teams that need complex workflows to feel understandable.
-            </p>
-
-            <div className="home-hero__actions" aria-label="Homepage actions">
-              <Link
-                className="home-action home-action--primary interactive-surface"
-                data-surface-variant="primary"
-                data-surface-level="2"
-                to={PageRoute.SANDERSON_TECHNOLOGY_ENTERPRISES}
-              >
-                <span>Explore STE work</span>
-                <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
-              </Link>
-              <a
-                className="home-action interactive-surface"
-                data-surface-variant="subtle"
-                data-surface-level="1"
-                href="#professional-experience"
-              >
-                <span>For hiring teams</span>
-                <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
-              </a>
-              <Link className="home-action home-action--quiet" to={PageRoute.INTERFACE_SYSTEM}>
-                <span>View NPM libraries</span>
-                <FontAwesomeIcon icon={faArrowUpRightFromSquare} aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-
-          <aside className="home-system-map" aria-label="STE product system overview">
-            <div className="home-system-map__header">
-              <span>STE / PRODUCT SYSTEM</span>
-              <span className="home-system-map__status">Building in public</span>
-            </div>
-            <div className="home-system-map__product">
-              <span className="home-system-map__number">01</span>
-              <div>
-                <strong>Golden Goose</strong>
-                <span>Workflow software for a specialized retail operation</span>
-              </div>
-            </div>
-            <div className="home-system-map__product">
-              <span className="home-system-map__number">02</span>
-              <div>
-                <strong>Salvage Yard System</strong>
-                <span>Complete v1 tooling for inventory, commerce, and client operations</span>
-              </div>
-            </div>
-            <div className="home-system-map__packages">
-              <span>Interface foundation</span>
-              <strong>3 CSS libraries + native UI</strong>
-            </div>
-          </aside>
-        </section>
-
-        <section
-          id="selected-work"
-          className="home-work ly-section"
-          aria-labelledby="selected-work-title"
-          aria-label="Flagship work"
-        >
-          <header className="home-section-heading">
-            <div>
-              <p className="home-eyebrow">Selected proof</p>
-              <h2 id="selected-work-title">Flagship work</h2>
-            </div>
-            <p>
-              Product ownership, sustained frontend delivery, and pressure-tested problem solving.
-            </p>
-          </header>
-
-          <div className="home-project-list">
-            {selectedProjects.map((project) => (
-              <ProjectRow key={project.id} project={project} />
-            ))}
-          </div>
-        </section>
-
-        <section
-          className="home-interface-system ly-section"
-          aria-labelledby="interface-system-title"
-          aria-label="Open-source interface system"
-        >
-          <header className="home-section-heading">
-            <div>
-              <p className="home-eyebrow">Published infrastructure</p>
-              <h2 id="interface-system-title">Open-source interface system</h2>
-            </div>
-            <p>
-              Three CSS libraries handle layout, visual identity, and interaction around native
-              elements, with a companion icon package completing one product language.
-            </p>
-          </header>
-
-          <div className="home-package-grid">
-            {interfacePackages.map((item, index) => (
-              <article key={item.name} className="home-package-card">
-                <span key={item.id} className="home-package-card__index" aria-hidden="true">
-                  0{index + 1}
-                </span>
-                <span key={item.id} className="home-package-card__accent">
-                  {item.accent}
-                </span>
-                <h3 key={item.id}>{item.name}</h3>
-                <p key={item.id}>{item.responsibility}</p>
-              </article>
-            ))}
-          </div>
-
-          <Link className="home-interface-system__link" to={PageRoute.INTERFACE_SYSTEM}>
-            <span>Explore the Interface System</span>
-            <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
-          </Link>
-        </section>
-
-        <section className="home-contact ly-section" aria-labelledby="home-contact-title">
-          <div>
-            <p className="home-eyebrow">Two ways to connect</p>
-            <h2 id="home-contact-title">What are you trying to build?</h2>
-            <p>
-              I am open to senior frontend opportunities and focused product conversations through
-              STE.
-            </p>
-          </div>
-          <div className="home-contact__actions">
-            <Link
-              className="home-action home-action--primary interactive-surface"
-              data-surface-variant="accent"
-              data-surface-level="2"
-              to={PageRoute.CONTACT}
-            >
-              Talk about a role
-            </Link>
-            <Link
-              className="home-action interactive-surface"
-              data-surface-variant="subtle"
-              data-surface-level="1"
-              to={PageRoute.CONTACT}
-            >
-              Talk about an STE project
-            </Link>
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </div>
+  const portraitPanel = (
+    <figure className="home-portrait">
+      <Image
+        src={portrait}
+        alt="Kyle Foster in a navy suit"
+        width={1201}
+        height={1800}
+        fetchPriority="high"
+      />
+      <figcaption>Wills Point, Texas {"\u00b7"} Software engineering since 2018</figcaption>
+    </figure>
   );
-};
 
-export default Home;
+  return (
+    <Layout.Wrapper className="home-page page-shell ly-stack" measure="wide">
+      <UnifiedNavigation activePage={PageRoute.HOME} />
+      <Layout.Main className="home-showcase app-main">
+        <section className="home-hero" aria-labelledby="home-title">
+          <Layout.Stack gap={3} className="home-hero__copy">
+            <h1 id="home-title">Kyle Foster</h1>
+            <p className="home-hero__role">Senior Software Engineer | Platform Architect</p>
+            <h2 className="home-hero__lead">Complex workflows. Clear, maintainable software.</h2>
+            <p className="home-hero__summary">
+              I build configurable React and TypeScript products, full-stack business platforms,
+              developer tooling, and reusable interface systems. Founder and Product Engineer at
+              Sanderson Technology Enterprises LLC.
+            </p>
+            <Layout.Cluster gap={3} className="home-hero__actions" aria-label="Homepage actions">
+              <Btn
+                text="Explore STE work"
+                href={PageRoute.SANDERSON_TECHNOLOGY_ENTERPRISES}
+                hrefLocal
+                endIcon={<Icon name="arrow-right" variant="monochrome" />}
+              />
+              <Btn text="For hiring teams" href="#professional-experience" variant="subtle" />
+              <ResumePreviewTrigger
+                buttonText="Preview Resume"
+                resume={resumeData}
+                variant="subtle"
+                icon="file-text"
+              />
+              <Btn
+                text="Download PDF"
+                href={RESUME_PDF_URL}
+                download={RESUME_PDF_FILENAME}
+                variant="subtle"
+                icon="download"
+              />
+            </Layout.Cluster>
+          </Layout.Stack>
+          {reducedMotion ? (
+            portraitPanel
+          ) : (
+            <Motion
+              enter={{
+                preset: "slide",
+                direction: "up",
+                duration: 360,
+                respectReducedMotion: true,
+              }}
+              distance="12px"
+              className="home-portrait-motion"
+            >
+              {portraitPanel}
+            </Motion>
+          )}
+        </section>
+
+        <ContentSection
+          id="selected-work"
+          title="Flagship work"
+          aria-label="Flagship work"
+          subtitle="Platform engineering, sustained frontend ownership, and practical product delivery."
+        >
+          <Layout.Stack gap={4} className="home-project-list">
+            <ProjectRow project={selectedProjects[0]} />
+            <Layout.Grid minColumnWidth="17rem" gap={4}>
+              {selectedProjects.slice(1).map((project) => (
+                <ProjectRow key={project.id} project={project} />
+              ))}
+            </Layout.Grid>
+          </Layout.Stack>
+        </ContentSection>
+
+        <ContentSection
+          title="Open-source interface system"
+          aria-label="Open-source interface system"
+          subtitle="Six published packages power this portfolio and STE's product interfaces."
+        >
+          <Layout.Grid minColumnWidth="15rem" gap={3} className="home-package-grid">
+            {interfacePackages.map((item) => (
+              <Card as="article" key={item.name} className="home-package-card">
+                <Card.Body>
+                  <Layout.Cluster gap={2} align="center">
+                    <Icon name={item.icon} aria-hidden="true" />
+                    <span className="portfolio-eyebrow">{item.layer}</span>
+                  </Layout.Cluster>
+                  <h3>{item.displayName}</h3>
+                  <p>{item.description}</p>
+                </Card.Body>
+              </Card>
+            ))}
+          </Layout.Grid>
+          <Btn
+            text="Explore the Interface System"
+            href={PageRoute.INTERFACE_SYSTEM}
+            hrefLocal
+            variant="subtle"
+            endIcon={<Icon name="arrow-right" />}
+          />
+          <Btn
+            text="View NPM libraries"
+            href={PageRoute.INTERFACE_SYSTEM}
+            hrefLocal
+            variant="subtle"
+          />
+        </ContentSection>
+
+        <ContentSection
+          className="home-contact"
+          title="What are you trying to build?"
+          subtitle="I'm open to senior software engineering opportunities and focused STE product conversations."
+        >
+          <Layout.Cluster gap={3} className="home-contact__actions">
+            <Btn text="Talk about a role" href={PageRoute.CONTACT} hrefLocal />
+            <Btn
+              text="Talk about an STE project"
+              href={PageRoute.CONTACT}
+              hrefLocal
+              variant="subtle"
+            />
+          </Layout.Cluster>
+        </ContentSection>
+      </Layout.Main>
+      <Footer />
+    </Layout.Wrapper>
+  );
+}

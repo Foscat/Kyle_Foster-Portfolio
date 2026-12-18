@@ -6,7 +6,7 @@
 
 import { useCallback, useState, useEffect, useRef } from "react";
 import Surface from "components/ui/Surface";
-import { faReadme } from "@fortawesome/free-brands-svg-icons";
+import { Accordion, Layout } from "@sanderson-technology-enterprises/ste-usk-react";
 import { Size, Variant } from "types/ui.types";
 import { RichText } from "components/renderers";
 import { Btn } from "components/ui";
@@ -81,14 +81,14 @@ import "./styles.css";
  *     {
  *       id: "editor",
  *       isScroller: true,
- *       icon: faCode,
+ *       icon: "code",
  *       title: "3-Panel Editor",
  *       text: "Details about the editor system..."
  *     },
  *     {
  *       id: "organizations",
  *       isScroller: true,
- *       icon: faPeopleGroup,
+ *       icon: "users",
  *       title: "Organizations",
  *       text: "How orgs and licenses work..."
  *     }
@@ -128,9 +128,7 @@ const AccordionList = ({
       return;
     }
 
-    headerRefs.current = Array.from(
-      listRef.current.querySelectorAll(".fa-list-item .fa-list-item__toggle")
-    );
+    headerRefs.current = Array.from(listRef.current.querySelectorAll(".usk-accordion__trigger"));
   };
 
   const totalItems = items.length;
@@ -159,7 +157,10 @@ const AccordionList = ({
   const scrollTo = (id) => {
     const el = document.getElementById(id);
     if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      const reducedMotion =
+        document.documentElement.dataset.a11yReducedMotion === "true" ||
+        window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      el.scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth", block: "start" });
       setSrMessage(`Scrolled to section ${id}`);
     }
   };
@@ -174,7 +175,7 @@ const AccordionList = ({
     const container = listRef.current;
     if (!container || index === null || container.scrollHeight <= container.clientHeight) return;
 
-    const active = container.querySelector(`.fa-list-item:nth-child(${index + 1})`);
+    const active = container.querySelector(`.usk-accordion__item:nth-child(${index + 1})`);
     if (!active) return;
 
     const centeredScrollTop =
@@ -286,19 +287,6 @@ const AccordionList = ({
   };
 
   /**
-   * @description Move keyboard focus up/down
-   */
-  const moveFocus = (direction) => {
-    setFocusedIndex((prev) => {
-      let next = prev + direction;
-      if (next < 0) next = totalItems - 1;
-      if (next >= totalItems) next = 0;
-      setTimeout(() => focusHeader(next), 0);
-      return next;
-    });
-  };
-
-  /**
    * @description Move to adjacent accordion item and open exactly that item. This keeps arrow navigation deterministic and prevents skipping middle items during rapid key repeat. /
    */
   const moveAndOpen = (direction) => {
@@ -329,7 +317,7 @@ const AccordionList = ({
   /**
    * @description Keyboard handler for each header
    */
-  const handleKeyDown = (e, index, item, isOpen) => {
+  const handleKeyDown = (e, index, isOpen) => {
     switch (e.key) {
       case "ArrowDown":
         e.preventDefault();
@@ -380,13 +368,13 @@ const AccordionList = ({
   const resolvePanelIndexFromKeyboardEvent = (eventTarget) => {
     if (!(eventTarget instanceof Element) || !listRef.current) return -1;
 
-    const headerButton = eventTarget.closest(".fa-list-item__toggle");
+    const headerButton = eventTarget.closest(".usk-accordion__trigger");
     if (!headerButton || !listRef.current.contains(headerButton)) return -1;
 
-    const panelNode = headerButton.closest(".fa-list-item");
+    const panelNode = headerButton.closest(".usk-accordion__item");
     if (!panelNode) return -1;
 
-    const panelNodes = Array.from(listRef.current.querySelectorAll(".fa-list-item"));
+    const panelNodes = Array.from(listRef.current.querySelectorAll(".usk-accordion__item"));
     return panelNodes.indexOf(panelNode);
   };
 
@@ -394,10 +382,9 @@ const AccordionList = ({
     const panelIndex = resolvePanelIndexFromKeyboardEvent(event.target);
     if (panelIndex < 0) return;
 
-    const item = items[panelIndex];
-    if (!item) return;
+    if (!items[panelIndex]) return;
 
-    handleKeyDown(event, panelIndex, item, openIndex === panelIndex);
+    handleKeyDown(event, panelIndex, openIndex === panelIndex);
   };
 
   const handlePanelGroupSelect = (eventKey) => {
@@ -415,82 +402,51 @@ const AccordionList = ({
   return (
     <Surface
       id={id}
-      header={
-        <div className="flex-column">
-          {title ? <span className="block-header">{title}</span> : null}
-          {subtitle ? <span className="block-subtitle">{subtitle}</span> : null}
-        </div>
-      }
-      className={`frosted-accordion blue-tile block ${variant} ${className}`}
+      header={subtitle ? <p className="block-subtitle">{subtitle}</p> : undefined}
+      className={`frosted-accordion block ${variant} ${className}`}
       data-bordered={bordered || undefined}
     >
       <div className="sr-only" aria-live="polite">
         {srMessage}
       </div>
-      <div
-        className="fa-list"
+      <Accordion
+        className="portfolio-accordion"
         ref={listRef}
-        aria-label={title || "Section navigation"}
+        label={title || "Section navigation"}
+        title={title}
+        expandedIds={openIndex === null ? [] : [String(openIndex)]}
         onKeyDownCapture={handlePanelGroupKeyDownCapture}
-      >
-        {items.map((item, panelIndex) => {
-          const headerId = `ac-header-${item.id || panelIndex}`;
-          const panelId = `ac-panel-${item.id || panelIndex}`;
-          const isOpen = openIndex === panelIndex;
-
-          return (
-            <article
-              id={item.id || undefined}
-              key={`${id}-${item.id || panelIndex}`}
-              className={`fa-list-item ${isOpen ? "open" : ""}`}
-            >
-              <button
-                type="button"
-                id={headerId}
-                className="fa-list-item__toggle interactive-surface"
-                data-surface-variant="subtle"
-                data-surface-level={isOpen ? "2" : "1"}
-                aria-expanded={isOpen}
-                aria-controls={panelId}
-                onClick={() => handlePanelGroupSelect(String(panelIndex))}
-              >
-                <span className="flex-column">
-                  <span className="block-key">{item.title}</span>
-                  <span className="block-subkey">{item.subtitle}</span>
-                </span>
-                <span className="surface__indicator" aria-hidden="true">
-                  {isOpen ? "−" : "+"}
-                </span>
-              </button>
-              {isOpen ? (
-                <div
-                  id={panelId}
-                  className="fa-list-item__body"
-                  role="region"
-                  aria-labelledby={headerId}
-                >
-                  <hr />
-                  {item.content ? <RichText className="mt-1 mb-1" text={item.content} /> : null}
-                  {item.url ? (
-                    <div className="center-v mt-2">
-                      <Btn
-                        text="Learn More"
-                        icon={faReadme}
-                        href={item.url}
-                        hrefLocal={item.local}
-                        size={Size.MD}
-                        variant={Variant.ACCENT}
-                        ariaLabel={`Learn more about ${item.title.toLowerCase()}`}
-                        tooltip={`Get more info about ${item.title.toLowerCase()}`}
-                      />
-                    </div>
-                  ) : null}
-                </div>
+        onFocusCapture={(event) => {
+          const index = resolvePanelIndexFromKeyboardEvent(event.target);
+          if (index >= 0) setFocusedIndex(index);
+        }}
+        onExpandedChange={(ids) => handlePanelGroupSelect(ids[0] ?? String(openIndex))}
+        items={items.map((item, panelIndex) => ({
+          id: String(panelIndex),
+          title: (
+            <span id={item.id || undefined} className="portfolio-accordion-label">
+              <span>{item.title}</span>
+              {item.subtitle ? <small>{item.subtitle}</small> : null}
+            </span>
+          ),
+          content: (
+            <Layout.Stack gap={2}>
+              {item.content ? <RichText text={item.content} /> : null}
+              {item.url ? (
+                <Btn
+                  text="Learn More"
+                  icon="file-text"
+                  href={item.url}
+                  hrefLocal={item.local}
+                  size={Size.MD}
+                  variant={Variant.ACCENT}
+                  ariaLabel={`Learn more about ${item.title.toLowerCase()}`}
+                />
               ) : null}
-            </article>
-          );
-        })}
-      </div>
+            </Layout.Stack>
+          ),
+        }))}
+      />
     </Surface>
   );
 };

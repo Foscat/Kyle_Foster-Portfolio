@@ -6,4 +6,3 @@
 
 export { default } from "./ResumePreviewTrigger.jsx";
 export { default as ResumePreviewModal } from "./ResumePreviewModal.jsx";
-export { default as PreviewResume } from "./index-preview.jsx";

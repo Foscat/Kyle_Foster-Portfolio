@@ -10,6 +10,77 @@ import {
 } from "../../../../components/features/CustomDiagram/core/index.js";
 
 const diagrams = {
+  platformComposition: {
+    id: "diagram-ste-platform-composition",
+    type: "diagram",
+    title: "STE Platform Composition",
+    desktop: {
+      diagram: diagram(
+        diagramConfig.FLOWCHART_INIT,
+        `flowchart LR
+
+  subgraph Runtime[Consumer runtime]
+    App[Consumer application]
+    Core[STE-Core contracts and runtime]
+    Modules[Capability modules]
+    Providers[External providers]
+    App ==>|Composes| Core ==> Modules ==> Providers
+  end
+
+  subgraph Delivery[Configuration and developer tooling]
+    Setup[STE-Setup]
+    Config[Versioned configuration]
+    Tooling[STE-SDK and CLI]
+    Evidence[Platform record and fleet evidence]
+  end
+
+  Setup ==> Config ==> App
+  Tooling -. inspect .-> Config
+  Tooling -. inspect .-> Core
+  Tooling -. inspect .-> Modules
+  Tooling ==> Evidence`
+      ),
+    },
+    mobile: {
+      diagram: diagram(
+        diagramConfig.MOBILE_FLOWCHART_INIT,
+        `flowchart TB
+
+  subgraph Runtime[Consumer runtime]
+    App[Consumer application]
+    Core[STE-Core contracts and runtime]
+    Modules[Capability modules]
+    Providers[External providers]
+    App ==>|Composes| Core ==> Modules ==> Providers
+  end
+
+  subgraph Delivery[Configuration and developer tooling]
+    Setup[STE-Setup]
+    Config[Versioned configuration]
+    Tooling[STE-SDK and CLI]
+    Evidence[Platform record and fleet evidence]
+  end
+
+  Setup ==> Config ==> App
+  Tooling -. inspect .-> Config
+  Tooling -. inspect .-> Core
+  Tooling -. inspect .-> Modules
+  Tooling ==> Evidence`
+      ),
+    },
+    description: [
+      {
+        type: "p",
+        children: [
+          {
+            type: "text",
+            text: "Core defines the runtime contracts, capability modules compose those contracts, and providers connect to external systems. The application supplies business meaning. Setup manages versioned configuration, while SDK and CLI inspect published and installed compatibility evidence.",
+          },
+        ],
+      },
+    ],
+  },
+
   publicSiteJourney: {
     id: "diagram-ste-public-site-journey",
     type: "diagram",
@@ -289,6 +360,8 @@ const diagrams = {
     Paint[ui-style-kit-css]
     Icons[ui-style-kit-icons]
     Behavior[interactive-surface-css]
+    Motion[motion-style-css]
+    React[STE-USK-React]
   end
 
   subgraph Adoption[Consumer Integration]
@@ -299,7 +372,7 @@ const diagrams = {
   end
 
   subgraph Proof[Proof + Release]
-    Lab[Interface Systems Lab]
+    Lab[STE Systems Lab]
     Release[Versioned Package Release]
     Feedback[Consumer Feedback]
   end
@@ -309,10 +382,14 @@ const diagrams = {
   Semantic ==> Paint
   Semantic ==> Icons
   Semantic ==> Behavior
+  Semantic ==> Motion
+  Semantic ==> React
   Structure ==> Configure
   Paint ==> Configure
   Icons ==> Configure
   Behavior ==> Configure
+  Motion ==> Configure
+  React ==> Configure
   Configure ==> Product ==> Verify
   Verify ==>|No| Correct -. adjust integration .-> Semantic
   Verify ==>|Yes| Lab ==> Release ==> Feedback
@@ -330,11 +407,13 @@ const diagrams = {
   Paint[ui-style-kit-css]
   Icons[ui-style-kit-icons]
   Behavior[interactive-surface-css]
+  Motion[motion-style-css]
+  React[STE-USK-React]
   Configure[Theme + Layout Config]
   Product[STE Product Surface]
   Verify{Responsive + Accessible?}
   Correct[Correct Contract Usage]
-  Lab[Interface Systems Lab]
+  Lab[STE Systems Lab]
   Release[Versioned Release]
   Feedback[Consumer Feedback]
 
@@ -343,10 +422,14 @@ const diagrams = {
   Semantic ==> Paint
   Semantic ==> Icons
   Semantic ==> Behavior
+  Semantic ==> Motion
+  Semantic ==> React
   Structure ==> Configure
   Paint ==> Configure
   Icons ==> Configure
   Behavior ==> Configure
+  Motion ==> Configure
+  React ==> Configure
   Configure ==> Product ==> Verify
   Verify ==>|No| Correct -. adjust integration .-> Semantic
   Verify ==>|Yes| Lab ==> Release ==> Feedback
@@ -359,7 +442,7 @@ const diagrams = {
         children: [
           {
             type: "text",
-            text: "STE products share semantic markup while each package keeps a clear responsibility for structure, paint, icons, or behavior. Consumer configuration composes those contracts into a product surface, responsive and accessibility checks gate release, and Interface Systems Lab plus consumer feedback provide evidence for refining the next package version.",
+            text: "STE products share semantic markup while each package keeps a clear responsibility for structure, paint, icons, interaction, motion, or React composition. Consumer configuration composes those contracts into a product surface, responsive and accessibility checks gate release, and STE Systems Lab plus consumer feedback provide evidence for refining the next package version.",
           },
         ],
       },

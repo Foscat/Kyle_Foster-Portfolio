@@ -55,13 +55,7 @@ const RichTextBlock = ({ id, title, content }) => {
       id={id}
       collapsible
       defaultExpanded
-      header={
-        title && (
-          <span id={id ? id : undefined} className="block-header">
-            {title}
-          </span>
-        )
-      }
+      header={title && <span className="block-header">{title}</span>}
       role="region"
       aria-label={title}
       className="blue-tile block scroll-anchor"

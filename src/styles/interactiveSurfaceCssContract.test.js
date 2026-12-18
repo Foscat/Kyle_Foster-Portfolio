@@ -18,13 +18,7 @@ const PACKAGE_TOKEN_DEFINITION_PATTERN =
 const TEST_FILE_PATTERN = /(?:^|[\\/])[^\\/]+(?:\.test|\.spec)\.[cm]?[jt]sx?$/;
 const BUTTON_PAINT_OR_STATE_PATTERN =
   /^\s*(?:--btn-surface-[\w-]+|background(?:-[\w-]+)?|border(?:-[\w-]+)?|box-shadow|color|cursor|fill|filter|opacity|outline(?:-[\w-]+)?|text-shadow|transition(?:-[\w-]+)?|translate|-webkit-backdrop-filter|backdrop-filter)\s*:/u;
-const ALLOWED_BUTTON_ADAPTER_PAINT = [
-  "color: inherit !important;",
-  "fill: currentcolor;",
-  "background: transparent;",
-  "border-color: transparent;",
-  "box-shadow: none;",
-];
+const ALLOWED_BUTTON_ADAPTER_PAINT = [];
 const INTERACTION_MOTION_CONFIG = "--interactive-surface-motion-default: 220ms;";
 const LOCAL_CONTROL_VISUAL_PATTERN =
   /(?:^|\n)\s*(?:background(?:-[\w-]+)?|border(?:-[\w-]+)?|box-shadow|color|filter|outline(?:-[\w-]+)?|text-shadow|transition(?:-[\w-]+)?|-webkit-backdrop-filter|backdrop-filter)\s*:/u;
@@ -138,20 +132,11 @@ describe("interactive-surface-css contract", () => {
 
   it("keeps feature-level button styles limited to layout adapters", () => {
     const selectorChecks = [
-      [
-        "components/features/ThemeToggle/styles.css",
-        ".theme-toggle .btn.interactive-surface.theme-toggle__btn",
-      ],
-      ["components/features/ResumePreview/PreviewResume.css", ".resume-preview__action.btn"],
-      [
-        "components/ui/MermaidDiagram/Mermaid.css",
-        ".mermaid-action-btn.btn.interactive-surface",
-      ],
-      ["components/navigation/BackToTopButton/styles.css", ".back-to-top__button"],
-      [
-        "components/navigation/UnifiedNavigation/styles.css",
-        ".mobile-nav-list > a",
-      ],
+      ["components/ui/Btn/styles.css", '.btn.usk-link[data-link-presentation="control"]'],
+      ["components/features/ColorMenu/styles.css", ".portfolio-settings__actions"],
+      ["components/ui/MermaidDiagram/Mermaid.css", ".mermaid-action-btn.btn.interactive-surface"],
+
+      ["components/navigation/UnifiedNavigation/styles.css", ".mobile-nav-list > .usk-nav-link"],
     ];
 
     selectorChecks.forEach(([relativePath, selector]) => {
