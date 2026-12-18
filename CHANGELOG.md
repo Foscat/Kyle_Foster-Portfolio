@@ -28,6 +28,7 @@
 
 - Updated React Router to 8.5.5, Vite to 8.4.4, and compatible testing, linting, and transitive dependencies to remediate the reported critical and high-severity advisories.
 - Enabled TypeScript browser-test linting and corrected CI branch routing, generated-documentation drift checks, SEO validation, and production route-budget execution.
+- Pinned the official GitHub workflow actions to verified commits, updated the Pages artifact uploader to its pinned-dependency release, and restricted the repository Actions allowlist to six immutable references.
 - Updated visual references and added focused regression checks for the revised interface, contact flow, route semantics, and workflows.
 - Documented the rendered review, external link checks, live API preflight, and release boundaries in [Portfolio quality review](design-qa.md).
 

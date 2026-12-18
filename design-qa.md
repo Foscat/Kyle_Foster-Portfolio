@@ -63,7 +63,7 @@ All stages of the local CI-equivalent gate passed on the final source and depend
 | JSDoc enforcement | 287 files scanned, zero issues |
 | Granular reference generation | 157 module references across 13 sections |
 | Unit and component tests | 525 passed across 76 test files |
-| Documentation, SEO, link, and workflow tooling tests | 29 passed |
+| Documentation, SEO, link, and workflow tooling tests | 29 passed in the candidate gate, followed by five passing workflow tests including the new SHA-pin regression |
 | Visual reference checks | Nine passed |
 | WCAG 2.2 AA route and keyboard regression checks | 14 passed |
 | Development runtime checks | Four passed |
@@ -76,6 +76,10 @@ All stages of the local CI-equivalent gate passed on the final source and depend
 The production bundle satisfies the established budgets. JavaScript totals 4,699.7 KiB (limit 6,000), with a largest general chunk of 644.4 KiB (limit 650). Stylesheets total 2,843.5 KiB (limit 3,584) and 380.4 KiB compressed (limit 450). Budgeted images total 7,823 KiB (limit 8,000). The separately budgeted STE icon registry compresses to 132.6 KiB (limit 180).
 
 Gnomie Browser Commander independently inspected the final built homepage and STE case study. The homepage had a single H1 and main landmark, zero broken images, zero horizontal overflow, zero live logger scripts, and zero console errors or warnings. The STE case study loaded the supplied 640 × 633 logo and five diagram SVGs without document-level horizontal overflow.
+
+## GitHub workflow startup verification
+
+The initial CI and Docs Validation runs on PR #121 stopped before any jobs started. The GitHub run annotation identified the repository's local-only Actions policy rejecting the existing official checkout and setup-node references. The workflow references now use verified commits, the Pages artifact uploader uses its v5 release with a pinned upload-artifact dependency, and the repository policy has been read back as requiring full commit SHAs with exactly six allowed action references. The focused workflow regression suite passes all five tests, including the new immutable-reference check.
 
 ## Release boundary
 

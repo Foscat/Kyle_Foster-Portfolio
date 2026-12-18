@@ -1,6 +1,6 @@
 /**
  * @file ci-workflow.node-test.mjs
- * @description Protect the repository's primary-branch, documentation-publishing, and production-test contracts.
+ * @description Protect the primary-branch, immutable action, documentation-publishing, and production-test contracts.
  * @module scripts/quality/ci-workflow.node-test
  */
 
@@ -26,6 +26,24 @@ test("one workflow publishes generated documentation to GitHub Pages", () => {
       /uses:\s*actions\/deploy-pages@/u.test(readFileSync(new URL(file, workflows), "utf8"))
     );
   assert.deepEqual(publishers, ["pages.yml"]);
+});
+
+test("external workflow actions are pinned to immutable commit SHAs", () => {
+  const externalReferences = readdirSync(workflows)
+    .filter((file) => file.endsWith(".yml"))
+    .flatMap((file) => {
+      const workflow = readFileSync(new URL(file, workflows), "utf8");
+      return Array.from(workflow.matchAll(/^\s*(?:-\s*)?uses:\s*([^\s#]+)/gmu), ([, reference]) => ({
+        file,
+        reference,
+      }));
+    })
+    .filter(({ reference }) => !reference.startsWith("./"));
+
+  assert.ok(externalReferences.length > 0);
+  for (const { file, reference } of externalReferences) {
+    assert.match(reference, /@[0-9a-f]{40}$/u, `${file} must pin ${reference} to a full commit SHA`);
+  }
 });
 
 test("the local CI gate keeps source unchanged and checks the built production routes", () => {
