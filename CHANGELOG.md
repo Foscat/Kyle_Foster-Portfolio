@@ -20,6 +20,7 @@
 - Repaired filled action icon and link-label contrast, and added hover and keyboard-focus tooltips that stay outside the layout.
 - Generated favicons for every palette in light, dark, and high-contrast modes. Adopted the published themed icon collection.
 - Improved accessible navigation, dialogs, responsive action sizing, fullscreen diagram exploration, route loading, and reduced-motion behavior.
+- Updated all 25 registered diagrams with detailed desktop flows and compact mobile overviews. Tablets use the overview, and fullscreen exploration can switch to the complete technical diagram without changing the inline view.
 
 ### Contact and reliability
 
@@ -33,10 +34,12 @@
 ### Quality and security
 
 - Updated React Router to 8.5.5, Vite to 8.4.4, and compatible testing, linting, and transitive dependencies to remediate the reported critical and high-severity advisories.
+- Upgraded Mermaid to 12.4.1, Mermaid CLI to 12.2.0, and Mermaid Parser to 2.0.1. A shared KaTeX 0.18.10 resolution remediates [GHSA-238p-pmpm-9mq7](https://github.com/advisories/GHSA-238p-pmpm-9mq7). The PNG renderer loads the installed Mermaid bundle.
+- Added explicit classic Dagre configuration, responsive label-size regressions, and a dedicated budget for the verified unused optional ELK asset while retaining the ordinary JavaScript and route payload limits.
 - Enabled TypeScript browser-test linting and corrected CI branch routing, generated-documentation drift checks, SEO validation, and production route-budget execution.
 - Pinned the official GitHub workflow actions to verified commits, updated the Pages artifact uploader to its pinned-dependency release, and restricted the repository Actions allowlist to six immutable references.
 - Pinned CI to a Playwright-supported Ubuntu runner and made the JSDoc audit case-sensitive across development and CI environments, with actionable strict-mode diagnostics.
 - Updated visual references and added focused regression checks for the revised interface, contact flow, route semantics, and workflows.
 - Documented the rendered review, external link checks, live API preflight, and release boundaries in [Portfolio quality review](design-qa.md).
 
-The candidate remains unreleased. The remaining low-severity KaTeX advisory is inherited through the current Mermaid dependency line. A Mermaid 13 migration requires dedicated compatibility verification.
+The candidate remains unreleased. The Mermaid 12 dependency update passes the complete npm audit with zero reported vulnerabilities.

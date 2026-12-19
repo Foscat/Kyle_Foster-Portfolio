@@ -19,26 +19,42 @@ const diagrams = {
         diagramConfig.FLOWCHART_INIT,
         `flowchart LR
 
-  subgraph Runtime[Consumer runtime]
-    App[Consumer application]
-    Core[STE-Core contracts and runtime]
-    Modules[Capability modules]
-    Providers[External providers]
-    App ==>|Composes| Core ==> Modules ==> Providers
-  end
+subgraph Selection["Release selection"]
+  direction TB
+  Record[("Immutable platform record")]
+  Setup["STE-Setup"] --> Config["Versioned consumer configuration"]
+  Record --> Setup
+  Rollback["Recorded rollback selection"] -. select .-> Setup
+end
 
-  subgraph Delivery[Configuration and developer tooling]
-    Setup[STE-Setup]
-    Config[Versioned configuration]
-    Tooling[STE-SDK and CLI]
-    Evidence[Platform record and fleet evidence]
-  end
+subgraph Runtime["Consumer runtime"]
+  direction TB
+  App["Product application"] --> Modules["Capability modules"]
+  Modules --> Providers["Provider adapters"]
+  Core["STE-Core contracts and lifecycle"] -. contracts .-> App
+  Core -. contracts .-> Modules
+  Core -. contracts .-> Providers
+end
 
-  Setup ==> Config ==> App
-  Tooling -. inspect .-> Config
-  Tooling -. inspect .-> Core
-  Tooling -. inspect .-> Modules
-  Tooling ==> Evidence`
+subgraph Inspection["Read-only SDK and CLI"]
+  direction TB
+  Local["Manifest, lock and installed bytes"] --> Doctor["Compatibility and doctor checks"]
+  Release["Exact published record"] --> Doctor
+  Doctor --> Pass{"Installed evidence passes?"}
+  Pass -->|Yes| Verified["Verified installed packages"]
+  Pass -->|No| Correct["Correct selection or adoption"]
+  Fleet["Separate runtime and provider evidence"] --> Report["Fleet evidence report"]
+  Verified --> Report
+end
+
+Selection -->|Selected configuration| Runtime
+Runtime -. installed consumer evidence .-> Inspection
+Selection -. published release record .-> Inspection
+Inspection -. corrective action .-> Selection
+class Record,Release datastore
+class Core,Modules layerApplication
+class Providers layerExternal
+class Doctor,Fleet layerInfrastructure`
       ),
     },
     mobile: {
@@ -46,26 +62,15 @@ const diagrams = {
         diagramConfig.MOBILE_FLOWCHART_INIT,
         `flowchart TB
 
-  subgraph Runtime[Consumer runtime]
-    App[Consumer application]
-    Core[STE-Core contracts and runtime]
-    Modules[Capability modules]
-    Providers[External providers]
-    App ==>|Composes| Core ==> Modules ==> Providers
-  end
-
-  subgraph Delivery[Configuration and developer tooling]
-    Setup[STE-Setup]
-    Config[Versioned configuration]
-    Tooling[STE-SDK and CLI]
-    Evidence[Platform record and fleet evidence]
-  end
-
-  Setup ==> Config ==> App
-  Tooling -. inspect .-> Config
-  Tooling -. inspect .-> Core
-  Tooling -. inspect .-> Modules
-  Tooling ==> Evidence`
+Record["Release record"] --> Setup["STE-Setup"]
+Setup --> App["Consumer app"]
+App --> Runtime["Core + modules"]
+Runtime --> Providers["Provider ports"]
+Providers -. installed evidence .-> SDK["SDK / CLI"]
+SDK --> Check{"Compatible?"}
+Check -->|No| Setup
+Check -->|Yes| Local["Local evidence"]
+Local --> Fleet["Fleet report"]`
       ),
     },
     description: [
@@ -74,7 +79,7 @@ const diagrams = {
         children: [
           {
             type: "text",
-            text: "Core defines the runtime contracts, capability modules compose those contracts, and providers connect to external systems. The application supplies business meaning. Setup manages versioned configuration, while SDK and CLI inspect published and installed compatibility evidence.",
+            text: "STE-Setup selects versioned configuration from an immutable platform record. Applications compose Core contracts, capability modules and provider adapters. The SDK and CLI inspect installed package and release evidence, while fleet reporting keeps hosted runtime and provider acceptance distinct. Failed compatibility checks return to corrected adoption or the recorded rollback selection.",
           },
         ],
       },
@@ -90,40 +95,40 @@ const diagrams = {
         diagramConfig.FLOWCHART_INIT,
         `flowchart LR
 
-  Prospect([Prospective Client])
+subgraph Discovery["Discovery"]
+  direction TB
+  Prospect(["Prospective client"]) --> Entry["Search or referral"]
+  Entry --> Need["Business need"]
+  Need --> Match{"Service fit clear?"}
+  Match -->|No| Browse["Explore capabilities"]
+  Browse -. clarify .-> Need
+end
 
-  subgraph Discovery[Discovery]
-    Entry[Search or Referral Entry]
-    Need[Business Need]
-    Fit{Service Fit Clear?}
-    Services[Review Service Capabilities]
-  end
+subgraph Evidence["Evaluation"]
+  direction TB
+  Service["Relevant service or product"] --> Work["Portfolio and trust evidence"]
+  Work --> Relevant{"Relevant to the need?"}
+  Relevant -->|No| Related["Explore related work"]
+  Relevant -->|Yes| Contact["Choose contact or consultation"]
+end
 
-  subgraph Trust[Trust + Evidence]
-    Proof[Portfolio + Trust Content]
-    Relevant{Evidence Relevant?}
-    Resource[Explore Related Work]
-  end
+subgraph Review["Inquiry and follow-up"]
+  direction TB
+  Inquiry["Submit inquiry"] --> Complete{"Details complete?"}
+  Complete -->|No| Correct["Correct contact details"]
+  Correct -. resubmit .-> Inquiry
+  Complete -->|Yes| Received["Request reviewed"]
+  Received --> Call["Discovery conversation"]
+  Call --> Fit{"Mutual fit?"}
+  Fit -->|Yes| Scope["Scoped follow-up"]
+  Fit -->|No| Referral["Resource or referral"]
+end
 
-  subgraph Contact[Contact + Follow-Up]
-    ContactPath[Direct Contact Path]
-    Valid{Contact Details Complete?}
-    Correct[Correct Contact Details]
-    Call[Discovery Call]
-    Qualified{Mutual Fit?}
-    FollowUp[Scoped Follow-Up]
-    Alternate[Relevant Resource or Referral]
-  end
-
-  Prospect ==> Entry ==> Need ==> Fit
-  Fit ==>|No| Services -. refine need .-> Need
-  Fit ==>|Yes| Proof ==> Relevant
-  Relevant ==>|No| Resource -. compare .-> Services
-  Relevant ==>|Yes| ContactPath ==> Valid
-  Valid ==>|No| Correct -. resubmit .-> ContactPath
-  Valid ==>|Yes| Call ==> Qualified
-  Qualified ==>|Yes| FollowUp
-  Qualified ==>|No| Alternate`
+Discovery -->|Service fit| Evidence
+Evidence -->|Qualified interest| Review
+Evidence -. compare services .-> Discovery
+class Prospect layerPresentation
+class Received,Scope layerApplication`
       ),
     },
     mobile: {
@@ -131,31 +136,15 @@ const diagrams = {
         diagramConfig.MOBILE_FLOWCHART_INIT,
         `flowchart TB
 
-  Prospect([Prospective Client])
-  Entry[Search or Referral]
-  Need[Business Need]
-  Fit{Service Fit Clear?}
-  Services[Service Capabilities]
-  Proof[Portfolio + Trust Content]
-  Relevant{Evidence Relevant?}
-  Resource[Related Work]
-  ContactPath[Direct Contact Path]
-  Valid{Details Complete?}
-  Correct[Correct Details]
-  Call[Discovery Call]
-  Qualified{Mutual Fit?}
-  FollowUp[Scoped Follow-Up]
-  Alternate[Resource or Referral]
-
-  Prospect ==> Entry ==> Need ==> Fit
-  Fit ==>|No| Services -. refine need .-> Need
-  Fit ==>|Yes| Proof ==> Relevant
-  Relevant ==>|No| Resource -. compare .-> Services
-  Relevant ==>|Yes| ContactPath ==> Valid
-  Valid ==>|No| Correct -. resubmit .-> ContactPath
-  Valid ==>|Yes| Call ==> Qualified
-  Qualified ==>|Yes| FollowUp
-  Qualified ==>|No| Alternate`
+Prospect["Prospect"] --> Discover["Search / referral"]
+Discover --> Need["Service need"]
+Need --> Fit{"Service fit?"}
+Fit -->|No| Need
+Fit -->|Yes| Proof["Work evidence"]
+Proof --> Inquiry["Contact request"]
+Inquiry --> Review["Request review"]
+Review --> Call["Discovery call"]
+Call --> Result["Scope / referral"]`
       ),
     },
     description: [
@@ -164,7 +153,7 @@ const diagrams = {
         children: [
           {
             type: "text",
-            text: "The public site helps a prospect clarify service fit before asking for contact details. Capability and portfolio evidence support that decision, incomplete inquiries can be corrected, and the discovery call ends with either a scoped follow-up or a more relevant resource rather than an artificial conversion funnel.",
+            text: "The STE company site connects search and service discovery with relevant product and portfolio evidence. Prospects can clarify their needs, submit contact details or request a consultation, and receive a reviewed follow-up. Discovery determines whether to scope the engagement or share a more relevant resource.",
           },
         ],
       },
@@ -180,37 +169,38 @@ const diagrams = {
         diagramConfig.FLOWCHART_INIT,
         `flowchart LR
 
-  Creator([Creator])
-  Audience([Audience Member])
+subgraph Creator["Branded creator workspace"]
+  direction TB
+  Owner(["Creator"]) --> Brand["Tenant brand configuration"]
+  Brand --> Author["Author content and media"]
+  Author --> Publish{"Ready to publish?"}
+  Publish -->|No| Author
+  Publish -->|Yes| Library["Published content library"]
+end
 
-  subgraph Configure[Reusable Product Foundation]
-    Mern[MERN Foundation]
-    Brand[Creator Brand Configuration]
-    Library[Content Library]
-    Publish{Ready to Publish?}
-    Revise[Revise Brand or Content]
-  end
+subgraph Audience["Audience access"]
+  direction TB
+  Visitor(["Visitor"]) --> Discover["Branded discovery"]
+  Discover --> Identity["Sign in or join"]
+  Identity --> Access{"Entitlement granted?"}
+  Access -->|No| Join["Membership or subscription"]
+  Join -. verify entitlement .-> Access
+  Access -->|Yes| Protected["Protected content and media"]
+end
 
-  subgraph Experience[Branded Audience Experience]
-    Discover[Public Discovery]
-    Access{Membership Access?}
-    Join[Join or Sign In]
-    Protected[Protected Content Delivery]
-  end
+subgraph Operations["Creator operations"]
+  direction TB
+  Dashboard["Role-based dashboard"] --> Engagement["First-party engagement"]
+  Engagement --> Review["Review content performance"]
+  Dashboard --> Compliance["Account and compliance operations"]
+end
 
-  subgraph Learning[First-Party Learning]
-    Engagement[Engagement Signals]
-    Insights[First-Party Insights]
-    Review[Creator Review]
-  end
-
-  Creator ==> Mern ==> Brand ==> Library ==> Publish
-  Publish ==>|No| Revise -. update .-> Brand
-  Publish ==>|Yes| Discover
-  Audience ==> Discover ==> Access
-  Access ==>|No| Join -. granted access .-> Access
-  Access ==>|Yes| Protected ==> Engagement ==> Insights ==> Review
-  Review -. refine offering .-> Library`
+Creator -->|Published offering| Audience
+Audience -->|Activity and access records| Operations
+Operations -. refine content .-> Creator
+class Owner,Visitor layerPresentation
+class Library datastore
+class Access,Protected layerApplication`
       ),
     },
     mobile: {
@@ -218,28 +208,16 @@ const diagrams = {
         diagramConfig.MOBILE_FLOWCHART_INIT,
         `flowchart TB
 
-  Creator([Creator])
-  Audience([Audience Member])
-  Mern[MERN Foundation]
-  Brand[Brand Configuration]
-  Library[Content Library]
-  Publish{Ready to Publish?}
-  Revise[Revise Content]
-  Discover[Public Discovery]
-  Access{Membership Access?}
-  Join[Join or Sign In]
-  Protected[Protected Content]
-  Engagement[Engagement Signals]
-  Insights[First-Party Insights]
-  Review[Creator Review]
-
-  Creator ==> Mern ==> Brand ==> Library ==> Publish
-  Publish ==>|No| Revise -. update .-> Brand
-  Publish ==>|Yes| Discover
-  Audience ==> Discover ==> Access
-  Access ==>|No| Join -. granted access .-> Access
-  Access ==>|Yes| Protected ==> Engagement ==> Insights ==> Review
-  Review -. refine offering .-> Library`
+Creator["Creator"] --> Brand["Brand + content"]
+Brand --> Publish{"Publish ready?"}
+Publish -->|No| Brand
+Publish -->|Yes| Library["Published library"]
+Library --> Audience["Audience"]
+Audience --> Access{"Entitled?"}
+Access -->|No| Join["Join / subscribe"]
+Join -. verify .-> Access
+Access -->|Yes| Media["Protected media"]
+Media --> Review["Creator insights"]`
       ),
     },
     description: [
@@ -248,7 +226,7 @@ const diagrams = {
         children: [
           {
             type: "text",
-            text: "The reusable MERN foundation becomes a creator-specific product through brand and content configuration. Publication gates the audience experience, membership controls protected delivery, and first-party engagement returns to the creator as evidence for refining the content offering.",
+            text: "The Digital Creator System configures a creator-specific brand and content library. Publication controls discovery, membership and subscription entitlements govern protected media, and role-based dashboards support creator operations and first-party engagement review.",
           },
         ],
       },
@@ -264,39 +242,45 @@ const diagrams = {
         diagramConfig.FLOWCHART_INIT,
         `flowchart LR
 
-  Staff([Inventory Staff])
-  Customer([Customer])
+subgraph Inventory["Vehicle and part intake"]
+  direction TB
+  Staff(["Yard staff"]) --> VIN["VIN and vehicle intake"]
+  VIN --> Parts["Identify and inspect parts"]
+  Parts --> Location["Inventory record and yard location"]
+  Location --> Ready{"Ready to sell?"}
+  Ready -->|No| Hold["Hold or correct"]
+  Hold -. review .-> Parts
+  Ready -->|Yes| Catalog[("Authoritative inventory")]
+end
 
-  subgraph Intake[Inventory Intake]
-    Receive[Receive Part]
-    Inspect[Inspect + Identify]
-    Record[Create Inventory Record]
-    Ready{Ready to Sell?}
-    Review[Hold for Review]
-  end
+subgraph Sales["Catalog and sales"]
+  direction TB
+  Listing["Publish current catalog"] --> Channel{"Sales channel?"}
+  Channel -->|Online| Browse["Customer order"]
+  Channel -->|Counter| POS["Point-of-sale checkout"]
+  Browse --> Available{"Stock available?"}
+  POS --> Available
+  Available -->|No| Unavailable["Correct listing or notify"]
+  Available -->|Yes| Reserve["Reserve available part"]
+end
 
-  subgraph Commerce[Catalog + Storefront]
-    Catalog[(Internal Catalog)]
-    Publish[Publish Storefront Listing]
-    Browse[Search + View Part]
-    Order[Submit Customer Order]
-    Available{Stock Available?}
-  end
+subgraph Operations["Fulfillment and reconciliation"]
+  direction TB
+  Checkout["Record order and payment"] --> Fulfill["Pick and fulfill part"]
+  Fulfill --> Stock["Update authoritative stock"]
+  Checkout --> Payment["Provider payment reconciliation"]
+  Stock --> Notify["Customer notification"]
+  Payment --> Review["Review exceptions"]
+end
 
-  subgraph Fulfillment[Fulfillment + Reconciliation]
-    Reserve[Reserve Inventory]
-    Fulfill[Pick + Fulfill]
-    Update[Update Stock Status]
-    Notify[Notify Customer]
-  end
-
-  Staff ==> Receive ==> Inspect ==> Record ==> Ready
-  Ready ==>|Yes| Catalog ==> Publish ==> Browse
-  Ready ==>|No| Review -. corrected data .-> Record
-  Customer ==> Browse ==> Order ==> Available
-  Available ==>|Yes| Reserve ==> Fulfill ==> Update ==> Catalog
-  Available ==>|No| Notify -. reconcile listing .-> Catalog
-  Fulfill ==> Notify`
+Inventory -->|Sellable records| Sales
+Sales -->|Reserved order| Operations
+Operations -. reconcile stock .-> Inventory
+Sales -. availability correction .-> Inventory
+class Staff layerPresentation
+class Catalog datastore
+class Payment layerExternal
+class Reserve,Stock layerApplication`
       ),
     },
     mobile: {
@@ -304,30 +288,17 @@ const diagrams = {
         diagramConfig.MOBILE_FLOWCHART_INIT,
         `flowchart TB
 
-  Staff([Inventory Staff])
-  Customer([Customer])
-  Receive[Receive Part]
-  Inspect[Inspect + Identify]
-  Record[Create Inventory Record]
-  Ready{Ready to Sell?}
-  Review[Hold for Review]
-  Catalog[(Internal Catalog)]
-  Publish[Storefront Listing]
-  Browse[Search + View Part]
-  Order[Submit Order]
-  Available{Stock Available?}
-  Reserve[Reserve Inventory]
-  Fulfill[Pick + Fulfill]
-  Update[Update Stock Status]
-  Notify[Notify Customer]
-
-  Staff ==> Receive ==> Inspect ==> Record ==> Ready
-  Ready ==>|Yes| Catalog ==> Publish ==> Browse
-  Ready ==>|No| Review -. corrected data .-> Record
-  Customer ==> Browse ==> Order ==> Available
-  Available ==>|Yes| Reserve ==> Fulfill ==> Update ==> Catalog
-  Available ==>|No| Notify -. reconcile listing .-> Catalog
-  Fulfill ==> Notify`
+VIN["VIN intake"] --> Parts["Parts + yard location"]
+Parts --> Ready{"Sellable?"}
+Ready -->|No| Parts
+Ready -->|Yes| Catalog[("Inventory")]
+Catalog --> Order["Storefront or POS"]
+Order --> Stock{"Stock available?"}
+Stock -->|No| Catalog
+Stock -->|Yes| Reserve["Reserve part"]
+Reserve --> Sale["Order and payment"]
+Sale --> Fulfill["Fulfill and update"]
+Fulfill -. reconcile .-> Catalog`
       ),
     },
     description: [
@@ -336,7 +307,7 @@ const diagrams = {
         children: [
           {
             type: "text",
-            text: "The internal catalog remains the source of truth between inventory staff and customers. Intake quality controls publication, orders reserve and fulfill available stock, and unavailable or corrected records reconcile the storefront with current inventory before the next transaction.",
+            text: "SYS keeps VIN-based intake, part identification and yard location tied to authoritative inventory. Sellable parts feed storefront and counter POS channels. Orders check stock, reserve available parts, record payment and fulfillment, and reconcile inventory and provider records when transactions or availability change.",
           },
         ],
       },
@@ -350,50 +321,42 @@ const diagrams = {
     desktop: {
       diagram: diagram(
         diagramConfig.FLOWCHART_INIT,
-        `flowchart LR
+        `flowchart TB
 
-  ProductNeed[Product Interface Need]
-  Semantic[Shared Semantic Markup]
+Config["Consumer configuration: palette, UI, layout, density, surface"]
+App["Product application"]
+React["STE-USK-React: accessible composition"]
+Markup["Shared semantic HTML"]
 
-  subgraph Packages[Package Ownership]
-    Structure[layout-style-css]
-    Paint[ui-style-kit-css]
-    Icons[ui-style-kit-icons]
-    Behavior[interactive-surface-css]
-    Motion[motion-style-css]
-    React[STE-USK-React]
-  end
+Config --> App
+App --> React --> Markup
+App -->|Direct CSS adoption| Markup
 
-  subgraph Adoption[Consumer Integration]
-    Configure[Theme + Layout Configuration]
-    Product[STE Product Surface]
-    Verify{Responsive + Accessible?}
-    Correct[Correct Contract Usage]
-  end
+subgraph Contracts["Independent interface packages"]
+  direction LR
+  Structure["Layout CSS: structure"]
+  Paint["UI Style Kit CSS: theme and presets"]
+  Icons["UI Style Kit Icons: themed artwork"]
+  Behavior["Interactive Surface CSS: state feedback"]
+  Motion["Motion Style CSS: lifecycle"]
+end
 
-  subgraph Proof[Proof + Release]
-    Lab[STE Systems Lab]
-    Release[Versioned Package Release]
-    Feedback[Consumer Feedback]
-  end
+Markup --> Contracts
+Config -. appearance settings .-> Contracts
 
-  ProductNeed ==> Semantic
-  Semantic ==> Structure
-  Semantic ==> Paint
-  Semantic ==> Icons
-  Semantic ==> Behavior
-  Semantic ==> Motion
-  Semantic ==> React
-  Structure ==> Configure
-  Paint ==> Configure
-  Icons ==> Configure
-  Behavior ==> Configure
-  Motion ==> Configure
-  React ==> Configure
-  Configure ==> Product ==> Verify
-  Verify ==>|No| Correct -. adjust integration .-> Semantic
-  Verify ==>|Yes| Lab ==> Release ==> Feedback
-  Feedback -. refine contracts .-> Semantic`
+subgraph Product["Product verification"]
+  direction LR
+  Surface["Rendered interface"] --> Checks{"Responsive and accessible?"}
+  Checks -->|No| Fix["Correct integration"]
+  Checks -->|Yes| Lab["STE Systems Lab"]
+  Lab --> Release["Versioned release"]
+end
+
+Contracts --> Product
+Product -. compatibility feedback .-> App
+class App,React,Markup layerPresentation
+class Structure,Paint,Icons,Behavior,Motion layerApplication
+class Lab,Release layerInfrastructure`
       ),
     },
     mobile: {
@@ -401,39 +364,13 @@ const diagrams = {
         diagramConfig.MOBILE_FLOWCHART_INIT,
         `flowchart TB
 
-  Need[Product Interface Need]
-  Semantic[Shared Semantic Markup]
-  Structure[layout-style-css]
-  Paint[ui-style-kit-css]
-  Icons[ui-style-kit-icons]
-  Behavior[interactive-surface-css]
-  Motion[motion-style-css]
-  React[STE-USK-React]
-  Configure[Theme + Layout Config]
-  Product[STE Product Surface]
-  Verify{Responsive + Accessible?}
-  Correct[Correct Contract Usage]
-  Lab[STE Systems Lab]
-  Release[Versioned Release]
-  Feedback[Consumer Feedback]
-
-  Need ==> Semantic
-  Semantic ==> Structure
-  Semantic ==> Paint
-  Semantic ==> Icons
-  Semantic ==> Behavior
-  Semantic ==> Motion
-  Semantic ==> React
-  Structure ==> Configure
-  Paint ==> Configure
-  Icons ==> Configure
-  Behavior ==> Configure
-  Motion ==> Configure
-  React ==> Configure
-  Configure ==> Product ==> Verify
-  Verify ==>|No| Correct -. adjust integration .-> Semantic
-  Verify ==>|Yes| Lab ==> Release ==> Feedback
-  Feedback -. refine contracts .-> Semantic`
+Config["App appearance"] --> Semantics["HTML / React"]
+Semantics --> Contracts["CSS + themed icons"]
+Contracts --> Product["Product surface"]
+Product --> Check{"UI checks pass?"}
+Check -->|No| Semantics
+Check -->|Yes| Lab["Systems Lab"]
+Lab --> Release["Versioned release"]`
       ),
     },
     description: [
@@ -442,7 +379,7 @@ const diagrams = {
         children: [
           {
             type: "text",
-            text: "STE products share semantic markup while each package keeps a clear responsibility for structure, paint, icons, interaction, motion, or React composition. Consumer configuration composes those contracts into a product surface, responsive and accessibility checks gate release, and STE Systems Lab plus consumer feedback provide evidence for refining the next package version.",
+            text: "The app owns semantic composition and appearance settings. Layout structures the page, UI Style Kit paints the theme, Icons supplies themed artwork, Interactive Surface provides feedback, Motion handles lifecycle transitions, and STE-USK-React composes accessible controls. STE Systems Lab and consumer checks verify integration before release.",
           },
         ],
       },

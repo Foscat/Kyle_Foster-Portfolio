@@ -14,39 +14,60 @@ const diagrams = {
     id: "diagram-gif-freak-system-flow",
     type: "diagram",
     title: "GIF Freak - Search and Render Lifecycle",
-    diagram: diagram(
-      diagramConfig.FLOWCHART_INIT,
-      `flowchart LR
+    desktop: {
+      diagram: diagram(
+        diagramConfig.FLOWCHART_INIT,
+        `flowchart LR
 
-subgraph Input[Search Input]
-  User([User])
-  Query[Search Query]
-  Valid{Query Valid?}
-  Prompt[Show Input Guidance]
+subgraph Input["Search input"]
+  direction TB
+  User(["User"]) --> Query["Enter search query"]
+  Query --> Valid{"Valid input?"}
+  Valid -->|No| Prompt["Input guidance"]
+  Prompt -. revise .-> Query
 end
 
-subgraph Request[Request + Transformation]
-  Loading[Set Loading State]
-  Fetch[Async Fetch Request]
-  API[Giphy API]
-  Normalize[Normalize Response]
+subgraph Request["Giphy request"]
+  direction TB
+  Loading["Set loading state"] --> Fetch["Async API request"]
+  Fetch --> Giphy["Giphy API"]
+  Giphy --> OK{"Request successful?"}
+  OK -->|No| Failure["Request error and retry"]
+  OK -->|Yes| Normalize["Normalize GIF results"]
 end
 
-subgraph Result[Result State]
-  Found{Results Found?}
-  Gallery[Render GIF Gallery]
-  Empty[Show Empty State]
-  Failure[Show Request Error]
+subgraph Result["Gallery state"]
+  direction TB
+  Found{"GIFs found?"}
+  Found -->|Yes| Gallery["Render gallery"]
+  Found -->|No| Empty["Empty state"]
 end
 
-User ==> Query ==> Valid
-Valid ==>|No| Prompt -. revise query .-> Query
-Valid ==>|Yes| Loading ==> Fetch ==> API
-API ==>|Success| Normalize ==> Found
-API ==>|Failure| Failure -. retry .-> Query
-Found ==>|Yes| Gallery
-Found ==>|No| Empty -. refine search .-> Query`
-    ),
+Input -->|Valid query| Request
+Request -->|Response results| Result
+Result -. refine search .-> Input
+Request -. retry .-> Input
+class User layerPresentation
+class Giphy layerExternal`
+      ),
+    },
+    mobile: {
+      diagram: diagram(
+        diagramConfig.MOBILE_FLOWCHART_INIT,
+        `flowchart TB
+
+Query["Search query"] --> Valid{"Valid?"}
+Valid -->|No| Query
+Valid -->|Yes| Load["Loading"]
+Load --> API["Giphy request"]
+API --> OK{"Request OK?"}
+OK -->|No| Query
+OK -->|Yes| Normalize["GIF results"]
+Normalize --> Found{"GIFs found?"}
+Found -->|Yes| Gallery["GIF gallery"]
+Found -->|No| Query`
+      ),
+    },
     description: [
       {
         type: "p",
@@ -68,25 +89,17 @@ Found ==>|No| Empty -. refine search .-> Query`
         diagramConfig.MOBILE_FLOWCHART_INIT,
         `flowchart TB
 
-User([User])
-Ticker[Stock Symbol Input]
-StockAPI[Stock Data API]
-Normalize[Normalize Market Response]
-Market{Market Data Available?}
-AppState[Central State Store]
-Chart[Chart Interface]
-Meme[Meme Composition]
-Valid{Meme Ready to Save?}
-Firebase[(Firebase Database)]
-Saved[Saved Meme Gallery]
-Recovery[Input or Request Guidance]
-
-User ==> Ticker ==> StockAPI ==> Normalize ==> Market
-Market ==>|Yes| AppState ==> Chart ==> Meme ==> Valid
-Market ==>|No| Recovery -. retry .-> Ticker
-Valid ==>|Yes| Firebase ==> Saved
-Valid ==>|No| Meme
-Saved -. reopen .-> AppState`
+Symbol["Stock symbol"] --> Fetch["Market API"]
+Fetch --> Data{"Data available?"}
+Data -->|No| Symbol
+Data -->|Yes| State["App state"]
+State --> Chart["Chart"]
+Chart --> Meme["Compose meme"]
+Meme --> Ready{"Save ready?"}
+Ready -->|No| Meme
+Ready -->|Yes| Saved[("Firebase")]
+Saved --> Gallery["Saved gallery"]
+Gallery -. reopen .-> State`
       ),
     },
     desktop: {
@@ -94,34 +107,35 @@ Saved -. reopen .-> AppState`
         diagramConfig.FLOWCHART_INIT,
         `flowchart LR
 
-User([User])
-
-subgraph Market[Market Data]
-  Ticker[Stock Symbol Input]
-  StockAPI[Stock Data API]
-  Normalize[Normalize Market Response]
-  Available{Market Data Available?}
-  Recovery[Input or Request Guidance]
+subgraph Market["Market data"]
+  direction TB
+  User(["User"]) --> Symbol["Stock symbol"]
+  Symbol --> API["Stock data API"]
+  API --> Normalize["Normalize market response"]
+  Normalize --> Available{"Data available?"}
+  Available -->|No| Guidance["Input or request guidance"]
+  Guidance -. retry .-> Symbol
 end
 
-subgraph Application[Application Experience]
-  AppState[Central State Store]
-  Chart[Chart Interface]
-  Meme[Meme Composition]
-  Valid{Meme Ready to Save?}
+subgraph Compose["Chart and meme"]
+  direction TB
+  State["Central state store"] --> Chart["Market chart"]
+  Chart --> Meme["Compose meme"]
+  Meme --> Ready{"Ready to save?"}
+  Ready -->|No| Meme
 end
 
-subgraph Persistence[Saved Content]
-  Firebase[(Firebase Database)]
-  Saved[Saved Meme Gallery]
+subgraph Persistence["Saved content"]
+  direction TB
+  Firebase[("Firebase database")] --> Gallery["Saved meme gallery"]
 end
 
-User ==> Ticker ==> StockAPI ==> Normalize ==> Available
-Available ==>|Yes| AppState ==> Chart ==> Meme ==> Valid
-Available ==>|No| Recovery -. retry .-> Ticker
-Valid ==>|Yes| Firebase ==> Saved
-Valid ==>|No| Meme
-Saved -. reopen .-> AppState`
+Market -->|Market context| Compose
+Compose -->|Completed meme| Persistence
+Persistence -. reopen .-> Compose
+class User layerPresentation
+class API layerExternal
+class Firebase datastore`
       ),
     },
     description: [
@@ -140,39 +154,57 @@ Saved -. reopen .-> AppState`
     id: "diagram-scion-algorithm-flow",
     type: "diagram",
     title: "Compatibility Engine Architecture",
-    diagram: diagram(
-      diagramConfig.FLOWCHART_INIT,
-      `flowchart LR
+    desktop: {
+      diagram: diagram(
+        diagramConfig.FLOWCHART_INIT,
+        `flowchart LR
 
-subgraph Intake[Survey Intake]
-  Survey[Survey Response Data]
-  Validate{Required Answers Present?}
-  Missing[Request Missing Answers]
+subgraph Intake["Survey intake"]
+  direction TB
+  Survey["Survey response"] --> Validate{"Answers complete?"}
+  Validate -->|No| Missing["Request missing answers"]
+  Missing -. complete .-> Survey
 end
 
-subgraph Engine[Scoring Engine]
-  Normalize[Normalization Module]
-  Features[Feature Vector Model]
-  Weighting[Weight Matrix]
-  Aggregate[Compatibility Aggregator]
-  Threshold{Meets Match Threshold?}
+subgraph Engine["Scoring engine"]
+  direction TB
+  Normalize["Normalize responses"] --> Features["Feature vectors"]
+  Features --> Weight["Weighted compatibility factors"]
+  Weight --> Aggregate["Aggregate score"]
+  Aggregate --> Threshold{"Meets threshold?"}
 end
 
-subgraph Output[Transparent Results]
-  Ranking[Ranked Matches]
-  Explanation[Score Explanation]
-  Review[Human Review]
-  Refine[Refine Survey Inputs]
+subgraph Review["Match review"]
+  direction TB
+  Ranking["Ranked matches"] --> Human["Human review"]
+  Explanation["Score explanation"] --> Human
+  Human --> Refine["Refine survey inputs"]
 end
 
-Survey ==> Validate
-Validate ==>|No| Missing -. complete survey .-> Survey
-Validate ==>|Yes| Normalize ==> Features ==> Weighting ==> Aggregate ==> Threshold
-Aggregate ==> Explanation
-Threshold ==>|Yes| Ranking ==> Review
-Threshold ==>|No| Review
-Review -. needs refinement .-> Refine -. update .-> Survey`
-    ),
+Intake -->|Complete responses| Engine
+Engine -->|Scores and threshold outcome| Review
+Review -. refine inputs .-> Intake
+class Survey layerPresentation
+class Features,Aggregate layerApplication`
+      ),
+    },
+    mobile: {
+      diagram: diagram(
+        diagramConfig.MOBILE_FLOWCHART_INIT,
+        `flowchart TB
+
+Survey["Survey answers"] --> Ready{"Complete?"}
+Ready -->|No| Survey
+Ready -->|Yes| Normalize["Normalize"]
+Normalize --> Weights["Weighted factors"]
+Weights --> Score["Compatibility score"]
+Score --> Threshold{"Meets threshold?"}
+Threshold -->|Yes| Rank["Rank matches"]
+Threshold -->|No| Review["Review results"]
+Rank --> Review
+Review -. refine .-> Survey`
+      ),
+    },
     description: [
       {
         type: "p",

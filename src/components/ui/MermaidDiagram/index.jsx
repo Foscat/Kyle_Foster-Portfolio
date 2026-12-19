@@ -16,9 +16,9 @@ import { tryRecoverFromChunkLoadFailure } from "assets/chunkLoadRecovery.js";
 import { useResponsive } from "assets/context/responsive/ResponsiveContext";
 import { useTheme } from "assets/context/ThemeContext.jsx";
 import { applyPaletteToDiagramSource } from "./paletteTransform";
+import { MERMAID_RENDER_CONFIG } from "components/features/CustomDiagram/core/architecture.config.js";
 
 let mermaidInstancePromise;
-let mermaidInitialized = false;
 const EXPORT_PADDING_PX = 24;
 const EXPORT_PIXEL_RATIO = 3;
 const EXPORT_EDGE_LABEL_FONT_SIZE = "14px";
@@ -44,9 +44,17 @@ function triggerDownload(dataUrl, filename) {
   link.remove();
 }
 
+/**
+ * Lazily initializes the shared Mermaid renderer before any diagram is rendered.
+ * @returns {Promise<Object>} Configured Mermaid API.
+ */
 function getMermaidInstance() {
   if (!mermaidInstancePromise) {
-    mermaidInstancePromise = import("mermaid").then((mod) => mod.default || mod);
+    mermaidInstancePromise = import("mermaid").then((mod) => {
+      const mermaid = mod.default || mod;
+      mermaid.initialize(MERMAID_RENDER_CONFIG);
+      return mermaid;
+    });
   }
 
   return mermaidInstancePromise;
@@ -997,14 +1005,21 @@ function MermaidDiagram(props) {
   const panZoomRef = useRef(null);
   const [forceAlt, setForceAlt] = useState(false);
   const [isFullscreenOpen, setIsFullscreenOpen] = useState(false);
-  const { isMobile } = useResponsive();
+  const [fullscreenVariant, setFullscreenVariant] = useState(null);
+  const { isMobile, isTablet } = useResponsive();
   const { theme: appTheme, effectiveMode, palette } = useTheme();
   const { id, title, description, diagram, mobileDiagram, desktopDiagram, theme, className } =
     useMemo(() => normalizeProps(props), [props]);
   const hasBoth = Boolean(mobileDiagram?.diagram && desktopDiagram?.diagram);
-  const baseDiagram = isMobile ? mobileDiagram : desktopDiagram;
-  const altDiagram = isMobile ? desktopDiagram : mobileDiagram;
-  const activeDiagram = forceAlt && hasBoth ? altDiagram : baseDiagram;
+  const prefersOverview = isMobile || isTablet;
+  const baseDiagram = prefersOverview ? mobileDiagram : desktopDiagram;
+  const altDiagram = prefersOverview ? desktopDiagram : mobileDiagram;
+  const activeDiagram =
+    (!prefersOverview && forceAlt && hasBoth ? altDiagram : baseDiagram) ||
+    (diagram ? null : altDiagram);
+  const activeVariant = activeDiagram && activeDiagram === mobileDiagram ? "mobile" : "desktop";
+  const viewerVariant = fullscreenVariant ?? activeVariant;
+  const viewerDiagram = viewerVariant === "mobile" ? mobileDiagram : desktopDiagram;
   const resolvedTheme =
     theme === Theme.AUTO ? (effectiveMode === "contrast" ? Theme.DARK : appTheme) : theme;
   const renderId = useMemo(() => {
@@ -1016,45 +1031,11 @@ function MermaidDiagram(props) {
     () => applyPaletteToDiagramSource(activeDiagram?.diagram || diagram, palette, resolvedTheme),
     [activeDiagram?.diagram, diagram, palette, resolvedTheme]
   );
+  const fullscreenDiagram = useMemo(
+    () => applyPaletteToDiagramSource(viewerDiagram?.diagram || diagram, palette, resolvedTheme),
+    [viewerDiagram?.diagram, diagram, palette, resolvedTheme]
+  );
   const finalDescription = activeDiagram?.description || description;
-
-  // Initialize Mermaid with appropriate configuration on component mount, ensuring that Mermaid is ready to render diagrams when the source changes. The configuration includes:
-  // - `startOnLoad: false` to prevent Mermaid from automatically rendering diagrams on page load, allowing for controlled rendering within the component.
-  // - `securityLevel: "loose"` to allow for more flexible diagram definitions, while being mindful of potential security implications in a real application.
-  // - `theme: "base"` to provide a neutral starting point for styling, with the option to customize further via CSS or additional Mermaid themes as needed.
-  useEffect(() => {
-    let cancelled = false;
-
-    async function initializeMermaid() {
-      const mermaid = await getMermaidInstance();
-
-      if (cancelled || mermaidInitialized) return;
-
-      mermaid.initialize({
-        startOnLoad: false,
-        securityLevel: "loose",
-        theme: "base",
-        look: "classic",
-        handDrawnSeed: 0,
-        deterministicIds: true,
-        deterministicIDSeed: "portfolio-diagrams",
-        flowchart: {
-          htmlLabels: false,
-        },
-      });
-      mermaidInitialized = true;
-    }
-
-    initializeMermaid().catch((error) => {
-      if (cancelled) return;
-      const didRecover = recoverFromMermaidChunkFailure(error);
-      if (!didRecover) console.error("Mermaid initialization failed:", error);
-    });
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
 
   // Render the Mermaid diagram into the host element whenever the diagram source changes, while handling asynchronous rendering and potential errors gracefully. The effect includes a cancellation mechanism to prevent state updates on unmounted components, ensuring stability during rapid prop changes or component unmounting. The rendering process involves:
   // - Invoking `mermaid.render` with a unique id and the diagram source to generate the SVG.
@@ -1065,6 +1046,8 @@ function MermaidDiagram(props) {
     const host = hostRef.current;
 
     if (!host || !finalDiagram) return undefined;
+
+    host.setAttribute("aria-busy", "true");
 
     // Render the Mermaid diagram asynchronously, allowing for smooth updates and error handling without blocking the main thread or causing jank in the UI. The rendering function is defined as an async function to accommodate Mermaid's rendering process, which may involve asynchronous operations such as parsing the diagram source and generating the SVG. This approach ensures that the component remains responsive and can handle rapid updates to the diagram source without freezing or crashing.
     async function renderDiagram() {
@@ -1079,6 +1062,7 @@ function MermaidDiagram(props) {
         if (!existingSvg) {
           host.innerHTML = svg;
           normalizeRenderedSvg(host, { theme: resolvedTheme, palette });
+          host.setAttribute("aria-busy", "false");
           return;
         }
 
@@ -1088,6 +1072,7 @@ function MermaidDiagram(props) {
           if (cancelled) return;
           host.innerHTML = svg;
           normalizeRenderedSvg(host, { theme: resolvedTheme, palette });
+          host.setAttribute("aria-busy", "false");
           requestAnimationFrame(() => host.classList.remove("fade-out"));
         }, 180);
       } catch (error) {
@@ -1097,7 +1082,8 @@ function MermaidDiagram(props) {
           const pre = document.createElement("pre");
           pre.className = "mermaid-error";
           pre.textContent = String(error.message || error);
-          host.appendChild(pre);
+          host.replaceChildren(pre);
+          host.setAttribute("aria-busy", "false");
         }
       }
     }
@@ -1106,24 +1092,28 @@ function MermaidDiagram(props) {
 
     return () => {
       cancelled = true;
+      host.classList.remove("fade-out");
     };
-  }, [finalDiagram, renderId]);
+  }, [finalDiagram, palette, renderId, resolvedTheme]);
 
   useEffect(() => {
     let cancelled = false;
     const host = fullscreenHostRef.current;
 
-    if (!isFullscreenOpen || !host || !finalDiagram) return undefined;
+    if (!isFullscreenOpen || !host || !fullscreenDiagram) return undefined;
+
+    host.setAttribute("aria-busy", "true");
 
     async function renderFullscreenDiagram() {
       try {
         const mermaid = await getMermaidInstance();
-        const { svg } = await mermaid.render(`mermaid-${renderId}-fullscreen`, finalDiagram);
+        const { svg } = await mermaid.render(`mermaid-${renderId}-fullscreen`, fullscreenDiagram);
 
         if (cancelled) return;
 
         host.innerHTML = svg;
         normalizeRenderedSvg(host, { theme: resolvedTheme, palette });
+        host.setAttribute("aria-busy", "false");
 
         const renderedSvg = host.querySelector("svg");
         if (!renderedSvg || typeof renderedSvg.createSVGPoint !== "function") return;
@@ -1161,7 +1151,8 @@ function MermaidDiagram(props) {
           const pre = document.createElement("pre");
           pre.className = "mermaid-error";
           pre.textContent = String(error.message || error);
-          host.appendChild(pre);
+          host.replaceChildren(pre);
+          host.setAttribute("aria-busy", "false");
         }
       }
     }
@@ -1173,7 +1164,7 @@ function MermaidDiagram(props) {
       panZoomRef.current?.destroy?.();
       panZoomRef.current = null;
     };
-  }, [finalDiagram, isFullscreenOpen, palette, renderId, resolvedTheme]);
+  }, [fullscreenDiagram, isFullscreenOpen, palette, renderId, resolvedTheme]);
 
   const zoomIn = () => panZoomRef.current?.zoomIn?.();
   const zoomOut = () => panZoomRef.current?.zoomOut?.();
@@ -1295,6 +1286,7 @@ function MermaidDiagram(props) {
         <div
           ref={hostRef}
           className={`mermaid-svg-host ${resolvedTheme}`}
+          data-diagram-variant={hasBoth ? activeVariant : "default"}
           tabIndex={0}
           role="img"
           aria-label={title || "Mermaid diagram"}
@@ -1314,14 +1306,17 @@ function MermaidDiagram(props) {
         <Btn
           size={Size.XS}
           icon={"expand"}
-          onClick={() => setIsFullscreenOpen(true)}
+          onClick={() => {
+            setFullscreenVariant(null);
+            setIsFullscreenOpen(true);
+          }}
           tooltip="View diagram full screen"
           ariaLabel="View diagram full screen"
           variant={Variant.ACCENT}
           text="Full screen"
           className="mermaid-action-btn"
         />
-        {hasBoth && !isMobile ? (
+        {hasBoth && !prefersOverview ? (
           <Btn
             size={Size.XS}
             icon={"eye"}
@@ -1352,6 +1347,24 @@ function MermaidDiagram(props) {
             role="toolbar"
             aria-label="Diagram explorer controls"
           >
+            {hasBoth && (
+              <Btn
+                size={Size.SM}
+                icon="eye"
+                onClick={() =>
+                  setFullscreenVariant(viewerVariant === "desktop" ? "mobile" : "desktop")
+                }
+                tooltip={
+                  viewerVariant === "desktop" ? "View mobile overview" : "View full desktop diagram"
+                }
+                ariaLabel={
+                  viewerVariant === "desktop" ? "View mobile overview" : "View full desktop diagram"
+                }
+                text={viewerVariant === "desktop" ? "Overview" : "Full detail"}
+                variant={Variant.ACCENT}
+                noBG
+              />
+            )}
             <Btn
               size={Size.SM}
               icon={"zoom-in"}
@@ -1405,6 +1418,7 @@ function MermaidDiagram(props) {
               <div
                 ref={fullscreenHostRef}
                 className={`mermaid-svg-host mermaid-svg-host--fullscreen ${resolvedTheme}`}
+                data-diagram-variant={hasBoth ? viewerVariant : "default"}
                 tabIndex={0}
                 role="img"
                 aria-label="Mermaid diagram fullscreen view. Use arrow keys to pan."

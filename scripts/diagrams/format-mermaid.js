@@ -7,7 +7,7 @@
  * This module operates on raw Mermaid source text and enforces:
  * - Structural indentation
  * - Whitespace normalization
- * - Mermaid grammar safety (Mermaid v11 compatible)
+ * - Mermaid grammar safety for the installed diagram renderer
  *
  * Characteristics:
  * - Pure function (no side effects)

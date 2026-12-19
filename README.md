@@ -182,6 +182,8 @@ npm run diagrams:assets
 npm run diagrams:test
 ```
 
+Each registered diagram supplies a detailed desktop source and a simplified mobile source. The renderer uses the classic Dagre layout. To generate transparent desktop and mobile PNGs using the installed Mermaid bundle, run `node scripts/diagrams/render-diagram-pngs.js`. The default output directory is `docs/diagrams`. Set `DIAGRAM_PNG_OUTPUT_DIR` for a temporary verification location.
+
 Documentation:
 
 ```sh

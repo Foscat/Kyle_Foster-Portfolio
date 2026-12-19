@@ -4,30 +4,31 @@
 
 # renderDiagramPngsScript
 
-## OUTPUT\_DIR
+## scripts/diagrams/render-diagram-pngs
 
-Output directory for rendered PNG assets. This directory is expected to be committed or published alongside generated documentation. /
+Renders authored desktop and mobile Mermaid sources to transparent PNG files.
 
-## VIEWPORT
+### getSource()
 
-Fixed viewport ensures: - Consistent diagram scaling - Predictable text wrapping - Stable screenshot output across environments /
+Reads a Mermaid source from a legacy string or a responsive diagram object.
 
-## render()
+**Parameters**
 
-Renders all Mermaid diagram blocks to PNG images.
+- `value` (`string | Object`) - Diagram variant.
 
-Execution flow:
-1. Ensure output directory exists
-2. Launch headless Chromium
-3. Load Mermaid in an isolated HTML shell
-4. Inject diagram source one at a time
-5. Screenshot rendered output
-6. Close browser
+**Returns**
 
-This function is intentionally sequential to:
-- Avoid race conditions in Mermaid rendering
-- Prevent memory pressure from concurrent pages
+- `string | undefined` - Mermaid source when present.
+
+### render()
+
+Renders each authored source using the installed browser bundle and awaits the SVG.
+Desktop PNGs retain the existing ID-based filenames. Mobile PNGs use a mobile suffix.
+
+**Returns**
+
+- `Promise<void>` - Resolves when all PNG files have been written.
 
 **Throws**
 
-- `Error` - If Playwright fails to launch or rendering fails.
+- `Error` - When a registered diagram cannot be rendered or captured.

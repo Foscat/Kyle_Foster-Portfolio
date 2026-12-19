@@ -6,7 +6,15 @@
 
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmdirSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -16,6 +24,46 @@ const workflows = new URL("../../.github/workflows/", import.meta.url);
 const { scripts } = JSON.parse(
   readFileSync(new URL("../../package.json", import.meta.url), "utf8")
 );
+
+test("only the pinned optional Mermaid ELK asset receives its measured allowance", () => {
+  const fixture = mkdtempSync(join(tmpdir(), "portfolio-bundle-"));
+  const dist = join(fixture, "dist");
+  const assets = join(dist, "assets");
+  const app = join(assets, "app-fixture.js");
+  const elk = join(assets, "elk-O5DQBFGD-fixture.js");
+  const unrelated = join(assets, "elk-unknown-fixture.js");
+  const budgetScript = fileURLToPath(new URL("check-bundle-budgets.mjs", import.meta.url));
+  const runBudget = () =>
+    spawnSync(process.execPath, [budgetScript], {
+      cwd: fixture,
+      encoding: "utf8",
+      env: { ...process.env, BUNDLE_BUDGET_STAGE: "1" },
+    });
+
+  try {
+    mkdirSync(assets, { recursive: true });
+    writeFileSync(app, Buffer.alloc(640 * 1024));
+    writeFileSync(elk, Buffer.alloc(1456 * 1024));
+    const supported = runBudget();
+    assert.equal(supported.status, 0, supported.stdout + supported.stderr);
+
+    writeFileSync(unrelated, Buffer.alloc(651 * 1024));
+    const unsupported = runBudget();
+    assert.equal(unsupported.status, 1);
+    assert.match(unsupported.stderr, /JS single-asset budget exceeded/u);
+    rmSync(unrelated);
+
+    writeFileSync(elk, Buffer.alloc(1473 * 1024));
+    const oversized = runBudget();
+    assert.equal(oversized.status, 1);
+    assert.match(oversized.stderr, /optional Mermaid ELK asset exceeds/u);
+  } finally {
+    for (const file of [app, elk, unrelated]) rmSync(file, { force: true });
+    rmdirSync(assets);
+    rmdirSync(dist);
+    rmdirSync(fixture);
+  }
+});
 
 test("CI runs for pushes and pull requests targeting the repository's master branch", () => {
   const workflow = readFileSync(new URL("ci.yml", workflows), "utf8");
@@ -37,14 +85,16 @@ test("strict JSDoc audits the capitalized Docs route and reports the offending f
   try {
     const sourceDir = join(fixture, "src", "pages", "Docs");
     mkdirSync(sourceDir, { recursive: true });
-    writeFileSync(join(sourceDir, "index.jsx"), "export default function Docs() { return null; }\n");
+    writeFileSync(
+      join(sourceDir, "index.jsx"),
+      "export default function Docs() { return null; }\n"
+    );
 
     const auditor = fileURLToPath(new URL("../check-jsdoc2md-compat.mjs", import.meta.url));
-    const result = spawnSync(
-      process.execPath,
-      [auditor, "--strict", "--require-export-docs"],
-      { cwd: fixture, encoding: "utf8" }
-    );
+    const result = spawnSync(process.execPath, [auditor, "--strict", "--require-export-docs"], {
+      cwd: fixture,
+      encoding: "utf8",
+    });
 
     assert.equal(result.status, 1, result.stdout + result.stderr);
     assert.match(result.stderr, /src\/pages\/Docs\/index\.jsx/u);
@@ -68,16 +118,23 @@ test("external workflow actions are pinned to immutable commit SHAs", () => {
     .filter((file) => file.endsWith(".yml"))
     .flatMap((file) => {
       const workflow = readFileSync(new URL(file, workflows), "utf8");
-      return Array.from(workflow.matchAll(/^\s*(?:-\s*)?uses:\s*([^\s#]+)/gmu), ([, reference]) => ({
-        file,
-        reference,
-      }));
+      return Array.from(
+        workflow.matchAll(/^\s*(?:-\s*)?uses:\s*([^\s#]+)/gmu),
+        ([, reference]) => ({
+          file,
+          reference,
+        })
+      );
     })
     .filter(({ reference }) => !reference.startsWith("./"));
 
   assert.ok(externalReferences.length > 0);
   for (const { file, reference } of externalReferences) {
-    assert.match(reference, /@[0-9a-f]{40}$/u, `${file} must pin ${reference} to a full commit SHA`);
+    assert.match(
+      reference,
+      /@[0-9a-f]{40}$/u,
+      `${file} must pin ${reference} to a full commit SHA`
+    );
   }
 });
 

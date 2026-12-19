@@ -303,7 +303,7 @@ const sideProjectSections = [
             children: [
               {
                 type: "text",
-                text: "Interface Systems Lab is the canonical integration showcase for three coordinated CSS libraries working together as one interface system under Sanderson Technology Enterprises.",
+                text: "Interface Systems Lab is the canonical integration showcase for the coordinated STE interface packages, including their standalone and composed configurations.",
               },
             ],
           },
@@ -341,7 +341,7 @@ const sideProjectSections = [
         id: "interface-systems-lab-responsibilities",
         type: BlockType.CARD_GRID,
         title: "Package Responsibilities",
-        subtitle: "One semantic contract, three independently useful libraries",
+        subtitle: "Three foundational CSS responsibilities within the shared interface system",
         items: [
           {
             id: "interface-systems-lab-layout",

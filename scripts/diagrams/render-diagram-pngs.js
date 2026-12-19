@@ -1,140 +1,113 @@
 /**
- * @module scripts/diagrams/render-diagram-pngs
  * @file scripts/diagrams/render-diagram-pngs.js
- * @description
- * Headless renderer that converts Mermaid diagram sources into PNG assets.
- *
- * This script uses Playwright (Chromium) to:
- * - Load Mermaid in a real browser environment
- * - Render diagrams exactly as Mermaid would in production
- * - Capture transparent PNG screenshots for documentation use
- *
- * Output:
- *   docs/diagrams/{diagram-id}.png
- *
- * Pipeline position:
- *   normalize → format → lint → render → build assets
- *
- * IMPORTANT:
- * - This script has filesystem side effects
- * - It requires a working Playwright/Chromium installation
- * - Failures here should block docs generation
+ * @description Renders authored desktop and mobile Mermaid sources to transparent PNG files.
+ * @module scripts/diagrams/render-diagram-pngs
  */
 
-import fs from "fs";
-import path from "path";
-import mermaid from "mermaid";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import diagrams from "../../src/assets/data/content/diagrams.js";
+import { MERMAID_RENDER_CONFIG } from "../../src/components/features/CustomDiagram/core/architecture.config.js";
 
-/* -------------------------------------------------------------------------- */
-/* Config                                                                     */
-/* -------------------------------------------------------------------------- */
-
-/**
- * @description Output directory for rendered PNG assets. This directory is expected to be committed or published alongside generated documentation. /
- */
-const OUTPUT_DIR = "docs/diagrams";
-
-/**
- * @description Fixed viewport ensures: - Consistent diagram scaling - Predictable text wrapping - Stable screenshot output across environments /
- */
+const OUTPUT_DIR = process.env.DIAGRAM_PNG_OUTPUT_DIR || "docs/diagrams";
+const MERMAID_BUNDLE = fileURLToPath(import.meta.resolve("mermaid/dist/mermaid.min.js"));
 const VIEWPORT = { width: 1600, height: 1200 };
 
 /**
- * Renders all Mermaid diagram blocks to PNG images.
- *
- * Execution flow:
- * 1. Ensure output directory exists
- * 2. Launch headless Chromium
- * 3. Load Mermaid in an isolated HTML shell
- * 4. Inject diagram source one at a time
- * 5. Screenshot rendered output
- * 6. Close browser
- *
- * This function is intentionally sequential to:
- * - Avoid race conditions in Mermaid rendering
- * - Prevent memory pressure from concurrent pages
- *
- * @throws {Error}
- *   If Playwright fails to launch or rendering fails.
+ * Reads a Mermaid source from a legacy string or a responsive diagram object.
+ * @param {string|Object} value - Diagram variant.
+ * @returns {string|undefined} Mermaid source when present.
  */
-
-async function render() {
-  fs.mkdirSync(OUTPUT_DIR, { recursive: true });
-
-  const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: VIEWPORT });
-
-  /**
-   * @description Inject a minimal HTML shell containing Mermaid. We use a real browser environment because: - Mermaid relies on DOM APIs - SVG rendering differs across JS-only environments - Screenshot accuracy matters for documentation CDN usage is intentional here to mirror production Mermaid behavior as closely as possible. /
-   */
-  await page.setContent(`
-    <html>
-      <head>
-        <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
-        <style>
-          body {
-            margin: 0;
-            background: transparent;
-          }
-          .mermaid {
-            padding: 32px;
-          }
-        </style>
-      </head>
-      <body>
-        <div id="diagram" class="mermaid"></div>
-        <script>
-          mermaid.initialize({
-            startOnLoad: false,
-            theme: "base",
-            securityLevel: "loose"
-          });
-        </script>
-      </body>
-    </html>
-  `);
-
-  /**
-   * @description Render each diagram independently. Each iteration: - Replaces the diagram container contents - Triggers Mermaid rendering - Captures a screenshot Diagrams without a `diagram` field are skipped defensively to support mixed block collections. /
-   */
-  for (const block of diagrams) {
-    const { id, diagram } = block;
-    if (!diagram) continue;
-
-    // console.log(`🖼️  Rendering ${id}.png`);
-
-    /**
-     * @description Inject diagram source into the DOM and trigger Mermaid rendering. `mermaid.contentLoaded()` is required to force Mermaid to process dynamically-inserted diagrams. This mirrors how Mermaid behaves on real page load. /
-     */
-    await page.evaluate((diagramSource) => {
-      const el = document.getElementById("diagram");
-      el.innerHTML = diagramSource;
-      mermaid.contentLoaded();
-    }, diagram);
-
-    const diagramEl = await page.$("#diagram");
-    if (!diagramEl) continue;
-
-    /**
-     * @description Capture the rendered diagram as a PNG. - Background is omitted for transparency - Output filename is derived from diagram ID Transparent PNGs allow diagrams to be embedded cleanly in both light and dark documentation themes. /
-     */
-
-    await diagramEl.screenshot({
-      path: path.join(OUTPUT_DIR, `${id}.png`),
-      omitBackground: true,
-    });
-  }
-
-  await browser.close();
+function getSource(value) {
+  return typeof value === "string" ? value : value?.diagram;
 }
 
 /**
- * @description Fail fast on rendering errors. Rendering failures indicate: - Invalid Mermaid source - Playwright/Chromium issues - Environment misconfiguration This script is intended to fail CI rather than silently produce missing or broken assets. /
+ * Renders each authored source using the installed browser bundle and awaits the SVG.
+ * Desktop PNGs retain the existing ID-based filenames. Mobile PNGs use a mobile suffix.
+ * @returns {Promise<void>} Resolves when all PNG files have been written.
+ * @throws {Error} When a registered diagram cannot be rendered or captured.
  */
-render().catch((err) => {
-  console.error("❌ Diagram PNG generation failed");
-  console.error(err);
-  process.exit(1);
+async function render() {
+  fs.mkdirSync(OUTPUT_DIR, { recursive: true });
+  const browser = await chromium.launch();
+
+  try {
+    const page = await browser.newPage({ viewport: VIEWPORT });
+    await page.setContent(`
+      <html>
+        <head>
+          <style>
+            body { margin: 0; background: transparent; font-family: "Lexend Deca", system-ui, sans-serif; }
+            #diagram { display: inline-block; padding: 24px; }
+            #diagram svg { display: block; }
+          </style>
+        </head>
+        <body><div id="diagram"></div></body>
+      </html>
+    `);
+    await page.addScriptTag({ path: MERMAID_BUNDLE });
+    await page.evaluate((config) => globalThis.mermaid.initialize(config), MERMAID_RENDER_CONFIG);
+
+    let renderedCount = 0;
+    for (const block of diagrams) {
+      const desktop = getSource(block.desktop) || getSource(block.diagram);
+      const mobile = getSource(block.mobile);
+      const variants = [
+        { source: desktop, filename: `${block.id}.png` },
+        { source: mobile, filename: `${block.id}-mobile.png` },
+      ];
+      if (!desktop && !mobile) throw new Error(`Missing diagram source: ${block.id}`);
+
+      for (const { source, filename } of variants) {
+        if (!source) continue;
+
+        await page.evaluate(
+          async ({ source, renderId }) => {
+            const host = document.getElementById("diagram");
+            host.replaceChildren();
+            const { svg } = await globalThis.mermaid.render(renderId, source);
+            host.innerHTML = svg;
+          },
+          { source, renderId: `documentation-diagram-${renderedCount}` }
+        );
+
+        const diagram = page.locator("#diagram");
+        const svg = diagram.locator("svg");
+        await svg.waitFor({ state: "visible" });
+        const intrinsic = await svg.evaluate((element) => {
+          const width = Math.ceil(element.viewBox.baseVal.width);
+          const height = Math.ceil(element.viewBox.baseVal.height);
+          if (width < 1 || height < 1) throw new Error("Invalid Mermaid viewBox");
+
+          // A percentage-width SVG in an intrinsic-sized host otherwise falls back to 300px.
+          element.setAttribute("width", String(width));
+          element.setAttribute("height", String(height));
+          element.style.width = `${width}px`;
+          element.style.height = `${height}px`;
+          element.style.maxWidth = "none";
+          return { width, height };
+        });
+        const png = await diagram.screenshot({
+          path: path.join(OUTPUT_DIR, filename),
+          omitBackground: true,
+        });
+        if (png.readUInt32BE(16) < intrinsic.width || png.readUInt32BE(20) < intrinsic.height) {
+          throw new Error(`PNG does not preserve intrinsic diagram dimensions: ${filename}`);
+        }
+        renderedCount += 1;
+      }
+    }
+
+    console.log(`Rendered ${renderedCount} Mermaid PNG files.`);
+  } finally {
+    await browser.close();
+  }
+}
+
+render().catch((error) => {
+  console.error("Diagram PNG generation failed", error);
+  process.exitCode = 1;
 });

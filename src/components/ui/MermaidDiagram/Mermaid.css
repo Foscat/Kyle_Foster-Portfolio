@@ -47,7 +47,6 @@
 }
 
 .mermaid p {
-  font-size: 18px !important;
   overflow-wrap: break-word;
 }
 
@@ -86,6 +85,12 @@
   overflow: hidden;
 }
 
+.mermaid-svg-host[aria-busy="true"]:empty::before {
+  content: "Rendering diagram…";
+  color: var(--mermaid-node-fg);
+  padding-block: 0.75rem;
+}
+
 .mermaid-svg-host svg {
   width: min(100%, var(--mermaid-svg-width, 100%));
   max-width: 100%;
@@ -104,7 +109,7 @@
 }
 
 /* ============================================================
-   Edge Labels — FORCE READABILITY (Mermaid v11)
+   Edge labels retain the font dimensions used by Mermaid during layout.
    ============================================================ */
 
 /* Base container (works for SVG + foreignObject) */
@@ -120,7 +125,6 @@
 
 /* Label text */
 .mermaid .edgeLabel text {
-  font-size: var(--font-sm);
   font-weight: 500;
   paint-order: stroke; /* stroke behind fill for contrast */
   stroke: var(--mermaid-surface-bg); /* contrast outline */
@@ -128,20 +132,18 @@
 }
 
 .mermaid .text-outer-tspan .text-inner-tspan {
-  font-size: var(--font-sm) !important;
   font-weight: 600;
   fill: var(--mermaid-label-fg) !important;
   stroke-width: 3px;
   stroke: var(--mermaid-surface-bg) !important;
 }
 
-/* HTML-based labels (Mermaid v11 default) */
+/* Subgraph headings use the same intrinsic dimensions as their nodes. */
 .mermaid .cluster text > .text-outer-tspan > tspan.text-inner-tspan {
   fill: var(--mermaid-cluster-fg) !important;
   letter-spacing: calc(-0.02em);
   stroke-width: 0.5px;
   stroke: transparent !important;
-  font-size: var(--font-md) !important;
 }
 
 .mermaid .edgeLabel foreignObject,
@@ -290,7 +292,6 @@
 }
 
 .mermaid svg .edgeLabel text {
-  font-size: var(--font-md);
   font-weight: 600;
   fill: var(--mermaid-label-fg);
 }
@@ -307,7 +308,6 @@
 
 .mermaid .mermaid-svg-host .edgeLabel text {
   fill: var(--mermaid-label-fg);
-  font-size: var(--font-sm);
   font-weight: 600;
 }
 
@@ -317,20 +317,17 @@
 
 .mermaid .mermaid-svg-host .label text {
   fill: var(--mermaid-label-fg);
-  font-size: var(--font-sm);
   font-weight: 600;
 }
 
 .mermaid .mermaid-svg-host .messageText {
   fill: var(--mermaid-label-fg);
   font-weight: 600 !important;
-  font-size: 18px !important;
 }
 
 .mermaid .mermaid-svg-host text.loopText,
 .mermaid .mermaid-svg-host .noteText {
   fill: var(--mermaid-label-fg);
-  font-size: 20px !important;
 }
 
 .mermaid .mermaid-svg-host .activation0,
@@ -349,7 +346,6 @@
 }
 
 .mermaid .mermaid-svg-host .cluster text {
-  font-size: var(--font-md);
   font-weight: 700;
   fill: var(--mermaid-cluster-fg);
 }
@@ -376,7 +372,6 @@ html[data-mode="light"] .mermaid .mermaid-svg-host .cluster text {
 
 .mermaid .mermaid-svg-host .noteText {
   fill: var(--text-primary);
-  font-size: var(--font-sm);
 }
 
 /* ------------------------------------------------------------
@@ -1084,6 +1079,18 @@ html[data-mode="light"] .mermaid-fullscreen-modal__body {
 }
 
 @media (max-width: 600px) {
+  /* The surrounding content section already supplies the page gutter. */
+  .mermaid-container {
+    width: calc(100% + 1.5rem);
+    max-width: calc(100% + 1.5rem);
+    margin-inline: -0.75rem;
+    padding-inline: 0.25rem;
+  }
+
+  .mermaid-container .mermaid:not(.mermaid-fullscreen-canvas) {
+    padding: 0.5rem 0.125rem;
+  }
+
   .mermaid-actions {
     gap: 0.35rem;
   }

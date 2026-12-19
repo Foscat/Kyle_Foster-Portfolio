@@ -15,7 +15,7 @@ Deterministic formatter for Mermaid diagram source strings.
 This module operates on raw Mermaid source text and enforces:
 - Structural indentation
 - Whitespace normalization
-- Mermaid grammar safety (Mermaid v11 compatible)
+- Mermaid grammar safety for the installed diagram renderer
 
 Characteristics:
 - Pure function (no side effects)
@@ -47,6 +47,35 @@ It does NOT validate diagrams — linting is handled separately.
 
 - `string` - Canonically formatted Mermaid source.
 
+## scripts/diagrams/render-diagram-pngs
+
+Renders authored desktop and mobile Mermaid sources to transparent PNG files.
+
+### getSource()
+
+Reads a Mermaid source from a legacy string or a responsive diagram object.
+
+**Parameters**
+
+- `value` (`string | Object`) - Diagram variant.
+
+**Returns**
+
+- `string | undefined` - Mermaid source when present.
+
+### render()
+
+Renders each authored source using the installed browser bundle and awaits the SVG.
+Desktop PNGs retain the existing ID-based filenames. Mobile PNGs use a mobile suffix.
+
+**Returns**
+
+- `Promise<void>` - Resolves when all PNG files have been written.
+
+**Throws**
+
+- `Error` - When a registered diagram cannot be rendered or captured.
+
 ## DIAGRAM\_BLOCK\_RE
 
 Regex finds: diagram: `...` /
@@ -54,14 +83,6 @@ Regex finds: diagram: `...` /
 ## CORE\_TYPES
 
 VALID_MERMAID_TYPES --------------------------------------------------------------------------- Hybrid strict mode: - CORE_TYPES are always allowed - EXTENDED_TYPES are allowed but validated more strictly /
-
-## OUTPUT\_DIR
-
-Output directory for rendered PNG assets. This directory is expected to be committed or published alongside generated documentation. /
-
-## VIEWPORT
-
-Fixed viewport ensures: - Consistent diagram scaling - Predictable text wrapping - Stable screenshot output across environments /
 
 ## addReactKeys()
 
@@ -232,26 +253,6 @@ console.log(normalized);
 // A --> B
 ```
 ```
-
-## render()
-
-Renders all Mermaid diagram blocks to PNG images.
-
-Execution flow:
-1. Ensure output directory exists
-2. Launch headless Chromium
-3. Load Mermaid in an isolated HTML shell
-4. Inject diagram source one at a time
-5. Screenshot rendered output
-6. Close browser
-
-This function is intentionally sequential to:
-- Avoid race conditions in Mermaid rendering
-- Prevent memory pressure from concurrent pages
-
-**Throws**
-
-- `Error` - If Playwright fails to launch or rendering fails.
 
 ## text
 

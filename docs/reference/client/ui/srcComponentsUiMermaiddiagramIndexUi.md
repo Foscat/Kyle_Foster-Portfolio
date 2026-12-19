@@ -8,6 +8,14 @@
 
 src\components\ui\MermaidDiagram\index module.
 
+### getMermaidInstance()
+
+Lazily initializes the shared Mermaid renderer before any diagram is rendered.
+
+**Returns**
+
+- `Promise<Object>` - Configured Mermaid API.
+
 ## components/MermaidDiagram
 
 Fully featured Mermaid diagram renderer with dark/light theme support, responsive SVG layout, accessible container, optional description, and PNG export capability. The component normalizes props to support both legacy and new diagram configurations, allowing for flexible integration while maintaining a consistent internal state structure for rendering.

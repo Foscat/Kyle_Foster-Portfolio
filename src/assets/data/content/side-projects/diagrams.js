@@ -17,31 +17,38 @@ const diagrams = {
     desktop: {
       diagram: diagram(
         diagramConfig.FLOWCHART_INIT,
-        `flowchart LR
+        `flowchart TB
 
-  Consumer([Consumer App])
-  Markup[Shared Semantic Markup]
-  Adoption{Adoption Mode?}
-  Layout[layout-style-css]
-  Paint[ui-style-kit-css]
-  States[interactive-surface-css]
-  Standalone[Standalone Package Use]
-  Workbench[Integrated Workbench]
-  Align{Contracts Align?}
-  Correct[Correct Markup or Tokens]
-  Proof[Unified System Proof]
-  Release[Package Release]
+Consumer["Consumer app and semantic markup"] --> Adoption{"Adoption path?"}
+Adoption -->|Standalone| Single["Select an individual package"]
+Adoption -->|Composed| Configuration["One consumer appearance configuration"]
 
-  Consumer ==> Markup ==> Adoption
-  Adoption ==>|Standalone| Standalone ==> Proof
-  Adoption ==>|Integrated| Layout
-  Adoption ==> Paint
-  Adoption ==> States
-  Layout ==> Workbench
-  Paint ==> Workbench
-  States ==> Workbench ==> Align
-  Align ==>|No| Correct -. retest .-> Markup
-  Align ==>|Yes| Proof ==> Release`
+subgraph Packages["Shared STE interface contract"]
+  direction LR
+  Layout["Layout CSS: structure"]
+  Paint["UI Kit CSS: theme"]
+  Icons["Icons: artwork"]
+  Surface["Surface CSS: states"]
+  Motion["Motion CSS: lifecycle"]
+  React["USK React: composition"]
+end
+
+Single --> Packages
+Configuration --> Packages
+
+subgraph Workbench["Workbench and Component Atlas"]
+  direction LR
+  Preview["Render real controls"] --> Align{"Contracts align?"}
+  Align -->|No| Correct["Correct integration"]
+  Align -->|Yes| Proof["Verified behavior"]
+  Proof --> Release["Versioned release"]
+end
+
+Packages --> Workbench
+Workbench -. consumer feedback .-> Consumer
+class Consumer layerPresentation
+class Layout,Paint,Icons,Surface,Motion,React layerApplication
+class Proof,Release layerInfrastructure`
       ),
     },
     mobile: {
@@ -49,30 +56,13 @@ const diagrams = {
         diagramConfig.MOBILE_FLOWCHART_INIT,
         `flowchart TB
 
-  Consumer([Consumer App])
-  Markup[Shared Semantic Markup]
-  Adoption{Adoption Mode?}
-  Layout[layout-style-css]
-  Paint[ui-style-kit-css]
-  States[interactive-surface-css]
-  Standalone[Standalone Package Use]
-  Workbench[Interactive Workbench]
-  Align{Contracts Align?}
-  Correct[Correct Markup or Tokens]
-  Proof[Unified System Proof]
-  Release[Package Release]
-
-  Consumer ==> Markup ==> Adoption
-  Adoption ==>|Standalone| Standalone ==> Proof
-  Adoption ==>|Integrated| Layout
-  Adoption ==> Paint
-  Adoption ==> States
-  Layout ==> Workbench
-  Paint ==> Workbench
-  States ==> Workbench
-  Workbench ==> Align
-  Align ==>|No| Correct -. retest .-> Markup
-  Align ==>|Yes| Proof ==> Release`
+App["Consumer app"] --> Adopt["Single / composed"]
+Adopt --> Contract["Shared markup"]
+Contract --> Packages["STE contracts"]
+Packages --> Lab["Systems Lab"]
+Lab --> Check{"Contracts align?"}
+Check -->|No| Contract
+Check -->|Yes| Release["Release proof"]`
       ),
     },
     description: [
@@ -81,7 +71,7 @@ const diagrams = {
         children: [
           {
             type: "text",
-            text: "Interface Systems Lab keeps the libraries coordinated around shared semantic markup while preserving standalone adoption. Integrated use composes structure, paint, and interaction behavior in the workbench; contract failures return to markup or token correction before the packages become unified proof and a releasable version.",
+            text: "STE Systems Lab exercises the same published interface contracts through standalone and composed adoption. Layout, visual paint, themed icons, interactive states, motion and React composition maintain separate responsibilities. The workbench and Component Atlas verify concrete controls and integration behavior before versioned releases.",
           },
         ],
       },
@@ -97,31 +87,37 @@ const diagrams = {
         diagramConfig.FLOWCHART_INIT,
         `flowchart LR
 
-  Input[Pointer or Keyboard Input]
-  Enabled{Surface Enabled?}
-  Disabled[Disabled + Inert]
-  Base[Base Surface]
-  Hover[Hover State]
-  Focus[Focus Visible]
-  Pressed[Pressed State]
-  Toggle{Persistent Selection?}
-  Active[Active or Toggled]
-  Release[Released State]
-  Motion{Reduced Motion?}
-  Settle[Stable Visual State]
+subgraph Eligibility["Control semantics"]
+  direction TB
+  Control["Native or application control"] --> Enabled{"Enabled?"}
+  Enabled -->|No| Disabled["Disabled activation"]
+  Enabled -->|Yes| Base["Base interactive surface"]
+end
 
-  Input ==> Enabled
-  Enabled ==>|No| Disabled
-  Enabled ==>|Yes| Base
-  Base ==>|Pointer| Hover ==> Pressed
-  Base ==>|Keyboard| Focus ==> Pressed
-  Pressed ==> Toggle
-  Toggle ==>|Yes| Active ==> Release
-  Toggle ==>|No| Release
-  Release ==> Motion
-  Motion ==>|Yes| Settle
-  Motion ==>|No| Settle
-  Settle -. next interaction .-> Input`
+subgraph Feedback["Interaction states"]
+  direction TB
+  BaseEvent["Pointer, keyboard or touch"] --> Hover["Hover feedback"]
+  BaseEvent --> Focus["Visible keyboard focus"]
+  BaseEvent --> Press["Press feedback"]
+  Press --> Selected{"Persistent app state?"}
+  Selected -->|Yes| Active["Active or selected"]
+  Selected -->|No| Released["Released state"]
+end
+
+subgraph Motion["Motion preference"]
+  direction TB
+  Preference{"Reduced motion?"}
+  Preference -->|Yes| Instant["Reduced transition"]
+  Preference -->|No| Transition["Configured feedback transition"]
+  Instant --> Stable["Stable visual state"]
+  Transition --> Stable
+end
+
+Eligibility -->|Enabled control| Feedback
+Feedback --> Motion
+Motion -. next input .-> Eligibility
+class Control,Base layerPresentation
+class Hover,Focus,Press layerApplication`
       ),
     },
     mobile: {
@@ -129,89 +125,23 @@ const diagrams = {
         diagramConfig.MOBILE_FLOWCHART_INIT,
         `flowchart TB
 
-  Input[Pointer or Keyboard]
-  Enabled{Surface Enabled?}
-  Disabled[Disabled + Inert]
-  Base[Base Surface]
-  Hover[Hover State]
-  Focus[Focus Visible]
-  Pressed[Pressed State]
-  Toggle{Persistent Selection?}
-  Active[Active or Toggled]
-  Release[Released State]
-  Motion{Reduced Motion?}
-  Settle[Stable Visual State]
-
-  Input ==> Enabled
-  Enabled ==>|No| Disabled
-  Enabled ==>|Yes| Base
-  Base ==>|Pointer| Hover ==> Pressed
-  Base ==>|Keyboard| Focus ==> Pressed
-  Pressed ==> Toggle
-  Toggle ==>|Yes| Active ==> Release
-  Toggle ==>|No| Release
-  Release ==> Motion
-  Motion ==>|Yes| Settle
-  Motion ==>|No| Settle
-  Settle -. next interaction .-> Input`
+Input["User input"] --> Enabled{"Enabled?"}
+Enabled -->|No| Disabled["Disabled"]
+Enabled -->|Yes| Base["Base surface"]
+Base --> Feedback["Hover / focus / press"]
+Feedback --> Selected["Active or released"]
+Selected --> Motion["Motion preference"]
+Motion --> Stable["Stable state"]
+Stable -. next input .-> Base`
       ),
     },
     description: [
       {
         type: "p",
         children: [
-          { type: "text", text: "This diagram frames the library as a " },
-          {
-            type: "strong",
-            children: [{ type: "text", text: "state-driven interaction primitive" }],
-          },
           {
             type: "text",
-            text: " rather than a collection of isolated hover effects.",
-          },
-        ],
-      },
-      {
-        type: "ul",
-        children: [
-          {
-            type: "li",
-            children: [
-              { type: "strong", text: "Base state:" },
-              {
-                type: "text",
-                text: " provides the default interaction surface and visual contract.",
-              },
-            ],
-          },
-          {
-            type: "li",
-            children: [
-              { type: "strong", text: "Interactive transitions:" },
-              {
-                type: "text",
-                text: " hover, focus, active, and pressed states are modeled explicitly instead of improvised per component.",
-              },
-            ],
-          },
-          {
-            type: "li",
-            children: [
-              { type: "strong", text: "Disabled behavior:" },
-              {
-                type: "text",
-                text: " the model explicitly accounts for non-interactive states so they remain visually consistent.",
-              },
-            ],
-          },
-        ],
-      },
-      {
-        type: "blockquote",
-        children: [
-          {
-            type: "text",
-            text: "The deeper value of the project is consistency: every interactive surface follows the same behavioral rules.",
+            text: "Interactive Surface CSS presents native and application-owned control states through hover, visible focus, press and persistent selection feedback. Disabled activation remains a browser or application responsibility. Motion preferences settle the interaction into a stable visual state without changing the control's semantics.",
           },
         ],
       },
@@ -227,31 +157,36 @@ const diagrams = {
         diagramConfig.FLOWCHART_INIT,
         `flowchart LR
 
-  Consumer[Consumer Theme Input]
-  Preferred[Preferred Package Tokens]
-  Legacy[Legacy Fallback Tokens]
-  Semantic[Semantic App Tokens]
-  Defaults[Safe Defaults]
-  Available{Preferred Value Available?}
-  Resolved[Resolved Internal Values]
-  Valid{Resolved Value Valid?}
-  Recover[Use Next Fallback]
-  Surface[Interactive Surface]
-  States[Visual States]
-  Contrast{Contrast + State Check Pass?}
-  Adjust[Adjust Consumer Override]
+subgraph Resolve["CSS fallback precedence"]
+  direction TB
+  Preferred{"Package override defined?"}
+  Preferred -->|Yes| Chosen["Resolved value"]
+  Preferred -->|No| Semantic{"UI semantic token defined?"}
+  Semantic -->|Yes| Chosen
+  Semantic -->|No| Legacy{"Legacy value defined?"}
+  Legacy -->|Yes| Chosen
+  Legacy -->|No| Default["Safe preset default"]
+  Default --> Chosen
+end
 
-  Consumer ==> Preferred ==> Available
-  Available ==>|No| Legacy ==> Semantic ==> Defaults ==> Resolved
-  Available ==>|Yes| Resolved
-  Resolved ==> Valid
-  Valid ==>|No| Recover -. continue fallback chain .-> Legacy
-  Valid ==>|Yes| Surface
-  Resolved ==> States
-  Surface ==> Contrast
-  States ==> Contrast
-  Contrast ==>|No| Adjust -. revise tokens .-> Consumer
-  Contrast ==>|Yes| States`
+subgraph Surface["Interaction values"]
+  direction TB
+  Local["Foreground and background"] --> Depth["Surface level and border"]
+  Depth --> States["Hover, focus and active feedback"]
+end
+
+subgraph Review["Consumer verification"]
+  direction TB
+  Render["Rendered surface"] --> Check{"Contrast and states pass?"}
+  Check -->|No| Override["Adjust consumer values"]
+  Check -->|Yes| Approved["Verified surface"]
+end
+
+Resolve -->|First available value| Surface
+Surface --> Review
+Review -. correct consumer values .-> Resolve
+class Preferred,Semantic layerApplication
+class Local,Depth,States layerPresentation`
       ),
     },
     mobile: {
@@ -259,77 +194,25 @@ const diagrams = {
         diagramConfig.MOBILE_FLOWCHART_INIT,
         `flowchart TB
 
-  Consumer[Consumer Theme Input]
-  Preferred[Preferred Package Tokens]
-  Legacy[Legacy Fallback Tokens]
-  Semantic[Semantic App Tokens]
-  Defaults[Safe Defaults]
-  Available{Preferred Value Available?}
-  Resolved[Resolved Internal Values]
-  Valid{Resolved Value Valid?}
-  Recover[Use Next Fallback]
-  Surface[Interactive Surface]
-  States[Visual States]
-  Contrast{Contrast + State Check Pass?}
-  Adjust[Adjust Consumer Override]
-
-  Consumer ==> Preferred ==> Available
-  Available ==>|No| Legacy ==> Semantic ==> Defaults ==> Resolved
-  Available ==>|Yes| Resolved
-  Resolved ==> Valid
-  Valid ==>|No| Recover -. continue fallback .-> Legacy
-  Valid ==>|Yes| Surface
-  Resolved ==> States
-  Surface ==> Contrast
-  States ==> Contrast
-  Contrast ==>|No| Adjust -. revise tokens .-> Consumer
-  Contrast ==>|Yes| States`
+Input["Surface config"] --> Override{"Override set?"}
+Override -->|Yes| Values["Resolved tokens"]
+Override -->|No| Semantic{"UI token set?"}
+Semantic -->|Yes| Values
+Semantic -->|No| Fallback["Legacy / default"]
+Fallback --> Values
+Values --> States["Interaction states"]
+States --> Check{"Contrast passes?"}
+Check -->|No| Input
+Check -->|Yes| Verified["Verified"]`
       ),
     },
     description: [
       {
         type: "p",
         children: [
-          { type: "text", text: "The theming model is designed around " },
-          { type: "strong", children: [{ type: "text", text: "fallback-based token resolution" }] },
           {
             type: "text",
-            text: " so the primitive can be adopted in different environments without forcing one rigid theme system. Resolved values are validated before use, and contrast or state failures return to consumer overrides instead of silently producing an unusable surface.",
-          },
-        ],
-      },
-      {
-        type: "ul",
-        children: [
-          {
-            type: "li",
-            children: [
-              { type: "strong", text: "Preferred tokens:" },
-              {
-                type: "text",
-                text: " package-level names provide the clearest public contract.",
-              },
-            ],
-          },
-          {
-            type: "li",
-            children: [
-              { type: "strong", text: "Fallback layers:" },
-              {
-                type: "text",
-                text: " legacy, semantic, and safe-default values support incremental adoption.",
-              },
-            ],
-          },
-          {
-            type: "li",
-            children: [
-              { type: "strong", text: "Resolved output:" },
-              {
-                type: "text",
-                text: " final values drive both the base surface and its interaction states.",
-              },
-            ],
+            text: "Standalone surface paint resolves package-specific overrides first, then the UI semantic tokens, legacy surface or application tokens, and safe defaults. CSS resolves the applicable values for each property. Contrast and interaction checks are consumer verification steps, with failures leading to corrected tokens or composition.",
           },
         ],
       },
@@ -343,29 +226,39 @@ const diagrams = {
     desktop: {
       diagram: diagram(
         diagramConfig.FLOWCHART_INIT,
-        `flowchart LR
+        `flowchart TB
 
-  Consumer[Consumer Theme Request]
-  Root[Root Configuration]
-  Tokens[Design Tokens]
-  Palette[Palette Roles]
-  Mode[Mode Rules]
-  Roles[Semantic Roles]
-  Components[Component Consumption]
-  Contrast{Contrast Passes?}
-  Adjust[Adjust Role or Token]
-  Paint[Published Component Paint]
-  Feedback[Consumer Feedback]
+Config["Document root configuration"]
 
-  Consumer ==> Root ==> Tokens
-  Tokens ==> Palette
-  Tokens ==> Mode
-  Palette ==> Roles
-  Mode ==> Roles
-  Roles ==> Components ==> Contrast
-  Contrast ==>|No| Adjust -. resolve again .-> Tokens
-  Contrast ==>|Yes| Paint ==> Feedback
-  Feedback -. refine theme .-> Root`
+subgraph Inputs["Independent root selections"]
+  direction LR
+  Preset["data-ui: visual preset"]
+  Palette["data-theme: color palette"]
+  Mode["data-mode: light, dark, contrast"]
+end
+
+Config --> Inputs
+
+subgraph Resolve["Visual contract"]
+  direction LR
+  Styles["Preset component styling"] --> Roles["Semantic paint roles"]
+  Colors["Palette and mode values"] --> Roles
+  Roles --> Icons["Themed icon color roles"]
+end
+
+Inputs --> Resolve
+
+subgraph Review["Consumer paint and verification"]
+  direction LR
+  UI["Semantic components"] --> Contrast{"Contrast passes?"}
+  Contrast -->|No| Correct["Correct roles or configuration"]
+  Contrast -->|Yes| Output["Rendered theme"]
+end
+
+Resolve --> Review
+Review -. consumer feedback .-> Config
+class Config layerPresentation
+class Roles,Styles,Colors layerApplication`
       ),
     },
     mobile: {
@@ -373,27 +266,13 @@ const diagrams = {
         diagramConfig.MOBILE_FLOWCHART_INIT,
         `flowchart TB
 
-  Consumer[Consumer Theme Request]
-  Root[Root Configuration]
-  Tokens[Design Tokens]
-  Palette[Palette Roles]
-  Mode[Mode Rules]
-  Roles[Semantic Roles]
-  Components[Component Consumption]
-  Contrast{Contrast Passes?}
-  Adjust[Adjust Role or Token]
-  Paint[Published Component Paint]
-  Feedback[Consumer Feedback]
-
-  Consumer ==> Root ==> Tokens
-  Tokens ==> Palette
-  Tokens ==> Mode
-  Palette ==> Roles
-  Mode ==> Roles
-  Roles ==> Components ==> Contrast
-  Contrast ==>|No| Adjust -. resolve again .-> Tokens
-  Contrast ==>|Yes| Paint ==> Feedback
-  Feedback -. refine theme .-> Root`
+Root["Document root"] --> Choose["UI, theme, mode"]
+Choose --> Roles["Semantic roles"]
+Roles --> Paint["Theme paint"]
+Paint --> Components["Controls + icons"]
+Components --> Check{"Contrast passes?"}
+Check -->|No| Root
+Check -->|Yes| Output["Rendered theme"]`
       ),
     },
     description: [
@@ -402,7 +281,7 @@ const diagrams = {
         children: [
           {
             type: "text",
-            text: "UI Style Kit CSS resolves a consumer theme request through root configuration, palette and mode inputs, and semantic roles. Component contrast checks can return to token adjustment, while validated paint becomes a reusable output whose consumer feedback informs the next theme revision.",
+            text: "UI Style Kit CSS selects one visual preset at the document root, with palette and mode configured independently. Semantic paint roles and preset styling feed components and themed icons. Consumer contrast checks verify the rendered result, and failures return to the relevant role or root setting.",
           },
         ],
       },
@@ -418,37 +297,34 @@ const diagrams = {
         diagramConfig.FLOWCHART_INIT,
         `flowchart LR
 
-  Needs[App and Page Needs]
-  subgraph Layout["layout-style-css"]
-    Wrapper[".ly-wrapper"]
-    Section[".ly-section"]
-    Stack[".ly-stack"]
-    Grid[".ly-grid"]
-    Sidebar[".ly-sidebar"]
-  end
-  Paint[ui-style-kit-css Theme Paint]
-  States[interactive-surface-css Interaction States]
-  Fit{Container Fits Content?}
-  Reflow[Intrinsic Reflow]
-  Access{Accessible + Usable?}
-  Correct[Correct Composition]
-  Output[Responsive STE Interfaces]
-  Feedback[Consumer Feedback]
+subgraph Structure["Layout composition"]
+  direction TB
+  Needs["Page requirements"] --> Personality["Layout personality and density"]
+  Personality --> Wrapper["ly-wrapper and ly-section"]
+  Wrapper --> Primitives["ly-stack, ly-grid, ly-sidebar"]
+  Primitives --> Fit{"Content fits?"}
+  Fit -->|No| Adjust["Refine responsive composition"]
+  Adjust -. reflow .-> Wrapper
+end
 
-  Needs ==> Wrapper
-  Needs ==> Section
-  Wrapper ==> Stack
-  Section ==> Grid
-  Section ==> Sidebar
-  Stack ==> Paint
-  Grid ==> Paint
-  Sidebar ==> Paint
-  Paint ==> States ==> Fit
-  Fit ==>|No| Reflow -. recompute layout .-> Wrapper
-  Fit ==>|Yes| Access
-  Access ==>|No| Correct -. revise composition .-> Needs
-  Access ==>|Yes| Output ==> Feedback
-  Feedback -. new requirements .-> Needs`
+subgraph Appearance["Independent visual layers"]
+  direction TB
+  Paint["UI Style Kit CSS paint"] --> Icons["Themed icon artwork"]
+  Surface["Interactive Surface CSS"] --> Motion["Motion Style CSS lifecycle"]
+end
+
+subgraph Verify["Consumer verification"]
+  direction TB
+  Page["Rendered responsive interface"] --> Access{"Accessible and usable?"}
+  Access -->|No| Correction["Correct layout or appearance"]
+  Access -->|Yes| Complete["Verified interface"]
+end
+
+Structure -->|Intrinsic geometry| Verify
+Appearance -->|Visual and interaction roles| Verify
+Verify -. test feedback .-> Structure
+class Needs layerPresentation
+class Personality,Wrapper,Primitives layerApplication`
       ),
     },
     mobile: {
@@ -456,24 +332,15 @@ const diagrams = {
         diagramConfig.MOBILE_FLOWCHART_INIT,
         `flowchart TB
 
-  Needs[App and Page Needs]
-  Wrapper[Responsive Wrapper]
-  Layout[layout-style-css Primitives]
-  Reflow{Content Fits?}
-  Adjust[Intrinsic Reflow]
-  Paint[ui-style-kit-css Paint]
-  States[interactive-surface-css States]
-  Access{Accessible + Usable?}
-  Correct[Correct Composition]
-  Output[Responsive STE Interfaces]
-  Feedback[Consumer Feedback]
-
-  Needs ==> Wrapper ==> Layout ==> Reflow
-  Reflow ==>|No| Adjust -. recompute .-> Layout
-  Reflow ==>|Yes| Paint ==> States ==> Access
-  Access ==>|No| Correct -. revise .-> Needs
-  Access ==>|Yes| Output ==> Feedback
-  Feedback -. new requirements .-> Needs`
+Needs["Page needs"] --> Config["Layout + density"]
+Config --> Layout["Wrapper / grid / stack"]
+Layout --> Fit{"Content fits?"}
+Fit -->|No| Layout
+Fit -->|Yes| Style["UI + interaction"]
+Style --> Page["Responsive page"]
+Page --> Access{"Accessible?"}
+Access -->|No| Needs
+Access -->|Yes| Ready["Verified layout"]`
       ),
     },
     description: [
@@ -482,7 +349,7 @@ const diagrams = {
         children: [
           {
             type: "text",
-            text: "Layout Style CSS turns page requirements into reusable wrappers, sections, stacks, grids, and sidebars before paint or interaction states are applied. Container-fit and accessibility decisions return weak compositions for intrinsic reflow or correction, while validated output feeds the next set of consumer requirements.",
+            text: "Layout Style CSS applies the selected layout personality and density to wrappers, sections, stacks, grids and sidebars. Theme, icons, interaction states and lifecycle motion compose independently over the resulting structure. Responsive and accessibility checks guide corrections in consumer layouts.",
           },
         ],
       },
@@ -532,117 +399,63 @@ const diagrams = {
       diagram: diagram(
         diagramConfig.SEQUENCE_INIT,
         `sequenceDiagram
-  participant User
-  participant Client as React Client
-  participant API as Express API
-  participant DB as MongoDB
-  
-  User ->> Client: Submit login form
-  Client ->> API: POST /api/users/login
-  API ->> DB: Validate credentials
-  alt Credentials are invalid
-    DB -->> API: User not found or password mismatch
-    API -->> Client: Authentication error
-    Client -->> User: Keep session signed out
-  else Credentials are valid
-    DB -->> API: User found
-    API -->> Client: Access token + refresh cookie
-    Client ->> API: Request protected resource
-    API -->> Client: 401 when access token expires
-    Client ->> API: POST /api/users/refresh
-    alt Refresh cookie is accepted
-      API -->> Client: New access token
-      Client ->> API: Retry queued requests
+
+participant User
+participant Client as React client
+participant API as Express API
+participant DB as MongoDB
+
+User ->> Client: Submit credentials
+Client ->> API: POST /api/users/login
+API ->> DB: Find user and credential hash
+DB -->> API: User record
+alt Invalid login
+  API -->> Client: Authentication error
+  Client -->> User: Remain signed out
+else Valid login
+  API -->> Client: Access token + HTTP-only refresh cookie
+  Client ->> API: Bearer-authenticated request
+  alt Access token valid
+    API -->> Client: Protected response
+  else Eligible 401
+    Client ->> API: Single POST /api/users/refresh
+    alt Refresh accepted
+      API -->> Client: Rotate cookie + new access token
+      Client ->> API: Retry queued request once
       API -->> Client: Protected response
-    else Refresh cookie is rejected
+    else Refresh rejected
       API -->> Client: Session expired
-      Client -->> User: Clear session and request login
+      Client -->> User: Sign in again
     end
-  end`
+  end
+end`
       ),
     },
     mobile: {
       diagram: diagram(
         diagramConfig.MOBILE_FLOWCHART_INIT,
         `flowchart TB
-  
-  Login[Login Request]
-  Credentials{Credentials Valid?}
-  Error[Authentication Error]
-  Access[Access Token Issued]
-  Cookie[Refresh Cookie Stored]
-  Protected[Protected API Request]
-  Expired{Access Token Expired?}
-  Refresh[Refresh Endpoint]
-  RefreshValid{Refresh Accepted?}
-  Retry[Retry Original Request]
-  Success[Protected Response + Continue Session]
-  End[Clear Session + Request Login]
-  
-  Login ==> Credentials
-  Credentials ==>|No| Error -. correct login .-> Login
-  Credentials ==>|Yes| Access ==> Cookie ==> Protected ==> Expired
-  Expired ==>|Yes| Refresh ==> RefreshValid
-  RefreshValid ==>|Yes| Retry ==> Success
-  RefreshValid ==>|No| End
-  Expired ==>|No| Success`
+
+Login["Sign in"] --> Valid{"Login valid?"}
+Valid -->|No| Login
+Valid -->|Yes| Session["Access + cookie"]
+Session --> API["Protected API"]
+API --> Expired{"Eligible 401?"}
+Expired -->|No| Success["Response"]
+Expired -->|Yes| Refresh["Refresh once"]
+Refresh --> Accepted{"Accepted?"}
+Accepted -->|Yes| Retry["Retry request"]
+Retry --> Success
+Accepted -->|No| Login`
       ),
     },
     description: [
       {
         type: "p",
         children: [
-          { type: "text", text: "This flow shows the split between " },
-          { type: "strong", children: [{ type: "text", text: "short-lived access tokens" }] },
-          { type: "text", text: " and a " },
-          { type: "strong", children: [{ type: "text", text: "refresh-based session path" }] },
           {
             type: "text",
-            text: ", a core architectural concept in the template. Invalid logins stay signed out, accepted refresh retries queued requests, and rejected refresh clears the session.",
-          },
-        ],
-      },
-      {
-        type: "ul",
-        children: [
-          {
-            type: "li",
-            children: [
-              { type: "strong", text: "Access token:" },
-              {
-                type: "text",
-                text: " used for authenticated API requests.",
-              },
-            ],
-          },
-          {
-            type: "li",
-            children: [
-              { type: "strong", text: "Refresh cookie:" },
-              {
-                type: "text",
-                text: " supports session continuation without forcing re-login.",
-              },
-            ],
-          },
-          {
-            type: "li",
-            children: [
-              { type: "strong", text: "Retry handling:" },
-              {
-                type: "text",
-                text: " failed requests can resume after refresh instead of breaking the user flow.",
-              },
-            ],
-          },
-        ],
-      },
-      {
-        type: "blockquote",
-        children: [
-          {
-            type: "text",
-            text: "The template is designed around real session behavior, not just successful login demos.",
+            text: "The client uses a short-lived access token for authenticated API calls and an HTTP-only refresh cookie for session continuity. Eligible 401 responses share a refresh request, accepted refresh rotates the cookie and retries queued requests once, and rejected refresh returns the user to sign-in.",
           },
         ],
       },
@@ -658,36 +471,37 @@ const diagrams = {
         diagramConfig.FLOWCHART_INIT,
         `flowchart LR
 
-  Source[React + Express Source]
+subgraph Build["Build and config"]
+  direction TB
+  Client["React client source"] --> Vite["Vite production build"]
+  Vite --> Assets[("Built client assets")]
+  Backend["Express application"] --> Env["Validated runtime settings"]
+end
 
-  subgraph Build[Build + Configuration]
-    Vite[Vite Production Build]
-    Assets[(Static Client Assets)]
-    Env[Runtime Environment]
-  end
+subgraph Service["Single Express service"]
+  direction TB
+  Browser(["Browser"]) --> Entry{"Request type?"}
+  Entry -->|Client route| Static["Serve React assets"]
+  Entry -->|API route| API["Express API"]
+  API --> Auth["Auth and route middleware"]
+  Auth --> DB[("MongoDB")]
+  Static --> Response["HTTP response"]
+  DB --> Response
+end
 
-  subgraph Service[Single Express Service]
-    Server[Express Server]
-    Request{Client or API Request?}
-    Static[Serve React Assets]
-    Routes[API Routes]
-    Auth[JWT + Refresh Handling]
-  end
+subgraph Health["Operational health"]
+  direction TB
+  Ready{"Dependencies healthy?"}
+  Ready -->|No| Error["Log and recover"]
+  Ready -->|Yes| Available["Service ready"]
+end
 
-  subgraph Runtime[Runtime Dependencies]
-    DB[(MongoDB)]
-    Health{Service Healthy?}
-    Browser[Browser Response]
-    Recover[Log Error + Recover]
-  end
-
-  Source ==> Vite ==> Assets ==> Server
-  Env ==> Server ==> Request
-  Request ==>|Client Route| Static ==> Browser
-  Request ==>|API Route| Routes ==> Auth ==> DB ==> Browser
-  Server ==> Health
-  Health ==>|No| Recover -. restart or retry .-> Server
-  Health ==>|Yes| Browser`
+Build -->|Production files and config| Service
+Service -. health observations .-> Health
+Health -. recovery .-> Service
+class Assets,DB datastore
+class Browser layerPresentation
+class Env,Ready layerInfrastructure`
       ),
     },
     mobile: {
@@ -695,38 +509,24 @@ const diagrams = {
         diagramConfig.MOBILE_FLOWCHART_INIT,
         `flowchart TB
 
-  Source[React + Express Source]
-  Vite[Vite Production Build]
-  Assets[(Static Client Assets)]
-  Env[Runtime Environment]
-  Server[Single Express Service]
-  Request{Client or API Request?}
-  Static[Serve React Assets]
-  API[API Routes]
-  Auth[Auth Middleware]
-  DB[(MongoDB)]
-  Health{Service Healthy?}
-  Browser[Browser Response]
-  Recover[Log Error + Recover]
-
-  Source ==> Vite ==> Assets ==> Server
-  Env ==> Server ==> Request
-  Request ==>|Client Route| Static ==> Browser
-  Request ==>|API Route| API ==> Auth ==> DB ==> Browser
-  Server ==> Health
-  Health ==>|No| Recover -. retry .-> Server
-  Health ==>|Yes| Browser`
+Source["React + Express"] --> Vite["Build client"]
+Vite --> Server["Express service"]
+Server --> Healthy{"Service ready?"}
+Healthy -->|No| Server
+Healthy -->|Yes| Route{"Request type?"}
+Route -->|Client| Static["Static assets"]
+Route -->|API| API["Auth + routes + DB"]
+Static --> Reply["HTTP response"]
+API --> Reply`
       ),
     },
     description: [
       {
         type: "p",
         children: [
-          { type: "text", text: "This diagram emphasizes the template’s " },
-          { type: "strong", children: [{ type: "text", text: "practical deployment model" }] },
           {
             type: "text",
-            text: ": one configured server can host the API and serve the built client. Request routing separates static navigation from authenticated API work, while health failure returns through logging and recovery before a browser response is served.",
+            text: "The template supports a single configured Express service serving the Vite-built React client and API routes. Runtime settings, authentication middleware and MongoDB remain explicit service dependencies. Health checks report whether the service is ready and support operational recovery when a dependency fails.",
           },
         ],
       },
@@ -774,40 +574,40 @@ const diagrams = {
     desktop: {
       diagram: diagram(
         diagramConfig.FLOWCHART_INIT,
-        `flowchart LR
+        `flowchart TB
 
-subgraph Sense[Sense]
-  Sensor>DHT11 Sensor]
-  Read[[Sensor Read Cycle]]
-  Valid{Reading Valid?}
-  Safe[Preserve Safe Relay State]
+subgraph Sense["Sense"]
+  direction LR
+  Read["Sample DHT11 sensor"] --> Valid{"Reading valid?"}
+  Valid -->|No| Safe["Preserve safe relay state"]
 end
 
-subgraph Decide[Decide]
-  Config{{Growth Mode Configuration}}
-  Engine[/"Deterministic Decision Engine"\\]
-  Deadband{Outside Allowed Range?}
-  Compare{Desired State Differs?}
+subgraph Decide["Decide"]
+  direction LR
+  Config["Growth mode configuration"] --> Engine["Compare thresholds"]
+  Engine --> Band{"Outside allowed range?"}
+  Band -->|No| Hold["Keep relay state"]
+  Band -->|Yes| Change{"Desired state differs?"}
+  Change -->|No| Hold
+  Change -->|Yes| Update["Requested state"]
 end
 
-subgraph Act[Act]
-  Apply[Apply Relay Update]
-  Verify{Relay State Confirmed?}
-  Recover[Retry Safe Relay Update]
-  Log[Log Cycle Outcome]
-  Delay([Stability Delay])
+subgraph Act["Act and observe"]
+  direction LR
+  Relay["Apply relay update"] --> Verify{"State confirmed?"}
+  Verify -->|No| Retry["Retry safe update"]
+  Retry -. retry .-> Relay
+  Verify -->|Yes| Log["Log outcome"]
+  Log --> Delay["Stability delay"]
 end
 
-Read ==> Sensor ==> Valid
-Valid ==>|No| Safe ==> Log
-Valid ==>|Yes| Config ==> Engine ==> Deadband
-Deadband ==>|No| Log
-Deadband ==>|Yes| Compare
-Compare ==>|No Change| Log
-Compare ==>|Update| Apply ==> Verify
-Verify ==>|No| Recover -. retry .-> Apply
-Verify ==>|Yes| Log ==> Delay
-Delay -. next sample .-> Read`
+Valid -->|Yes| Engine
+Safe -->|No update| Log
+Hold -->|No update| Log
+Update --> Relay
+Delay -. next sample .-> Read
+class Read,Relay layerInfrastructure
+class Engine layerApplication`
       ),
     },
     mobile: {
@@ -815,30 +615,16 @@ Delay -. next sample .-> Read`
         diagramConfig.MOBILE_FLOWCHART_INIT,
         `flowchart TB
 
-Sensor>DHT11 Sensor]
-Read[[Sensor Read Cycle]]
-Valid{Reading Valid?}
-Safe[Preserve Safe Relay State]
-Config{{Growth Mode Configuration}}
-Engine[/"Deterministic Decision Engine"\\]
-Deadband{Outside Allowed Range?}
-Compare{Desired State Differs?}
-Apply[\\Apply Relay Update\\]
-Verify{Relay State Confirmed?}
-Recover[Retry Safe Relay Update]
-Log[Log Cycle Outcome]
-Delay([Stability Delay])
-
-Read ==> Sensor ==> Valid
-Valid ==>|No| Safe ==> Log
-Valid ==>|Yes| Config ==> Engine ==> Deadband
-Deadband ==>|No| Log
-Deadband ==>|Yes| Compare
-Compare ==>|No Change| Log
-Compare ==>|Update| Apply ==> Verify
-Verify ==>|No| Recover -. retry .-> Apply
-Verify ==>|Yes| Log ==> Delay
-Delay -. next sample .-> Read`
+Read["Sensor sample"] --> Valid{"Valid reading?"}
+Valid -->|No| Log["Log + delay"]
+Valid -->|Yes| Range["Growth range"]
+Range --> Change{"Update needed?"}
+Change -->|No| Log
+Change -->|Yes| Relay["Update relay"]
+Relay --> Check{"Confirmed?"}
+Check -->|No| Relay
+Check -->|Yes| Log
+Log -. sample .-> Read`
       ),
     },
     description: [
@@ -857,47 +643,62 @@ Delay -. next sample .-> Read`
     id: "diagram-domain-model",
     type: "diagram",
     title: "Narrative Domain Architecture",
-    diagram: diagram(
-      diagramConfig.FLOWCHART_INIT,
-      `flowchart LR
+    desktop: {
+      diagram: diagram(
+        diagramConfig.FLOWCHART_INIT,
+        `flowchart LR
 
-subgraph Root[Aggregate Root]
-  Storybook[(Storybook<br/>Campaign Root)]
-  Invariants{Aggregate Valid?}
-  Repair[Repair Narrative References]
+subgraph Aggregate["Campaign aggregate"]
+  direction TB
+  Storybook[("Storybook campaign root")] --> Valid{"References valid?"}
+  Valid -->|No| Repair["Repair narrative references"]
+  Repair -. recheck .-> Storybook
+  Valid -->|Yes| Act["Act"]
+  Act --> Room["Room"]
 end
 
-subgraph Narrative[Narrative Layers]
-  Act[(Act)]
-  Room[(Room)]
-  Encounter[(Encounter)]
-  Resolve[Resolve Encounter]
+subgraph Encounter["Encounter resolution"]
+  direction TB
+  EncounterNode["Encounter"] --> Opponent["Opponent"]
+  EncounterNode --> Treasure["Treasure"]
+  Opponent --> Resolve["Resolve encounter"]
+  Treasure --> Resolve
+  Resolve --> Update["Update campaign state"]
 end
 
-subgraph EncounterContext[Encounter Context]
-  Opponent[Opponent]
-  Treasure[Treasure]
-  Update[Update Campaign State]
+subgraph Progression["Progression and storage"]
+  direction TB
+  Complete{"Act complete?"}
+  Complete -->|Yes| Next["Open next act"]
+  Complete -->|No| Continue["Continue current act"]
+  Next --> Persist[("Persist campaign")]
+  Continue --> Persist
 end
 
-subgraph Progression[Progression + Persistence]
-  Continue{Act Complete?}
-  Next[Open Next Act]
-  Persist[(Persist Campaign)]
-end
+Aggregate -->|Active room| Encounter
+Encounter -->|Updated state| Progression
+Progression -. reload campaign .-> Aggregate
+class Storybook,Persist datastore
+class Resolve,Update layerApplication`
+      ),
+    },
+    mobile: {
+      diagram: diagram(
+        diagramConfig.MOBILE_FLOWCHART_INIT,
+        `flowchart TB
 
-Storybook ==> Invariants
-Invariants ==>|No| Repair -. restore consistency .-> Storybook
-Invariants ==>|Yes| Act ==> Room ==> Encounter
-Encounter ==> Opponent
-Encounter ==> Treasure
-Opponent ==> Resolve
-Treasure ==> Resolve ==> Update ==> Continue
-Continue ==>|No| Room
-Continue ==>|Yes| Next
-Room ==> Persist
-Next ==> Persist -. reload campaign .-> Storybook`
-    ),
+Root["Storybook"] --> Valid{"Valid links?"}
+Valid -->|No| Root
+Valid -->|Yes| Act["Act + room"]
+Act --> Encounter["Encounter"]
+Encounter --> Resolve["Opponent + loot"]
+Resolve --> Update["Update state"]
+Update --> Done{"Act complete?"}
+Done -->|Yes| Next["Next act"]
+Next --> Save["Save campaign"]
+Done -->|No| Save`
+      ),
+    },
     description: [
       {
         type: "p",

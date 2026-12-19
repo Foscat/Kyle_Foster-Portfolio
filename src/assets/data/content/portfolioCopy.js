@@ -189,7 +189,7 @@ export const EARLIER_WORK_COPY = {
   },
   interfaceLab: {
     heading: "Interface Systems Lab",
-    body: "The lab keeps the libraries coordinated through a shared semantic contract: layout-style-css owns structure, ui-style-kit-css owns theme and visual paint, and interactive-surface-css owns interaction states.",
+    body: "The lab coordinates a shared semantic contract. layout-style-css owns structure, ui-style-kit-css owns theme and paint, ui-style-kit-icons provides artwork, interactive-surface-css provides state feedback, motion-style-css handles lifecycle motion, and STE-USK-React composes accessible controls.",
     details:
       "Its interactive workbench exercises 20 UI styles and 25 color schemes across layout, mode, and state changes. The Component Atlas documents reusable markup and implementation guidance for the shared component system.",
   },
