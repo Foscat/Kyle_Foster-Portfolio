@@ -20,7 +20,7 @@ vi.mock("components/ui", async () => {
 
   return {
     ...actual,
-    Btn: ({ onClick, ariaLabel, ariaCurrent, href, hrefLocal }) => {
+    Btn: ({ onClick, ariaLabel, ariaCurrent, href, hrefLocal, text }) => {
       if (href) {
         return (
           <a
@@ -37,7 +37,7 @@ vi.mock("components/ui", async () => {
 
       return (
         <button onClick={onClick} aria-label={ariaLabel} aria-current={ariaCurrent}>
-          Open
+          {text || "Open"}
         </button>
       );
     },
@@ -45,9 +45,8 @@ vi.mock("components/ui", async () => {
   };
 });
 
-// Mock the ThemeToggle component from the features library to prevent issues with its implementation during testing, allowing us to focus on the StickyNav's functionality without worrying about the complexities of the ThemeToggle component.
+// Keep the accessibility drawer utility isolated while exercising the actual header theme controls.
 vi.mock("components/features", () => ({
-  ColorMenu: () => <button aria-label="Open color settings">Color</button>,
   AccessibilityMenu: () => <button aria-label="Open accessibility settings">Accessibility</button>,
 }));
 
@@ -117,6 +116,21 @@ describe("StickyNav", () => {
     const shell = screen.getByTestId("unified-navigation");
     expect(within(shell).queryByRole("button", { name: /open section navigation/i })).toBeNull();
     expect(within(shell).getByRole("button", { name: "Open website navigation" })).toBeVisible();
+  });
+
+  it("provides labeled theme controls directly in the header", async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<StickyNav activePage={PageRoute.HOME} />);
+    const header = screen.getByTestId("unified-navigation");
+    const appearance = within(header).getByRole("button", { name: "Open theme settings" });
+    expect(appearance).toHaveTextContent("Theme");
+    const mode = within(header).getByRole("button", { name: /switch to light mode/i });
+    expect(mode).toHaveTextContent("Dark");
+    await user.click(mode);
+    expect(document.documentElement.dataset.mode).toBe("light");
+    await user.click(appearance);
+    expect(await screen.findByRole("dialog", { name: "Appearance settings" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "Reset to default" })).toBeVisible();
   });
 
   it("freezes the parent wrapper insets for an exact viewport breakout", async () => {
@@ -216,7 +230,9 @@ describe("StickyNav", () => {
     await user.click(screen.getByRole("button", { name: "Open website navigation" }));
     const dialog = await screen.findByRole("dialog", { name: "Website Navigation" });
 
-    expect(within(dialog).getByRole("button", { name: /open color settings/i })).toBeVisible();
+    expect(within(dialog).getByRole("button", { name: /open theme settings/i })).toHaveTextContent(
+      "Theme"
+    );
     expect(
       within(dialog).getByRole("button", { name: /open accessibility settings/i })
     ).toBeVisible();

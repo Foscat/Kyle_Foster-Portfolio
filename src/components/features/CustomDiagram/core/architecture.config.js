@@ -149,10 +149,26 @@ classDef edgePath fill:none,stroke:#5BA4FF,stroke-width:2px,color:#5BA4FF;
 classDef path stroke:#5BA4FF,stroke-width:2px,color:#5BA4FF;
 `.trim();
 
-// Mermaid configuration blocks are standardized across diagrams for consistency and maintainability.
+/**
+ * Immutable shared Mermaid configuration for browser and documentation rendering.
+ * @type {Object}
+ */
+const MERMAID_RENDER_CONFIG = Object.freeze({
+  startOnLoad: false,
+  securityLevel: "strict",
+  theme: "base",
+  look: "classic",
+  layout: "dagre",
+  htmlLabels: false,
+  handDrawnSeed: 0,
+  deterministicIds: true,
+  deterministicIDSeed: "portfolio-diagrams",
+});
+
+// Use intrinsic label sizes for layout so CSS does not have to resize SVG text after rendering.
 const themeVariables = {
   fontFamily: "Lexend Deca, system-ui, sans-serif",
-  fontSize: "25px",
+  fontSize: "22px",
 
   primaryColor: "#131A77",
   primaryTextColor: "#F5F7FF",
@@ -166,7 +182,7 @@ const themeVariables = {
   nodeBkg: "#1f2793",
   nodeBorder: "#b8860b",
   nodeTextColor: "#F5F7FF",
-  nodeFontSize: "25px",
+  nodeFontSize: "22px",
 
   lineColor: "#C9A227",
   stroke: "#b8860b",
@@ -179,13 +195,13 @@ const themeVariables = {
   clusterBkg: "#22305F",
   clusterBorder: "#a88900",
   clusterTextColor: "#F5F7FF",
-  clusterFontSize: "25px",
+  clusterFontSize: "22px",
   clusterFontWeight: "600",
 
   actorBkg: "#131A77",
   actorBorder: "#C9A227",
   actorTextColor: "#e1e1e3",
-  actorFontSize: "25px",
+  actorFontSize: "20px",
 
   signalColor: "#C9A227",
   signalTextColor: "#F5F7FF",
@@ -203,7 +219,7 @@ const themeVariables = {
 
 const themeVariablesAlt = {
   fontFamily: "Lexend Deca, system-ui, sans-serif",
-  fontSize: "25px",
+  fontSize: "22px",
 
   primaryColor: "#182631",
   primaryTextColor: "#E2EDF5",
@@ -217,7 +233,7 @@ const themeVariablesAlt = {
   nodeBkg: "#1D3447",
   nodeBorder: "#5BA4FF",
   nodeTextColor: "#E2EDF5",
-  nodeFontSize: "25px",
+  nodeFontSize: "22px",
 
   lineColor: "#5BA4FF",
   stroke: "#5BA4FF",
@@ -230,13 +246,13 @@ const themeVariablesAlt = {
   clusterBkg: "#0D1A26",
   clusterBorder: "#385268",
   clusterTextColor: "#E2EDF5",
-  clusterFontSize: "25px",
+  clusterFontSize: "22px",
   clusterFontWeight: "600",
 
   actorBkg: "#182631",
   actorBorder: "#5BA4FF",
   actorTextColor: "#E2EDF5",
-  actorFontSize: "25px",
+  actorFontSize: "20px",
 
   signalColor: "#5BA4FF",
   signalTextColor: "#E2EDF5",
@@ -252,20 +268,25 @@ const themeVariablesAlt = {
   loopTextColor: "#E2EDF5",
 };
 
-// Mermaid init strings for flowcharts, with different spacing for desktop and mobile layouts. These are used to ensure that diagrams are rendered with appropriate spacing and styling across different devices, while keeping the callsites clean and consistent.
+/**
+ * Font and spacing profile for the simplified mobile diagrams.
+ * @type {Object}
+ */
+const mobileThemeVariables = { ...themeVariables, fontSize: "20px", nodeFontSize: "20px" };
+const mobileThemeVariablesAlt = { ...themeVariablesAlt, fontSize: "20px", nodeFontSize: "20px" };
+
+// Desktop flowcharts retain detail and use compact, rounded orthogonal routing.
 const FLOWCHART_INIT = `
 %%{init:{
   "flowchart":{
-    "curve":"stepBefore",
-    "nodeSpacing":50,
-    "nodeWidth":300,
-    "textMargin":10,
-    "textSize":25,
-    "textWidth":500,
-    "rankSpacing":52,
-    "fontSize":20,
-    "htmlLabels":true
+    "curve":"rounded",
+    "nodeSpacing":30,
+    "rankSpacing":36,
+    "padding":10,
+    "wrappingWidth":178
   },
+  "htmlLabels":false,
+  "layout":"dagre",
   "theme":"base",
   "themeVariables": ${JSON.stringify(themeVariables)}
 }}%%
@@ -275,34 +296,34 @@ Object.freeze(FLOWCHART_INIT);
 const FLOWCHART_INIT_ALT = `
 %%{init:{
   "flowchart":{
-    "curve":"stepBefore",
-    "nodeSpacing":50,
-    "nodeWidth":300,
-    "textMargin":10,
-    "textSize":25,
-    "textWidth":500,
-    "rankSpacing":52,
-    "fontSize":20,
-    "htmlLabels":true
+    "curve":"rounded",
+    "nodeSpacing":30,
+    "rankSpacing":36,
+    "padding":10,
+    "wrappingWidth":178
   },
+  "htmlLabels":false,
+  "layout":"dagre",
   "theme":"base",
   "themeVariables": ${JSON.stringify(themeVariablesAlt)}
 }}%%
 `;
 Object.freeze(FLOWCHART_INIT_ALT);
 
-// Mobile init with tighter spacing for smaller screens, while still maintaining readability and touch-friendliness. This allows the same diagram configuration to adapt to mobile layouts without requiring manual adjustments to spacing or styling at the callsites.
+// Mobile flowcharts use short labels, narrow nodes and compact vertical spacing.
 const MOBILE_FLOWCHART_INIT = `
 %%{init:{
   "flowchart":{
-    "curve":"stepAfter",
-    "nodeSpacing":24,
-    "rankSpacing":36,
-    "fontSize":25,
-    "htmlLabels":true
+    "curve":"rounded",
+    "nodeSpacing":9,
+    "rankSpacing":20,
+    "padding":6,
+    "wrappingWidth":110
   },
+  "htmlLabels":false,
+  "layout":"dagre",
   "theme":"base",
-  "themeVariables": ${JSON.stringify(themeVariables)}
+  "themeVariables": ${JSON.stringify(mobileThemeVariables)}
 }}%%
 `;
 Object.freeze(MOBILE_FLOWCHART_INIT);
@@ -310,60 +331,60 @@ Object.freeze(MOBILE_FLOWCHART_INIT);
 const MOBILE_FLOWCHART_INIT_ALT = `
 %%{init:{
   "flowchart":{
-    "curve":"stepAfter",
-    "nodeSpacing":24,
-    "rankSpacing":36,
-    "fontSize":25,
-    "htmlLabels":true
+    "curve":"rounded",
+    "nodeSpacing":9,
+    "rankSpacing":20,
+    "padding":6,
+    "wrappingWidth":110
   },
+  "htmlLabels":false,
+  "layout":"dagre",
   "theme":"base",
-  "themeVariables": ${JSON.stringify(themeVariablesAlt)}
+  "themeVariables": ${JSON.stringify(mobileThemeVariablesAlt)}
 }}%%
 `;
 Object.freeze(MOBILE_FLOWCHART_INIT_ALT);
 
 const SEQUENCE_INIT = `%%{init:{
   "sequence":{
-    "textSize":25,
-    "diagramMarginX":50,
+    "diagramMarginX":16,
     "diagramMarginY":10,
-    "messageMargin":35,
-    "actorMargin":30,
-    "actorFontSize":25,
+    "messageMargin":28,
+    "actorMargin":24,
+    "width":100,
+    "height":46,
     "actorFontWeight":"bold",
     "boxMargin":12,
     "boxTextMargin":10,
     "noteMargin":10,
-    "noteFontSize":25,
     "mirrorActors":true,
-    "htmlLabels":true,
-    "actorFontSize":25,
-    "messageFontSize":25,
-    "noteFontSize":25
+    "actorFontSize":20,
+    "messageFontSize":18,
+    "noteFontSize":18
   },
+  "htmlLabels":false,
   "theme":"base",
   "themeVariables": ${JSON.stringify(themeVariables)}
 }}%%`;
 
 const SEQUENCE_INIT_ALT = `%%{init:{
   "sequence":{
-    "textSize":25,
-    "diagramMarginX":50,
+    "diagramMarginX":16,
     "diagramMarginY":10,
-    "messageMargin":35,
-    "actorMargin":30,
-    "actorFontSize":25,
+    "messageMargin":28,
+    "actorMargin":24,
+    "width":100,
+    "height":46,
     "actorFontWeight":"bold",
     "boxMargin":12,
     "boxTextMargin":10,
     "noteMargin":10,
-    "noteFontSize":25,
     "mirrorActors":true,
-    "htmlLabels":true,
-    "actorFontSize":25,
-    "messageFontSize":25,
-    "noteFontSize":25
+    "actorFontSize":20,
+    "messageFontSize":18,
+    "noteFontSize":18
   },
+  "htmlLabels":false,
   "theme":"base",
   "themeVariables": ${JSON.stringify(themeVariablesAlt)}
 }}%%`;
@@ -421,6 +442,7 @@ const MOBILE_STATE_INIT_ALT = `
 }}%%`;
 
 export {
+  MERMAID_RENDER_CONFIG,
   ARCH_LAYERS,
   EDGE_STYLES,
   NODE_SHAPES,

@@ -72,7 +72,7 @@ Build the payload expected by the deployed email microservice.
 
 **Returns**
 
-- `Object` - Contact API payload.
+- `ContactRequestPayload` - Contact API payload.
 
 ### buildMeetingRequestPayload()
 
@@ -84,19 +84,39 @@ Build the email-service payload for a first-party meeting request.
 
 **Returns**
 
-- `Object` - Contact API payload.
+- `ContactRequestPayload` - Contact API payload.
 
 ### postContactRequest()
 
-Send a normalized request to the portfolio contact service.
+Send a normalized JSON request to the portfolio contact service using POST /api/contact.
+The configured URL may identify the service base or the complete endpoint.
+Successful HTTP responses may provide a JSON message for the confirmation.
+Non-success responses reject the request, and requests time out after 60 seconds.
 
 **Parameters**
 
-- `requestPayload` (`Object`) - Email-service payload.
+- `requestPayload` (`ContactRequestPayload`) - Payload sent as application/json.
 
 **Returns**
 
-- `Promise<string>` - Service confirmation message.
+- `Promise<string>` - Service confirmation message or default success text.
+
+**Throws**
+
+- `Error` - When the service rejects the request or a network failure occurs.
+- `DOMException` - When the client aborts a timed-out request.
+
+### ContactRequestPayload
+
+JSON payload shared by the portfolio contact and meeting-request forms.
+
+- Type: `Object`
+
+**Properties**
+
+- `name` (`string`) - Sender's name.
+- `email` (`string`) - Sender's email address.
+- `message` (`string`) - Formatted contact or meeting-request details.
 
 ## pages/Docs
 

@@ -79,6 +79,7 @@ test.describe("Route-level performance budgets @route-budget", () => {
       await preparePageForStableTests(page, { theme: "light" });
 
       const totals: Totals = { js: 0, css: 0, image: 0 };
+      const optionalElkRequests = new Set<string>();
       const pendingSizeReads: Promise<void>[] = [];
       const responseHandler = (response: Response) => {
         if (!shouldTrack(response)) return;
@@ -98,11 +99,22 @@ test.describe("Route-level performance budgets @route-budget", () => {
       };
 
       page.on("response", responseHandler);
+      page.on("request", (request) => {
+        const url = new URL(request.url());
+        if (url.origin === BASE_ORIGIN && /\/assets\/elk-[\w-]+\.js$/u.test(url.pathname)) {
+          optionalElkRequests.add(url.pathname);
+        }
+      });
       await page.goto(new URL(budget.route, BASE_URL).toString());
       await stabilizePage(page, { theme: "light" });
       await page.waitForLoadState("networkidle");
       page.off("response", responseHandler);
       await Promise.all(pendingSizeReads);
+
+      expect(
+        [...optionalElkRequests],
+        `${budget.route} must not request the unused ELK layout`
+      ).toEqual([]);
 
       const jsKb = totals.js / KB;
       const cssKb = totals.css / KB;

@@ -65,6 +65,7 @@ describe("SEO route registry", () => {
     );
     expect(SEO_ROUTE_REGISTRY[PageRoute.SIDE_PROJECTS].description).toContain("Enigma");
     expect(SEO_ROUTE_REGISTRY[PageRoute.HOME].title).toMatch(/^Kyle Foster \|/u);
+    expect(SEO_ROUTE_REGISTRY[PageRoute.HOME].title).toContain("React & TypeScript");
     expect(SEO_ROUTE_REGISTRY[PageRoute.HOME].description).toContain("Kyle Foster");
     expect(SEO_ROUTE_REGISTRY[PageRoute.INTERFACE_SYSTEM].description).toContain(
       "layout-style-css"

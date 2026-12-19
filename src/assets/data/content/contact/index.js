@@ -66,6 +66,13 @@ const contactSections = [
                   { type: "a", text: "github.com/Foscat", href: "https://github.com/Foscat" },
                 ],
               },
+              {
+                type: "li",
+                children: [
+                  { type: "text", text: "NPM:" },
+                  { type: "a", text: "npmjs.com/~foscat", href: "https://www.npmjs.com/~foscat" },
+                ],
+              },
             ],
           },
         ],

@@ -76,11 +76,16 @@ const resolveBudgetStage = () => {
   return "1";
 };
 
-// Only the 2.0 icon registry and the exact upstream clay grain receive their own allowance.
+// The icon registry and exact upstream clay grain have independent vendor allowances.
 const VENDOR_ICON_BUDGET_KB = 1536;
 const VENDOR_ICON_GZIP_BUDGET_KB = 180;
 const CLAY_GRAIN_SHA256 = "8ca8ced62b0af2d3bd60c061e3b9b46f67685d9638b7597e62aead2f91de45d4";
 const CLAY_GRAIN_BYTES = 3163363;
+// Mermaid 12.4.1 ships this optional ELK layout chunk (1,455.1 KiB raw, 449 KiB gzip).
+// All authored diagrams select Dagre, and production route tests reject ELK requests.
+const MERMAID_ELK_ASSET = /^elk-O5DQBFGD-[\w-]+\.js$/u;
+const MERMAID_ELK_BUDGET_KB = 1472;
+const MERMAID_ELK_GZIP_BUDGET_KB = 464;
 
 const ACTIVE_BUDGET_STAGE = resolveBudgetStage();
 const BUDGETS_KB = BUDGET_STAGES_KB[ACTIVE_BUDGET_STAGE];
@@ -105,6 +110,7 @@ const walkFiles = (directory) => {
 };
 
 const createBucketSummary = () => ({
+  assetCount: 0,
   totalBytes: 0,
   maxAssetBytes: 0,
   maxAssetName: "",
@@ -118,6 +124,7 @@ const summarizeAssets = () => {
     image: createBucketSummary(),
     iconVendor: createBucketSummary(),
     clayTexture: createBucketSummary(),
+    mermaidElk: createBucketSummary(),
   };
 
   const files = walkFiles(DIST_ASSETS_DIR);
@@ -134,6 +141,9 @@ const summarizeAssets = () => {
     if (bucket === "js" && /^vendor-ste-icons-[\w-]+\.js$/u.test(fileName)) {
       bucket = "iconVendor";
     }
+    if (bucket === "js" && MERMAID_ELK_ASSET.test(fileName)) {
+      bucket = "mermaidElk";
+    }
     if (
       bucket === "image" &&
       /^clay-grain-[\w-]+\.png$/u.test(fileName) &&
@@ -145,8 +155,9 @@ const summarizeAssets = () => {
     const relativeName = path.relative(ROOT, filePath).replaceAll("\\", "/");
     const bucketSummary = summary[bucket];
 
+    bucketSummary.assetCount += 1;
     bucketSummary.totalBytes += bytes;
-    if (bucket === "css" || bucket === "iconVendor") {
+    if (bucket === "css" || bucket === "iconVendor" || bucket === "mermaidElk") {
       bucketSummary.gzipBytes += gzipSync(fs.readFileSync(filePath)).length;
     }
     if (bytes > bucketSummary.maxAssetBytes) {
@@ -210,8 +221,22 @@ const main = () => {
     );
   if (summary.clayTexture.totalBytes > CLAY_GRAIN_BYTES)
     errors.push("Unexpected duplicate upstream clay texture.");
+  const elkRaw = round(toKb(summary.mermaidElk.totalBytes));
+  const elkGzip = round(toKb(summary.mermaidElk.gzipBytes));
+  if (
+    summary.mermaidElk.assetCount > 1 ||
+    elkRaw > MERMAID_ELK_BUDGET_KB ||
+    elkGzip > MERMAID_ELK_GZIP_BUDGET_KB
+  ) {
+    errors.push(
+      `The optional Mermaid ELK asset exceeds its measured vendor budget (${elkRaw}KB raw, ${elkGzip}KB gzip).`
+    );
+  }
   console.log(
     `CSS gzip ${cssGzip}KB | STE icons ${iconsRaw}KB raw, ${iconsGzip}KB gzip | clay texture ${round(toKb(summary.clayTexture.totalBytes))}KB`
+  );
+  console.log(
+    `Optional Mermaid ELK ${elkRaw}KB / ${MERMAID_ELK_BUDGET_KB}KB raw, ${elkGzip}KB / ${MERMAID_ELK_GZIP_BUDGET_KB}KB gzip`
   );
 
   if (errors.length > 0) {

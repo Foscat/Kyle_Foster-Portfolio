@@ -102,12 +102,13 @@ Renders a shared interactive action while retaining the portfolio's established 
 - `props.text` (`React.ReactNode`, optional) - Visible action label.
 - `props.children` (`React.ReactNode`, optional) - Custom label content.
 - `props.icon` (`string`, optional) - Canonical themed icon identifier.
-- `props.iconVariant` (`"themed" | "monochrome"`, optional) - Optional artwork override for a high-contrast control.
+- `props.iconVariant` (`"themed" | "monochrome"`, optional) - Optional artwork override; filled controls use their semantic foreground by default.
 - `props.onClick` (`function`, optional) - Activation handler, optionally returning a promise.
 - `props.href` (`string`, optional) - Optional navigation destination.
 - `props.hrefLocal` (`boolean`, optional, default: `false`) - Uses client-side routing for a local destination.
 - `props.ariaLabel` (`string`, optional) - Accessible action name.
-- `props.tooltip` (`string`, optional) - Additional control description.
+- `props.tooltip` (`string | boolean`, optional) - Hover and focus description; icon-only actions default to their accessible name. False suppresses it.
+- `props.tooltipPlacement` (`string`, optional) - Shared tooltip placement.
 - `props.loading` (`boolean`, optional, default: `false`) - Controlled loading state.
 - `props.disabled` (`boolean`, optional, default: `false`) - Prevents activation.
 - `props.noBG` (`boolean`, optional, default: `false`) - Requests the shared quiet control style.
@@ -345,6 +346,14 @@ Design notes:
 ## src\\components\\ui\\MermaidDiagram\\index
 
 src\components\ui\MermaidDiagram\index module.
+
+### getMermaidInstance()
+
+Lazily initializes the shared Mermaid renderer before any diagram is rendered.
+
+**Returns**
+
+- `Promise<Object>` - Configured Mermaid API.
 
 ## components/MermaidDiagram
 

@@ -10,9 +10,9 @@ async function openAppearance(page: Page) {
   await page.getByRole("button", { name: "Open website navigation" }).click();
   await page
     .getByRole("dialog", { name: "Website Navigation" })
-    .getByRole("button", { name: "Open color settings" })
+    .getByRole("button", { name: "Open theme settings" })
     .click();
-  return page.getByRole("dialog", { name: "Color Settings" });
+  return page.getByRole("dialog", { name: "Appearance settings" });
 }
 
 /**
@@ -77,7 +77,7 @@ test.describe("STE visual and layout distinction", () => {
       }
       await choice.selectOption(initial);
     }
-    await modal.getByRole("button", { name: "Close color settings" }).click();
+    await modal.getByRole("button", { name: "Close appearance settings" }).click();
     await expect(modal).toBeHidden();
   });
 

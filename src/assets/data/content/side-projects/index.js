@@ -7,6 +7,7 @@
 import { BlockType } from "types/ui.types.js";
 import diagrams from "./diagrams.js";
 import imgObjs from "assets/images/sideProjects";
+import { EARLIER_WORK_COPY } from "../portfolioCopy.js";
 const sideProjectSections = [
   /* ============================================================
        Overview
@@ -21,31 +22,16 @@ const sideProjectSections = [
       {
         id: "overview-text",
         type: BlockType.RICH_TEXT,
-        title: "Practical Builds, Tested End to End",
+        title: EARLIER_WORK_COPY.archive.heading,
         icon: "eye",
         content: [
           {
             type: "p",
-            children: [
-              {
-                type: "strong",
-                children: [
-                  {
-                    type: "text",
-                    text: "Side projects are where I test ideas end to end before they reach client work or larger product systems.",
-                  },
-                ],
-              },
-            ],
+            children: [{ type: "strong", text: EARLIER_WORK_COPY.archive.body }],
           },
           {
             type: "p",
-            children: [
-              {
-                type: "text",
-                text: "Each project starts from a concrete problem, such as unstable greenhouse climate signals, auth session edge cases, or campaign data that outgrows spreadsheets.",
-              },
-            ],
+            children: [{ type: "text", text: EARLIER_WORK_COPY.archive.details }],
           },
           {
             type: "p",
@@ -220,7 +206,7 @@ const sideProjectSections = [
             children: [
               {
                 type: "text",
-                text: "The repository began on March 22, 2024. I rebuilt the original experiment in 2026 as a private, zero-storage full-stack application with a clearer boundary between browser cryptography and server processing.",
+                text: EARLIER_WORK_COPY.enigma.body,
               },
             ],
           },
@@ -317,7 +303,7 @@ const sideProjectSections = [
             children: [
               {
                 type: "text",
-                text: "Interface Systems Lab is the canonical integration showcase for three coordinated CSS libraries working together as one interface system under Sanderson Technology Enterprises.",
+                text: "Interface Systems Lab is the canonical integration showcase for the coordinated STE interface packages, including their standalone and composed configurations.",
               },
             ],
           },
@@ -326,7 +312,7 @@ const sideProjectSections = [
             children: [
               {
                 type: "text",
-                text: "The lab keeps the libraries coordinated through a shared semantic contract: layout-style-css owns structure, ui-style-kit-css owns theme and visual paint, and interactive-surface-css owns interaction states.",
+                text: EARLIER_WORK_COPY.interfaceLab.body,
               },
             ],
           },
@@ -335,7 +321,7 @@ const sideProjectSections = [
             children: [
               {
                 type: "text",
-                text: "Its interactive workbench exercises 20 UI styles and 25 color schemes across layout, mode, and state changes. The Component Atlas documents reusable markup and implementation guidance for the shared component system.",
+                text: EARLIER_WORK_COPY.interfaceLab.details,
               },
             ],
           },
@@ -355,7 +341,7 @@ const sideProjectSections = [
         id: "interface-systems-lab-responsibilities",
         type: BlockType.CARD_GRID,
         title: "Package Responsibilities",
-        subtitle: "One semantic contract, three independently useful libraries",
+        subtitle: "Three foundational CSS responsibilities within the shared interface system",
         items: [
           {
             id: "interface-systems-lab-layout",
@@ -1249,7 +1235,7 @@ const sideProjectSections = [
             children: [
               {
                 type: "text",
-                text: "This template combines a React + Vite frontend with an Express + MongoDB backend, then adds JWT authentication, protected routes, role-aware structure, and a deployment model that serves both API and built client from one service.",
+                text: EARLIER_WORK_COPY.mern.body,
               },
             ],
           },
@@ -1258,7 +1244,7 @@ const sideProjectSections = [
             children: [
               {
                 type: "text",
-                text: "The result is a practical foundation for dashboards, internal tools, admin systems, and early SaaS concepts where authentication and session behavior need to be present from day one.",
+                text: EARLIER_WORK_COPY.mern.details,
               },
             ],
           },
@@ -1550,7 +1536,7 @@ const sideProjectSections = [
                 children: [
                   {
                     type: "text",
-                    text: "I built an automated, sensor-driven climate control system around a Raspberry Pi Zero and Python.",
+                    text: EARLIER_WORK_COPY.greenhouse.body,
                   },
                 ],
               },
@@ -1561,7 +1547,7 @@ const sideProjectSections = [
             children: [
               {
                 type: "text",
-                text: "The Pi functions as a centralized controller, continuously sampling environmental data and executing rule-based decisions in real time.",
+                text: EARLIER_WORK_COPY.greenhouse.details,
               },
             ],
           },
@@ -1919,7 +1905,7 @@ const sideProjectSections = [
             children: [
               {
                 type: "text",
-                text: "Each layer represents a distinct aggregation boundary. Storybooks define campaign scope, Acts define narrative phases, Rooms define explorable contexts, and Encounters define gameplay events with opponents and rewards. This separation keeps structure stable as campaign complexity increases.",
+                text: EARLIER_WORK_COPY.d20.body,
               },
             ],
           },

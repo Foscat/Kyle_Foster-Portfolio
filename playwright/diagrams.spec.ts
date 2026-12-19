@@ -5,6 +5,7 @@
  */
 
 import { test, expect } from "@playwright/test";
+import { readFile } from "node:fs/promises";
 import { preparePageForStableTests, stabilizePage } from "./utils/stabilizePage";
 
 /**
@@ -180,4 +181,43 @@ test("fullscreen diagram explorer contains fitted content in phone orientations"
     await modal.getByRole("button", { name: "Close" }).click();
     await expect(modal).toBeHidden();
   }
+});
+
+test("mobile diagram explorer switches to full detail and exports a valid PNG", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await preparePageForStableTests(page, { theme: "dark" });
+  await page.goto(toUrl("/sanderson-technology-enterprises"));
+  await stabilizePage(page, { theme: "dark" });
+
+  const diagram = page.locator("#diagram-ste-platform-composition");
+  const inline = diagram.locator(".mermaid-svg-host");
+  await expect(inline).toHaveAttribute("data-diagram-variant", "mobile");
+  const open = diagram.getByRole("button", { name: "View diagram full screen" });
+  await open.click();
+
+  const dialog = page.getByRole("dialog", { name: /STE Platform Composition diagram explorer/i });
+  const viewer = dialog.locator(".mermaid-svg-host--fullscreen");
+  await expect(viewer).toHaveAttribute("data-diagram-variant", "mobile");
+  await expect(viewer).toHaveAttribute("aria-busy", "false");
+  await dialog.getByRole("button", { name: "View full desktop diagram" }).click();
+  await expect(viewer).toHaveAttribute("data-diagram-variant", "desktop");
+  await expect(viewer).toHaveAttribute("aria-busy", "false");
+  await expect(viewer.locator("svg")).toBeVisible();
+  await dialog.getByRole("button", { name: "Fit diagram" }).click();
+
+  const downloadPromise = page.waitForEvent("download");
+  await dialog.getByRole("button", { name: "Export diagram as PNG" }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("STE Platform Composition.png");
+  const pngPath = await download.path();
+  const png = await readFile(pngPath);
+  expect(png.subarray(0, 8)).toEqual(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
+  expect(png.length).toBeGreaterThan(1024);
+
+  await dialog.getByRole("button", { name: "Close" }).click();
+  await expect(dialog).toBeHidden();
+  await expect(inline).toHaveAttribute("data-diagram-variant", "mobile");
+  await expect(open).toBeFocused();
 });

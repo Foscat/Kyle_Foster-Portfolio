@@ -20,27 +20,14 @@ const diagrams = {
         diagramConfig.MOBILE_FLOWCHART_INIT,
         `flowchart TB
 
-Lesson[Lesson Markdown]
-Panel[Instruction Panel]
-Editor[Ace Editor]
-Action{Run or Save?}
-Router[Execution Router]
-Web[Sandboxed Web Runtime]
-Python[In-Browser Python Runtime]
-Output[Rendered Output or Terminal]
-Diagnostics{Runtime Successful?}
-Fix[Edit from Diagnostics]
-Save[Explicit Save Action]
-Store[(AWS S3 Project Storage)]
-Access[Teacher + Student Retrieval]
-Feedback[Teacher Feedback]
-
-Lesson ==> Panel ==> Editor ==> Action
-Action ==>|Run Web| Router ==> Web ==> Output ==> Diagnostics
-Action ==>|Run Python| Router ==> Python ==> Output
-Diagnostics ==>|No| Fix -. revise .-> Editor
-Diagnostics ==>|Yes| Save ==> Store ==> Access ==> Feedback
-Feedback -. next revision .-> Editor`
+Lesson["Lesson"] --> IDE["Three-panel IDE"]
+IDE --> Run["Web / Python"]
+Run --> Output["Output"]
+Output -. edit .-> IDE
+IDE -->|Save| Store[("S3 project")]
+Output -->|Save| Store
+Store --> Review["Teacher review"]
+Review --> Feedback["Feedback"]`
       ),
     },
     desktop: {
@@ -48,36 +35,37 @@ Feedback -. next revision .-> Editor`
         diagramConfig.FLOWCHART_INIT,
         `flowchart LR
 
-subgraph Authoring[Authoring Surface]
-  Lesson[Lesson Markdown]
-  Panel[Instruction Panel]
-  Editor[Ace Editor]
-  Action{Run or Save?}
+subgraph Author["Browser authoring"]
+  direction TB
+  Markdown["Lesson Markdown"] --> Instructions["Instruction panel"]
+  Instructions --> Editor["Ace editor"]
+  Editor --> Action{"Run or save?"}
 end
 
-subgraph Runtime[Execution + Diagnostics]
-  Router[Execution Router]
-  Web[Sandboxed Web Runtime]
-  Python[In-Browser Python Runtime]
-  Output[Rendered Output or Terminal]
-  Diagnostics{Runtime Successful?}
-  Fix[Edit from Diagnostics]
+subgraph Runtime["Execution and diagnostics"]
+  direction TB
+  Router["Execution router"] --> Target{"Runtime?"}
+  Target -->|Web| Web["Sandboxed web output"]
+  Target -->|Python| Python["In-browser Python"]
+  Web --> Result["Output or diagnostics"]
+  Python --> Result
 end
 
-subgraph Persistence[Persistence + Review]
-  Save[Explicit Save Action]
-  Store[(AWS S3 Project Storage)]
-  Access[Teacher + Student Retrieval]
-  Feedback[Teacher Feedback]
+subgraph Projects["Saved work and review"]
+  direction TB
+  Save["Explicit save"] --> Storage[("AWS S3 project storage")]
+  Storage --> Retrieve["Teacher and student retrieval"]
+  Retrieve --> Review["Feedback"]
 end
 
-Lesson ==> Panel ==> Editor ==> Action
-Action ==>|Run Web| Router ==> Web ==> Output ==> Diagnostics
-Action ==>|Run Python| Router ==> Python ==> Output
-Diagnostics ==>|No| Fix -. revise .-> Editor
-Diagnostics ==>|Yes| Save ==> Store ==> Access ==> Feedback
-Action ==>|Save| Save
-Feedback -. next revision .-> Editor`
+Author -->|Run| Runtime
+Author -->|Save| Projects
+Runtime -. edit from diagnostics .-> Author
+Projects -. revision .-> Author
+class Editor layerPresentation
+class Router layerApplication
+class Web,Python layerInfrastructure
+class Storage datastore`
       ),
     },
     description: [
@@ -101,29 +89,13 @@ Feedback -. next revision .-> Editor`
         diagramConfig.MOBILE_FLOWCHART_INIT,
         `flowchart TB
 
-User[User Identity]
-Personal[Personal Projects]
-Membership[Organization Membership]
-Role{Resolved Role?}
-License{License Active?}
-Gate[Institutional Access Gate]
-Permissions[Role Permissions]
-Classroom[Classroom Workspace]
-ReadOnly[Read-Only Continuity]
-Renewal[License Renewal]
-Teacher[Teacher Capabilities]
-Student[Student Capabilities]
-
-User ==> Personal
-User ==> Membership ==> Role
-Role ==>|Teacher or Student| License
-Role ==>|No Membership| Personal
-License ==>|Active| Gate ==> Permissions
-Permissions ==> Teacher
-Permissions ==> Student
-Teacher ==> Classroom
-Student ==> Classroom
-License ==>|Expired| ReadOnly ==> Renewal -. restore .-> License`
+User["Identity + personal work"] --> Role["Membership"]
+Role --> License{"License active?"}
+License -->|Yes| Permissions["Role access"]
+Permissions --> Class["Classroom"]
+Class --> Work["Assignments"]
+License -->|No| ReadOnly["Personal / read-only"]
+ReadOnly -. renew .-> License`
       ),
     },
     desktop: {
@@ -131,36 +103,36 @@ License ==>|Expired| ReadOnly ==> Renewal -. restore .-> License`
         diagramConfig.FLOWCHART_INIT,
         `flowchart LR
 
-User[User Identity]
-
-subgraph Ownership[Ownership Boundary]
-  Personal[Personal Projects]
-  Membership[Organization Membership]
-  Role{Resolved Role?}
+subgraph Identity["Identity and ownership"]
+  direction TB
+  User(["User"]) --> Personal[("Personal projects")]
+  User --> Member["Organization membership"]
+  Member --> Role{"Membership role?"}
+  Role -->|None| Personal
 end
 
-subgraph Governance[License Governance]
-  License{License Active?}
-  Gate[Institutional Access Gate]
-  ReadOnly[Read-Only Continuity]
-  Renewal[License Renewal]
+subgraph License["License governance"]
+  direction TB
+  Active{"Active license?"}
+  Active -->|Yes| Gate["Institutional access"]
+  Active -->|No| ReadOnly["Read-only continuity"]
+  ReadOnly --> Renew["License renewal"]
+  Renew -. restore .-> Active
 end
 
-subgraph Institutional[Institutional Capabilities]
-  Permissions[Role Permissions]
-  Teacher[Teacher Capabilities]
-  Student[Student Capabilities]
-  Classroom[Classroom Workspace]
+subgraph Access["Role-specific access"]
+  direction TB
+  Permissions["Role permissions"] --> Teacher["Teacher capabilities"]
+  Permissions --> Student["Student capabilities"]
+  Teacher --> Classroom["Classroom workspace"]
+  Student --> Classroom
 end
 
-User ==> Personal
-User ==> Membership ==> Role
-Role ==>|Teacher or Student| License
-Role ==>|No Membership| Personal
-License ==>|Active| Gate ==> Permissions
-Permissions ==> Teacher ==> Classroom
-Permissions ==> Student ==> Classroom
-License ==>|Expired| ReadOnly ==> Renewal -. restore .-> License`
+Identity -->|Organization role| License
+License -->|Active license| Access
+class User layerPresentation
+class Personal datastore
+class Active,Gate layerApplication`
       ),
     },
     description: [
@@ -184,31 +156,14 @@ License ==>|Expired| ReadOnly ==> Renewal -. restore .-> License`
         diagramConfig.MOBILE_FLOWCHART_INIT,
         `flowchart TB
 
-User[Authenticated User]
-Entry[Classrooms Page]
-Role{Teacher or Student?}
-Teacher[Teacher Classroom List]
-Student[Student Classroom List]
-Dashboard[Classroom Dashboard]
-Allowed{Lesson Access Allowed?}
-Denied[Access Guidance]
-Lesson[Selected Lesson]
-Existing{Project Exists?}
-Open[Open Existing Project]
-Clone[Clone Lesson Template]
-Project[Student Project + Grade Record]
-Submit[Submit Work]
-Feedback[Grade + Feedback]
-
-User ==> Entry ==> Role
-Role ==>|Teacher| Teacher ==> Dashboard
-Role ==>|Student| Student ==> Dashboard
-Dashboard ==> Allowed
-Allowed ==>|No| Denied -. choose classroom .-> Entry
-Allowed ==>|Yes| Lesson ==> Existing
-Existing ==>|Yes| Open ==> Submit
-Existing ==>|No| Clone ==> Project ==> Submit
-Submit ==> Feedback -. revise .-> Open`
+User["Signed-in user"] --> Role["Role-based list"]
+Role --> Class["Classroom"]
+Class --> Allowed{"Lesson access?"}
+Allowed -->|No| Class
+Allowed -->|Yes| Project["Open / clone work"]
+Project --> Submit["Submit work"]
+Submit --> Grade["Grade + feedback"]
+Grade -. revise .-> Project`
       ),
     },
     desktop: {
@@ -216,40 +171,38 @@ Submit ==> Feedback -. revise .-> Open`
         diagramConfig.FLOWCHART_INIT,
         `flowchart LR
 
-User[Authenticated User]
-
-subgraph Routing[Role-Aware Entry]
-  Entry[Classrooms Page]
-  Role{Teacher or Student?}
-  Teacher[Teacher Classroom List]
-  Student[Student Classroom List]
+subgraph Entry["Role-aware entry"]
+  direction TB
+  User(["Authenticated user"]) --> Classrooms["Classrooms page"]
+  Classrooms --> Role{"User role?"}
+  Role -->|Teacher| Teacher["Teacher classrooms"]
+  Role -->|Student| Student["Student classrooms"]
+  Teacher --> Dashboard["Classroom dashboard"]
+  Student --> Dashboard
 end
 
-subgraph Workspace[Classroom Workspace]
-  Dashboard[Classroom Dashboard]
-  Allowed{Lesson Access Allowed?}
-  Denied[Access Guidance]
-  Lesson[Selected Lesson]
-  Existing{Project Exists?}
+subgraph Lesson["Assignment and project"]
+  direction TB
+  Select["Select lesson"] --> Allowed{"Access allowed?"}
+  Allowed -->|No| Guidance["Review permissions"]
+  Allowed -->|Yes| Existing{"Project exists?"}
+  Existing -->|Yes| Open["Open saved project"]
+  Existing -->|No| Clone["Clone lesson template"]
+  Open --> Project["Student project and grade record"]
+  Clone --> Project
 end
 
-subgraph Outcome[Project + Feedback]
-  Open[Open Existing Project]
-  Clone[Clone Lesson Template]
-  Project[Student Project + Grade Record]
-  Submit[Submit Work]
-  Feedback[Grade + Feedback]
+subgraph Review["Submission and review"]
+  direction TB
+  Submit["Submit work"] --> Grade["Teacher review"]
+  Grade --> Feedback["Grade and feedback"]
 end
 
-User ==> Entry ==> Role
-Role ==>|Teacher| Teacher ==> Dashboard
-Role ==>|Student| Student ==> Dashboard
-Dashboard ==> Allowed
-Allowed ==>|No| Denied -. choose classroom .-> Entry
-Allowed ==>|Yes| Lesson ==> Existing
-Existing ==>|Yes| Open ==> Submit
-Existing ==>|No| Clone ==> Project ==> Submit
-Submit ==> Feedback -. revise .-> Open`
+Entry -->|Selected classroom| Lesson
+Lesson -->|Accessible project| Review
+Review -. revision .-> Lesson
+class User layerPresentation
+class Project datastore`
       ),
     },
     description: [
@@ -273,28 +226,15 @@ Submit ==> Feedback -. revise .-> Open`
         diagramConfig.MOBILE_FLOWCHART_INIT,
         `flowchart TB
 
-Org[Organization]
-Dashboard[Curriculum Dashboard]
-Course[Course]
-Unit[Unit]
-Lesson[Lesson Draft]
-Validate{Ready to Publish?}
-Revision[Revise Structure or Content]
-Published[Published Lesson]
-Template[Reusable Project Template]
-Resources[Lesson Resources]
-Classroom[Classroom Assignment]
-Project[Student Project Instance]
-Feedback[Delivery Feedback]
-
-Org ==> Dashboard ==> Course ==> Unit ==> Lesson ==> Validate
-Validate ==>|No| Revision -. update .-> Lesson
-Validate ==>|Yes| Published
-Published ==> Template
-Published ==> Resources
-Course ==> Classroom ==> Published ==> Project
-Feedback -. future revision .-> Lesson
-Project ==> Feedback`
+Org["Organization"] --> Course["Course and unit"]
+Course --> Draft["Lesson draft"]
+Draft --> Ready{"Publish ready?"}
+Ready -->|No| Draft
+Ready -->|Yes| Published["Published lesson"]
+Published --> Class["Assign to class"]
+Class --> Work["Student project"]
+Work --> Feedback["Delivery feedback"]
+Feedback -. refine .-> Draft`
       ),
     },
     desktop: {
@@ -302,35 +242,33 @@ Project ==> Feedback`
         diagramConfig.FLOWCHART_INIT,
         `flowchart LR
 
-subgraph Authoring[Central Authoring]
-  Org[Organization]
-  Dashboard[Curriculum Dashboard]
-  Course[Course]
-  Unit[Unit]
-  Lesson[Lesson Draft]
-  Validate{Ready to Publish?}
-  Revision[Revise Structure or Content]
-  Published[Published Lesson]
+subgraph Author["Central authoring"]
+  direction TB
+  Org["Organization"] --> Curriculum["Curriculum dashboard"]
+  Curriculum --> Course["Course and unit"]
+  Course --> Draft["Lesson draft"]
+  Draft --> Ready{"Ready to publish?"}
+  Ready -->|No| Draft
+  Ready -->|Yes| Published["Published lesson"]
 end
 
-subgraph Reuse[Reusable Lesson Assets]
-  Template[Project Template]
-  Resources[Lesson Resources]
+subgraph Reusable["Reusable resources"]
+  direction TB
+  Lesson["Lesson content"] --> Template["Project template"]
+  Lesson --> Resources["Supporting resources"]
 end
 
-subgraph Delivery[Isolated Classroom Delivery]
-  Classroom[Classroom Assignment]
-  Project[Student Project Instance]
-  Feedback[Delivery Feedback]
+subgraph Delivery["Classroom delivery"]
+  direction TB
+  Assignment["Classroom assignment"] --> Project[("Student project instance")]
+  Project --> Feedback["Delivery feedback"]
 end
 
-Org ==> Dashboard ==> Course ==> Unit ==> Lesson ==> Validate
-Validate ==>|No| Revision -. update .-> Lesson
-Validate ==>|Yes| Published
-Published ==> Template
-Published ==> Resources
-Course ==> Classroom ==> Published ==> Project ==> Feedback
-Feedback -. future revision .-> Lesson`
+Author -->|Published lesson| Reusable
+Reusable -->|Assigned content| Delivery
+Delivery -. future revision .-> Author
+class Published layerApplication
+class Project datastore`
       ),
     },
     description: [

@@ -116,6 +116,68 @@ beforeEach(() => {
 });
 
 describe("MermaidDiagram (unit)", () => {
+  it("initializes Mermaid with an explicit classic Dagre layout and SVG labels", async () => {
+    renderWithProviders(<MermaidDiagram diagram="flowchart LR\nA --> B" title="Layout Test" />);
+
+    await waitFor(() => {
+      expect(mermaid.initialize).toHaveBeenCalledWith(
+        expect.objectContaining({
+          layout: "dagre",
+          look: "classic",
+          theme: "base",
+          htmlLabels: false,
+          securityLevel: "strict",
+        })
+      );
+    });
+  });
+
+  it("keeps the mobile overview inline while exposing desktop detail in fullscreen", async () => {
+    const previousWidth = window.innerWidth;
+    window.innerWidth = 390;
+    const mobileSource = "flowchart TB\nA[Mobile overview] --> B";
+    const desktopSource = "flowchart LR\nA[Full technical detail] --> B";
+    mermaid.render.mockClear();
+
+    try {
+      renderWithProviders(
+        <MermaidDiagram
+          id="responsive-diagram"
+          title="Responsive diagram"
+          mobile={{ diagram: mobileSource }}
+          desktop={{ diagram: desktopSource }}
+        />
+      );
+      await waitFor(() => {
+        expect(mermaid.render).toHaveBeenCalledWith("mermaid-responsive-diagram", mobileSource);
+      });
+
+      const user = userEvent.setup();
+      await user.click(screen.getByRole("button", { name: "View diagram full screen" }));
+      const dialog = await screen.findByRole("dialog", {
+        name: /responsive diagram diagram explorer/i,
+      });
+      await user.click(within(dialog).getByRole("button", { name: "View full desktop diagram" }));
+      await waitFor(() => {
+        expect(mermaid.render).toHaveBeenCalledWith(
+          "mermaid-responsive-diagram-fullscreen",
+          desktopSource
+        );
+      });
+
+      expect(mermaid.render).not.toHaveBeenCalledWith("mermaid-responsive-diagram", desktopSource);
+      await user.click(within(dialog).getByRole("button", { name: "View mobile overview" }));
+      await waitFor(() => {
+        expect(mermaid.render).toHaveBeenCalledWith(
+          "mermaid-responsive-diagram-fullscreen",
+          mobileSource
+        );
+      });
+    } finally {
+      window.innerWidth = previousWidth;
+    }
+  });
+
   it("renders without crashing", () => {
     renderWithProviders(<MermaidDiagram diagram="flowchart LR\nA --> B" title="Test Diagram" />);
 

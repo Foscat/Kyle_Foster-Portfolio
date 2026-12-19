@@ -4,6 +4,7 @@
  * @module assets/data/content/docs
  */
 import { BlockType } from "types/ui.types";
+import { DOCS_COPY } from "../portfolioCopy.js";
 
 const REFERENCE_PREFIXES = {
   components: "reference/client/components/",
@@ -60,11 +61,11 @@ function createReferenceBlock({ key, title, intro }) {
 const docsSections = [
   {
     id: "docs-component-reference",
-    title: "Component Reference",
+    title: DOCS_COPY.components.heading,
     navLabel: "Components",
     sourceTag: "Generated Docs",
     navItems: createReferenceNavItems(["components", "layout", "ui"]),
-    subtitle: "Feature, layout, and reusable UI component references generated from JSDoc.",
+    subtitle: DOCS_COPY.components.body,
     icon: "file-text",
     isScroller: true,
     blocks: [
@@ -87,11 +88,11 @@ const docsSections = [
   },
   {
     id: "docs-navigation-rendering",
-    title: "Navigation and Rendering",
+    title: DOCS_COPY.navigation.heading,
     navLabel: "Navigation",
     sourceTag: "Generated Docs",
     navItems: createReferenceNavItems(["navigation", "renderers"]),
-    subtitle: "Route navigation, scroll-spy behavior, markdown rendering, and block renderers.",
+    subtitle: DOCS_COPY.navigation.body,
     icon: "file-text",
     isScroller: true,
     blocks: [
@@ -109,11 +110,11 @@ const docsSections = [
   },
   {
     id: "docs-pages-data",
-    title: "Pages and Data",
+    title: DOCS_COPY.pages.heading,
     navLabel: "Pages/Data",
     sourceTag: "Generated Docs",
     navItems: createReferenceNavItems(["pages", "data"]),
-    subtitle: "Route-level pages and content registries that drive the portfolio experience.",
+    subtitle: DOCS_COPY.pages.body,
     icon: "file-text",
     isScroller: true,
     blocks: [
@@ -131,11 +132,11 @@ const docsSections = [
   },
   {
     id: "docs-state-types",
-    title: "State, Hooks, and Types",
+    title: DOCS_COPY.state.heading,
     navLabel: "State/Types",
     sourceTag: "Generated Docs",
     navItems: createReferenceNavItems(["hooks", "context", "types"]),
-    subtitle: "Shared hooks, context providers, and typed runtime contracts.",
+    subtitle: DOCS_COPY.state.body,
     icon: "file-text",
     isScroller: true,
     blocks: [
@@ -158,11 +159,11 @@ const docsSections = [
   },
   {
     id: "docs-tooling-quality",
-    title: "Tooling and Quality",
+    title: DOCS_COPY.tooling.heading,
     navLabel: "Tooling",
     sourceTag: "Generated Docs",
     navItems: createReferenceNavItems(["tests", "scripts", "playwright"]),
-    subtitle: "Generated docs for test helpers, automation scripts, and browser-test fixtures.",
+    subtitle: DOCS_COPY.tooling.body,
     icon: "file-text",
     isScroller: true,
     blocks: [
@@ -185,7 +186,7 @@ const docsSections = [
   },
   {
     id: "docs-dev-guides",
-    title: "Developer Guides",
+    title: DOCS_COPY.guides.heading,
     navLabel: "Guides",
     sourceTag: "Developer Guides",
     navItems: [
@@ -194,7 +195,7 @@ const docsSections = [
       { id: "doc-scripts-tooling-overview", title: "Scripts Tooling Overview" },
       { id: "doc-testing-guidelines", title: "Testing Guidelines" },
     ],
-    subtitle: "Contributor-focused authoring and process guides from the dev-guides directory.",
+    subtitle: DOCS_COPY.guides.body,
     icon: "file-text",
     isScroller: true,
     blocks: [

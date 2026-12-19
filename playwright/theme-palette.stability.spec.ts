@@ -25,13 +25,13 @@ test.describe("Theme, UI Style, and Palette Stability", () => {
     await page.goto(toUrl("/"));
     await stabilizePage(page, { theme: "dark" });
 
-    await page.getByRole("button", { name: "Open website navigation" }).click();
-    await expect(page.getByRole("dialog", { name: "Website Navigation" })).toBeVisible();
-    const colorSettingsTrigger = page.getByRole("button", { name: /open color settings/i }).first();
+    const colorSettingsTrigger = page
+      .getByTestId("unified-navigation")
+      .getByRole("button", { name: "Open theme settings" });
     await expect(colorSettingsTrigger).toBeVisible();
     await colorSettingsTrigger.click();
 
-    const colorSettingsModal = page.getByRole("dialog", { name: /color settings/i });
+    const colorSettingsModal = page.getByRole("dialog", { name: /appearance settings/i });
     await expect(colorSettingsModal).toBeVisible();
 
     const lightThemeButton = colorSettingsModal
@@ -112,7 +112,7 @@ test.describe("Theme, UI Style, and Palette Stability", () => {
     await highContrast.focus();
     await highContrast.press("Space");
     await expect(highContrast).toBeChecked();
-    await colorSettingsModal.getByRole("button", { name: "Apply color changes" }).click();
+    await colorSettingsModal.getByRole("button", { name: "Apply contrast" }).click();
     await expect.poll(() => page.evaluate(() => document.body.dataset.mode)).toBe("contrast");
     await colorSettingsTrigger.click();
     await verifyPalettes("contrast");

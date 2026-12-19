@@ -4,7 +4,12 @@
  * @module components/ui/Btn
  */
 import { useRef, useState } from "react";
-import { Button, Icon, Link as UskLink } from "@sanderson-technology-enterprises/ste-usk-react";
+import {
+  Button,
+  Icon,
+  Link as UskLink,
+  Tooltip,
+} from "@sanderson-technology-enterprises/ste-usk-react";
 import { useHref, useLinkClickHandler } from "react-router";
 import { useButtonPresetClass, useSurfaceLevel } from "assets/context/ThemeContext.jsx";
 import { useCoarsePointer } from "assets/hooks";
@@ -40,12 +45,13 @@ function RouterSurfaceLink({ to, onClick, ...props }) {
  * @param {React.ReactNode} [props.text] - Visible action label.
  * @param {React.ReactNode} [props.children] - Custom label content.
  * @param {string} [props.icon] - Canonical themed icon identifier.
- * @param {"themed"|"monochrome"} [props.iconVariant] - Optional artwork override for a high-contrast control.
+ * @param {"themed"|"monochrome"} [props.iconVariant] - Optional artwork override; filled controls use their semantic foreground by default.
  * @param {Function} [props.onClick] - Activation handler, optionally returning a promise.
  * @param {string} [props.href] - Optional navigation destination.
  * @param {boolean} [props.hrefLocal=false] - Uses client-side routing for a local destination.
  * @param {string} [props.ariaLabel] - Accessible action name.
- * @param {string} [props.tooltip] - Additional control description.
+ * @param {string|boolean} [props.tooltip] - Hover and focus description; icon-only actions default to their accessible name. False suppresses it.
+ * @param {string} [props.tooltipPlacement] - Shared tooltip placement.
  * @param {boolean} [props.loading=false] - Controlled loading state.
  * @param {boolean} [props.disabled=false] - Prevents activation.
  * @param {boolean} [props.noBG=false] - Requests the shared quiet control style.
@@ -118,6 +124,8 @@ export default function Btn({
     nativeProps["aria-label"] ||
     tooltip ||
     (iconOnly ? String(icon).replaceAll("-", " ") : undefined);
+  const resolvedTooltip =
+    tooltip === undefined ? (iconOnly ? title || resolvedLabel : undefined) : tooltip || undefined;
   const classes = [
     "btn",
     `btn-${size}`,
@@ -135,7 +143,7 @@ export default function Btn({
     busy || icon ? (
       <Icon
         name={busy ? "spinner" : icon}
-        variant={iconVariant}
+        variant={iconVariant ?? (surfaceVariant === "subtle" ? undefined : "monochrome")}
         size={controlSize === "lg" ? "1.4rem" : controlSize === "md" ? "1.25rem" : "1rem"}
         className="btn-icon"
         aria-hidden="true"
@@ -183,7 +191,7 @@ export default function Btn({
       !download && !href.startsWith("#") && (hrefLocal || /^(\/(?!\/)|\.{1,2}\/)/.test(href));
     const external = /^(https?:)?\/\//.test(href);
     const LinkComponent = local ? RouterSurfaceLink : UskLink;
-    return (
+    const link = (
       <LinkComponent
         {...shared}
         {...(local ? { to: href, target, rel } : { href, external, target, rel, download })}
@@ -202,13 +210,19 @@ export default function Btn({
         data-ui-variant={visualVariant === "neutral" ? undefined : visualVariant}
         data-surface-variant={surfaceVariant}
         data-surface-level={level}
-        title={title || tooltip || undefined}
       >
         {startIcon}
         {iconNode}
         {label}
         {endIcon}
       </LinkComponent>
+    );
+    return resolvedTooltip ? (
+      <Tooltip content={resolvedTooltip} placement={tooltipPlacement}>
+        {link}
+      </Tooltip>
+    ) : (
+      link
     );
   }
   return (
@@ -221,7 +235,7 @@ export default function Btn({
       surfaceLevel={level}
       disabled={blocked}
       isLoading={busy}
-      tooltip={tooltip}
+      tooltip={resolvedTooltip}
       tooltipPlacement={tooltipPlacement}
       iconOnly={iconOnly ? iconNode : undefined}
       leftIcon={iconOnly ? undefined : startIcon || iconNode}

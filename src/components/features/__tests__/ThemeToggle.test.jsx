@@ -50,6 +50,7 @@ describe("ThemeToggle", () => {
 
     renderWithProviders(<ThemeToggle />);
 
+    await user.click(await screen.findByRole("button", { name: /light theme/i }));
     await user.click(await screen.findByRole("button", { name: /dark theme/i }));
 
     await waitFor(() => {

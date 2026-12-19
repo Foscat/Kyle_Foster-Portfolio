@@ -1,7 +1,7 @@
 # Data and Content Reference
 
 - Aggregate reference: [data.md](../../../data.md)
-- Generated docs in this folder: 24
+- Generated docs in this folder: 25
 
 ## Modules
 
@@ -13,6 +13,7 @@
 - [seoRouteRegistryData.md](./seoRouteRegistryData.md) - `src/assets/data/seoRouteRegistry.js`
 - [diagramsData.md](./diagramsData.md) - `src/assets/data/content/diagrams.js`
 - [srcAssetsDataContentIndexData.md](./srcAssetsDataContentIndexData.md) - `src/assets/data/content/index.js`
+- [portfolioCopyData.md](./portfolioCopyData.md) - `src/assets/data/content/portfolioCopy.js`
 - [portfolioDocsData.md](./portfolioDocsData.md) - `src/assets/data/content/portfolioDocs.js`
 - [resumeData.md](./resumeData.md) - `src/assets/data/content/resumeData.js`
 - [srcAssetsDataContentCodestreamDiagramsData.md](./srcAssetsDataContentCodestreamDiagramsData.md) - `src/assets/data/content/codestream/diagrams.js`

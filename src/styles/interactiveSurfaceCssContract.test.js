@@ -18,7 +18,8 @@ const PACKAGE_TOKEN_DEFINITION_PATTERN =
 const TEST_FILE_PATTERN = /(?:^|[\\/])[^\\/]+(?:\.test|\.spec)\.[cm]?[jt]sx?$/;
 const BUTTON_PAINT_OR_STATE_PATTERN =
   /^\s*(?:--btn-surface-[\w-]+|background(?:-[\w-]+)?|border(?:-[\w-]+)?|box-shadow|color|cursor|fill|filter|opacity|outline(?:-[\w-]+)?|text-shadow|transition(?:-[\w-]+)?|translate|-webkit-backdrop-filter|backdrop-filter)\s*:/u;
-const ALLOWED_BUTTON_ADAPTER_PAINT = [];
+// The action label must inherit its package-painted link foreground through preset span rules.
+const ALLOWED_BUTTON_ADAPTER_PAINT = ["color: inherit;"];
 const INTERACTION_MOTION_CONFIG = "--interactive-surface-motion-default: 220ms;";
 const LOCAL_CONTROL_VISUAL_PATTERN =
   /(?:^|\n)\s*(?:background(?:-[\w-]+)?|border(?:-[\w-]+)?|box-shadow|color|filter|outline(?:-[\w-]+)?|text-shadow|transition(?:-[\w-]+)?|-webkit-backdrop-filter|backdrop-filter)\s*:/u;
@@ -111,6 +112,7 @@ describe("interactive-surface-css contract", () => {
       .map(({ line }) => line.trim());
 
     expect(buttonOwnershipOffenders).toEqual(ALLOWED_BUTTON_ADAPTER_PAINT);
+    expect(getCssRule(buttonCss, ".btn.usk-link .usk-link__label")).toContain("color: inherit;");
     expect(buttonCss).not.toMatch(/\.interactive-surface:(?:hover|focus|focus-visible|active)/u);
     expect(buttonCss).not.toContain("--rs-");
     expect(appCss).not.toContain(".rs-");

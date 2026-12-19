@@ -45,7 +45,7 @@ export const THEME_MODES = Object.freeze(["light", "dark"]);
 
 /** @type {Readonly<{theme: string, palette: string, uiStyle: string, layoutStyle: string, density: string, surfaceLevel: number}>} */
 export const DEFAULT_APPEARANCE = Object.freeze({
-  theme: "light",
+  theme: "dark",
   palette: "midnight-gold",
   uiStyle: "technical-blueprint",
   layoutStyle: "technical-blueprint",

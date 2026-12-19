@@ -19,20 +19,29 @@
 .unified-navigation__inner {
   display: grid;
   grid-template-columns: minmax(2.75rem, 1fr) auto minmax(2.75rem, 1fr);
-  grid-template-areas: "site brand sections";
-  gap: 0.75rem;
+  grid-template-areas:
+    "site brand sections"
+    "appearance appearance appearance";
+  gap: 0.25rem 0.75rem;
   align-items: center;
-  min-block-size: 4rem;
+  min-block-size: 0;
   inline-size: calc(
     100% - var(--unified-navigation-breakout-start) - var(--unified-navigation-breakout-end)
   );
   margin-inline: auto;
+  padding-block: 0.25rem 0.375rem;
   min-inline-size: 0;
 }
 
 .unified-navigation__site-trigger {
   grid-area: site;
   justify-self: start;
+}
+
+.unified-navigation__site-trigger .btn,
+.unified-navigation__sections .btn {
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
 }
 
 .unified-navigation__brand {
@@ -71,6 +80,21 @@
   display: none;
 }
 
+.unified-navigation__appearance {
+  display: flex;
+  grid-area: appearance;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem;
+  min-inline-size: 0;
+}
+
+.unified-navigation__appearance > .usk-tooltip-anchor > .usk-button {
+  min-block-size: 2.75rem;
+  white-space: nowrap;
+}
+
 .mobile-nav-list.usk-navigation {
   display: flex;
   flex-direction: column;
@@ -83,18 +107,24 @@
 }
 
 .sticky-nav-mobile-utilities {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
   margin-block-start: 1rem;
 }
 
-@media (min-width: 1050px) {
+.sticky-nav-mobile-utilities .usk-tooltip-anchor,
+.sticky-nav-mobile-utilities .btn {
+  inline-size: 100%;
+}
+
+@media (min-width: 700px) {
   .unified-navigation__inner {
-    grid-template-columns: auto auto minmax(0, 1fr) auto;
-    grid-template-areas: "site brand links sections";
-    gap: clamp(0.6rem, 1.4vw, 1.5rem);
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-areas: "site brand appearance sections";
+    gap: 0.75rem;
+    min-block-size: 4rem;
+    padding-block: 0.25rem;
   }
 
   .unified-navigation__brand {
@@ -103,6 +133,14 @@
 
   .portfolio-brand-name {
     display: inline;
+  }
+}
+
+@media (min-width: 1200px) {
+  .unified-navigation__inner {
+    grid-template-columns: auto auto minmax(0, 1fr) auto auto;
+    grid-template-areas: "site brand links appearance sections";
+    gap: clamp(0.5rem, 0.9vw, 1rem);
   }
 
   .unified-navigation__desktop {

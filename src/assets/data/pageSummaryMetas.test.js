@@ -6,6 +6,7 @@
 
 import { describe, expect, it } from "vitest";
 import pageSummaryMetas from "./pageSummaryMetas.js";
+import { HOME_PROFILE_SUMMARY } from "./content/portfolioCopy.js";
 
 describe("page summary metadata", () => {
   it("labels the CodeStream route by employer instead of generic professional work", () => {
@@ -21,7 +22,7 @@ describe("page summary metadata", () => {
   it("uses the August 2018 portfolio start with evergreen experience language", () => {
     expect(pageSummaryMetas.Home.timespan).toBe("August 2018 - Present");
     expect(pageSummaryMetas.SideProjects.timespan).toBe("August 2018 - Present");
-    expect(pageSummaryMetas.Home.description).toContain("since 2018");
+    expect(HOME_PROFILE_SUMMARY).toMatch(/since 2018/iu);
     expect(pageSummaryMetas.Home.description).not.toMatch(/\d+\+ years/u);
     expect(JSON.stringify(pageSummaryMetas)).not.toContain("2018 - Current");
   });

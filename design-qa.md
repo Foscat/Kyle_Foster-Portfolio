@@ -6,14 +6,14 @@ The current portfolio uses the published STE interface packages, the technical-b
 
 The rendered review used Gnomie Browser Commander. Evidence is available locally under `tmp/design-qa/december-2026/`.
 
-| Evidence | Observed state |
-| --- | --- |
-| `home-desktop.png` | Homepage at 1440 × 900, default light appearance |
-| `home-mobile-320.png` | Homepage at 320 × 780, four individually readable actions |
-| `ste-desktop.png` | STE case study with the modern corporate logo |
-| `settings-organic-320.png` | Appearance dialog at 320 pixels, Organic Modern style |
-| `mobile-route-observations.json` | Mobile route measurements and the repaired Health landmark |
-| `production-route-observations.json` | Final production homepage and STE case-study measurements |
+| Evidence                             | Observed state                                             |
+| ------------------------------------ | ---------------------------------------------------------- |
+| `home-desktop.png`                   | Homepage at 1440 × 900, default light appearance           |
+| `home-mobile-320.png`                | Homepage at 320 × 780, four individually readable actions  |
+| `ste-desktop.png`                    | STE case study with the modern corporate logo              |
+| `settings-organic-320.png`           | Appearance dialog at 320 pixels, Organic Modern style      |
+| `mobile-route-observations.json`     | Mobile route measurements and the repaired Health landmark |
+| `production-route-observations.json` | Final production homepage and STE case-study measurements  |
 
 The initial 390 × 844 browser sweep covered Home, CodeStream, STE, Interface System, Work Archive, Hackathon, SMU, Contact, Docs, Privacy, Health, and the missing-page fallback. All twelve had no document-level horizontal overflow or observed broken images. Health lacked the main landmark and primary heading. The repair introduced the shared page structure, a single H1, and the footer, and the subsequent browser inspection confirmed all three.
 
@@ -42,7 +42,7 @@ The seven page screenshot baselines and two rich-text baselines were regenerated
 
 ## Dependency and release readiness
 
-The review updated the dependency tree to address the verified Router, DOMPurify, Vite, and tooling advisories. The remaining KaTeX advisory is inherited through Mermaid and its CLI, and requires an already polluted prototype and attacker-controlled math. The portfolio renders repository-authored diagram definitions. Mermaid 13 introduces a substantially revised implementation and requires its own compatibility migration.
+The December 18 review addressed the verified Router, DOMPurify, Vite, and tooling advisories. The December 19 follow-up upgraded Mermaid and its CLI to releases supporting patched KaTeX. Both resolve a single KaTeX 0.18.10 installation. The complete npm audit returned zero findings, and an isolated KaTeX check verified that inherited trust is rejected while ordinary math and explicitly trusted rendering still work.
 
 The CI workflows now target the repository's default `master` branch. The quality gate includes JavaScript and TypeScript linting, route mapping, JSDoc enforcement, unit and tooling tests, production build, asset budgets, static SEO, browser smoke, accessibility, and production route budgets. Documentation generation checks both modified and new files.
 
@@ -50,38 +50,56 @@ The CI workflows now target the repository's default `master` branch. The qualit
 - [DOMPurify advisory](https://github.com/advisories/GHSA-hrxw-jjj6-2g2j)
 - [Vite advisory](https://github.com/advisories/GHSA-p4f5-76q4-ffq7)
 - [KaTeX advisory](https://github.com/advisories/GHSA-238p-pmpm-9mq7)
-- [Mermaid 13 release](https://github.com/mermaid-js/mermaid/releases/tag/mermaid%4013.0.0)
+- [Mermaid 12.4.1 release](https://github.com/mermaid-js/mermaid/releases/tag/mermaid%4012.4.1)
 
-## Final candidate verification
+## December 18 candidate verification
 
 All stages of the local CI-equivalent gate passed on the final source and dependency tree on December 18, 2026.
 
-| Check | Result |
-| --- | --- |
-| JavaScript, TypeScript, CSS, rich-text, and diagram lint | Passed with zero lint findings |
-| Route mapping | 11 registered routes and 32 mapped test references |
-| JSDoc enforcement | 289 files scanned, zero issues after aligning the Windows and Linux scans |
-| Granular reference generation | 157 module references across 13 sections |
-| Unit and component tests | 525 passed across 76 test files |
-| Documentation, SEO, link, and workflow tooling tests | 29 passed in the candidate gate, followed by seven passing workflow tests including SHA-pin, runner, and cross-platform audit regressions |
-| Visual reference checks | Nine passed |
-| WCAG 2.2 AA route and keyboard regression checks | 14 passed |
-| Development runtime checks | Four passed |
-| Production route payload budgets | Three passed |
-| Favicon validation | 75 palette and mode pairs verified |
-| Static SEO artifacts | Passed |
-| External content links | 28 verified, including the Enigma retry |
-| npm dependency audit | Zero critical, high, or moderate findings. Two low findings in production and three in the complete dependency tree, all tied to the KaTeX advisory |
+| Check                                                    | Result                                                                                                                                    |
+| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| JavaScript, TypeScript, CSS, rich-text, and diagram lint | Passed with zero lint findings                                                                                                            |
+| Route mapping                                            | 11 registered routes and 32 mapped test references                                                                                        |
+| JSDoc enforcement                                        | 289 files scanned, zero issues after aligning the Windows and Linux scans                                                                 |
+| Granular reference generation                            | 157 module references across 13 sections                                                                                                  |
+| Unit and component tests                                 | 525 passed across 76 test files                                                                                                           |
+| Documentation, SEO, link, and workflow tooling tests     | 29 passed in the candidate gate, followed by seven passing workflow tests including SHA-pin, runner, and cross-platform audit regressions |
+| Visual reference checks                                  | Nine passed                                                                                                                               |
+| WCAG 2.2 AA route and keyboard regression checks         | 14 passed                                                                                                                                 |
+| Development runtime checks                               | Four passed                                                                                                                               |
+| Production route payload budgets                         | Three passed                                                                                                                              |
+| Favicon validation                                       | 75 palette and mode pairs verified                                                                                                        |
+| Static SEO artifacts                                     | Passed                                                                                                                                    |
+| External content links                                   | 28 verified, including the Enigma retry                                                                                                   |
+| npm dependency audit                                     | Historical result from December 18, with the KaTeX finding subsequently remediated on December 19                                         |
 
 The production bundle satisfies the established budgets. JavaScript totals 4,699.7 KiB (limit 6,000), with a largest general chunk of 644.4 KiB (limit 650). Stylesheets total 2,843.5 KiB (limit 3,584) and 380.4 KiB compressed (limit 450). Budgeted images total 7,823 KiB (limit 8,000). The separately budgeted STE icon registry compresses to 132.6 KiB (limit 180).
 
 Gnomie Browser Commander independently inspected the final built homepage and STE case study. The homepage had a single H1 and main landmark, zero broken images, zero horizontal overflow, zero live logger scripts, and zero console errors or warnings. The STE case study loaded the supplied 640 × 633 logo and five diagram SVGs without document-level horizontal overflow.
+
+## December 19 appearance and search follow-up
+
+- Fresh visits now render Midnight Gold dark mode with the navy background `#07111f`. The visible header offers named Theme and light/dark actions, and the website drawer offers Theme, Accessibility, and Resume shortcuts. Earlier default preference profiles migrate once, with separate accessibility overrides retained.
+- Browser inspection at 320 and 390 pixels confirmed that the theme controls fit, a hover tooltip stays out of normal flow, and the appearance dialog opens above the navigation drawer and returns focus when dismissed. Responsive navigation and compact settings checks passed across the viewport and published-style matrices.
+- The reported Desert Sage case now uses the return-to-top action's dark semantic foreground (`rgb(9, 20, 7)`) throughout its SVG artwork on the green secondary surface (`rgb(168, 206, 153)`). The drawer resume action has a visible label and a neutral surface, and the original PDF responds successfully.
+- Browser sweeps inspected actual SVG paint on the navigation trigger, return-to-top action, and primary homepage link against their composited base backgrounds across 25 palettes, 20 visual presets, and all three modes. The light sweep exposed link-label color inheritance defects in Industrial Utility and Paper Editorial. A selector-specific foreground inheritance repair resolved all 24 failing combinations when rechecked. The high-contrast sweep checked 500 combinations with zero results below 3:1. The new focused browser regressions are included in the development smoke gate.
+- All seven affected page screenshot baselines were regenerated and passed their visual assertions. The local desktop inspection at 1440 pixels showed the restored dark-mode palette, visible theme controls, and all four homepage actions on one row.
+- Search Console was inspected against the public deployment. Its sitemap was successfully read, the HTTP and `www` variants were correctly redirected, and several canonical project pages still awaited discovery or indexing. The candidate emits richer page-specific initial HTML with the same visible professional copy, published evidence links, and the existing canonical sitemap. The homepage search snippet targets senior React and TypeScript engineering and platform architecture. Index coverage must be reassessed after the repaired site deploys.
+- The local production build emitted ten indexable route shells with a single H1 and distinct case-study sections. Gnomie Browser Commander verified script-blocked HTML at the configured Render destinations for the homepage, STE, Interface System, Work Archive, and CodeStream, including their canonical URLs and compact viewport geometry.
+- Local lint, unit/tooling tests, JSDoc, build, bundle budgets, static SEO, eight browser smoke tests, fourteen accessibility tests, and three production route budget tests all passed on the same candidate. The Windows development-server lock initially interrupted the browser phase. Releasing the inspection server allowed the remaining stages to complete on the original source.
 
 ## GitHub workflow startup verification
 
 The initial CI and Docs Validation runs on PR #121 stopped before any jobs started. The GitHub run annotation identified the repository's local-only Actions policy rejecting the existing official checkout and setup-node references. The workflow references now use verified commits, the Pages artifact uploader uses its v5 release with a pinned upload-artifact dependency, and the repository policy has been read back as requiring full commit SHAs with exactly six allowed action references. The first focused workflow regression suite passed all five tests, including the new immutable-reference check.
 
 The subsequent runs exposed two cross-platform failures. GitHub's `ubuntu-latest` image uses Ubuntu 26.04, which Playwright 1.57 cannot install Chromium on. CI now selects the supported Ubuntu 24.04 image. The strict JSDoc audit also omitted the capitalized Docs page on Windows due to platform-dependent case matching. With case-sensitive matching enabled, both environments audit the same 289 files, and the Docs page now has a complete file-level JSDoc block. Strict failures include the offending file and diagnostic in the job log.
+
+## December 19 Mermaid and diagram verification
+
+- All 25 existing diagram IDs have distinct desktop and mobile sources. The 23 mounted case-study diagrams pass the 12-pixel minimum rendered-label check at 320px, 390px, 900px and 1366px viewport widths.
+- Gnomie Browser Commander verified the mobile overview, fullscreen desktop detail, zoom and focus restoration. The browser regressions also validate a real PNG download. The local PNG renderer generated all 50 source variants using the installed Mermaid bundle.
+- The production browser inspection loaded all 23 displayed diagrams in desktop and mobile views across five case-study routes. The Dagre layout was requested and the optional ELK layout was never requested. Ordinary JavaScript totaled 5,210 KiB with a largest chunk of 612.4 KiB. The measured optional ELK chunk has its own 1,472 KiB raw and 464 KiB gzip ceilings, with actual sizes of 1,455.1 KiB and 449 KiB.
+- The dependency regression verifies the common patched KaTeX resolution, and the build regression limits the ELK allowance to the identified Mermaid 12.4.1 asset. The route performance regressions also check for unexpected ELK requests.
 
 ## Release boundary
 

@@ -20,23 +20,17 @@ const diagrams = {
         diagramConfig.MOBILE_FLOWCHART_INIT,
         `flowchart TB
 
-    Context[Problem + Domain Context]
-    Constraints[Rules + Constraints]
-    Fit{Problem Framed Clearly?}
-    Reframe[Research + Reframe]
-    Ux[UX + Interaction Model]
-    Build[Implementation + Integration]
-    Verify[Automated + Browser Testing]
-    Ready{Release Ready?}
-    Deploy[Deploy + Observe]
-    Feedback[Production Feedback]
-
-    Context ==> Constraints ==> Fit
-    Fit ==>|No| Reframe -. clarify .-> Context
-    Fit ==>|Yes| Ux ==> Build ==> Verify ==> Ready
-    Ready ==>|No| Build
-    Ready ==>|Yes| Deploy ==> Feedback
-    Feedback -. next iteration .-> Ux`
+Problem["Business need"] --> Rules["Domain rules"]
+Rules --> Framed{"Problem clear?"}
+Framed -->|No| Refine["Refine scope"]
+Refine -. revisit .-> Problem
+Framed -->|Yes| Design["Design"]
+Design --> Build["Build"]
+Build --> Verify{"Checks pass?"}
+Verify -->|No| Build
+Verify -->|Yes| Release["Release"]
+Release --> Feedback["Observe"]
+Feedback -. learn .-> Problem`
       ),
     },
     desktop: {
@@ -44,31 +38,35 @@ const diagrams = {
         diagramConfig.FLOWCHART_INIT,
         `flowchart LR
 
-    subgraph Discovery[Discovery + Alignment]
-      Context[Problem + Domain Context]
-      Constraints[Rules + Constraints]
-      Fit{Problem Framed Clearly?}
-      Reframe[Research + Reframe]
-    end
+subgraph Discover["1. Discover"]
+  direction TB
+  Problem["Business problem"] --> Constraints["Domain rules and constraints"]
+  Constraints --> Framed{"Problem framed?"}
+  Framed -->|No| Research["Research and reframe"]
+  Research -. refine .-> Problem
+  Framed -->|Yes| Criteria["Acceptance criteria"]
+end
 
-    subgraph Delivery[Design + Delivery]
-      Ux[UX + Interaction Model]
-      Build[Implementation + Integration]
-      Verify[Automated + Browser Testing]
-      Ready{Release Ready?}
-    end
+subgraph Deliver["2. Design and build"]
+  direction TB
+  Design["Interaction design"] --> Implement["Implementation and integration"]
+  Implement --> Verify["Automated and browser checks"]
+  Verify --> Ready{"Checks pass?"}
+  Ready -->|No| Implement
+end
 
-    subgraph Learning[Release + Learning]
-      Deploy[Deploy + Observe]
-      Feedback[Production Feedback]
-    end
+subgraph Learn["3. Release and learn"]
+  direction TB
+  Deploy["Release candidate"] --> Observe["Deployment and observation"]
+  Observe --> Feedback["Production feedback"]
+end
 
-    Context ==> Constraints ==> Fit
-    Fit ==>|No| Reframe -. clarify .-> Context
-    Fit ==>|Yes| Ux ==> Build ==> Verify ==> Ready
-    Ready ==>|No| Build
-    Ready ==>|Yes| Deploy ==> Feedback
-    Feedback -. next iteration .-> Ux`
+Discover -->|Agreed scope| Deliver
+Deliver -->|Verified candidate| Learn
+Learn -. next iteration .-> Discover
+class Problem,Criteria layerPresentation
+class Implement,Verify layerApplication
+class Deploy,Observe layerInfrastructure`
       ),
     },
     description: [
@@ -93,27 +91,16 @@ const diagrams = {
         diagramConfig.MOBILE_FLOWCHART_INIT,
         `flowchart TB
 
-    Student([Student])
-    Teacher([Teacher])
-    Admin([Admin])
-    Gate{Licensed Access?}
-    Org[Organizations + Roles]
-    Content[Lesson Content]
-    IDE[3-Panel IDE]
-    Runtime[Web + Python Runtime]
-    Projects[(Project Storage)]
-    Classroom[Classroom Workspace]
-    Grading[Feedback + Reports]
-    Personal[Personal Project Access]
-
-    Admin ==> Org ==> Gate
-    Student ==> Gate
-    Teacher ==> Gate
-    Gate ==>|Licensed| Content ==> IDE ==> Runtime
-    IDE ==> Projects
-    Teacher ==> Classroom ==> Grading
-    Projects ==> Classroom
-    Gate ==>|No License| Personal ==> Projects`
+User["Student or teacher"] --> Org["Role and license"]
+Org --> Access{"Licensed?"}
+Access -->|No| Personal["Personal project"]
+Access -->|Yes| Lesson["Classroom lesson"]
+Lesson --> IDE["Browser IDE"]
+Personal --> IDE
+IDE --> Run["Web or Python"]
+Run -. output .-> IDE
+IDE --> Save[("Project storage")]
+Save -->|Assigned work| Feedback["Classroom feedback"]`
       ),
     },
     desktop: {
@@ -121,35 +108,36 @@ const diagrams = {
         diagramConfig.FLOWCHART_INIT,
         `flowchart LR
 
-    Student([Student])
-    Teacher([Teacher])
-    Admin([Admin])
+subgraph Governance["Identity and licensing"]
+  direction TB
+  Admin(["Administrator"]) --> Org["Organization roles"]
+  Learner(["Student or teacher"]) --> Gate{"Institutional access?"}
+  Org --> Gate
+  Gate -->|No| Personal["Personal project access"]
+  Gate -->|Yes| Access["Licensed classroom access"]
+end
 
-    subgraph Governance[Organization Governance]
-      Org[Organizations + Roles]
-      Gate{Licensed Access?}
-      Personal[Personal Project Access]
-    end
+subgraph Workspace["Learning workspace"]
+  direction TB
+  Lesson["Lesson instructions"] --> Editor["Three-panel browser IDE"]
+  Editor --> Runtime["Web or Python execution"]
+  Runtime -. output .-> Editor
+  Editor --> Save[("Project storage")]
+end
 
-    subgraph Learning[Learning Workspace]
-      Content[Lesson Content]
-      IDE[3-Panel Browser IDE]
-      Runtime[Web + Python Runtime]
-      Projects[(Project Storage)]
-    end
+subgraph Classroom["Classroom operations"]
+  direction TB
+  Teacher(["Teacher"]) --> ClassroomView["Classroom workspace"]
+  StudentWork["Student submissions"] --> ClassroomView
+  ClassroomView --> Feedback["Grades and feedback"]
+end
 
-    subgraph Instruction[Classroom Operations]
-      Classroom[Classroom Workspace]
-      Grading[Feedback + Reports]
-    end
-
-    Admin ==> Org ==> Gate
-    Student ==> Gate
-    Teacher ==> Gate
-    Gate ==>|Licensed| Content ==> IDE ==> Runtime
-    IDE ==> Projects ==> Classroom ==> Grading
-    Teacher ==> Classroom
-    Gate ==>|No License| Personal ==> Projects`
+Governance -->|Learning or personal work| Workspace
+Workspace -->|Licensed assignments| Classroom
+Classroom -. revision feedback .-> Workspace
+class Admin,Learner,Teacher layerPresentation
+class Save datastore
+class Runtime layerInfrastructure`
       ),
     },
     description: [

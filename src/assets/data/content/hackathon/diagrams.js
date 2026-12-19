@@ -20,25 +20,15 @@ const diagrams = {
         diagramConfig.MOBILE_FLOWCHART_INIT,
         `flowchart TB
 
-Tech[Technician + Current Repair]
-Capture[Voice Capture]
-Intent[NLP Intent Parser]
-Confidence{Intent Clear?}
-Clarify[Ask for Clarification]
-Context[Load Repair Context]
-Resolve[Resolve Current Step]
-Guide[Speak Guidance]
-Action[Perform Physical Action]
-Confirm{Step Confirmed?}
-Complete[Repair Complete]
-Next[Advance Workflow State]
-
-Tech ==> Capture ==> Intent ==> Confidence
-Confidence ==>|No| Clarify -. retry command .-> Tech
-Confidence ==>|Yes| Context ==> Resolve ==> Guide ==> Action ==> Confirm
-Confirm ==>|Yes + Final| Complete
-Confirm ==>|Yes + More Steps| Next -. next command .-> Tech
-Confirm ==>|No| Guide`
+Tech["Technician"] --> Voice["Voice command"]
+Voice --> Clear{"Intent clear?"}
+Clear -->|No| Voice
+Clear -->|Yes| Step["Find repair step"]
+Step --> Guide["Speak guidance"]
+Guide --> Action["Perform step"]
+Action --> Done{"Confirmed?"}
+Done -->|No| Guide
+Done -->|Yes| Next["Advance or finish"]`
       ),
     },
     desktop: {
@@ -46,33 +36,36 @@ Confirm ==>|No| Guide`
         diagramConfig.FLOWCHART_INIT,
         `flowchart LR
 
-subgraph Input[Hands-Free Input]
-  Tech[Technician + Current Repair]
-  Capture[Voice Capture]
-  Intent[NLP Intent Parser]
-  Confidence{Intent Clear?}
-  Clarify[Ask for Clarification]
+subgraph Input["Hands-free input"]
+  direction TB
+  Tech(["Technician"]) --> Capture["Capture spoken command"]
+  Capture --> Intent["Recognize repair intent"]
+  Intent --> Clear{"Intent understood?"}
+  Clear -->|No| Clarify["Ask for clarification"]
+  Clarify -. repeat .-> Tech
 end
 
-subgraph Workflow[Repair-State Resolution]
-  Context[Load Repair Context]
-  Resolve[Resolve Current Step]
-  Next[Advance Workflow State]
+subgraph Workflow["Repair context"]
+  direction TB
+  Identify["Load active repair"] --> Step["Resolve current step"]
+  Step --> Guidance["Return spoken guidance"]
 end
 
-subgraph Guidance[Guidance + Confirmation]
-  Guide[Speak Guidance]
-  Action[Perform Physical Action]
-  Confirm{Step Confirmed?}
-  Complete[Repair Complete]
+subgraph Confirm["Physical work"]
+  direction TB
+  Action["Perform repair action"] --> Done{"Step confirmed?"}
+  Done -->|No| Repeat["Repeat guidance"]
+  Done -->|Yes| Remaining{"More steps?"}
+  Remaining -->|Yes| Advance["Advance repair state"]
+  Remaining -->|No| Complete(["Repair complete"])
 end
 
-Tech ==> Capture ==> Intent ==> Confidence
-Confidence ==>|No| Clarify -. retry command .-> Tech
-Confidence ==>|Yes| Context ==> Resolve ==> Guide ==> Action ==> Confirm
-Confirm ==>|Yes + Final| Complete
-Confirm ==>|Yes + More Steps| Next -. next command .-> Tech
-Confirm ==>|No| Guide`
+Input -->|Actionable intent| Workflow
+Workflow -->|Current instruction| Confirm
+Confirm -. repeat or next command .-> Input
+class Tech layerPresentation
+class Intent,Step layerApplication
+class Complete layerPersistence`
       ),
     },
     description: [
@@ -96,54 +89,45 @@ Confirm ==>|No| Guide`
         diagramConfig.MOBILE_FLOWCHART_INIT,
         `flowchart TB
 
-Tech[Technician]
-Capture[Voice Capture]
-STT[Speech-to-Text]
-Intent[NLP Intent]
-Clear{Confidence Sufficient?}
-Clarify[Clarification Prompt]
-Lambda[AWS Lambda]
-Engine[Instruction Engine]
-Step[Resolved Repair Step]
-Final{Repair Complete?}
-Audio[Spoken Guidance]
-Done[Completion Confirmation]
-
-Tech ==> Capture ==> STT ==> Intent ==> Clear
-Clear ==>|No| Clarify -. repeat .-> Tech
-Clear ==>|Yes| Lambda ==> Engine ==> Step ==> Final
-Final ==>|No| Audio -. next command .-> Tech
-Final ==>|Yes| Done`
+Tech["Technician"] --> Speech["Capture + transcribe"]
+Speech --> Clear{"Intent clear?"}
+Clear -->|No| Tech
+Clear -->|Yes| Lambda["AWS Lambda"]
+Lambda --> Step["Resolve step"]
+Step --> Done{"Repair done?"}
+Done -->|No| Guide["Next instruction"]
+Done -->|Yes| Finish["Confirm finish"]`
       ),
     },
     desktop: {
       diagram: diagram(
         diagramConfig.SEQUENCE_INIT,
         `sequenceDiagram
-participant Tech as Technician
-participant Mic as Voice Capture
-participant STT as Speech-to-Text
-participant NLP as NLP Engine
-participant Lambda as AWS Lambda
-participant Engine as Instruction Engine
-participant Audio as Audio Output
 
-Tech ->> Mic: Speak repair command
-Mic ->> STT: Capture audio stream
-STT -->> NLP: Return transcript
-alt Intent confidence is low
-  NLP -->> Audio: Request clarification
-  Audio -->> Tech: Ask technician to repeat
-else Intent is actionable
-  NLP ->> Lambda: Send structured intent
-  Lambda ->> Engine: Resolve current repair step
-  Engine -->> Lambda: Return step and completion state
-  alt Repair has more steps
-    Lambda -->> Audio: Send next instruction
+participant Tech as Technician
+participant Mic as Capture
+participant STT as Speech
+participant NLP as Intent
+participant API as Lambda
+participant Engine as Repair engine
+participant Audio as Audio
+
+Tech ->> Mic: Speak command
+Mic ->> STT: Captured audio
+STT -->> NLP: Transcript
+alt Unclear intent
+  NLP -->> Audio: Clarify command
+  Audio -->> Tech: Ask to repeat
+else Actionable intent
+  NLP ->> API: Structured intent
+  API ->> Engine: Resolve repair step
+  Engine -->> API: Step and repair state
+  alt More steps
+    API -->> Audio: Next instruction
     Audio -->> Tech: Speak guidance
-  else Repair is complete
-    Lambda -->> Audio: Send completion confirmation
-    Audio -->> Tech: Confirm repair completion
+  else Finished
+    API -->> Audio: Completion
+    Audio -->> Tech: Confirm repair
   end
 end`
       ),

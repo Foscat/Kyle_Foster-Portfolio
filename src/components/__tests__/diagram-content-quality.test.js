@@ -13,6 +13,7 @@ import { diagramValues as smuDiagrams } from "assets/data/content/smu/diagrams.j
 import { diagramValues as steDiagrams } from "assets/data/content/sanderson-technology-enterprises/diagrams.js";
 import { diagramValues as sideProjectDiagrams } from "assets/data/content/side-projects/diagrams.js";
 import { DIAGRAM_ENTRIES } from "../../../playwright/fixtures/diagrams.js";
+import { MERMAID_RENDER_CONFIG } from "components/features/CustomDiagram/core/architecture.config.js";
 
 const DIAGRAM_REGISTRIES = [
   ["home", homeDiagrams],
@@ -84,6 +85,31 @@ describe("Portfolio diagram product-story quality", () => {
 
     expect(ids).toHaveLength(25);
     expect(new Set(ids).size).toBe(25);
+  });
+
+  it("defines a distinct desktop and vertical mobile source for all 25 diagrams", () => {
+    expect(variantEntries).toHaveLength(50);
+    for (const { diagramBlock } of diagramEntries) {
+      const variants = new Map(extractVariants(diagramBlock));
+      expect(Array.from(variants.keys()).sort(), diagramBlock.id).toEqual(["desktop", "mobile"]);
+      const mobile = stripInitBlock(variants.get("mobile"));
+      const desktop = stripInitBlock(variants.get("desktop"));
+      expect(mobile, diagramBlock.id).toMatch(/^flowchart TB\b/u);
+      expect(mobile, diagramBlock.id).not.toBe(desktop);
+    }
+  });
+
+  it("keeps all authored diagram variants on the shared Dagre layout", () => {
+    expect(MERMAID_RENDER_CONFIG.layout).toBe("dagre");
+    for (const { diagramBlock } of diagramEntries) {
+      for (const [variant, source] of extractVariants(diagramBlock)) {
+        const init = source.match(/^\s*%%\{init:([\s\S]*?)\}%%/u);
+        expect(init, `${diagramBlock.id}/${variant}`).not.toBeNull();
+        const config = JSON.parse(init[1]);
+        expect(config.layout ?? MERMAID_RENDER_CONFIG.layout).toBe("dagre");
+        expect(config.flowchart?.layout ?? "dagre").toBe("dagre");
+      }
+    }
   });
 
   it("maps every diagram into rendered browser coverage", () => {

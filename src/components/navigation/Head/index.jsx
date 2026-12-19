@@ -14,6 +14,7 @@ import {
   SITE_LOCALE,
   SITE_NAME,
   SITE_THEME_COLOR,
+  PROFILE_LINKS,
   buildStructuredData,
   resolveRouteSeo,
 } from "assets/data/seoRouteRegistry.js";
@@ -77,8 +78,9 @@ export default function Head() {
         <link rel="canonical" href={routeSeo.canonicalUrl} />
         <link rel="alternate" hrefLang="en-US" href={routeSeo.canonicalUrl} />
         <link rel="alternate" hrefLang="x-default" href={routeSeo.canonicalUrl} />
-        <link rel="me" href="https://github.com/Foscat" />
-        <link rel="me" href="https://www.linkedin.com/in/kylefoster-dev/" />
+        {PROFILE_LINKS.map((href) => (
+          <link key={href} rel="me" href={href} />
+        ))}
       </Helmet>
 
       {/* React 19 does not hoist inline JSON-LD, so keep route-aware structured data in the document head explicitly. */}

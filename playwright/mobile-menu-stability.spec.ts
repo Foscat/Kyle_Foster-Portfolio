@@ -33,10 +33,12 @@ test.describe("Website Navigation Drawer Stability", () => {
     await expect(page.getByRole("heading", { name: "Website Navigation" })).toBeVisible();
     await expect(page.getByTestId("mobile-resume-trigger-wrapper")).toBeVisible();
 
-    const colorTrigger = page.getByRole("button", { name: /open color settings/i }).first();
+    const colorTrigger = page
+      .getByRole("dialog", { name: "Website Navigation" })
+      .getByRole("button", { name: /open theme settings/i });
     await expect(colorTrigger).toBeVisible();
     await colorTrigger.click();
-    const colorDialog = page.getByRole("dialog", { name: /color settings/i });
+    const colorDialog = page.getByRole("dialog", { name: /appearance settings/i });
     await expect(colorDialog).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(colorDialog).toBeHidden();
@@ -89,10 +91,12 @@ test.describe("Website Navigation Drawer Stability", () => {
     await expect(page.getByRole("heading", { name: "Website Navigation" })).toBeVisible();
     await expect(page.getByTestId("mobile-resume-trigger-wrapper")).toBeVisible();
 
-    const colorTrigger = page.getByRole("button", { name: /open color settings/i }).first();
+    const colorTrigger = page
+      .getByRole("dialog", { name: "Website Navigation" })
+      .getByRole("button", { name: /open theme settings/i });
     await expect(colorTrigger).toBeVisible();
     await colorTrigger.click();
-    const colorDialog = page.getByRole("dialog", { name: /color settings/i });
+    const colorDialog = page.getByRole("dialog", { name: /appearance settings/i });
     await expect(colorDialog).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(colorDialog).toBeHidden();

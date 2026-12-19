@@ -55,7 +55,8 @@ Resolve the published button styling for an action rendered as a native link.
 
 ### readAppearance()
 
-Reads previously saved appearance settings independently so an obsolete value cannot invalidate the others.
+Restores valid saved preferences and migrates exact, unversioned former defaults.
+A missing optional preference is treated as its former default for migration.
 
 **Returns**
 

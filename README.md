@@ -11,10 +11,11 @@ Production-focused React portfolio application built around section-driven conte
 ## Current Implementation (December 2026)
 
 - The portfolio uses STE-USK-React 2.5.0, Motion Style CSS 1.1.0, UI Style Kit CSS 2.9.0, Layout Style CSS 3.2.3, Interactive Surface CSS 1.7.3, and UI Style Kit Icons 2.0.1.
-- The appearance menu provides 25 palettes, 20 visual presets, 20 layout personalities, light/dark/high-contrast modes, three densities, and three surface levels. Catalogs and default preferences are defined in `stesystem.config.js`.
-- The icon asset build prepares the installed themed and monochrome collection under `public/vendor/ui-style-kit-icons/`. The theme-aware favicon manifest covers every published palette in light, dark, and contrast modes.
+- The labeled Theme and light/dark controls are available directly in the header. The default is Midnight Gold in dark mode with Technical Blueprint visual and layout presets. The appearance dialog provides 25 palettes, 20 visual presets, 20 layout personalities, three densities, three surface levels, and a reset to default. Known unversioned former defaults migrate once and customized choices are retained.
+- The icon asset build prepares the installed themed and monochrome collection under `public/vendor/ui-style-kit-icons/`. Filled action icons inherit their semantic control foreground. The theme-aware favicon manifest covers every published palette in light, dark, and contrast modes.
 - The STE case study covers platform tooling, Core, Payments, Workforce, Setup, SYS, DCS, equipment rental, and the shared interface system.
 - The HTML resume is maintained in `src/assets/data/content/resumeData.js`. Its download uses the original supplied `public/resume/Kyle-Foster-Resume-2026-12.pdf`.
+- The production build emits route-specific, readable HTML case-study sections using shared professional copy, links to published work and the resume, canonical metadata, structured profile data, and the indexable sitemap.
 
 ## Project Goals
 
@@ -65,6 +66,23 @@ The app runs without custom `.env` values, but these variables are supported:
 - `VITE_CONTACT_API_URL`: Contact service base URL or full `/api/contact` endpoint.
 - `VITE_WEB_VITALS_ENDPOINT`: Production endpoint for metrics ingestion.
 - `VITE_LOG_WEB_VITALS`: Set to `"true"` to log web vitals in development.
+
+### Contact service contract
+
+The contact form and first-party meeting request share the following HTTP request.
+
+```http
+POST /api/contact
+Content-Type: application/json
+```
+
+`VITE_CONTACT_API_URL` accepts the service base URL or the complete endpoint URL. The JSON request body contains three string fields.
+
+- `name` is the sender's name.
+- `email` is the sender's email address.
+- `message` contains the formatted contact or meeting-request details.
+
+The client accepts successful HTTP 2xx responses and uses an optional JSON `message` field as confirmation. It supplies fallback success text if that field is absent. Non-2xx responses are treated as failures, with the optional JSON `message` available to the request handler. Requests are aborted after 60 seconds, and the form displays recoverable error or timeout feedback. Meeting requests remain pending confirmation.
 
 ## Quick Start
 
@@ -163,6 +181,8 @@ npm run diagrams:check
 npm run diagrams:assets
 npm run diagrams:test
 ```
+
+Each registered diagram supplies a detailed desktop source and a simplified mobile source. The renderer uses the classic Dagre layout. To generate transparent desktop and mobile PNGs using the installed Mermaid bundle, run `node scripts/diagrams/render-diagram-pngs.js`. The default output directory is `docs/diagrams`. Set `DIAGRAM_PNG_OUTPUT_DIR` for a temporary verification location.
 
 Documentation:
 

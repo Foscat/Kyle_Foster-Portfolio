@@ -10,8 +10,14 @@ import { Footer, UnifiedNavigation } from "components/navigation";
 import { PageHeader } from "components/layout";
 import { SectionRenderer } from "components/renderers";
 import resumeData from "assets/data/content/resumeData.js";
+import { CONTACT_INTRO } from "assets/data/content/portfolioCopy.js";
 import { PageRoute } from "types/navigation.types";
 import ResumePreviewTrigger from "components/features/ResumePreview/ResumePreviewTrigger";
+import {
+  RESUME_PDF_FILENAME,
+  RESUME_PDF_URL,
+} from "components/features/ResumePreview/resumePdfExport.js";
+import Btn from "components/ui/Btn";
 import MeetingScheduler from "components/features/MeetingScheduler";
 import "./styles.css";
 import { contactSections } from "@/assets/data";
@@ -20,6 +26,14 @@ import { BlockType, Size, Variant } from "types/ui.types";
 
 const CONTACT_ENDPOINT_PATH = "/api/contact";
 const CONTACT_REQUEST_TIMEOUT_MS = 60_000;
+
+/**
+ * JSON payload shared by the portfolio contact and meeting-request forms.
+ * @typedef {Object} ContactRequestPayload
+ * @property {string} name - Sender's name.
+ * @property {string} email - Sender's email address.
+ * @property {string} message - Formatted contact or meeting-request details.
+ */
 
 /**
  * Resolve the contact API endpoint from Vite configuration.
@@ -82,7 +96,7 @@ const buildContactMessage = (formValue) => {
  * Build the payload expected by the deployed email microservice.
  *
  * @param {Object} formValue - Form values emitted by the schema-driven form.
- * @returns {{name: string, email: string, message: string}} Contact API payload.
+ * @returns {ContactRequestPayload} Contact API payload.
  */
 export function buildContactRequestPayload(formValue = {}) {
   return {
@@ -102,7 +116,7 @@ const MEETING_TIME_LABELS = Object.freeze({
  * Build the email-service payload for a first-party meeting request.
  *
  * @param {Object} meetingRequest - Values emitted by the meeting-request form.
- * @returns {{name: string, email: string, message: string}} Contact API payload.
+ * @returns {ContactRequestPayload} Contact API payload.
  */
 export function buildMeetingRequestPayload(meetingRequest = {}) {
   const preferredTime = formatContactMessageValue(meetingRequest.preferredTime);
@@ -124,10 +138,15 @@ export function buildMeetingRequestPayload(meetingRequest = {}) {
 }
 
 /**
- * Send a normalized request to the portfolio contact service.
+ * Send a normalized JSON request to the portfolio contact service using POST /api/contact.
+ * The configured URL may identify the service base or the complete endpoint.
+ * Successful HTTP responses may provide a JSON message for the confirmation.
+ * Non-success responses reject the request, and requests time out after 60 seconds.
  *
- * @param {{name: string, email: string, message: string}} requestPayload - Email-service payload.
- * @returns {Promise<string>} Service confirmation message.
+ * @param {ContactRequestPayload} requestPayload - Payload sent as application/json.
+ * @returns {Promise<string>} Service confirmation message or default success text.
+ * @throws {Error} When the service rejects the request or a network failure occurs.
+ * @throws {DOMException} When the client aborts a timed-out request.
  */
 async function postContactRequest(requestPayload) {
   const controller = new AbortController();
@@ -224,7 +243,7 @@ export default function Contact() {
             <PageHeader
               className="contact-page-header"
               title="Contact Kyle Foster"
-              subTitle="Have a software engineering role, platform challenge, or collaboration in mind? Tell me what you are building and where you need help."
+              subTitle={CONTACT_INTRO}
             />
             <SectionRenderer section={contactSections[0]} />
             <div className="contact-resume-actions">
@@ -233,6 +252,14 @@ export default function Contact() {
                 resume={resumeData}
                 variant={Variant.PRIMARY}
                 size={Size.MD}
+              />
+              <Btn
+                text="Download PDF"
+                href={RESUME_PDF_URL}
+                download={RESUME_PDF_FILENAME}
+                variant={Variant.SUBTLE}
+                size={Size.MD}
+                icon="download"
               />
             </div>
             <SectionRenderer section={contactFormSection} />

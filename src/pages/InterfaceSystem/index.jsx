@@ -12,6 +12,7 @@ import {
   Table,
 } from "@sanderson-technology-enterprises/ste-usk-react";
 import { interfacePackages } from "assets/data/interfacePackages.js";
+import { INTERFACE_INTRO } from "assets/data/content/portfolioCopy.js";
 import { Footer, helpers, UnifiedNavigation } from "components/navigation";
 import ColorMenu from "components/features/ColorMenu";
 import Btn from "components/ui/Btn";
@@ -43,11 +44,7 @@ export default function InterfaceSystem() {
             <p className="portfolio-eyebrow">Open-source product infrastructure</p>
             <h1>The Interface System</h1>
             <p className="interface-hero__lead">Six packages compose one adaptable interface.</p>
-            <p>
-              Layout, theme, interaction, icons, motion, and accessible React composition each have
-              a clear responsibility. The same published contracts power this portfolio and STE
-              product surfaces.
-            </p>
+            <p>{INTERFACE_INTRO}</p>
           </Layout.Stack>
           <Card className="interface-hero__metrics">
             <Card.Body>
@@ -66,7 +63,7 @@ export default function InterfaceSystem() {
                 </div>
               </dl>
               <Layout.Cluster align="center" gap={2}>
-                <ColorMenu showTooltip={false} />
+                <ColorMenu triggerLabel="Open theme settings demo" />
                 <span>Try the appearance controls on this page.</span>
               </Layout.Cluster>
             </Card.Body>

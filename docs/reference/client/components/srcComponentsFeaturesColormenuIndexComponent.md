@@ -17,6 +17,9 @@ Presents persisted appearance choices and the optional high-contrast override.
 - `props` (`Object`) - Trigger presentation.
 - `props.size` (`string`, optional, default: `"sm"`) - Trigger size.
 - `props.showTooltip` (`boolean`, optional, default: `true`) - Enables the trigger tooltip.
+- `props.triggerLabel` (`string`, optional, default: `"Open theme settings"`) - Accessible name for the trigger.
+- `props.open` (`boolean`, optional) - Controlled dialog visibility for shared navigation shortcuts.
+- `props.onOpenChange` (`function`, optional) - Receives open and close requests.
 
 **Returns**
 

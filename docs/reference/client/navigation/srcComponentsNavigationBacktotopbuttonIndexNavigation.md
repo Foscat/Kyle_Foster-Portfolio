@@ -12,4 +12,4 @@ Shared return-to-top control respecting the current motion preference.
 
 **Returns**
 
-- `JSX.Element` - Responsive return-to-top control.
+- `JSX.Element` - Return-to-top control using the filled surface's semantic foreground.

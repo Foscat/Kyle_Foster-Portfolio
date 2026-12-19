@@ -123,13 +123,53 @@ describe("Btn", () => {
 
   it("uses the shared themed artwork and inherits the configured surface depth", () => {
     window.localStorage.setItem("portfolio-surface-level", "3");
-    renderWithProviders(<Btn icon="download" ariaLabel="Download resume" />);
+    renderWithProviders(<Btn icon="download" variant="subtle" ariaLabel="Download resume" />);
     const button = screen.getByRole("button", { name: "Download resume" });
     expect(button).toHaveClass("usk-button", "usk-icon-button");
     expect(button).toHaveAttribute("data-surface-level", "3");
     // eslint-disable-next-line testing-library/no-node-access -- The shared primitive itself has no accessible name.
-    expect(button.querySelector("usk-icon[name='download']")).toBeInTheDocument();
+    expect(button.querySelector("usk-icon[name='download']")).not.toHaveAttribute(
+      "variant",
+      "monochrome"
+    );
     window.localStorage.removeItem("portfolio-surface-level");
+  });
+
+  it("uses the semantic foreground for icons on filled surfaces", () => {
+    renderWithProviders(<Btn icon="download" variant="secondary" ariaLabel="Download resume" />);
+    const button = screen.getByRole("button", { name: "Download resume" });
+    expect(
+      // eslint-disable-next-line testing-library/no-node-access -- The SVG artwork is owned by the shared icon element.
+      button.querySelector("usk-icon[name='download'][variant='monochrome']")
+    ).toBeInTheDocument();
+  });
+
+  it("describes icon-only actions on hover and keyboard focus", async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<Btn icon="download" ariaLabel="Download resume" />);
+    const button = screen.getByRole("button", { name: "Download resume" });
+    await user.hover(button);
+    expect(screen.getByRole("tooltip")).toHaveTextContent("Download resume");
+    await user.unhover(button);
+    expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+    await user.tab();
+    expect(button).toHaveAccessibleDescription("Download resume");
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+  });
+
+  it("shows the shared tooltip on native action links without changing the destination", async () => {
+    const user = userEvent.setup();
+    renderWithProviders(
+      <Btn icon="external-link" ariaLabel="Visit GitHub" href="https://github.com/Foscat" />
+    );
+    const link = screen.getByRole("link", { name: "Visit GitHub" });
+    expect(link).toHaveAttribute("href", "https://github.com/Foscat");
+    await user.hover(link);
+    expect(screen.getByRole("tooltip")).toHaveTextContent("Visit GitHub");
+    await user.unhover(link);
+    await user.tab();
+    expect(link).toHaveAccessibleDescription("Visit GitHub");
   });
 
   it("honors native aria-label passthrough for icon-only usage", () => {
