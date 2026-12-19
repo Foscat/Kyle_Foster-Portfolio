@@ -10,12 +10,13 @@ Accessible light and dark mode controls using shared STE buttons and artwork.
 
 ### module.exports()
 
-Renders the two explicitly selectable color modes.
+Renders named light and dark choices, or a compact one-click toggle for the header.
 
 **Parameters**
 
 - `props` (`Object`) - Control presentation.
 - `props.size` (`string`, optional, default: `"md"`) - Button size.
+- `props.compact` (`boolean`, optional, default: `false`) - Shows the selected mode and switches directly to the other mode.
 
 **Returns**
 

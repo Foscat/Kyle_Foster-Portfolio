@@ -252,7 +252,7 @@ async function getPersistentLayerMeasurement(page: Page) {
 }
 
 test.describe("route section navigation responsive behavior", () => {
-  test("unified navigation spans the viewport and keeps every visible control on one row", async ({
+  test("unified navigation spans the viewport and keeps the appearance controls reachable", async ({
     page,
   }) => {
     test.setTimeout(90_000);
@@ -299,6 +299,7 @@ test.describe("route section navigation responsive behavior", () => {
             root.scrollWidth - root.clientWidth,
             body.scrollWidth - body.clientWidth
           ),
+          appearance: box(document.querySelector(".unified-navigation__appearance")),
           brand: box(document.querySelector(".unified-navigation__brand")),
           desktopNavigation: box(document.querySelector(".unified-navigation__desktop")),
           pageSidebarCount: document.querySelectorAll(".page-sidebar").length,
@@ -322,7 +323,7 @@ test.describe("route section navigation responsive behavior", () => {
       ).toBeLessThanOrEqual(1);
       expect(measurement.shell?.top, label).toBe(0);
       expect(measurement.horizontalOverflow, label).toBeLessThanOrEqual(1);
-      if (viewport.width >= 1050) expect(measurement.desktopNavigation, label).not.toBeNull();
+      if (viewport.width >= 1200) expect(measurement.desktopNavigation, label).not.toBeNull();
       else expect(measurement.desktopNavigation, label).toBeNull();
       expect(measurement.sectionNavigation, label).not.toBeNull();
       expect(measurement.sectionNavigation?.top || 0, label).toBeGreaterThanOrEqual(
@@ -332,13 +333,26 @@ test.describe("route section navigation responsive behavior", () => {
         (measurement.shell?.bottom || 0) + 1
       );
       expect(Math.max(...centerValues) - Math.min(...centerValues), label).toBeLessThanOrEqual(2);
+      expect(measurement.appearance, label).not.toBeNull();
+      expect(measurement.appearance?.left, label).toBeGreaterThanOrEqual(
+        measurement.shell?.left || 0
+      );
+      expect(measurement.appearance?.right, label).toBeLessThanOrEqual(
+        measurement.shell?.right || 0
+      );
+      expect(measurement.appearance?.bottom, label).toBeLessThanOrEqual(
+        measurement.shell?.bottom || 0
+      );
       const shellCenter = ((measurement.shell?.left || 0) + (measurement.shell?.right || 0)) / 2;
       const brandCenter = ((measurement.brand?.left || 0) + (measurement.brand?.right || 0)) / 2;
-      if (viewport.width < 1050) {
+      if (viewport.width < 700) {
         expect(Math.abs(brandCenter - shellCenter), `${label}: centered brand`).toBeLessThanOrEqual(
           1
         );
-      } else {
+        expect(measurement.appearance?.top, label).toBeGreaterThanOrEqual(
+          measurement.controls[0].bottom
+        );
+      } else if (viewport.width >= 1200) {
         expect(brandCenter, `${label}: brand precedes desktop navigation`).toBeLessThan(
           measurement.desktopNavigation?.left || 0
         );
@@ -371,7 +385,7 @@ test.describe("route section navigation responsive behavior", () => {
         return Math.abs(brand.left + brand.width / 2 - (shell.left + shell.width / 2));
       });
 
-      if (viewport.width < 1050)
+      if (viewport.width < 700)
         expect(centerDelta, `centered home brand at ${viewport.width}px`).toBeLessThanOrEqual(1);
       else await expect(page.getByRole("navigation", { name: "Primary site links" })).toBeVisible();
     }
@@ -415,7 +429,7 @@ test.describe("route section navigation responsive behavior", () => {
       }
     });
 
-    test("keeps opposed icon triggers and the centered brand at compact widths", async ({
+    test("keeps opposed icon triggers and readable appearance controls at compact widths", async ({
       page,
     }) => {
       await preparePageForStableTests(page, { theme: "dark" });
@@ -435,12 +449,14 @@ test.describe("route section navigation responsive behavior", () => {
           measurement.sectionNavigation?.left,
           `section trigger at ${width}px`
         ).toBeGreaterThan(measurement.brand?.right || 0);
-        expect(
-          Math.abs((measurement.brandCenter || 0) - (measurement.shellCenter || 0)),
-          `centered brand at ${width}px`
-        ).toBeLessThanOrEqual(1);
+        if (width < 700) {
+          expect(
+            Math.abs((measurement.brandCenter || 0) - (measurement.shellCenter || 0)),
+            `centered brand at ${width}px`
+          ).toBeLessThanOrEqual(1);
+        }
         expect(measurement.navigationShell?.height, `header row at ${width}px`).toBeLessThanOrEqual(
-          104
+          116
         );
       }
     });

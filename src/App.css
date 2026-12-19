@@ -81,6 +81,17 @@ body {
   padding-inline: var(--page-gutter);
 }
 
+/* Directional React tooltips must remain outside the layout, including presets
+   that style static tooltip chips with relative positioning. */
+.portfolio-interface .usk-tooltip-anchor > .usk-tooltip {
+  position: absolute;
+  inline-size: max-content;
+  max-inline-size: min(20rem, calc(100vw - 2rem));
+  overflow-wrap: anywhere;
+  white-space: normal;
+  pointer-events: none;
+}
+
 section[id],
 .scroll-anchor,
 [id="professional-experience"] {
@@ -182,9 +193,15 @@ html[data-a11y-high-contrast="true"] :focus-visible {
 }
 
 .static-route-snapshot h1,
+.static-route-snapshot h2,
 .static-route-snapshot p,
 .static-route-snapshot ul {
   margin: 0;
+}
+
+.static-route-snapshot section {
+  display: grid;
+  gap: 0.5rem;
 }
 
 .static-route-snapshot nav ul {

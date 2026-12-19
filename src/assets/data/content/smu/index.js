@@ -7,6 +7,7 @@
 import { BlockType } from "types/ui.types.js";
 import diagrams from "./diagrams.js";
 import imgObjs from "assets/images/smu";
+import { EARLIER_WORK_COPY } from "../portfolioCopy.js";
 
 /**
  * @description SMU – Page Section Data ------------------------------------------------------------ Academic projects demonstrating early-stage growth, teamwork, and problem-solving progression. /
@@ -29,14 +30,7 @@ const smuSections = [
         content: [
           {
             type: "p",
-            children: [
-              { type: "text", text: "My time at " },
-              { type: "strong", text: "Southern Methodist University" },
-              {
-                type: "text",
-                text: " marked the start of my move into professional software development. This phase was less about memorizing syntax and more about learning how software systems are designed, reasoned about, and improved over time.",
-              },
-            ],
+            children: [{ type: "text", text: EARLIER_WORK_COPY.education.body }],
           },
           {
             type: "p",
@@ -134,14 +128,7 @@ const smuSections = [
         content: [
           {
             type: "p",
-            children: [
-              { type: "text", text: "I built " },
-              { type: "strong", text: "Gif Freak" },
-              {
-                type: "text",
-                text: ", a lightweight client-side application that integrates with the Giphy API to fetch and render animated content based on user input.",
-              },
-            ],
+            children: [{ type: "text", text: EARLIER_WORK_COPY.api.body }],
           },
           {
             type: "p",
@@ -528,7 +515,7 @@ const smuSections = [
             children: [
               {
                 type: "text",
-                text: "Stock Memer combined real-time stock data with user-generated content, allowing users to explore market trends while creating memes tied to specific stocks.",
+                text: EARLIER_WORK_COPY.stocks.body,
               },
             ],
           },
@@ -840,17 +827,7 @@ const smuSections = [
         content: [
           {
             type: "p",
-            children: [
-              {
-                type: "text",
-                text: "Scion Matches was my capstone project and marked a shift toward building ",
-              },
-              { type: "strong", text: "impact-driven software" },
-              {
-                type: "text",
-                text: ". I designed and implemented the core matching algorithm, translating survey responses into compatibility scores.",
-              },
-            ],
+            children: [{ type: "text", text: EARLIER_WORK_COPY.capstone.body }],
           },
           {
             type: "p",

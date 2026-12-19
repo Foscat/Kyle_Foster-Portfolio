@@ -29,66 +29,72 @@ const surfaceOptions = SURFACE_LEVELS.map((value) => ({
  * @param {Object} props - Trigger presentation.
  * @param {string} [props.size="sm"] - Trigger size.
  * @param {boolean} [props.showTooltip=true] - Enables the trigger tooltip.
+ * @param {string} [props.triggerLabel="Open theme settings"] - Accessible name for the trigger.
+ * @param {boolean} [props.open] - Controlled dialog visibility for shared navigation shortcuts.
+ * @param {Function} [props.onOpenChange] - Receives open and close requests.
  * @returns {JSX.Element} Appearance settings trigger and modal.
  */
-export default function ColorMenu({ size = "sm", showTooltip = true }) {
-  const [open, setOpen] = useState(false);
-  const [draftContrast, setDraftContrast] = useState(null);
+export default function ColorMenu({
+  size = "sm",
+  showTooltip = true,
+  triggerLabel = "Open theme settings",
+  open,
+  onOpenChange,
+}) {
+  const [internalOpen, setInternalOpen] = useState(false);
+  const [draftContrast, setDraftContrast] = useState(undefined);
   const { accessibilityOverrides, systemHighContrast, setHighContrastOverride } = useResponsive();
   const { density, setDensity, surfaceLevel, setSurfaceLevel, resetAppearance } = useTheme();
-  const hasContrastChange = draftContrast !== accessibilityOverrides.highContrast;
+  const contrast =
+    draftContrast === undefined ? accessibilityOverrides.highContrast : draftContrast;
+  const hasContrastChange = contrast !== accessibilityOverrides.highContrast;
   const controlSize = ["sm", "md", "lg"].includes(size) ? size : "md";
-  const openMenu = () => {
-    setDraftContrast(accessibilityOverrides.highContrast);
-    setOpen(true);
+  const changeOpen = (next) => {
+    if (!next) setDraftContrast(undefined);
+    if (open === undefined) setInternalOpen(next);
+    onOpenChange?.(next);
   };
   const applyContrast = () => {
-    setHighContrastOverride(draftContrast);
-    setOpen(false);
+    setHighContrastOverride(contrast);
+    changeOpen(false);
   };
 
   return (
     <>
       <Button
-        aria-label="Open color settings"
+        aria-label={triggerLabel}
+        aria-expanded={open ?? internalOpen}
         size={controlSize}
         variant="neutral"
         surfaceLevel={surfaceLevel}
-        tooltip={showTooltip ? "Appearance" : undefined}
-        iconOnly={<Icon name="palette" size="1.3rem" />}
-        onClick={openMenu}
-      />
+        tooltip={showTooltip ? "Theme and layout settings" : undefined}
+        tooltipPlacement="bottom"
+        leftIcon={<Icon name="palette" size="1.1rem" />}
+        onClick={() => changeOpen(true)}
+      >
+        Theme
+      </Button>
       <Modal
-        open={open}
-        onOpenChange={setOpen}
-        title="Color Settings"
+        open={open ?? internalOpen}
+        onOpenChange={changeOpen}
+        title="Appearance settings"
         size="md"
         className="portfolio-settings"
         description="Appearance choices save immediately. Apply contrast to save its separate override."
         footer={
           <Layout.Cluster gap={2} className="portfolio-settings__actions">
-            <Button
-              size="sm"
-              variant="ghost"
-              aria-label="Reset color changes"
-              onClick={resetAppearance}
-            >
-              Reset
+            <Button size="sm" variant="neutral" onClick={resetAppearance}>
+              Reset to default
             </Button>
             <Button
               size="sm"
               variant="neutral"
-              aria-label="Close color settings"
-              onClick={() => setOpen(false)}
+              aria-label="Close appearance settings"
+              onClick={() => changeOpen(false)}
             >
               Close
             </Button>
-            <Button
-              size="sm"
-              disabled={!hasContrastChange}
-              aria-label="Apply color changes"
-              onClick={applyContrast}
-            >
+            <Button size="sm" disabled={!hasContrastChange} onClick={applyContrast}>
               Apply contrast
             </Button>
           </Layout.Cluster>
@@ -121,14 +127,14 @@ export default function ColorMenu({ size = "sm", showTooltip = true }) {
           <Layout.Cluster gap={3} className="portfolio-settings__contrast">
             <Form.Toggle
               label="High contrast"
-              checked={draftContrast ?? systemHighContrast}
-              helpText={draftContrast === null ? "Using system preference" : "Manual override"}
+              checked={contrast ?? systemHighContrast}
+              helpText={contrast === null ? "Using system preference" : "Manual override"}
               onChange={(event) => setDraftContrast(event.target.checked)}
             />
             <Button
               variant="ghost"
               size="sm"
-              disabled={draftContrast === null}
+              disabled={contrast === null}
               aria-label="High contrast: use system setting"
               onClick={() => setDraftContrast(null)}
             >

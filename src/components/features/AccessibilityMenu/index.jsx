@@ -181,12 +181,14 @@ function TextScaleRow({ id, title, description, value, onChange, disabled = fals
  * @prop {boolean} enableHotkey - Whether to enable the hotkey for opening the menu.
  * @prop {number} openRequest - Monotonic request for opening from the site navigation shortcut.
  * @prop {boolean} showTooltip - Whether to show tooltips for the menu items.
+ * @prop {string} [buttonText=""] - Visible trigger label for navigation utilities.
  * @returns {JSX.Element} The rendered accessibility menu component.
  */
 export default function AccessibilityMenu({
   size = Size.SM,
   enableHotkey = false,
   showTooltip = true,
+  buttonText = "",
   openRequest = 0,
 }) {
   const [open, setOpen] = useState(false);
@@ -522,12 +524,13 @@ export default function AccessibilityMenu({
 
       <Btn
         icon={"contrast"}
+        text={buttonText}
         size={size}
         variant={Variant.PRIMARY}
         noBG
         className="a11y-menu-trigger"
         ariaLabel="Open accessibility settings"
-        tooltip={showTooltip ? `Accessibility settings (${HOTKEY_LABEL})` : undefined}
+        tooltip={showTooltip ? `Accessibility settings (${HOTKEY_LABEL})` : false}
         onClick={openMenu}
       />
 

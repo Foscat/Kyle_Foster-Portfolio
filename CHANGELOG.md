@@ -8,11 +8,14 @@
 - Updated the STE case study with the modern Sanderson Technology Enterprises logo and verified SDK, Core, shared-module, operational-product, and interface-system work.
 - Updated the HTML resume to reflect STE work beginning in 2025 and the Founder & Product Engineer role from May 2026. The downloadable PDF is the original December 2026 master supplied by Kyle.
 - Reworked the Interface System case study and refreshed the homepage, project summaries, and search and social metadata.
+- Refined the homepage search title and description around Kyle's senior React and TypeScript engineering and platform architecture. Added readable case-study sections, direct evidence links, and resume access to the generated static route HTML.
 
 ### STE interface
 
 - Composed the interface using STE-USK-React 2.5.0, Motion Style CSS 1.1.0, UI Style Kit CSS 2.9.0, UI Style Kit Icons 2.0.1, Layout Style CSS 3.2.3, and Interactive Surface CSS 1.7.3.
 - Expanded the compact appearance switcher to all 25 published palettes, 20 UI presets, and 20 layout personalities, with three density settings and three surface levels.
+- Restored labeled Theme and light/dark commands to the header and labeled shortcuts to the website drawer. Midnight Gold dark mode is the default, and former default profiles migrate once while customized preferences carry forward.
+- Repaired filled action icon and link-label contrast, and added hover and keyboard-focus tooltips that stay outside the layout.
 - Generated favicons for every palette in light, dark, and high-contrast modes. Adopted the published themed icon collection.
 - Improved accessible navigation, dialogs, responsive action sizing, fullscreen diagram exploration, route loading, and reduced-motion behavior.
 

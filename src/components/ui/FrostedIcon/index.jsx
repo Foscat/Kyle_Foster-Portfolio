@@ -38,9 +38,12 @@ export default function FrostedIcon({
   const embedded = className.includes("btn-icon");
   const interactive = clickable && !embedded;
   const decorative = embedded || interactive || !ariaLabel;
+  const surfaceVariant = noBG ? "subtle" : variant === "neutral" ? "secondary" : variant;
+  const actionLabel = ariaLabel || tooltip || String(icon).replaceAll("-", " ");
   const artwork = (
     <Icon
       name={loading || spin ? "spinner" : icon}
+      variant={interactive && surfaceVariant !== "subtle" ? "monochrome" : undefined}
       size={dimensions[size] || dimensions.md}
       label={decorative ? undefined : ariaLabel}
       role="img"
@@ -52,14 +55,14 @@ export default function FrostedIcon({
   if (!interactive) return artwork;
   return (
     <Button
-      aria-label={ariaLabel || tooltip}
+      aria-label={actionLabel}
       iconOnly={artwork}
       onClick={onClick}
       variant={noBG ? "ghost" : "neutral"}
-      surfaceVariant={noBG ? "subtle" : variant === "neutral" ? "secondary" : variant}
+      surfaceVariant={surfaceVariant}
       surfaceLevel={surfaceLevel}
       isLoading={loading}
-      tooltip={tooltip}
+      tooltip={tooltip ?? actionLabel}
       aria-busy={loading}
     />
   );

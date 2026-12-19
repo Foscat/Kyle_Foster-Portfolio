@@ -44,10 +44,7 @@ test("renderRouteHtml writes route-specific canonical and crawler metadata", () 
   assert.match(html, /<script type="application\/ld\+json"[^>]*>/u);
   assert.match(html, /data-static-route-snapshot/u);
   assert.match(html, /<h1>Contact Kyle Foster<\/h1>/u);
-  assert.match(
-    html,
-    /Contact Kyle Foster about senior software engineering, React and platform architecture/u
-  );
+  assert.match(html, /Contact Kyle Foster about senior React and TypeScript software engineering/u);
   assert.match(
     html,
     /<p class="static-route-snapshot__eyebrow">Senior Software Engineer \| Platform Architect<\/p>/u
@@ -55,6 +52,62 @@ test("renderRouteHtml writes route-specific canonical and crawler metadata", () 
   assert.match(html, /href="\/codestream"/u);
   assert.doesNotMatch(html, /<div id="root"><\/div>/u);
   assert.doesNotMatch(html, /name="keywords"/u);
+});
+
+test("publishes meaningful case-study content and direct evidence links in the initial HTML", () => {
+  const home = renderRouteHtml(TEMPLATE, resolveRouteSeo(PageRoute.HOME, SITE_ORIGIN));
+  assert.match(
+    home,
+    /<title[^>]*>Kyle Foster \| Senior React &amp; TypeScript Software Engineer<\/title>/u
+  );
+  assert.match(home, /<h2>Sanderson Technology Enterprises<\/h2>/u);
+  assert.match(home, /<h2>CodeStream Studios<\/h2>/u);
+  assert.match(home, /href="\/resume\/Kyle-Foster-Resume-2026-12\.pdf"/u);
+  const ste = renderRouteHtml(
+    TEMPLATE,
+    resolveRouteSeo(PageRoute.SANDERSON_TECHNOLOGY_ENTERPRISES, SITE_ORIGIN)
+  );
+  assert.match(ste, /<h2>STE-SDK and CLI<\/h2>/u);
+  assert.match(ste, /validating manifests, inspecting package compatibility/u);
+  assert.match(ste, /<h2>Salvage Yard System<\/h2>/u);
+  assert.match(
+    ste,
+    /href="https:\/\/sandersontechnologyenterprises\.com\/work\/salvage-yard-system"/u
+  );
+  const codeStream = renderRouteHtml(
+    TEMPLATE,
+    resolveRouteSeo(PageRoute.PROFESSIONAL, SITE_ORIGIN)
+  );
+  assert.match(codeStream, /Dallas ISD/u);
+  assert.match(codeStream, /three-panel browser-based IDE/u);
+  const system = renderRouteHtml(
+    TEMPLATE,
+    resolveRouteSeo(PageRoute.INTERFACE_SYSTEM, SITE_ORIGIN)
+  );
+  assert.match(system, /<h2>STE-USK-React<\/h2>/u);
+  assert.match(
+    system,
+    /href="https:\/\/www\.npmjs\.com\/package\/@sanderson-technology-enterprises\/ste-usk-react"/u
+  );
+  const archive = renderRouteHtml(TEMPLATE, resolveRouteSeo(PageRoute.SIDE_PROJECTS, SITE_ORIGIN));
+  assert.match(archive, /<h2>MERN App Template with Auth<\/h2>/u);
+  assert.match(archive, /JWT authentication, protected routes/u);
+  assert.match(archive, /<h2>Greenhouse Controller<\/h2>/u);
+  assert.match(archive, /href="https:\/\/github\.com\/Foscat\/greenhouse"/u);
+  for (const path of [
+    PageRoute.SIDE_PROJECTS,
+    PageRoute.HACKATHON,
+    PageRoute.EDUCATION,
+    PageRoute.CONTACT,
+    PageRoute.DOCS,
+    PageRoute.PRIVACY,
+  ]) {
+    assert.match(
+      renderRouteHtml(TEMPLATE, resolveRouteSeo(path, SITE_ORIGIN)),
+      /<h2>[^<]+<\/h2>/u,
+      path
+    );
+  }
 });
 
 test("createSitemapXml includes only indexable registry routes", () => {
@@ -73,6 +126,8 @@ test("source home metadata stays synchronized with the registry", async () => {
   assert.equal(sourceTitle?.[1], home.title.replaceAll("&", "&amp;"));
   assert.ok(sourceHtml.includes(`content="${home.description}"`));
   assert.ok(sourceHtml.includes(`rel="canonical" href="${home.canonicalUrl}"`));
+  assert.match(sourceHtml, /<html[^>]+data-theme="midnight-gold"[^>]+data-mode="dark"/u);
+  assert.match(sourceHtml, /href="\/favicons\/favicon-midnight-gold-dark\.png"/u);
   assert.doesNotMatch(sourceHtml, /name="keywords"/u);
 
   const sourceJsonLd = sourceHtml.match(
@@ -119,10 +174,7 @@ test("generateSeoArtifacts creates indexable, health, and noindex fallback shell
     const notFoundHtml = await readFile(path.join(distDir, "404.html"), "utf8");
 
     assert.match(homeHtml, /href="https:\/\/kyle-foster\.com\/"/u);
-    assert.match(
-      homeHtml,
-      /<h1>Kyle Foster - Senior Software Engineer \| Platform Architect<\/h1>/u
-    );
+    assert.match(homeHtml, /<h1>Kyle Foster<\/h1>/u);
     assert.match(homeHtml, /Founder and Product Engineer at Sanderson Technology Enterprises LLC/u);
     assert.match(contactHtml, /href="https:\/\/kyle-foster\.com\/contact"/u);
     assert.match(contactHtml, /name="description"/u);

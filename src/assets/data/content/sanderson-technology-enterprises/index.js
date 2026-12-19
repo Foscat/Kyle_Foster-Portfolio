@@ -8,6 +8,7 @@ import { BlockType, PageRoute } from "types/ui.types.js";
 import contentCreatorPlatformPromo from "assets/videos/ste/content-creator-platform-promo.mp4";
 import scrapYardSystemPromo from "assets/videos/ste/salvage-yard-system-promo.mp4";
 import diagrams from "./diagrams.js";
+import { STE_CASE_COPY } from "../portfolioCopy.js";
 
 const sandersonLogo = "/ste-corporate-logo.webp";
 
@@ -21,7 +22,7 @@ const INTERFACE_SYSTEMS_LAB_REPO =
 const sandersonTechnologyEnterprisesSections = [
   {
     id: "ste-overview",
-    title: "STE Overview",
+    title: STE_CASE_COPY.overview.heading,
     navLabel: "Overview",
     subtitle: "Flagship product engineering across STE platforms and interface infrastructure",
     icon: "building",
@@ -51,7 +52,7 @@ const sandersonTechnologyEnterprisesSections = [
             children: [
               {
                 type: "text",
-                text: "I began as a Senior Developer in 2025 and became Founder & Product Engineer in May 2026. My work now spans developer tooling, modular platform contracts, shared operational modules, and configurable products for specialized businesses.",
+                text: STE_CASE_COPY.overview.body,
               },
             ],
           },
@@ -70,7 +71,7 @@ const sandersonTechnologyEnterprisesSections = [
   },
   {
     id: "ste-sdk",
-    title: "STE-SDK and CLI",
+    title: STE_CASE_COPY.sdk.heading,
     navLabel: "SDK / CLI",
     subtitle: "Read-only developer tooling and reproducible platform compatibility",
     icon: "terminal",
@@ -86,7 +87,7 @@ const sandersonTechnologyEnterprisesSections = [
             children: [
               {
                 type: "text",
-                text: "I designed and published the STE-SDK and CLI for reading STE system configuration, validating manifests, inspecting package compatibility, and diagnosing installed consumers. SDK and CLI 1.2.2 have verified registry bytes and cold-install evidence.",
+                text: STE_CASE_COPY.sdk.body,
               },
             ],
           },
@@ -130,7 +131,7 @@ const sandersonTechnologyEnterprisesSections = [
   },
   {
     id: "ste-core",
-    title: "STE-Core",
+    title: STE_CASE_COPY.core.heading,
     navLabel: "Core",
     subtitle: "Six independently versioned runtime foundation packages",
     icon: "layers",
@@ -146,7 +147,7 @@ const sandersonTechnologyEnterprisesSections = [
             children: [
               {
                 type: "text",
-                text: "STE-Core defines runtime-validated contracts and configuration, execution context, module and provider lifecycle, and testing. I separated these concerns so modules own capabilities, providers own external implementation, and applications own business meaning.",
+                text: STE_CASE_COPY.core.body,
               },
             ],
           },
@@ -166,7 +167,7 @@ const sandersonTechnologyEnterprisesSections = [
   },
   {
     id: "ste-payments",
-    title: "STE-Payments",
+    title: STE_CASE_COPY.payments.heading,
     navLabel: "Payments",
     subtitle: "Provider-neutral payment orchestration and reconciliation",
     icon: "credit-card",
@@ -182,7 +183,7 @@ const sandersonTechnologyEnterprisesSections = [
             children: [
               {
                 type: "text",
-                text: "I developed provider-neutral payment contracts with Stripe and PayPal integrations. The module coordinates payment operations, provider binding, idempotency, and webhook reconciliation across consumer platforms.",
+                text: STE_CASE_COPY.payments.body,
               },
             ],
           },
@@ -201,7 +202,7 @@ const sandersonTechnologyEnterprisesSections = [
   },
   {
     id: "ste-workforce",
-    title: "STE-Workforce",
+    title: STE_CASE_COPY.workforce.heading,
     navLabel: "Workforce",
     subtitle: "Operational scheduling, time clocks, attendance, and exports",
     icon: "calendar",
@@ -217,7 +218,7 @@ const sandersonTechnologyEnterprisesSections = [
             children: [
               {
                 type: "text",
-                text: "I developed the Workforce release candidate for scheduling, time clocks, attendance, expense tracking, and payroll exports. The module exposes reusable contracts for business systems that need consistent workforce records and operational workflows.",
+                text: STE_CASE_COPY.workforce.body,
               },
             ],
           },
@@ -236,7 +237,7 @@ const sandersonTechnologyEnterprisesSections = [
   },
   {
     id: "ste-setup",
-    title: "STE-Setup",
+    title: STE_CASE_COPY.setup.heading,
     navLabel: "Setup",
     subtitle: "Versioned, resumable application onboarding and configuration",
     icon: "settings",
@@ -252,7 +253,7 @@ const sandersonTechnologyEnterprisesSections = [
             children: [
               {
                 type: "text",
-                text: "I built STE-Setup around versioned and resumable onboarding, configuration, and platform selection. The Golden Goose pilot uses STE-Setup 0.1.0-rc.1 with the published platform record 1.1.0 and a documented rollback selection.",
+                text: STE_CASE_COPY.setup.body,
               },
             ],
           },
@@ -271,7 +272,7 @@ const sandersonTechnologyEnterprisesSections = [
   },
   {
     id: "ste-website",
-    title: "Company Website",
+    title: STE_CASE_COPY.website.heading,
     navLabel: "Company Site",
     subtitle: "Public web presence for Sanderson Technology Enterprises",
     icon: "monitor",
@@ -302,7 +303,7 @@ const sandersonTechnologyEnterprisesSections = [
             children: [
               {
                 type: "text",
-                text: "I built the public Sanderson Technology Enterprises website as an SEO-aware business surface for custom web platforms, branded websites, admin dashboards, and workflow tooling.",
+                text: STE_CASE_COPY.website.body,
               },
             ],
           },
@@ -336,7 +337,7 @@ const sandersonTechnologyEnterprisesSections = [
   },
   {
     id: "ste-content-creator-platform",
-    title: "Digital Creator System (DCS)",
+    title: STE_CASE_COPY.dcs.heading,
     navLabel: "Digital Creator",
     subtitle: "White-label publishing, membership, and operations foundation",
     icon: "network",
@@ -352,7 +353,7 @@ const sandersonTechnologyEnterprisesSections = [
             children: [
               {
                 type: "text",
-                text: "The Digital Creator System is a demo-ready configurable creator CMS for creators, educators, communities, and subscription brands. It supports content authoring, protected media, memberships, subscriptions, role-based dashboards, entitlements, compliance operations, and configurable branding.",
+                text: STE_CASE_COPY.dcs.body,
               },
             ],
           },
@@ -408,7 +409,7 @@ const sandersonTechnologyEnterprisesSections = [
   },
   {
     id: "ste-scrap-yard-system",
-    title: "Salvage Yard System",
+    title: STE_CASE_COPY.sys.heading,
     navLabel: "Salvage Yard",
     subtitle: "Configurable MERN inventory, commerce, and operational platform for salvage yards",
     icon: "layers",
@@ -424,7 +425,7 @@ const sandersonTechnologyEnterprisesSections = [
             children: [
               {
                 type: "text",
-                text: "I built and deployed the Salvage Yard System (SYS), a configurable MERN platform that connects VIN-based vehicle and part intake, yard mapping, inventory, catalog publication, point of sale, fulfillment, and payment reconciliation.",
+                text: STE_CASE_COPY.sys.body,
               },
             ],
           },
@@ -433,7 +434,7 @@ const sandersonTechnologyEnterprisesSections = [
             children: [
               {
                 type: "text",
-                text: "Development began July 15, 2026. I mapped an 11-acre yard and optimized intake database operations, giving staff better visibility into where vehicles and parts are located and how inventory changes flow into customer-facing listings.",
+                text: STE_CASE_COPY.sys.details,
               },
             ],
           },
@@ -530,7 +531,7 @@ const sandersonTechnologyEnterprisesSections = [
   },
   {
     id: "ste-equipment-rental",
-    title: "Equipment Rental System",
+    title: STE_CASE_COPY.rental.heading,
     navLabel: "Equipment Rental",
     subtitle: "Reusable dealer-specific rental and payment workflows",
     icon: "truck",
@@ -546,7 +547,7 @@ const sandersonTechnologyEnterprisesSections = [
             children: [
               {
                 type: "text",
-                text: "I built Equipment Rental System as a reusable rental product using Cloudflare Workers, independent D1 databases, and Stripe integration for separately configured dealers.",
+                text: STE_CASE_COPY.rental.body,
               },
             ],
           },
