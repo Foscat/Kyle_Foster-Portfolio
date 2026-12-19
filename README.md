@@ -67,6 +67,23 @@ The app runs without custom `.env` values, but these variables are supported:
 - `VITE_WEB_VITALS_ENDPOINT`: Production endpoint for metrics ingestion.
 - `VITE_LOG_WEB_VITALS`: Set to `"true"` to log web vitals in development.
 
+### Contact service contract
+
+The contact form and first-party meeting request share the following HTTP request.
+
+```http
+POST /api/contact
+Content-Type: application/json
+```
+
+`VITE_CONTACT_API_URL` accepts the service base URL or the complete endpoint URL. The JSON request body contains three string fields.
+
+- `name` is the sender's name.
+- `email` is the sender's email address.
+- `message` contains the formatted contact or meeting-request details.
+
+The client accepts successful HTTP 2xx responses and uses an optional JSON `message` field as confirmation. It supplies fallback success text if that field is absent. Non-2xx responses are treated as failures, with the optional JSON `message` available to the request handler. Requests are aborted after 60 seconds, and the form displays recoverable error or timeout feedback. Meeting requests remain pending confirmation.
+
 ## Quick Start
 
 Prerequisites:

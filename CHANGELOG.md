@@ -9,18 +9,21 @@
 - Updated the HTML resume to reflect STE work beginning in 2025 and the Founder & Product Engineer role from May 2026. The downloadable PDF is the original December 2026 master supplied by Kyle.
 - Reworked the Interface System case study and refreshed the homepage, project summaries, and search and social metadata.
 - Refined the homepage search title and description around Kyle's senior React and TypeScript engineering and platform architecture. Added readable case-study sections, direct evidence links, and resume access to the generated static route HTML.
+- Refined structured profile data and canonical sitemap verification, including article authorship, breadcrumb metadata, and noindex handling for diagnostic and missing pages.
 
 ### STE interface
 
 - Composed the interface using STE-USK-React 2.5.0, Motion Style CSS 1.1.0, UI Style Kit CSS 2.9.0, UI Style Kit Icons 2.0.1, Layout Style CSS 3.2.3, and Interactive Surface CSS 1.7.3.
 - Expanded the compact appearance switcher to all 25 published palettes, 20 UI presets, and 20 layout personalities, with three density settings and three surface levels.
 - Restored labeled Theme and light/dark commands to the header and labeled shortcuts to the website drawer. Midnight Gold dark mode is the default, and former default profiles migrate once while customized preferences carry forward.
+- Added a visible Reset to default action in the appearance dialog. Separate accessibility overrides retain their selected settings.
 - Repaired filled action icon and link-label contrast, and added hover and keyboard-focus tooltips that stay outside the layout.
 - Generated favicons for every palette in light, dark, and high-contrast modes. Adopted the published themed icon collection.
 - Improved accessible navigation, dialogs, responsive action sizing, fullscreen diagram exploration, route loading, and reduced-motion behavior.
 
 ### Contact and reliability
 
+- Added a direct PDF download to the Contact page for the original December 2026 resume.
 - Added first-party meeting requests with preferred weekday and time selection, discussion details, and email confirmation after a request is reviewed.
 - Added contact preference validation, including the required callback number for phone and text replies, and Central-time validation for meeting requests.
 - Added request timeouts and recoverable error feedback.
