@@ -11,10 +11,11 @@ Production-focused React portfolio application built around section-driven conte
 ## Current Implementation (December 2026)
 
 - The portfolio uses STE-USK-React 2.5.0, Motion Style CSS 1.1.0, UI Style Kit CSS 2.9.0, Layout Style CSS 3.2.3, Interactive Surface CSS 1.7.3, and UI Style Kit Icons 2.0.1.
-- The appearance menu provides 25 palettes, 20 visual presets, 20 layout personalities, light/dark/high-contrast modes, three densities, and three surface levels. Catalogs and default preferences are defined in `stesystem.config.js`.
-- The icon asset build prepares the installed themed and monochrome collection under `public/vendor/ui-style-kit-icons/`. The theme-aware favicon manifest covers every published palette in light, dark, and contrast modes.
+- The labeled Theme and light/dark controls are available directly in the header. The default is Midnight Gold in dark mode with Technical Blueprint visual and layout presets. The appearance dialog provides 25 palettes, 20 visual presets, 20 layout personalities, three densities, three surface levels, and a reset to default. Known unversioned former defaults migrate once and customized choices are retained.
+- The icon asset build prepares the installed themed and monochrome collection under `public/vendor/ui-style-kit-icons/`. Filled action icons inherit their semantic control foreground. The theme-aware favicon manifest covers every published palette in light, dark, and contrast modes.
 - The STE case study covers platform tooling, Core, Payments, Workforce, Setup, SYS, DCS, equipment rental, and the shared interface system.
 - The HTML resume is maintained in `src/assets/data/content/resumeData.js`. Its download uses the original supplied `public/resume/Kyle-Foster-Resume-2026-12.pdf`.
+- The production build emits route-specific, readable HTML case-study sections using shared professional copy, links to published work and the resume, canonical metadata, structured profile data, and the indexable sitemap.
 
 ## Project Goals
 

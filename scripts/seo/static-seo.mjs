@@ -14,9 +14,11 @@ import {
   SITE_LOCALE,
   SITE_NAME,
   SITE_THEME_COLOR,
+  PROFILE_LINKS,
   buildStructuredData,
   resolveRouteSeo,
 } from "../../src/assets/data/seoRouteRegistry.js";
+import { getStaticRouteSections } from "./route-snapshot-content.mjs";
 
 const SEO_START_MARKER = "<!-- seo:managed-start -->";
 const SEO_END_MARKER = "<!-- seo:managed-end -->";
@@ -72,8 +74,7 @@ export function renderManagedSeoHead(routeSeo) {
     <link rel="canonical" href="${canonicalUrl}" data-rh="true" />
     <link rel="alternate" hreflang="${SITE_LANGUAGE}" href="${canonicalUrl}" data-rh="true" />
     <link rel="alternate" hreflang="x-default" href="${canonicalUrl}" data-rh="true" />
-    <link rel="me" href="https://github.com/Foscat" data-rh="true" />
-    <link rel="me" href="https://www.linkedin.com/in/kylefoster-dev/" data-rh="true" />
+${PROFILE_LINKS.map((href) => `    <link rel="me" href="${escapeHtml(href)}" data-rh="true" />`).join("\n")}
     <script type="application/ld+json" data-rh="true">${structuredData}</script>
     ${SEO_END_MARKER}`;
 }
@@ -86,11 +87,30 @@ export function renderManagedSeoHead(routeSeo) {
  * @returns {string} Semantic route snapshot for the root container.
  */
 export function renderStaticRouteSnapshot(routeSeo) {
-  const highlights = Array.isArray(routeSeo.snapshotHighlights)
-    ? routeSeo.snapshotHighlights
-        .map((highlight) => `        <li>${escapeHtml(highlight)}</li>`)
-        .join("\n")
-    : "";
+  const sections = getStaticRouteSections(routeSeo.path);
+  const highlights =
+    sections.length === 0 && Array.isArray(routeSeo.snapshotHighlights)
+      ? routeSeo.snapshotHighlights
+          .map((highlight) => `        <li>${escapeHtml(highlight)}</li>`)
+          .join("\n")
+      : "";
+  const sectionMarkup = sections
+    .map(({ id, heading, paragraphs = [], links = [] }) => {
+      const body = paragraphs
+        .map((paragraph) => `        <p>${escapeHtml(paragraph)}</p>`)
+        .join("\n");
+      const destinations = links
+        .map(
+          ({ href, label }) =>
+            `          <li><a href="${escapeHtml(href)}">${escapeHtml(label)}</a></li>`
+        )
+        .join("\n");
+      return `      <section${id ? ` id="${escapeHtml(id)}"` : ""}>
+        <h2>${escapeHtml(heading)}</h2>
+${body}${destinations ? `\n        <ul>\n${destinations}\n        </ul>` : ""}
+      </section>`;
+    })
+    .join("\n");
   const navigationItems = Object.values(SEO_ROUTE_REGISTRY)
     .filter((route) => route.indexable)
     .map(
@@ -105,6 +125,7 @@ export function renderStaticRouteSnapshot(routeSeo) {
       <h1>${escapeHtml(routeSeo.snapshotHeading || routeSeo.breadcrumbLabel)}</h1>
       <p>${escapeHtml(routeSeo.description)}</p>
       ${highlights ? `<ul>\n${highlights}\n      </ul>` : ""}
+${sectionMarkup}
       <nav aria-label="Portfolio pages">
         <ul>
 ${navigationItems}
@@ -237,6 +258,25 @@ export async function validateSeoArtifacts({ distDir, siteOrigin }) {
     }
     if (!html.includes(`>${escapeHtml(routeSeo.description)}</p>`)) {
       errors.push(`${route.path}: missing static route summary`);
+    }
+    const sections = getStaticRouteSections(route.path);
+    if (route.indexable && sections.length === 0) {
+      errors.push(`${route.path}: missing public route content sections`);
+    }
+    for (const section of sections) {
+      if (!html.includes(`<h2>${escapeHtml(section.heading)}</h2>`)) {
+        errors.push(`${route.path}: missing static section ${section.heading}`);
+      }
+      for (const paragraph of section.paragraphs || []) {
+        if (!html.includes(`<p>${escapeHtml(paragraph)}</p>`)) {
+          errors.push(`${route.path}: missing authored copy in ${section.heading}`);
+        }
+      }
+      for (const link of section.links || []) {
+        if (!html.includes(`href="${escapeHtml(link.href)}"`)) {
+          errors.push(`${route.path}: missing static destination ${link.href}`);
+        }
+      }
     }
   }
 

@@ -18,6 +18,11 @@ import hackathonImages from "assets/images/hackathon";
 import { enigmaLive } from "assets/images/sideProjects";
 import portrait from "assets/images/home/suit-sitting.webp";
 import resumeData from "assets/data/content/resumeData.js";
+import {
+  HOME_CONTACT_SUMMARY,
+  HOME_PROFILE_SUMMARY,
+  HOME_PROJECTS,
+} from "assets/data/content/portfolioCopy.js";
 import { interfacePackages } from "assets/data/interfacePackages.js";
 import { Footer, helpers, UnifiedNavigation } from "components/navigation";
 import Btn from "components/ui/Btn";
@@ -29,64 +34,16 @@ import {
 import { PageRoute } from "types/navigation.types";
 import "./styles.css";
 
-const selectedProjects = [
-  {
-    id: "ste",
-    index: "01",
-    title: "Sanderson Technology Enterprises",
-    featuredLabel: "Flagship case study",
-    description:
-      "Modular business platforms, developer tooling, and design systems for specialized operations.",
-    context:
-      "STE-SDK and Core, Salvage Yard System, Digital Creator System, Equipment Rental System, Payments, Workforce, and Setup.",
-    role: "Founder & Product Engineer, May 2026-present",
-    image: {
-      src: "/ste-corporate-logo.webp",
-      alt: "Sanderson Technology Enterprises logo.",
-    },
-    route: PageRoute.SANDERSON_TECHNOLOGY_ENTERPRISES,
-    linkLabel: "Explore the Sanderson Technology Enterprises case study",
-  },
-  {
-    id: "codestream",
-    index: "02",
-    title: "CodeStream Studios",
-    description:
-      "Six years leading frontend architecture for a browser-based education platform used in live classroom workflows.",
-    context: "Coding lessons, classroom operations, grading, and reporting.",
-    role: "Sole frontend engineer, 2019-2025",
-    image: codeStreamImages.csos_home,
-    route: PageRoute.PROFESSIONAL,
-    linkLabel: "Explore the CodeStream Studios case study",
-  },
-  {
-    id: "hackathon",
-    index: "03",
-    title: "Daimler Hackathon",
-    description:
-      "A winning voice-guided repair assistant shaped around the actual sequence of technician work.",
-    context: "Daimler Truck North America hackathon",
-    role: "Voice-command interpretation and backend routing",
-    image: hackathonImages.check,
-    route: PageRoute.HACKATHON,
-    linkLabel: "Explore the Daimler Hackathon case study",
-  },
-  {
-    id: "enigma",
-    index: "04",
-    title: "Enigma",
-    description:
-      "A private, zero-storage message-encryption app with significant client-side encryption and an additional server transformation.",
-    context: "Secure-message experimentation without stored accounts or history.",
-    role: "Full-stack product engineer",
-    image: {
-      src: enigmaLive,
-      alt: "Enigma private message-encryption workspace.",
-    },
-    route: `${PageRoute.SIDE_PROJECTS}/#enigma`,
-    linkLabel: "Explore the Enigma case study",
-  },
-];
+const projectImages = {
+  ste: { src: "/ste-corporate-logo.webp", alt: "Sanderson Technology Enterprises logo." },
+  codestream: codeStreamImages.csos_home,
+  hackathon: hackathonImages.check,
+  enigma: { src: enigmaLive, alt: "Enigma private message-encryption workspace." },
+};
+const selectedProjects = HOME_PROJECTS.map((project) => ({
+  ...project,
+  image: projectImages[project.id],
+}));
 
 /**
  * Display a case study with the original project artwork, role and direct destination.
@@ -172,11 +129,7 @@ export default function Home() {
             <h1 id="home-title">Kyle Foster</h1>
             <p className="home-hero__role">Senior Software Engineer | Platform Architect</p>
             <h2 className="home-hero__lead">Complex workflows. Clear, maintainable software.</h2>
-            <p className="home-hero__summary">
-              I build configurable React and TypeScript products, full-stack business platforms,
-              developer tooling, and reusable interface systems. Founder and Product Engineer at
-              Sanderson Technology Enterprises LLC.
-            </p>
+            <p className="home-hero__summary">{HOME_PROFILE_SUMMARY}</p>
             <Layout.Cluster gap={3} className="home-hero__actions" aria-label="Homepage actions">
               <Btn
                 text="Explore STE work"
@@ -271,7 +224,7 @@ export default function Home() {
         <ContentSection
           className="home-contact"
           title="What are you trying to build?"
-          subtitle="I'm open to senior software engineering opportunities and focused STE product conversations."
+          subtitle={HOME_CONTACT_SUMMARY}
         >
           <Layout.Cluster gap={3} className="home-contact__actions">
             <Btn text="Talk about a role" href={PageRoute.CONTACT} hrefLocal />

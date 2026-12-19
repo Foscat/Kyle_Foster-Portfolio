@@ -100,7 +100,7 @@ describe("ThemeContext", () => {
     document.body.removeAttribute("layout-style");
   });
 
-  test("falls back to the configured light theme when storage read fails", async () => {
+  test("falls back to the configured dark theme when storage read fails", async () => {
     window.localStorage.setItem("portfolio-theme", "light");
     vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
       throw new Error("Storage read blocked");
@@ -108,23 +108,57 @@ describe("ThemeContext", () => {
 
     renderWithProviders(<ThemeContextProbe />);
 
-    expect(screen.getByTestId("theme-value")).toHaveTextContent("light");
+    expect(screen.getByTestId("theme-value")).toHaveTextContent("dark");
   });
 
-  test("starts with the approved Technical Blueprint direction", () => {
+  test("starts with the approved Midnight Gold dark appearance", () => {
     renderWithProviders(<ThemeContextProbe />);
 
-    expect(screen.getByTestId("theme-value")).toHaveTextContent("light");
+    expect(screen.getByTestId("theme-value")).toHaveTextContent("dark");
     expect(screen.getByTestId("palette-value")).toHaveTextContent("midnight-gold");
     expect(screen.getByTestId("ui-style-value")).toHaveTextContent("technical-blueprint");
     expect(screen.getByTestId("layout-style-value")).toHaveTextContent("technical-blueprint");
     expect(screen.getByTestId("density-value")).toHaveTextContent("normal");
     expect(screen.getByTestId("surface-level-value")).toHaveTextContent("2");
     expect(document.documentElement.dataset.theme).toBe("midnight-gold");
-    expect(document.documentElement.dataset.mode).toBe("light");
+    expect(document.documentElement.dataset.mode).toBe("dark");
     expect(document.documentElement.dataset.ui).toBe("technical-blueprint");
     expect(document.documentElement.dataset.lyLayout).toBe("technical-blueprint");
     expect(document.documentElement.dataset.lyDensity).toBe("normal");
+  });
+
+  test.each([
+    ["dark", "arctic-indigo", "cyberpunk", "synthwave"],
+    ["light", "midnight-gold", "technical-blueprint", "technical-blueprint"],
+  ])("migrates the previous default %s/%s/%s/%s once", (mode, palette, ui, layout) => {
+    window.localStorage.setItem("portfolio-theme", mode);
+    window.localStorage.setItem("portfolio-palette", palette);
+    window.localStorage.setItem("portfolio-ui-style", ui);
+    window.localStorage.setItem("portfolio-layout-style", layout);
+
+    renderWithProviders(<ThemeContextProbe />);
+
+    expect(screen.getByTestId("theme-value")).toHaveTextContent("dark");
+    expect(screen.getByTestId("palette-value")).toHaveTextContent("midnight-gold");
+    expect(screen.getByTestId("ui-style-value")).toHaveTextContent("technical-blueprint");
+    expect(screen.getByTestId("layout-style-value")).toHaveTextContent("technical-blueprint");
+    expect(window.localStorage.getItem("portfolio-appearance-version")).toBe("2");
+  });
+
+  test.each([
+    ["portfolio-layout-density", "compact"],
+    ["portfolio-appearance-version", "2"],
+  ])("preserves a saved light appearance with %s", (key, value) => {
+    window.localStorage.setItem("portfolio-theme", "light");
+    window.localStorage.setItem("portfolio-palette", "midnight-gold");
+    window.localStorage.setItem("portfolio-ui-style", "technical-blueprint");
+    window.localStorage.setItem("portfolio-layout-style", "technical-blueprint");
+    window.localStorage.setItem(key, value);
+
+    renderWithProviders(<ThemeContextProbe />);
+
+    expect(screen.getByTestId("theme-value")).toHaveTextContent("light");
+    expect(window.localStorage.getItem(key)).toBe(value);
   });
 
   test("restores saved preferences, persists new controls, and resets the appearance", async () => {
@@ -144,6 +178,7 @@ describe("ThemeContext", () => {
     expect(window.localStorage.getItem("portfolio-surface-level")).toBe("3");
     await user.click(screen.getByRole("button", { name: "Reset appearance" }));
     expect(document.documentElement.dataset.theme).toBe("midnight-gold");
+    expect(document.documentElement.dataset.mode).toBe("dark");
     expect(document.documentElement.dataset.lyDensity).toBe("normal");
     expect(screen.getByTestId("surface-level-value")).toHaveTextContent("2");
   });
@@ -164,9 +199,9 @@ describe("ThemeContext", () => {
 
     renderWithProviders(<ThemeContextProbe />);
 
-    expect(screen.getByTestId("theme-value")).toHaveTextContent("light");
+    expect(screen.getByTestId("theme-value")).toHaveTextContent("dark");
     await user.click(screen.getByRole("button", { name: /set invalid theme/i }));
-    expect(screen.getByTestId("theme-value")).toHaveTextContent("light");
+    expect(screen.getByTestId("theme-value")).toHaveTextContent("dark");
   });
 
   test("applies a published UI style and palette to package-owned data attributes", async () => {
@@ -243,7 +278,7 @@ describe("ThemeContext", () => {
 
     expect(document.documentElement.dataset.palette).toBe("midnight-gold");
     expect(document.body.dataset.theme).toBe("midnight-gold");
-    expect(document.body.dataset.mode).toBe("light");
+    expect(document.body.dataset.mode).toBe("dark");
     expect(document.documentElement.style.getPropertyValue("--bg")).toBe("");
     expect(document.documentElement.style.getPropertyValue("--bg-rgb")).toBe("");
     expect(document.documentElement.style.getPropertyValue("--primary")).toBe("");
@@ -286,13 +321,13 @@ describe("ThemeContext", () => {
   test("cycles theme with Alt+Shift+T hotkey", async () => {
     renderWithProviders(<ThemeContextProbe />);
 
-    expect(screen.getByTestId("theme-value")).toHaveTextContent("light");
-
-    fireEvent.keyDown(window, { key: "T", altKey: true, shiftKey: true });
     expect(screen.getByTestId("theme-value")).toHaveTextContent("dark");
 
     fireEvent.keyDown(window, { key: "T", altKey: true, shiftKey: true });
     expect(screen.getByTestId("theme-value")).toHaveTextContent("light");
+
+    fireEvent.keyDown(window, { key: "T", altKey: true, shiftKey: true });
+    expect(screen.getByTestId("theme-value")).toHaveTextContent("dark");
   });
 
   test("ignores theme hotkey while typing in editable controls", async () => {
@@ -307,6 +342,6 @@ describe("ThemeContext", () => {
     input.focus();
 
     fireEvent.keyDown(input, { key: "T", altKey: true, shiftKey: true });
-    expect(screen.getByTestId("theme-value")).toHaveTextContent("light");
+    expect(screen.getByTestId("theme-value")).toHaveTextContent("dark");
   });
 });

@@ -7,6 +7,7 @@
 import { BlockType } from "types/ui.types.js";
 import imgObj from "assets/images/codestream";
 import diagrams from "./diagrams.js";
+import { CODESTREAM_COPY } from "../portfolioCopy.js";
 
 /**
  * @description CodeStream Case Study Data ------------------------------------------------------------ This file powers the CodeStream portfolio page using a data-driven approach. It is designed to work with: - Sticky Section Nav - AccordionList - InfoSection / ClickableImg / diagramDiagram components All UI layout should be derived from this data structure. /
@@ -30,20 +31,13 @@ const codestreamSections = [
        */
       {
         id: "what-I-did",
-        title: "My Role at CodeStream Studios LLC",
+        title: CODESTREAM_COPY.role.heading,
         icon: "home",
         type: BlockType.RICH_TEXT,
         content: [
           {
             type: "p",
-            children: [
-              { type: "text", text: "During my tenure at " },
-              { type: "strong", text: "CodeStream Studios LLC" },
-              {
-                type: "text",
-                text: ", I was the sole frontend engineer who took a React platform from concept to production. I defined the UI architecture, built core product flows, and shipped stable features that instructors used every day.",
-              },
-            ],
+            children: [{ type: "text", text: CODESTREAM_COPY.role.body }],
           },
           {
             type: "p",
@@ -68,7 +62,7 @@ const codestreamSections = [
       },
       {
         id: "teaching-platform",
-        title: "Building a Teaching Platform",
+        title: CODESTREAM_COPY.classroom.heading,
         icon: "building",
         type: BlockType.RICH_TEXT,
         content: [
@@ -88,7 +82,7 @@ const codestreamSections = [
             children: [
               {
                 type: "text",
-                text: "What began as a single-school solution evolved into a multi-organization teaching platform with:",
+                text: CODESTREAM_COPY.classroom.body,
               },
             ],
           },
@@ -364,7 +358,7 @@ const codestreamSections = [
           },
           {
             id: "kp-p-editor-system",
-            title: "3-Panel Editor System",
+            title: CODESTREAM_COPY.ide.heading,
             subtitle: "Project-level coding environment designed for instructional clarity.",
             icon: "grid",
             content: [
@@ -373,7 +367,7 @@ const codestreamSections = [
                 children: [
                   {
                     type: "text",
-                    text: "The editor defined the project workspace. Each lesson opened a three-panel layout for instructions, code, and output. This removed setup friction while keeping guidance, implementation, and results clearly separated.",
+                    text: CODESTREAM_COPY.ide.body,
                   },
                 ],
               },

@@ -19,6 +19,7 @@ A menu component for managing accessibility preferences.
 - `enableHotkey` (`boolean`) - Whether to enable the hotkey for opening the menu.
 - `openRequest` (`number`) - Monotonic request for opening from the site navigation shortcut.
 - `showTooltip` (`boolean`) - Whether to show tooltips for the menu items.
+- `buttonText` (`string`, optional, default: `""`) - Visible trigger label for navigation utilities.
 
 **Returns**
 
@@ -37,6 +38,9 @@ Presents persisted appearance choices and the optional high-contrast override.
 - `props` (`Object`) - Trigger presentation.
 - `props.size` (`string`, optional, default: `"sm"`) - Trigger size.
 - `props.showTooltip` (`boolean`, optional, default: `true`) - Enables the trigger tooltip.
+- `props.triggerLabel` (`string`, optional, default: `"Open theme settings"`) - Accessible name for the trigger.
+- `props.open` (`boolean`, optional) - Controlled dialog visibility for shared navigation shortcuts.
+- `props.onOpenChange` (`function`, optional) - Receives open and close requests.
 
 **Returns**
 
@@ -182,12 +186,13 @@ Accessible light and dark mode controls using shared STE buttons and artwork.
 
 ### module.exports()
 
-Renders the two explicitly selectable color modes.
+Renders named light and dark choices, or a compact one-click toggle for the header.
 
 **Parameters**
 
 - `props` (`Object`) - Control presentation.
 - `props.size` (`string`, optional, default: `"md"`) - Button size.
+- `props.compact` (`boolean`, optional, default: `false`) - Shows the selected mode and switches directly to the other mode.
 
 **Returns**
 

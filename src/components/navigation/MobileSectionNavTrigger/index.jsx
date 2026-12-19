@@ -161,6 +161,7 @@ const MobileSectionNavTrigger = ({
           onClick={openSectionNavigation}
           className="section-nav-trigger route-section-nav__trigger"
           ariaLabel={`Open section navigation: ${currentSectionLabel}`}
+          tooltipPlacement="bottom"
           ariaExpanded={open}
           variant={Variant.ACCENT}
         />

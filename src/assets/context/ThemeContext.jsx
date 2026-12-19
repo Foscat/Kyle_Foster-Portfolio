@@ -28,6 +28,17 @@ import {
 
 const ThemeContext = createContext(null);
 const THEME_CYCLE_HOTKEY = "Alt+Shift+T";
+const APPEARANCE_VERSION_KEY = "portfolio-appearance-version";
+const APPEARANCE_VERSION = "2";
+const LEGACY_DEFAULTS = [
+  { theme: "dark", palette: "arctic-indigo", uiStyle: "cyberpunk", layoutStyle: "synthwave" },
+  {
+    theme: "light",
+    palette: "midnight-gold",
+    uiStyle: "technical-blueprint",
+    layoutStyle: "technical-blueprint",
+  },
+];
 const SUPPORTED = Object.freeze({
   theme: THEME_MODES,
   palette: PALETTE_IDS,
@@ -38,14 +49,31 @@ const SUPPORTED = Object.freeze({
 });
 
 /**
- * Reads previously saved appearance settings independently so an obsolete value cannot invalidate the others.
+ * Restores valid saved preferences and migrates exact, unversioned former defaults.
+ * A missing optional preference is treated as its former default for migration.
  * @returns {Object} Validated appearance preferences.
  */
 function readAppearance() {
   const appearance = { ...DEFAULT_APPEARANCE };
   try {
-    for (const [key, storageKey] of Object.entries(APPEARANCE_STORAGE_KEYS)) {
-      const stored = window.localStorage.getItem(storageKey);
+    const saved = Object.fromEntries(
+      Object.entries(APPEARANCE_STORAGE_KEYS).map(([key, storageKey]) => [
+        key,
+        window.localStorage.getItem(storageKey),
+      ])
+    );
+    const hasLegacyDefault = LEGACY_DEFAULTS.some((previous) =>
+      Object.entries(previous).every(([key, value]) => saved[key] === value)
+    );
+    if (
+      window.localStorage.getItem(APPEARANCE_VERSION_KEY) === null &&
+      hasLegacyDefault &&
+      (saved.density === null || saved.density === "normal") &&
+      (saved.surfaceLevel === null || saved.surfaceLevel === "2")
+    ) {
+      return appearance;
+    }
+    for (const [key, stored] of Object.entries(saved)) {
       const value = key === "surfaceLevel" ? Number(stored) : stored;
       if (SUPPORTED[key].includes(value)) appearance[key] = value;
     }
@@ -161,6 +189,7 @@ export function ThemeProvider({ children }) {
       for (const [key, storageKey] of Object.entries(APPEARANCE_STORAGE_KEYS)) {
         window.localStorage.setItem(storageKey, String(appearance[key]));
       }
+      window.localStorage.setItem(APPEARANCE_VERSION_KEY, APPEARANCE_VERSION);
     } catch {
       // Appearance continues to work in memory when persistence is unavailable.
     }

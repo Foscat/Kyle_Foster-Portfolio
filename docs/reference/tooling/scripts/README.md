@@ -1,7 +1,7 @@
 # Scripts Reference
 
 - Aggregate reference: [scripts.md](../../../scripts.md)
-- Generated docs in this folder: 30
+- Generated docs in this folder: 31
 
 ## Modules
 
@@ -33,5 +33,6 @@
 - [routeTestMappingConfigScript.md](./routeTestMappingConfigScript.md) - `scripts/quality/route-test-mapping.config.mjs`
 - [checkStaticSeoScript.md](./checkStaticSeoScript.md) - `scripts/seo/check-static-seo.mjs`
 - [generateStaticSeoScript.md](./generateStaticSeoScript.md) - `scripts/seo/generate-static-seo.mjs`
+- [routeSnapshotContentScript.md](./routeSnapshotContentScript.md) - `scripts/seo/route-snapshot-content.mjs`
 - [staticSeoScript.md](./staticSeoScript.md) - `scripts/seo/static-seo.mjs`
 - [staticSeoNodeTestScript.md](./staticSeoNodeTestScript.md) - `scripts/seo/static-seo.node-test.mjs`

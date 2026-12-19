@@ -11,7 +11,9 @@ import { Drawer, NavLink, Navigation } from "@sanderson-technology-enterprises/s
 import { Size, Variant } from "types/ui.types";
 import { Btn } from "components/ui";
 import "./styles.css";
-import { AccessibilityMenu, ColorMenu } from "components/features";
+import { AccessibilityMenu } from "components/features";
+import ColorMenu from "components/features/ColorMenu";
+import ThemeToggle from "components/features/ThemeToggle";
 import ResumePreviewTrigger from "components/features/ResumePreview/ResumePreviewTrigger";
 import resumeData from "assets/data/content/resumeData.js";
 import { PageRoute } from "types/navigation.types";
@@ -153,6 +155,7 @@ const UnifiedNavigation = ({ activePage, pageUrl = activePage, sections = [] }) 
   const navigate = useNavigate();
   const navigationRef = useRef(null);
   const [siteNavigationOpen, setSiteNavigationOpen] = useState(false);
+  const [appearanceOpen, setAppearanceOpen] = useState(false);
   const [accessibilityRequest, setAccessibilityRequest] = useState(0);
   const hasSections = Array.isArray(sections) && sections.length > 0;
   const resumePreviewTitle = "Kyle Foster - Senior Software Engineer";
@@ -327,6 +330,7 @@ const UnifiedNavigation = ({ activePage, pageUrl = activePage, sections = [] }) 
               size={Size.LG}
               ariaLabel="Open website navigation"
               ariaExpanded={siteNavigationOpen}
+              tooltipPlacement="bottom"
               onClick={openSiteNavigation}
             />
           </div>
@@ -348,6 +352,10 @@ const UnifiedNavigation = ({ activePage, pageUrl = activePage, sections = [] }) 
           >
             {renderLinks()}
           </Navigation>
+          <div className="unified-navigation__appearance" role="group" aria-label="Theme controls">
+            <ColorMenu size={Size.SM} open={appearanceOpen} onOpenChange={setAppearanceOpen} />
+            <ThemeToggle size={Size.SM} compact />
+          </div>
           {hasSections ? (
             <div className="unified-navigation__sections">
               <StickySectionNav pageUrl={pageUrl} sections={sections} />
@@ -378,12 +386,21 @@ const UnifiedNavigation = ({ activePage, pageUrl = activePage, sections = [] }) 
             <div className="sticky-nav-mobile-utilities">
               <Suspense fallback={<span role="status">Loading interface controls...</span>}>
                 <div className="sticky-nav-mobile-color sticky-nav-mobile-trigger sticky-nav-mobile-trigger--utility sticky-nav-mobile-trigger--color">
-                  <ColorMenu size={Size.LG} showTooltip={false} />
+                  <Btn
+                    text="Theme"
+                    ariaLabel="Open theme settings"
+                    ariaExpanded={appearanceOpen}
+                    tooltip="Theme and layout settings"
+                    icon="palette"
+                    variant={Variant.SUBTLE}
+                    size={Size.LG}
+                    onClick={() => setAppearanceOpen(true)}
+                  />
                 </div>
                 <div className="sticky-nav-mobile-a11y sticky-nav-mobile-trigger sticky-nav-mobile-trigger--utility sticky-nav-mobile-trigger--a11y sticky-nav-mobile-trigger--scaled">
                   <AccessibilityMenu
                     size={Size.LG}
-                    showTooltip={false}
+                    buttonText="Accessibility"
                     openRequest={accessibilityRequest}
                   />
                 </div>
@@ -393,15 +410,16 @@ const UnifiedNavigation = ({ activePage, pageUrl = activePage, sections = [] }) 
                 data-testid="mobile-resume-trigger-wrapper"
               >
                 <ResumePreviewTrigger
-                  buttonText=""
+                  buttonText="Resume"
                   title={resumePreviewTitle}
                   subtitle={resumePreviewSubtitle}
                   resume={resumeData}
                   buttonClassName="sticky-nav-mobile-resume-trigger"
                   icon={"download"}
                   ariaLabel="Open resume preview and download options"
+                  tooltip="Preview or download the resume"
                   size={Size.LG}
-                  variant={Variant.SECONDARY}
+                  variant={Variant.SUBTLE}
                 />
               </div>
             </div>

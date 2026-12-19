@@ -20,6 +20,12 @@ Actual professional portrait used for Person structured data.
 
 - Type: `string`
 
+### PROFILE\_LINKS
+
+Verified public profiles belonging to the portfolio author.
+
+- Type: `ReadonlyArray<string>`
+
 ### SEO\_ROUTE\_REGISTRY
 
 Route metadata used by the runtime head manager, static HTML generator, and sitemap.

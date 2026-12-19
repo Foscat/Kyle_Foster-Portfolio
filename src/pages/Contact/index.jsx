@@ -10,8 +10,14 @@ import { Footer, UnifiedNavigation } from "components/navigation";
 import { PageHeader } from "components/layout";
 import { SectionRenderer } from "components/renderers";
 import resumeData from "assets/data/content/resumeData.js";
+import { CONTACT_INTRO } from "assets/data/content/portfolioCopy.js";
 import { PageRoute } from "types/navigation.types";
 import ResumePreviewTrigger from "components/features/ResumePreview/ResumePreviewTrigger";
+import {
+  RESUME_PDF_FILENAME,
+  RESUME_PDF_URL,
+} from "components/features/ResumePreview/resumePdfExport.js";
+import Btn from "components/ui/Btn";
 import MeetingScheduler from "components/features/MeetingScheduler";
 import "./styles.css";
 import { contactSections } from "@/assets/data";
@@ -224,7 +230,7 @@ export default function Contact() {
             <PageHeader
               className="contact-page-header"
               title="Contact Kyle Foster"
-              subTitle="Have a software engineering role, platform challenge, or collaboration in mind? Tell me what you are building and where you need help."
+              subTitle={CONTACT_INTRO}
             />
             <SectionRenderer section={contactSections[0]} />
             <div className="contact-resume-actions">
@@ -233,6 +239,14 @@ export default function Contact() {
                 resume={resumeData}
                 variant={Variant.PRIMARY}
                 size={Size.MD}
+              />
+              <Btn
+                text="Download PDF"
+                href={RESUME_PDF_URL}
+                download={RESUME_PDF_FILENAME}
+                variant={Variant.SUBTLE}
+                size={Size.MD}
+                icon="download"
               />
             </div>
             <SectionRenderer section={contactFormSection} />

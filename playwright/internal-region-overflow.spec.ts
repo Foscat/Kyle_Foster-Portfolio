@@ -163,8 +163,8 @@ test("426x923 internal regions stay reachable without leaking document overflow"
     { required: true, scrollable: true }
   );
 
-  await websiteDrawer.getByRole("button", { name: /open color settings/i }).click();
-  const colorDialog = page.getByRole("dialog", { name: /color settings/i });
+  await websiteDrawer.getByRole("button", { name: /open theme settings/i }).click();
+  const colorDialog = page.getByRole("dialog", { name: /appearance settings/i });
   await expect(colorDialog).toBeVisible();
   await expectUsableInternalRegions(page, ".portfolio-settings", "settings dialog", {
     required: true,

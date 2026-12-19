@@ -19,6 +19,7 @@ A menu component for managing accessibility preferences.
 - `enableHotkey` (`boolean`) - Whether to enable the hotkey for opening the menu.
 - `openRequest` (`number`) - Monotonic request for opening from the site navigation shortcut.
 - `showTooltip` (`boolean`) - Whether to show tooltips for the menu items.
+- `buttonText` (`string`, optional, default: `""`) - Visible trigger label for navigation utilities.
 
 **Returns**
 

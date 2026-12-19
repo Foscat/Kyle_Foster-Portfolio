@@ -3,7 +3,7 @@
  * @description Published STE interface package catalog for portfolio case studies.
  * @module assets/data/interfacePackages
  */
-import packageMetadata from "../../../package.json";
+import packageMetadata from "../../../package.json" with { type: "json" };
 import { LAYOUT_STYLES, PALETTE_IDS, UI_STYLES } from "../../../stesystem.config.js";
 
 /** @type {Array<{name: string, layer: string, description: string, version: string, npmUrl: string}>} */

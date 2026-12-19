@@ -6,6 +6,7 @@
 
 import { describe, expect, it } from "vitest";
 import { screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 
 import { renderWithProviders } from "tests/renderWithProviders";
 import FrostedIcon from "./index";
@@ -50,6 +51,16 @@ describe("FrostedIcon", () => {
     renderWithProviders(<FrostedIcon icon="home" ariaLabel="Home" clickable />);
 
     expect(screen.getByRole("button", { name: "Home" })).toBeInTheDocument();
+  });
+
+  it("uses the filled surface foreground and describes its clickable icon", async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<FrostedIcon icon="home" ariaLabel="Home" clickable />);
+    const button = screen.getByRole("button", { name: "Home" });
+    // eslint-disable-next-line testing-library/no-node-access -- The decorative artwork is inside the named button.
+    expect(button.querySelector("usk-icon")).toHaveAttribute("variant", "monochrome");
+    await user.hover(button);
+    expect(screen.getByRole("tooltip")).toHaveTextContent("Home");
   });
 
   /**

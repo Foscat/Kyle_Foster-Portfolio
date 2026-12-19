@@ -7,6 +7,7 @@
 import { BlockType } from "types/ui.types.js";
 import diagrams from "./diagrams.js";
 import imageObjs from "assets/images/hackathon";
+import { EARLIER_WORK_COPY } from "../portfolioCopy.js";
 
 /**
  * @description Hackathon experience ------------------------------------------------------------ This file powers the Hackathon portfolio page using a data-driven approach. It is designed to work with: - Sticky Section Nav - AccordionList - InfoSection / ClickableImg / diagramDiagram components All UI layout should be derived from this data structure. /
@@ -46,7 +47,7 @@ const hackathonSections = [
             children: [
               {
                 type: "text",
-                text: "Shortly after completing my second bootcamp, I joined a small team focused on improving technician repair workflows for a large enterprise environment.",
+                text: EARLIER_WORK_COPY.hackathon.body,
               },
             ],
           },
@@ -70,20 +71,7 @@ const hackathonSections = [
           },
           {
             type: "p",
-            children: [
-              {
-                type: "text",
-                text: "After the hackathon, several team members invested their winnings to continue the project. I became the sole developer and independently learned ",
-              },
-              {
-                type: "strong",
-                children: [{ type: "text", text: "React Native" }],
-              },
-              {
-                type: "text",
-                text: " to convert the original web prototype into a mobile application.",
-              },
-            ],
+            children: [{ type: "text", text: EARLIER_WORK_COPY.mobilePrototype.body }],
           },
           {
             type: "p",
@@ -405,7 +393,7 @@ const hackathonSections = [
             children: [
               {
                 type: "text",
-                text: "The system delivered step-by-step repair guidance through synthesized speech while capturing real-time progress and timing data.",
+                text: EARLIER_WORK_COPY.repair.body,
               },
             ],
           },

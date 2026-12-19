@@ -8,11 +8,14 @@ import { PageRoute } from "../../types/navigation.types.js";
 
 export const SITE_NAME = "Kyle Foster Portfolio";
 export const SITE_AUTHOR = "Kyle Foster";
-/** @type {string} Current professional position used in static and structured profile content. */
+/**
+ * Current professional position used in static and structured profile content.
+ * @type {string}
+ */
 export const SITE_JOB_TITLE = "Senior Software Engineer | Platform Architect";
 export const SITE_LANGUAGE = "en-US";
 export const SITE_LOCALE = "en_US";
-export const SITE_THEME_COLOR = "#f4f1e8";
+export const SITE_THEME_COLOR = "#07111f";
 export const SOCIAL_IMAGE_PATH = "/social-share-card.png";
 
 /**
@@ -20,6 +23,15 @@ export const SOCIAL_IMAGE_PATH = "/social-share-card.png";
  * @type {string}
  */
 export const PROFILE_IMAGE_PATH = "/profile-portrait.webp";
+/**
+ * Verified public profiles belonging to the portfolio author.
+ * @type {ReadonlyArray<string>}
+ */
+export const PROFILE_LINKS = Object.freeze([
+  "https://www.linkedin.com/in/kylefoster-dev/",
+  "https://github.com/Foscat",
+  "https://www.npmjs.com/~foscat",
+]);
 export const INDEXABLE_ROBOTS =
   "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
 export const NOINDEX_ROBOTS = "noindex, nofollow, noarchive, nosnippet, noimageindex";
@@ -33,14 +45,14 @@ const LAST_MODIFIED = "2026-12-18";
 export const SEO_ROUTE_REGISTRY = Object.freeze({
   [PageRoute.HOME]: Object.freeze({
     path: PageRoute.HOME,
-    title: "Kyle Foster | Senior Software Engineer & Platform Architect",
+    title: "Kyle Foster | Senior React & TypeScript Software Engineer",
     description:
-      "Kyle Foster is a senior software engineer and platform architect building React products, modular business platforms, and STE design systems since 2018.",
+      "Kyle Foster is a Texas-based senior software engineer and platform architect specializing in React, TypeScript and accessible product development.",
     indexable: true,
     ogType: "profile",
     pageType: "ProfilePage",
     breadcrumbLabel: "Home",
-    snapshotHeading: `${SITE_AUTHOR} - ${SITE_JOB_TITLE}`,
+    snapshotHeading: SITE_AUTHOR,
     snapshotHighlights: Object.freeze([
       "Founder and Product Engineer at Sanderson Technology Enterprises LLC",
       "Six years of frontend ownership at CodeStream Studios",
@@ -50,14 +62,14 @@ export const SEO_ROUTE_REGISTRY = Object.freeze({
   }),
   [PageRoute.PROFESSIONAL]: Object.freeze({
     path: PageRoute.PROFESSIONAL,
-    title: "CodeStream Studios Case Study | Kyle Foster",
+    title: "CodeStream Studios Case Study – React | Kyle Foster",
     description:
-      "See how Kyle Foster led frontend architecture for CodeStream Studios' browser-based education platform, including IDE, grading, and classroom workflows.",
+      "Kyle Foster led React frontend architecture at CodeStream Studios from 2019 to 2025, building a browser IDE, curriculum, grading and classroom workflows.",
     indexable: true,
     ogType: "article",
     pageType: "WebPage",
     breadcrumbLabel: "CodeStream Studios",
-    snapshotHeading: "CodeStream Studios frontend engineering case study",
+    snapshotHeading: "CodeStream Studios",
     snapshotHighlights: Object.freeze([
       "Three-panel browser IDE for web and Python projects",
       "Classroom, grading, reporting, and curriculum workflows",
@@ -74,7 +86,7 @@ export const SEO_ROUTE_REGISTRY = Object.freeze({
     ogType: "article",
     pageType: "WebPage",
     breadcrumbLabel: "Daimler Hackathon",
-    snapshotHeading: "Daimler Hackathon winning repair-assistant prototype",
+    snapshotHeading: "Daimler Trucking Hackathon Winner | Kyle Foster",
     snapshotHighlights: Object.freeze([
       "Technician-first workflow design",
       "Voice-driven repair assistance",
@@ -91,7 +103,7 @@ export const SEO_ROUTE_REGISTRY = Object.freeze({
     ogType: "article",
     pageType: "WebPage",
     breadcrumbLabel: "Sanderson Technology Enterprises",
-    snapshotHeading: "Sanderson Technology Enterprises product work",
+    snapshotHeading: "Sanderson Technology Enterprises",
     snapshotHighlights: Object.freeze([
       "Public website delivery",
       "Salvage Yard System, Digital Creator System, and equipment rental products",
@@ -101,14 +113,14 @@ export const SEO_ROUTE_REGISTRY = Object.freeze({
   }),
   [PageRoute.INTERFACE_SYSTEM]: Object.freeze({
     path: PageRoute.INTERFACE_SYSTEM,
-    title: "Open-Source Interface System | Kyle Foster",
+    title: "React Design System & STE CSS Libraries | Kyle Foster",
     description:
       "Explore the six published STE interface packages, including layout-style-css, themes, icons, surface feedback, motion, and React components.",
     indexable: true,
     ogType: "article",
     pageType: "TechArticle",
     breadcrumbLabel: "Interface System",
-    snapshotHeading: "Kyle Foster's open-source Interface System",
+    snapshotHeading: "The Interface System",
     snapshotHighlights: Object.freeze([
       "Responsive layout primitives through layout-style-css",
       "Theme and icon language through ui-style-kit packages",
@@ -125,7 +137,7 @@ export const SEO_ROUTE_REGISTRY = Object.freeze({
     ogType: "website",
     pageType: "CollectionPage",
     breadcrumbLabel: "Work Archive",
-    snapshotHeading: "Encryption, frontend, product, MERN, and IoT work archive",
+    snapshotHeading: "Work Archive",
     snapshotHighlights: Object.freeze([
       "Enigma zero-storage message encryption",
       "Interface Systems Lab and shared CSS libraries",
@@ -143,7 +155,7 @@ export const SEO_ROUTE_REGISTRY = Object.freeze({
     ogType: "article",
     pageType: "AboutPage",
     breadcrumbLabel: "SMU Coding Bootcamp",
-    snapshotHeading: "SMU Coding Bootcamp projects",
+    snapshotHeading: "SMU Coding Bootcamp",
     snapshotHighlights: Object.freeze([
       "API-driven browser projects",
       "Collaborative team applications",
@@ -153,9 +165,9 @@ export const SEO_ROUTE_REGISTRY = Object.freeze({
   }),
   [PageRoute.CONTACT]: Object.freeze({
     path: PageRoute.CONTACT,
-    title: "Contact Kyle Foster | Senior Software Engineer",
+    title: "Contact Kyle Foster | Senior React Software Engineer",
     description:
-      "Contact Kyle Foster about senior software engineering, React and platform architecture, consulting engagements, or technical collaboration.",
+      "Contact Kyle Foster about senior React and TypeScript software engineering, platform architecture, consulting engagements, or technical collaboration.",
     indexable: true,
     ogType: "website",
     pageType: "ContactPage",
@@ -177,7 +189,7 @@ export const SEO_ROUTE_REGISTRY = Object.freeze({
     ogType: "article",
     pageType: "CollectionPage",
     breadcrumbLabel: "Technical Documentation",
-    snapshotHeading: "Portfolio technical documentation",
+    snapshotHeading: "Technical Docs | Portfolio",
     snapshotHighlights: Object.freeze([
       "Application architecture and component references",
       "Testing and rendering documentation",
@@ -194,7 +206,7 @@ export const SEO_ROUTE_REGISTRY = Object.freeze({
     ogType: "website",
     pageType: "WebPage",
     breadcrumbLabel: "Visitor Privacy",
-    snapshotHeading: "Visitor privacy and security logging",
+    snapshotHeading: "Visitor Privacy and Security Logging",
     snapshotHighlights: Object.freeze([
       "Limited technical page-view records for site security",
       "A rolling 180-day retention period for active records",
@@ -287,6 +299,9 @@ export function buildStructuredData(routeSeo) {
   const personId = `${routeSeo.homeUrl}#person`;
   const organizationId = `${routeSeo.homeUrl}#ste`;
   const webPageId = `${routeSeo.canonicalUrl}#webpage`;
+  const articleId = `${routeSeo.canonicalUrl}#article`;
+  const breadcrumbsId = `${routeSeo.canonicalUrl}#breadcrumbs`;
+  const isArticle = routeSeo.pageType === "TechArticle";
   const homeDescription = SEO_ROUTE_REGISTRY[PageRoute.HOME].description;
   const breadcrumbItems = [
     {
@@ -327,10 +342,13 @@ export function buildStructuredData(routeSeo) {
         image: routeSeo.profileImageUrl,
         description: homeDescription,
         email: "mailto:fosterkyle6456@gmail.com",
-        sameAs: ["https://www.linkedin.com/in/kylefoster-dev", "https://github.com/Foscat"],
+        sameAs: PROFILE_LINKS,
         affiliation: { "@id": organizationId },
+        worksFor: { "@id": organizationId },
         knowsAbout: [
           "React",
+          "TypeScript",
+          "Frontend architecture",
           "Software engineering",
           "Platform architecture",
           "SDK and CLI development",
@@ -338,6 +356,7 @@ export function buildStructuredData(routeSeo) {
           "Accessible web interfaces",
           "Learning platforms",
           "Product engineering",
+          "Full-stack web development",
         ],
       },
       {
@@ -346,9 +365,10 @@ export function buildStructuredData(routeSeo) {
         name: "Sanderson Technology Enterprises LLC",
         logo: `${routeSeo.homeUrl}ste-corporate-logo.webp`,
         url: "https://sandersontechnologyenterprises.com/",
+        founder: { "@id": personId },
       },
       {
-        "@type": routeSeo.pageType,
+        "@type": isArticle ? "WebPage" : routeSeo.pageType,
         "@id": webPageId,
         url: routeSeo.canonicalUrl,
         name: routeSeo.title,
@@ -367,12 +387,34 @@ export function buildStructuredData(routeSeo) {
           height: 630,
         },
         ...(routeSeo.pageType === "ProfilePage" ? { mainEntity: { "@id": personId } } : {}),
+        ...(isArticle ? { mainEntity: { "@id": articleId } } : {}),
+        ...(routeSeo.path !== PageRoute.HOME ? { breadcrumb: { "@id": breadcrumbsId } } : {}),
       },
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${routeSeo.canonicalUrl}#breadcrumbs`,
-        itemListElement: breadcrumbItems,
-      },
+      ...(isArticle
+        ? [
+            {
+              "@type": "TechArticle",
+              "@id": articleId,
+              headline: routeSeo.snapshotHeading,
+              description: routeSeo.description,
+              mainEntityOfPage: { "@id": webPageId },
+              author: { "@id": personId },
+              publisher: { "@id": personId },
+              dateModified: routeSeo.lastModified,
+              image: routeSeo.socialImageUrl,
+              inLanguage: SITE_LANGUAGE,
+            },
+          ]
+        : []),
+      ...(routeSeo.path !== PageRoute.HOME
+        ? [
+            {
+              "@type": "BreadcrumbList",
+              "@id": breadcrumbsId,
+              itemListElement: breadcrumbItems,
+            },
+          ]
+        : []),
     ],
   };
 }
