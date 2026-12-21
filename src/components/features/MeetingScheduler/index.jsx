@@ -134,7 +134,8 @@ export default function MeetingScheduler({ onSubmit }) {
       <Card.Header className="contact-meeting-intro">
         <h2 id="contact-meeting-title">Schedule a conversation</h2>
         <p>
-          Choose a preferred 30-minute time. The meeting is reserved after I confirm it by email.
+          Send me your preferred 30-minute time. I&apos;ll confirm availability by email before the
+          meeting is reserved.
         </p>
       </Card.Header>
       <Card.Body>

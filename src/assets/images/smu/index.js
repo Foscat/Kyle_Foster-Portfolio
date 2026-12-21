@@ -1,6 +1,6 @@
 /**
  * @file src\assets\images\smu\index.js
- * @description src\assets\images\smu\index module.
+ * @description Accessible image metadata for SMU projects and university artwork.
  * @module src\assets\images\smu\index
  */
 
@@ -15,36 +15,35 @@ const imgObjs = {
   freak: {
     id: "smu_gif_freak_img",
     src: gifFreak,
-    alt: "Basic website screenshot showing a grid of gif memes with a search bar at the top. and multiple buttons for categories like 'funny', 'sports', and 'movies'.",
-    title: "GIF Freak - Giphy API Project",
-    caption:
-      "A web application that allows users to search, view, and share GIF memes using the Giphy API.",
-    ariaLabel:
-      "Screenshot of GIF Freak web application showing a grid of GIF memes with a search bar and category buttons.",
+    alt: "Gif Freak search page with category buttons and a grid of GIF results",
+    title: "Gif Freak (Giphy API project)",
+    caption: "Users can search for and view GIFs retrieved from the Giphy API.",
+    ariaLabel: "Gif Freak with search controls and GIF results",
   },
   logo: {
     id: "smu_logo_img",
     src: smuLogo,
-    alt: "SMU Logo",
-    title: "SMU Logo",
+    alt: "Southern Methodist University logo",
+    title: "SMU logo",
     caption: "The official logo of Southern Methodist University.",
-    ariaLabel: "Screenshot of the SMU Logo",
+    ariaLabel: "Southern Methodist University logo",
   },
   campus: {
     id: "smu_campus_img",
     src: smuCampus,
-    alt: "SMU Campus Zoomed Out",
-    title: "SMU Campus",
-    caption: "A zoomed-out aerial view of the Southern Methodist University campus.",
+    alt: "Aerial view of the Southern Methodist University campus",
+    title: "SMU campus",
+    caption: "An aerial view of the Southern Methodist University campus.",
     ariaLabel: "Aerial view of the Southern Methodist University campus",
   },
   stocks: {
     id: "smu_stock_memer_img",
     src: stockMeme,
-    alt: "Stock Memer Application Screenshot",
+    alt: "Stock Memer application showing stock information and user-created memes",
     title: "Stock Memer",
-    caption: "A web application that generates stock market memes based on real-time stock data.",
-    ariaLabel: "Screenshot of the Stock Memer web application",
+    caption:
+      "Stock Memer combines live stock information with memes created for individual stocks.",
+    ariaLabel: "Stock Memer with stock data and user-created memes",
   },
 };
 

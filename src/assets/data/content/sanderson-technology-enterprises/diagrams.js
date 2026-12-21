@@ -13,7 +13,7 @@ const diagrams = {
   platformComposition: {
     id: "diagram-ste-platform-composition",
     type: "diagram",
-    title: "STE Platform Composition",
+    title: "STE platform composition",
     desktop: {
       diagram: diagram(
         diagramConfig.FLOWCHART_INIT,
@@ -79,7 +79,7 @@ Local --> Fleet["Fleet report"]`
         children: [
           {
             type: "text",
-            text: "STE-Setup selects versioned configuration from an immutable platform record. Applications compose Core contracts, capability modules and provider adapters. The SDK and CLI inspect installed package and release evidence, while fleet reporting keeps hosted runtime and provider acceptance distinct. Failed compatibility checks return to corrected adoption or the recorded rollback selection.",
+            text: "STE-Setup selects versioned configuration from an immutable platform record. Consumer applications combine Core contracts, capability modules, and provider adapters. The SDK and CLI inspect installed packages and release records. Fleet reports track hosted behavior and provider acceptance separately, and failed compatibility checks lead to corrected configuration or the recorded rollback selection.",
           },
         ],
       },
@@ -89,7 +89,7 @@ Local --> Fleet["Fleet report"]`
   publicSiteJourney: {
     id: "diagram-ste-public-site-journey",
     type: "diagram",
-    title: "Public Site Client Journey",
+    title: "How prospective clients use the company website",
     desktop: {
       diagram: diagram(
         diagramConfig.FLOWCHART_INIT,
@@ -153,7 +153,7 @@ Call --> Result["Scope / referral"]`
         children: [
           {
             type: "text",
-            text: "The STE company site connects search and service discovery with relevant product and portfolio evidence. Prospects can clarify their needs, submit contact details or request a consultation, and receive a reviewed follow-up. Discovery determines whether to scope the engagement or share a more relevant resource.",
+            text: "Prospective clients can find STE through search, browse services and relevant work, and contact the company or request a consultation. During follow-up, we clarify their requirements and determine whether to scope a project or point them toward a more relevant resource.",
           },
         ],
       },
@@ -163,7 +163,7 @@ Call --> Result["Scope / referral"]`
   contentCreatorPlatformFlow: {
     id: "diagram-ste-content-creator-platform-flow",
     type: "diagram",
-    title: "Content Creator Platform Flow",
+    title: "Digital Creator System workflow",
     desktop: {
       diagram: diagram(
         diagramConfig.FLOWCHART_INIT,
@@ -226,7 +226,7 @@ Media --> Review["Creator insights"]`
         children: [
           {
             type: "text",
-            text: "The Digital Creator System configures a creator-specific brand and content library. Publication controls discovery, membership and subscription entitlements govern protected media, and role-based dashboards support creator operations and first-party engagement review.",
+            text: "DCS configures the creator's brand and content library. Publication settings determine which content appears publicly, and membership or subscription entitlements control access to protected media. Role-based dashboards support creator operations and first-party review of engagement with the content.",
           },
         ],
       },
@@ -236,7 +236,7 @@ Media --> Review["Creator insights"]`
   scrapyardCommerceLoop: {
     id: "diagram-ste-scrapyard-commerce-loop",
     type: "diagram",
-    title: "Salvage Yard Inventory and Commerce Loop",
+    title: "Salvage yard inventory and sales",
     desktop: {
       diagram: diagram(
         diagramConfig.FLOWCHART_INIT,
@@ -307,7 +307,7 @@ Fulfill -. reconcile .-> Catalog`
         children: [
           {
             type: "text",
-            text: "SYS keeps VIN-based intake, part identification and yard location tied to authoritative inventory. Sellable parts feed storefront and counter POS channels. Orders check stock, reserve available parts, record payment and fulfillment, and reconcile inventory and provider records when transactions or availability change.",
+            text: "SYS ties VIN-based intake, part identification, and yard location to the inventory records. Sellable parts are available through the storefront and counter POS. Orders check and reserve stock, record payment and fulfillment, and reconcile inventory and provider records as transactions or availability change.",
           },
         ],
       },
@@ -317,7 +317,7 @@ Fulfill -. reconcile .-> Catalog`
   interfaceSystemFlow: {
     id: "diagram-ste-interface-system-flow",
     type: "diagram",
-    title: "STE Interface System Flow",
+    title: "Composition of the STE interface system",
     desktop: {
       diagram: diagram(
         diagramConfig.FLOWCHART_INIT,
@@ -379,7 +379,7 @@ Lab --> Release["Versioned release"]`
         children: [
           {
             type: "text",
-            text: "The app owns semantic composition and appearance settings. Layout structures the page, UI Style Kit paints the theme, Icons supplies themed artwork, Interactive Surface provides feedback, Motion handles lifecycle transitions, and STE-USK-React composes accessible controls. STE Systems Lab and consumer checks verify integration before release.",
+            text: "The application defines the markup and appearance settings. Layout, UI Style Kit CSS, Icons, Interactive Surface CSS, Motion, and STE-USK-React provide structure, themes, artwork, feedback, transitions, and accessible components. We verify how they work together in STE Systems Lab and consumer applications before release.",
           },
         ],
       },

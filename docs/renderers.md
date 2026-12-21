@@ -96,7 +96,7 @@ In this example, the `RichText` component renders a mix of plain text and a stru
 
 ## src\\components\\renderers\\RichText\\renderNode
 
-src\components\renderers\RichText\renderNode module.
+Render structured rich text as semantic React elements with keyboard-accessible code examples.
 
 ### InlineIcon()
 

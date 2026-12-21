@@ -34,7 +34,7 @@ const Docs = () => {
     <SectionRegistryProvider>
       <div className="page-shell docs-page ly-wrapper ly-wrapper--wide ly-stack">
         <UnifiedNavigation activePage={docs.url} pageUrl={docs.url} sections={docs.sections} />
-        <PageHeader title={docs.title} subTitle={docs.description} />
+        <PageHeader title={docs.title} subTitle={docs.headerDescription} />
         <div className="page-layout">
           <main className="page-content app-main" role="main">
             {docs.sections.map((sect) => (

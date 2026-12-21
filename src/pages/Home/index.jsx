@@ -22,6 +22,7 @@ import {
   HOME_CONTACT_SUMMARY,
   HOME_PROFILE_SUMMARY,
   HOME_PROJECTS,
+  HOME_SECTION_COPY,
 } from "assets/data/content/portfolioCopy.js";
 import { interfacePackages } from "assets/data/interfacePackages.js";
 import { Footer, helpers, UnifiedNavigation } from "components/navigation";
@@ -112,11 +113,11 @@ export default function Home() {
       <Image
         src={portrait}
         alt="Kyle Foster in a navy suit"
-        width={1201}
-        height={1800}
+        width={1024}
+        height={1536}
         fetchPriority="high"
       />
-      <figcaption>Wills Point, Texas {"\u00b7"} Software engineering since 2018</figcaption>
+      <figcaption>{HOME_SECTION_COPY.portraitCaption}</figcaption>
     </figure>
   );
 
@@ -128,7 +129,7 @@ export default function Home() {
           <Layout.Stack gap={3} className="home-hero__copy">
             <h1 id="home-title">Kyle Foster</h1>
             <p className="home-hero__role">Senior Software Engineer | Platform Architect</p>
-            <h2 className="home-hero__lead">Complex workflows. Clear, maintainable software.</h2>
+            <h2 className="home-hero__lead">{HOME_SECTION_COPY.lead}</h2>
             <p className="home-hero__summary">{HOME_PROFILE_SUMMARY}</p>
             <Layout.Cluster gap={3} className="home-hero__actions" aria-label="Homepage actions">
               <Btn
@@ -173,9 +174,9 @@ export default function Home() {
 
         <ContentSection
           id="selected-work"
-          title="Flagship work"
-          aria-label="Flagship work"
-          subtitle="Platform engineering, sustained frontend ownership, and practical product delivery."
+          title={HOME_SECTION_COPY.work}
+          aria-label={HOME_SECTION_COPY.work}
+          subtitle={HOME_SECTION_COPY.workDescription}
         >
           <Layout.Stack gap={4} className="home-project-list">
             <ProjectRow project={selectedProjects[0]} />
@@ -188,9 +189,9 @@ export default function Home() {
         </ContentSection>
 
         <ContentSection
-          title="Open-source interface system"
-          aria-label="Open-source interface system"
-          subtitle="Six published packages power this portfolio and STE's product interfaces."
+          title={HOME_SECTION_COPY.interfaceSystem}
+          aria-label={HOME_SECTION_COPY.interfaceSystem}
+          subtitle={HOME_SECTION_COPY.interfaceDescription}
         >
           <Layout.Grid minColumnWidth="15rem" gap={3} className="home-package-grid">
             {interfacePackages.map((item) => (
@@ -223,7 +224,7 @@ export default function Home() {
 
         <ContentSection
           className="home-contact"
-          title="What are you trying to build?"
+          title={HOME_SECTION_COPY.contact}
           subtitle={HOME_CONTACT_SUMMARY}
         >
           <Layout.Cluster gap={3} className="home-contact__actions">

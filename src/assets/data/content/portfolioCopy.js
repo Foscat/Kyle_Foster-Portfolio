@@ -32,14 +32,28 @@ import { PageRoute } from "../../../types/navigation.types.js";
  * @type {string}
  */
 export const HOME_PROFILE_SUMMARY =
-  "I'm a senior software engineer and platform architect based in Wills Point, Texas. Since 2018, I have built configurable React and TypeScript products, full-stack business platforms, developer tooling, and reusable interface systems. I am the Founder and Product Engineer at Sanderson Technology Enterprises LLC.";
+  "I'm based in Wills Point, Texas, and I've been developing software since 2018. My work includes React and TypeScript applications, full-stack business platforms, developer tools, and reusable UI libraries. I'm currently the Founder and Product Engineer at Sanderson Technology Enterprises LLC.";
+
+/**
+ * Homepage headings and supporting copy shared by the page and its static HTML.
+ * @type {{lead: string, work: string, workDescription: string, interfaceSystem: string, interfaceDescription: string, contact: string, portraitCaption: string}}
+ */
+export const HOME_SECTION_COPY = Object.freeze({
+  lead: "I build software around real business workflows.",
+  work: "Selected work",
+  workDescription: "The platforms, products, and tools I've built throughout my career.",
+  interfaceSystem: "Open-source interface libraries",
+  interfaceDescription: "I use these six published packages in this portfolio and STE's products.",
+  contact: "Let's work together",
+  portraitCaption: "Wills Point, Texas · Developing software since 2018",
+});
 
 /**
  * Invitation to hiring teams and product clients.
  * @type {string}
  */
 export const HOME_CONTACT_SUMMARY =
-  "I'm open to senior software engineering opportunities and focused STE product conversations.";
+  "I'm open to senior software engineering roles and conversations about software projects at STE.";
 
 /**
  * Selected work with public descriptions, ownership and case-study destinations.
@@ -49,9 +63,9 @@ export const HOME_PROJECTS = [
   {
     id: "ste",
     title: "Sanderson Technology Enterprises",
-    featuredLabel: "Flagship case study",
+    featuredLabel: "Current work at STE",
     description:
-      "Modular business platforms, developer tooling, and design systems for specialized operations.",
+      "I'm developing configurable business platforms, the tools that support them, and the interface libraries used across our products.",
     context:
       "STE-SDK and Core, Salvage Yard System, Digital Creator System, Equipment Rental System, Payments, Workforce, and Setup.",
     role: "Founder & Product Engineer, May 2026-present",
@@ -62,8 +76,8 @@ export const HOME_PROJECTS = [
     id: "codestream",
     title: "CodeStream Studios",
     description:
-      "Six years leading frontend architecture for a browser-based React education platform used in live classroom workflows.",
-    context: "Coding lessons, classroom operations, grading, and reporting.",
+      "I spent six years leading frontend development for a browser-based React platform used by students, teachers, and school administrators.",
+    context: "Browser-based coding lessons, classroom management, grading, and reporting.",
     role: "Sole frontend engineer, 2019-2025",
     route: PageRoute.PROFESSIONAL,
     linkLabel: "Explore the CodeStream Studios case study",
@@ -72,7 +86,7 @@ export const HOME_PROJECTS = [
     id: "hackathon",
     title: "Daimler Hackathon",
     description:
-      "A winning voice-guided repair assistant shaped around the actual sequence of technician work.",
+      "Our team won with a voice-guided repair assistant that walks technicians through vehicle repair procedures hands-free.",
     context: "Daimler Truck North America hackathon",
     role: "Voice-command interpretation and backend routing",
     route: PageRoute.HACKATHON,
@@ -82,8 +96,8 @@ export const HOME_PROJECTS = [
     id: "enigma",
     title: "Enigma",
     description:
-      "A private, zero-storage message-encryption app with significant client-side encryption and an additional server transformation.",
-    context: "Secure-message experimentation without stored accounts or history.",
+      "I built a private, zero-storage message-encryption app that performs encryption in the browser and adds a separate server transformation.",
+    context: "Private messaging without stored accounts or message history.",
     role: "Full-stack product engineer",
     route: `${PageRoute.SIDE_PROJECTS}#enigma`,
     linkLabel: "Explore the Enigma case study",
@@ -96,46 +110,46 @@ export const HOME_PROJECTS = [
  */
 export const STE_CASE_COPY = {
   overview: {
-    heading: "STE Overview",
-    body: "I began as a Senior Developer in 2025 and became Founder & Product Engineer in May 2026. My work now spans developer tooling, modular platform contracts, shared operational modules, and configurable products for specialized businesses.",
+    heading: "My work at STE",
+    body: "I started as a Senior Developer in 2025 and became Founder & Product Engineer in May 2026. Today I work on developer tools, shared platform contracts, operational modules, and configurable products for specialized businesses.",
   },
   sdk: {
     heading: "STE-SDK and CLI",
-    body: "I designed and published the STE-SDK and CLI for reading STE system configuration, validating manifests, inspecting package compatibility, and diagnosing installed consumers. SDK and CLI 1.2.2 have verified registry bytes and cold-install evidence.",
+    body: "I built and published the STE-SDK and CLI for reading system configuration, validating manifests, inspecting package compatibility, and diagnosing installed consumers. I verified the published registry bytes and cold installs for SDK and CLI 1.2.2.",
   },
   core: {
     heading: "STE-Core",
-    body: "STE-Core defines runtime-validated contracts and configuration, execution context, module and provider lifecycle, and testing. I separated these concerns so modules own capabilities, providers own external implementation, and applications own business meaning.",
+    body: "I designed STE-Core to define runtime-validated contracts, configuration, execution context, module and provider lifecycles, and testing. Modules define capabilities, providers handle external implementations, and consumer applications supply their own business rules.",
   },
   payments: {
     heading: "STE-Payments",
-    body: "I developed provider-neutral payment contracts with Stripe and PayPal integrations. The module coordinates payment operations, provider binding, idempotency, and webhook reconciliation across consumer platforms.",
+    body: "I developed STE-Payments so applications can work with Stripe and PayPal through shared, provider-neutral contracts. The module coordinates payment operations, provider binding, idempotency, and webhook reconciliation.",
   },
   workforce: {
     heading: "STE-Workforce",
-    body: "I developed the Workforce release candidate for scheduling, time clocks, attendance, expense tracking, and payroll exports. The module exposes reusable contracts for business systems that need consistent workforce records and operational workflows.",
+    body: "I developed the Workforce release candidate to handle scheduling, time clocks, attendance, expenses, and payroll exports. Its reusable contracts give business applications a consistent way to record and manage workforce operations.",
   },
   setup: {
     heading: "STE-Setup",
-    body: "I built STE-Setup around versioned and resumable onboarding, configuration, and platform selection. The Golden Goose pilot uses STE-Setup 0.1.0-rc.1 with the published platform record 1.1.0 and a documented rollback selection.",
+    body: "I built STE-Setup to guide new applications through versioned, resumable onboarding, configuration, and platform selection. The Golden Goose pilot uses STE-Setup 0.1.0-rc.1 with platform record 1.1.0 and a documented rollback selection.",
   },
   website: {
-    heading: "Company Website",
-    body: "I built the public Sanderson Technology Enterprises website as an SEO-aware business surface for custom web platforms, branded websites, admin dashboards, and workflow tooling.",
+    heading: "Company website",
+    body: "I built the public STE website to present our custom web platforms, branded websites, admin dashboards, and workflow tools. I also structured the site's content and metadata for search.",
   },
   dcs: {
     heading: "Digital Creator System (DCS)",
-    body: "The Digital Creator System is a demo-ready configurable creator CMS for creators, educators, communities, and subscription brands. It supports content authoring, protected media, memberships, subscriptions, role-based dashboards, entitlements, compliance operations, and configurable branding.",
+    body: "I developed the Digital Creator System (DCS), a demo-ready CMS that can be configured for creators, educators, communities, and subscription brands. It supports content authoring, protected media, memberships, subscriptions, role-based dashboards, entitlements, compliance operations, and configurable branding.",
   },
   sys: {
     heading: "Salvage Yard System",
     body: "I built and deployed the Salvage Yard System (SYS), a configurable MERN platform that connects VIN-based vehicle and part intake, yard mapping, inventory, catalog publication, point of sale, fulfillment, and payment reconciliation.",
     details:
-      "Development began July 15, 2026. I mapped an 11-acre yard and optimized intake database operations, giving staff better visibility into where vehicles and parts are located and how inventory changes flow into customer-facing listings.",
+      "I started development on July 15, 2026, mapped an 11-acre yard, and optimized the intake database operations. Staff can locate vehicles and parts and follow inventory changes through to customer-facing listings.",
   },
   rental: {
     heading: "Equipment Rental System",
-    body: "I built Equipment Rental System as a reusable rental product using Cloudflare Workers, independent D1 databases, and Stripe integration for separately configured dealers.",
+    body: "I built the Equipment Rental System as a rental platform that can be configured for individual dealers. It uses Cloudflare Workers, separate D1 databases, and Stripe integration.",
   },
 };
 
@@ -145,16 +159,16 @@ export const STE_CASE_COPY = {
  */
 export const CODESTREAM_COPY = {
   role: {
-    heading: "My Role at CodeStream Studios LLC",
-    body: "From 2019 to 2025, I served as the sole frontend engineer for CodeStream Online Studio, a multi-tenant React learning platform used by schools including Dallas ISD. I defined the UI architecture, built core product flows, and took the platform from concept to production.",
+    heading: "My role at CodeStream Studios",
+    body: "From 2019 to 2025, I was the sole frontend engineer for CodeStream Online Studio, a multi-tenant React learning platform used by schools including Dallas ISD. I defined the UI architecture, built the main product workflows, and took the platform from concept to production.",
   },
   ide: {
-    heading: "3-Panel Editor System",
-    body: "I designed and built a three-panel browser-based IDE with lesson instructions, code, and output visible together. It supported HTML, CSS, JavaScript, and Python projects, making the relationship between code and results easier for students to see.",
+    heading: "Three-panel browser IDE",
+    body: "I designed and built a three-panel browser-based IDE so students could read lesson instructions, write code, and see their results in one workspace. The editor supported HTML, CSS, JavaScript, and Python projects.",
   },
   classroom: {
-    heading: "Building a Teaching Platform",
-    body: "What began as a single-school solution evolved into a multi-organization teaching platform with role-based licensing, classroom and curriculum management, project grading, and reporting workflows.",
+    heading: "From one school to multiple organizations",
+    body: "The platform began as a solution for one school. As it grew, I built frontend workflows for role-based licensing, classroom and curriculum management, project grading, and reporting across multiple organizations.",
   },
 };
 
@@ -163,14 +177,49 @@ export const CODESTREAM_COPY = {
  * @type {string}
  */
 export const INTERFACE_INTRO =
-  "Layout, theme, interaction, icons, motion, and accessible React composition each have a clear responsibility. The same published contracts power this portfolio and STE product surfaces.";
+  "I built the STE interface system around six packages. They cover layout, visual themes, icons, interaction feedback, motion, and accessible React components. This portfolio and STE's products use those same published packages.";
+
+/**
+ * Interface-system headings and descriptions used by the interactive and static case study.
+ * @type {{packages: string, packageDescription: string, responsibilities: string, responsibilityDescription: string, examples: string, exampleDescription: string}}
+ */
+export const INTERFACE_SECTION_COPY = Object.freeze({
+  packages: "Published packages",
+  packageDescription: "The six libraries, their current versions, and where to find them on npm.",
+  responsibilities: "Library responsibilities",
+  responsibilityDescription:
+    "Each library has a defined purpose and can be maintained and released independently.",
+  examples: "Where I use the libraries",
+  exampleDescription:
+    "This portfolio uses all six packages. STE Systems Lab lets you explore them together and change the appearance settings.",
+});
 
 /**
  * Contact page invitation used for visitors and crawler-visible content.
  * @type {string}
  */
 export const CONTACT_INTRO =
-  "Have a software engineering role, platform challenge, or collaboration in mind? Tell me what you are building and where you need help.";
+  "If you're hiring for a software engineering role or need help with a platform, tell me about the project and what you need.";
+
+/**
+ * Public security-logging notice shared by the Privacy page and static route content.
+ * @type {{intro: string, records: string, excluded: string, identifier: string, correlation: string, retention: string, incident: string}}
+ */
+export const PRIVACY_COPY = Object.freeze({
+  intro: "What this portfolio records for security, why it is recorded, and how long it is kept.",
+  records:
+    "This portfolio sends a limited page-view record to a privately controlled logging service operated by Kyle Foster / Sanderson Technology Enterprises LLC. The record contains the requested pathname without its query or fragment, receipt time, an encrypted source IP, the browser User-Agent and language, coarse screen dimensions, timezone, low-entropy platform and mobile hints, and hosting request identifiers when available.",
+  excluded:
+    "The logger does not inspect or store page contents, form values, referrers, advertising cookies, authorization values, canvas output, fonts, audio characteristics, or WebGL characteristics. Records are not sold or used for advertising.",
+  identifier:
+    "The site stores one random identifier in this portfolio's local browser storage. It is scoped to this portfolio and is not shared between registered sites. Clearing local site data removes the identifier from the browser. Records already received remain subject to the retention policy.",
+  correlation:
+    "Technical signals can help correlate similar visits. Those signals alone cannot establish a person's identity, device ownership, physical presence, or intent.",
+  retention:
+    "Records are used only for site security, abuse prevention, incident investigation, and documenting repeated unwanted contact. Active records are stored in daily tamper-evident files and normally deleted after a rolling 180-day period.",
+  incident:
+    "Selected incident evidence may be exported into an integrity-hashed bundle and preserved until the associated matter is resolved. Access or deletion requests may be limited when preservation is reasonably necessary for security, investigation, legal obligations, or an active dispute.",
+});
 
 /**
  * Representative excerpts from the existing project archive and early work.
@@ -178,60 +227,59 @@ export const CONTACT_INTRO =
  */
 export const EARLIER_WORK_COPY = {
   archive: {
-    heading: "Practical Builds, Tested End to End",
-    body: "Side projects are where I test ideas end to end before they reach client work or larger product systems.",
+    heading: "Projects I've built outside my day-to-day work",
+    body: "I use side projects to test ideas before I use them in client work or larger products.",
     details:
-      "Each project starts from a concrete problem, such as unstable greenhouse climate signals, auth session edge cases, or campaign data that outgrows spreadsheets.",
+      "I've worked on greenhouse climate control, authentication and session edge cases, and campaign planning that needed more than a spreadsheet.",
   },
   enigma: {
     heading: "Enigma",
-    body: "The repository began on March 22, 2024. I rebuilt the original experiment in 2026 as a private, zero-storage full-stack application with a clearer boundary between browser cryptography and server processing.",
+    body: "I started the Enigma repository on March 22, 2024. In 2026, I rebuilt the experiment as a private, zero-storage full-stack application with separate browser cryptography and server processing responsibilities.",
   },
   interfaceLab: {
     heading: "Interface Systems Lab",
-    body: "The lab coordinates a shared semantic contract. layout-style-css owns structure, ui-style-kit-css owns theme and paint, ui-style-kit-icons provides artwork, interactive-surface-css provides state feedback, motion-style-css handles lifecycle motion, and STE-USK-React composes accessible controls.",
+    body: "I built the lab to test how six libraries work together through a shared semantic contract. layout-style-css handles structure, ui-style-kit-css manages themes and paint, ui-style-kit-icons supplies artwork, interactive-surface-css handles interaction feedback, motion-style-css manages lifecycle motion, and STE-USK-React composes accessible controls.",
     details:
-      "Its interactive workbench exercises 20 UI styles and 25 color schemes across layout, mode, and state changes. The Component Atlas documents reusable markup and implementation guidance for the shared component system.",
+      "In the interactive workbench, I can test 20 UI styles and 25 color schemes across layouts, modes, and interaction states. The Component Atlas documents the markup and implementation guidance for the reusable components.",
   },
   mern: {
     heading: "MERN App Template with Auth",
-    body: "This template combines a React + Vite frontend with an Express + MongoDB backend, then adds JWT authentication, protected routes, role-aware structure, and a deployment model that serves both API and built client from one service.",
+    body: "I built this template with a React and Vite frontend and an Express and MongoDB backend. It includes JWT authentication, protected routes, role-aware application structure, and a single-service deployment for the API and built client.",
     details:
-      "The result is a practical foundation for dashboards, internal tools, admin systems, and early SaaS concepts where authentication and session behavior need to be present from day one.",
+      "I can start a dashboard, internal tool, admin system, or early SaaS project with authentication and session handling already in place.",
   },
   greenhouse: {
     heading: "Greenhouse Controller",
-    body: "I built an automated, sensor-driven climate control system around a Raspberry Pi Zero and Python.",
-    details:
-      "The Pi functions as a centralized controller, continuously sampling environmental data and executing rule-based decisions in real time.",
+    body: "I built an automated greenhouse climate controller using a Raspberry Pi Zero, environmental sensors, and Python.",
+    details: "The Pi continuously reads the sensors and applies the control rules in real time.",
   },
   d20: {
     heading: "D20 King",
-    body: "Each layer represents a distinct aggregation boundary. Storybooks define campaign scope, Acts define narrative phases, Rooms define explorable contexts, and Encounters define gameplay events with opponents and rewards. This separation keeps structure stable as campaign complexity increases.",
+    body: "I organized D20 King around four levels. Storybooks define the campaign, Acts organize its phases, Rooms represent places to explore, and Encounters contain opponents and rewards. The structure helps Dungeon Masters manage larger campaigns.",
   },
   hackathon: {
-    heading: "How We Won",
-    body: "Shortly after completing my second bootcamp, I joined a small team focused on improving technician repair workflows for a large enterprise environment.",
+    heading: "How our team won",
+    body: "Shortly after my second bootcamp, I joined a small team to build a tool that would help fleet technicians work through vehicle repairs.",
   },
   repair: {
     heading: "Voice-powered repair assistant",
-    body: "The system delivered step-by-step repair guidance through synthesized speech while capturing real-time progress and timing data.",
+    body: "The assistant read each repair step aloud, tracked technicians' progress, and captured timing data as they worked.",
   },
   mobilePrototype: {
     heading: "React Native mobile prototype",
-    body: "After the hackathon, several team members invested their winnings to continue the project. I became the sole developer and independently learned React Native to convert the original web prototype into a mobile application.",
+    body: "After the hackathon, several of us invested our winnings to continue the project. I took over development and taught myself React Native to turn the web prototype into a mobile application.",
   },
   education: {
-    heading: "Bootcamp Foundations",
-    body: "My time at Southern Methodist University marked the start of my move into professional software development. I learned how software systems are designed, reasoned about, and improved over time.",
+    heading: "How I started in software development",
+    body: "My time at the Southern Methodist University coding bootcamp was the start of my move into professional software development. I learned how to design, build, debug, and improve applications through hands-on projects.",
   },
   api: {
     heading: "Gif Freak",
-    body: "I built Gif Freak, a lightweight client-side application that integrates with the Giphy API to fetch and render animated content based on user input.",
+    body: "I built Gif Freak to let users search for GIFs. The client-side application retrieves results from the Giphy API and displays them as users select or add search terms.",
   },
   stocks: {
     heading: "Stock Memer",
-    body: "Stock Memer combined real-time stock data with user-generated content, allowing users to explore market trends while creating memes tied to specific stocks.",
+    body: "Our Stock Memer project combined real-time stock data with user-created memes, letting users look up companies and create content tied to individual stocks.",
   },
   capstone: {
     heading: "Scion Matches",
@@ -245,27 +293,27 @@ export const EARLIER_WORK_COPY = {
  */
 export const DOCS_COPY = {
   components: {
-    heading: "Component Reference",
-    body: "Feature, layout, and reusable UI component references generated from JSDoc.",
+    heading: "Component reference",
+    body: "JSDoc references for the feature, layout, and reusable UI components in the portfolio.",
   },
   navigation: {
-    heading: "Navigation and Rendering",
-    body: "Route navigation, scroll-spy behavior, markdown rendering, and block renderers.",
+    heading: "Navigation and rendering",
+    body: "How the portfolio handles route navigation, section scrolling, Markdown, and content blocks.",
   },
   pages: {
-    heading: "Pages and Data",
-    body: "Route-level pages and content registries that drive the portfolio experience.",
+    heading: "Pages and content data",
+    body: "The route-level pages and content registries used to render the portfolio.",
   },
   state: {
-    heading: "State, Hooks, and Types",
-    body: "Shared hooks, context providers, and typed runtime contracts.",
+    heading: "State, hooks, and types",
+    body: "Shared React hooks, context providers, and the types used throughout the application.",
   },
   tooling: {
-    heading: "Tooling and Quality",
-    body: "Generated docs for test helpers, automation scripts, and browser-test fixtures.",
+    heading: "Testing and build tools",
+    body: "References for test helpers, automation scripts, and Playwright fixtures.",
   },
   guides: {
-    heading: "Developer Guides",
-    body: "Contributor-focused authoring and process guides from the dev-guides directory.",
+    heading: "Developer guides",
+    body: "My project guides for testing, diagram authoring, rich text, and script maintenance.",
   },
 };

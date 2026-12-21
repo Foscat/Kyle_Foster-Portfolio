@@ -38,7 +38,7 @@ const Hackathon = () => {
         <PageHeader
           title={hack.title}
           jobTitle={hack.jobTitle}
-          subTitle={hack.description}
+          subTitle={hack.headerDescription}
           timespan={hack.timespan}
           tech={hack.tech}
         />

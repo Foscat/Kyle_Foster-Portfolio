@@ -6,7 +6,7 @@
 
 ## src\\assets\\data\\content\\codestream\\index
 
-src\assets\data\content\codestream\index module.
+Structured case-study sections for CodeStream Online Studio and its classroom workflows.
 
 ### codestreamSections
 

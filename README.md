@@ -15,6 +15,7 @@ Production-focused React portfolio application built around section-driven conte
 - The icon asset build prepares the installed themed and monochrome collection under `public/vendor/ui-style-kit-icons/`. Filled action icons inherit their semantic control foreground. The theme-aware favicon manifest covers every published palette in light, dark, and contrast modes.
 - The STE case study covers platform tooling, Core, Payments, Workforce, Setup, SYS, DCS, equipment rental, and the shared interface system.
 - The HTML resume is maintained in `src/assets/data/content/resumeData.js`. Its download uses the original supplied `public/resume/Kyle-Foster-Resume-2026-12.pdf`.
+- The three portrait PNG originals live in `src/assets/images/home/`. Their WebP copies preserve the supplied colors and dimensions for web delivery. When the seated portrait changes, refresh `public/profile-portrait.webp` and the portrait inset in `public/social-share-card.png` from the same original.
 - The production build emits route-specific, readable HTML case-study sections using shared professional copy, links to published work and the resume, canonical metadata, structured profile data, and the indexable sitemap.
 
 ## Project Goals

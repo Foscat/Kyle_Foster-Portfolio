@@ -1,6 +1,6 @@
 /**
  * @file src\assets\data\content\smu\index.js
- * @description src\assets\data\content\smu\index module.
+ * @description Case-study sections describing the projects completed during the SMU coding bootcamp.
  * @module src\assets\data\content\smu\index
  */
 
@@ -17,14 +17,14 @@ const smuSections = [
   {
     id: "smu-education",
     icon: "file-text",
-    title: "SMU Full-Stack Bootcamp",
+    title: "SMU full-stack coding bootcamp",
     navLabel: "SMU Bootcamp",
-    subtitle: "Foundational projects that launched my software development career",
+    subtitle: "The projects I built while learning software development",
     isScroller: true,
     blocks: [
       {
         id: "smu-overview-text",
-        title: "Bootcamp Foundations",
+        title: "Learning to build applications",
         type: BlockType.RICH_TEXT,
         icon: "eye",
         content: [
@@ -35,11 +35,11 @@ const smuSections = [
           {
             type: "p",
             children: [
-              { type: "text", text: "Rather than isolated exercises, I worked through " },
-              { type: "em", text: "end-to-end projects" },
+              { type: "text", text: "I worked on " },
+              { type: "em", text: "complete applications" },
               {
                 type: "text",
-                text: " that required planning, iteration, and trade-off analysis. These projects introduced systems thinking and the reality of maintaining code beyond the first successful demo.",
+                text: " that required planning, implementation, iteration, and debugging. I learned to think about how each part of a system worked and how to maintain it after the first demo.",
               },
             ],
           },
@@ -49,7 +49,7 @@ const smuSections = [
               { type: "inlineIcon", icon: "🎓" },
               {
                 type: "text",
-                text: " This section represents the shift from learning how to code to learning how to build software.",
+                text: " These projects helped me move from learning syntax to building software that people could use.",
               },
             ],
           },
@@ -72,26 +72,29 @@ const smuSections = [
         id: "gif-freak-problem",
         type: BlockType.RICH_TEXT,
         icon: "warning",
-        title: "Challenge: Learning Real API Behavior",
+        title: "Working with live API responses",
         content: [
           {
             type: "p",
             children: [
               {
                 type: "text",
-                text: "Early in my education, I needed hands-on experience working with ",
+                text: "Early in my education, I needed experience working with ",
               },
               { type: "strong", text: "third-party APIs" },
               {
                 type: "text",
-                text: " and asynchronous JavaScript. Many learning exercises felt abstract and disconnected from how users actually interact with software.",
+                text: " and asynchronous JavaScript in a working application.",
               },
             ],
           },
           {
             type: "p",
             children: [
-              { type: "text", text: "I wanted a project that would force me to confront:" },
+              {
+                type: "text",
+                text: "I wanted to understand several things that happen when a UI depends on an external service.",
+              },
             ],
           },
           {
@@ -99,17 +102,15 @@ const smuSections = [
             children: [
               {
                 type: "li",
-                children: [{ type: "text", text: "Network latency and unpredictable responses" }],
+                children: [{ type: "text", text: "Network latency and unexpected responses" }],
               },
               {
                 type: "li",
-                children: [
-                  { type: "text", text: "Event-driven UI updates triggered by async data" },
-                ],
+                children: [{ type: "text", text: "UI updates triggered by asynchronous data" }],
               },
               {
                 type: "li",
-                children: [{ type: "text", text: "External data shaping the user experience" }],
+                children: [{ type: "text", text: "Using external data in the interface" }],
               },
             ],
           },
@@ -124,7 +125,7 @@ const smuSections = [
         id: "gif-freak-solution",
         type: BlockType.RICH_TEXT,
         icon: "sparkles",
-        title: "Solution: Build an Async API App",
+        title: "Building a GIF search application",
         content: [
           {
             type: "p",
@@ -135,7 +136,7 @@ const smuSections = [
             children: [
               {
                 type: "text",
-                text: "Each interaction triggered an asynchronous request and updated the UI in real time. Persistence was session-scoped, but the project gave me early exposure to:",
+                text: "Each interaction requested GIFs from the API and updated the interface when results arrived. The application kept its state during the session, giving me experience with several development concepts.",
               },
             ],
           },
@@ -144,18 +145,17 @@ const smuSections = [
             children: [
               {
                 type: "li",
+                children: [{ type: "text", text: "Asynchronous request and response lifecycles" }],
+              },
+              {
+                type: "li",
+                children: [{ type: "text", text: "Loading and empty states" }],
+              },
+              {
+                type: "li",
                 children: [
-                  { type: "code", text: "fetch()" },
-                  { type: "text", text: "-based request lifecycles" },
+                  { type: "text", text: "Transforming API responses into displayable data" },
                 ],
-              },
-              {
-                type: "li",
-                children: [{ type: "text", text: "Managing loading and empty states" }],
-              },
-              {
-                type: "li",
-                children: [{ type: "text", text: "Mapping raw API data into usable UI models" }],
               },
             ],
           },
@@ -165,26 +165,25 @@ const smuSections = [
       {
         id: "gif-freak-takeaways",
         type: BlockType.CARD_GRID,
-        title: "What This Project Taught Me",
-        subtitle:
-          "Lessons learned from building a practical API integration with asynchronous behavior and user-facing complexity",
+        title: "What I learned building Gif Freak",
+        subtitle: "Working with third-party APIs, asynchronous JavaScript, and user feedback.",
         items: [
           {
             id: "smu-kt-1",
-            title: "API Integration",
-            subtitle: "Working with external data sources and designing around their limits",
+            title: "API integration",
+            subtitle: "Handling external data and API limits",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "This project was my first hands-on implementation of ",
+                    text: "This was my first hands-on ",
                   },
                   { type: "strong", text: "third-party API integration" },
                   {
                     type: "text",
-                    text: ". It moved me from theory to production-minded thinking about data contracts, reliability, and user-facing behavior.",
+                    text: ". I learned to work with API responses, plan for errors, and display results in a way users could understand.",
                   },
                 ],
               },
@@ -196,7 +195,7 @@ const smuSections = [
                     children: [
                       {
                         type: "text",
-                        text: "Built request/response flows that transformed raw API data into clear UI output",
+                        text: "Mapped API responses into UI data.",
                       },
                     ],
                   },
@@ -205,7 +204,7 @@ const smuSections = [
                     children: [
                       {
                         type: "text",
-                        text: "Handled inconsistent payloads and edge cases without breaking the user experience",
+                        text: "Handled unexpected responses and empty results.",
                       },
                     ],
                   },
@@ -214,7 +213,7 @@ const smuSections = [
                     children: [
                       {
                         type: "text",
-                        text: "Learned to treat external APIs as dependencies that require validation and fallback thinking",
+                        text: "Learned to validate external responses and consider fallback behavior.",
                       },
                     ],
                   },
@@ -225,7 +224,7 @@ const smuSections = [
                 children: [
                   {
                     type: "text",
-                    text: "External integrations are product design decisions, not just technical tasks.",
+                    text: "The quality of the API integration affects what the user experiences.",
                   },
                 ],
               },
@@ -235,15 +234,14 @@ const smuSections = [
           {
             id: "smu-kt-2",
             title: "Asynchronous JavaScript",
-            subtitle:
-              "Designing user experiences that respond to asynchronous data flows and state changes",
+            subtitle: "Keeping the interface responsive while requests are in progress",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "Asynchronous requests changed how I approached control flow and UI state. I had to keep interactions clear and responsive while data was in transit.",
+                    text: "Asynchronous requests changed how I approached UI state. I needed to keep the interface responsive while waiting for data.",
                   },
                 ],
               },
@@ -255,7 +253,7 @@ const smuSections = [
                     children: [
                       {
                         type: "text",
-                        text: "Implemented loading, empty, and success states so users always understood system status",
+                        text: "Implemented loading, empty, and success states.",
                       },
                     ],
                   },
@@ -264,7 +262,7 @@ const smuSections = [
                     children: [
                       {
                         type: "text",
-                        text: "Managed event-driven updates triggered by async fetch calls and user input",
+                        text: "Managed updates from asynchronous requests and user input.",
                       },
                     ],
                   },
@@ -273,7 +271,7 @@ const smuSections = [
                     children: [
                       {
                         type: "text",
-                        text: "Gained confidence writing non-blocking JavaScript in realistic UI scenarios",
+                        text: "Practiced writing non-blocking JavaScript in a working interface.",
                       },
                     ],
                   },
@@ -284,7 +282,7 @@ const smuSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Perceived speed comes from clear state transitions, not just fast network calls.",
+                    text: "Showing the request state helps users understand when the interface is waiting or finished.",
                   },
                 ],
               },
@@ -293,16 +291,15 @@ const smuSections = [
           },
           {
             id: "smu-kt-3",
-            title: "User Interaction",
-            subtitle:
-              "Designing interfaces that provide clear feedback and maintain user confidence",
+            title: "User interaction",
+            subtitle: "Clear feedback after each user action",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "Gif Freak showed me that interface quality comes from feedback, not just features. Every action needed to feel immediate, understandable, and trustworthy.",
+                    text: "Gif Freak taught me to make search results and loading states understandable. Users need to know what happened when they select or add a search term.",
                   },
                 ],
               },
@@ -314,7 +311,7 @@ const smuSections = [
                     children: [
                       {
                         type: "text",
-                        text: "Designed interactions that acknowledged user actions right away",
+                        text: "Made interactions respond to user actions.",
                       },
                     ],
                   },
@@ -323,7 +320,7 @@ const smuSections = [
                     children: [
                       {
                         type: "text",
-                        text: "Improved clarity by making state changes visible and predictable",
+                        text: "Used visible state changes to clarify results.",
                       },
                     ],
                   },
@@ -332,7 +329,7 @@ const smuSections = [
                     children: [
                       {
                         type: "text",
-                        text: "Started prioritizing user perception and confidence alongside core functionality",
+                        text: "Considered the user's experience alongside the functional requirements.",
                       },
                     ],
                   },
@@ -343,7 +340,7 @@ const smuSections = [
                 children: [
                   {
                     type: "text",
-                    text: "A responsive interface should explain itself through behavior.",
+                    text: "The interface should tell users what is happening through its behavior.",
                   },
                 ],
               },
@@ -355,8 +352,8 @@ const smuSections = [
       {
         id: "gif-freak-improvements",
         type: BlockType.RICH_TEXT,
-        title: "What I'd Improve Today",
-        subtitle: "Revisiting the project with current standards in mind",
+        title: "What I'd improve today",
+        subtitle: "Changes I would make with the experience I have now.",
         icon: "shield-check",
         content: [
           {
@@ -364,7 +361,7 @@ const smuSections = [
             children: [
               {
                 type: "text",
-                text: "Revisiting this project with current standards in mind, several architecture and UX improvements would make it more robust and maintainable.",
+                text: "If I rebuilt Gif Freak today, I would strengthen its API handling, data storage, and component structure.",
               },
             ],
           },
@@ -375,30 +372,30 @@ const smuSections = [
               {
                 type: "li",
                 children: [
-                  { type: "strong", text: "Persistent data layer:" },
+                  { type: "strong", text: "Persistent data" },
                   {
                     type: "text",
-                    text: " introduce a backend service with structured storage to support saved searches, usage history, and rate-limit management.",
+                    text: " would use structured backend storage for saved searches, usage history, and rate-limit management.",
                   },
                 ],
               },
               {
                 type: "li",
                 children: [
-                  { type: "strong", text: "Resilient API handling:" },
+                  { type: "strong", text: "API error handling" },
                   {
                     type: "text",
-                    text: " implement comprehensive error boundaries, retry strategies, and graceful degradation for third-party failures.",
+                    text: " would include error boundaries, retries, and clear states when the third-party API fails.",
                   },
                 ],
               },
               {
                 type: "li",
                 children: [
-                  { type: "strong", text: "Modern component patterns:" },
+                  { type: "strong", text: "Reusable components" },
                   {
                     type: "text",
-                    text: " refactor into more granular, composable components with clearer state ownership and separation of concerns.",
+                    text: " would have clearly defined state responsibilities.",
                   },
                 ],
               },
@@ -410,7 +407,7 @@ const smuSections = [
             children: [
               {
                 type: "text",
-                text: "On the UX side, accessibility refinements, explicit loading states, and memoization would reduce unnecessary re-renders and improve perceived responsiveness.",
+                text: "I would also review keyboard accessibility, loading states, and unnecessary re-renders to improve responsiveness.",
               },
             ],
           },
@@ -421,7 +418,7 @@ const smuSections = [
               { type: "inlineIcon", icon: "🛠️" },
               {
                 type: "text",
-                text: "The core API integration remains sound, but today I would strengthen the system around resilience, performance, and long-term maintainability.",
+                text: "The original GIF search still illustrates the core integration. I would build stronger error recovery and a maintainable component structure around it.",
               },
             ],
           },
@@ -466,25 +463,25 @@ const smuSections = [
       {
         id: "stock-memer-problem",
         type: BlockType.RICH_TEXT,
-        title: "Challenge: Making Market Data Usable",
+        title: "Making stock data easier to explore",
         content: [
           {
             type: "p",
             children: [
               {
                 type: "text",
-                text: "Financial data is often presented in dense, inaccessible formats, making it difficult for casual users to identify meaningful trends.",
+                text: "Financial data can be difficult to read for people who are unfamiliar with market reporting. We wanted to make stock information more approachable.",
               },
             ],
           },
           {
             type: "p",
             children: [
-              { type: "text", text: "This project also introduced a new challenge: " },
+              { type: "text", text: "This was also my first project involving " },
               { type: "strong", text: "team-based development" },
               {
                 type: "text",
-                text: ". Coordinating responsibilities, merging code, and integrating multiple systems added complexity well beyond solo projects.",
+                text: ". We had to coordinate responsibilities, merge code, and integrate several parts of the application.",
               },
             ],
           },
@@ -494,7 +491,7 @@ const smuSections = [
               { type: "inlineIcon", icon: "👤" },
               {
                 type: "text",
-                text: " This was my first exposure to shared ownership of both code and decisions.",
+                text: " I learned how shared code requires clear communication and ownership.",
               },
             ],
           },
@@ -508,7 +505,7 @@ const smuSections = [
       {
         id: "stock-memer-solution",
         type: BlockType.RICH_TEXT,
-        title: "Solution: Real-Time Data Plus User Content",
+        title: "Combining stock data and user-created memes",
         content: [
           {
             type: "p",
@@ -522,11 +519,11 @@ const smuSections = [
           {
             type: "p",
             children: [
-              { type: "text", text: "My role focused on " },
+              { type: "text", text: "I was responsible for " },
               { type: "strong", text: "API integrations and Firebase persistence" },
               {
                 type: "text",
-                text: ", specifically designing how live data and user content were retrieved, stored, and associated across the application.",
+                text: ", including how live stock data and user-generated content were retrieved, stored, and associated in the application.",
               },
             ],
           },
@@ -544,22 +541,20 @@ const smuSections = [
       {
         id: "stock-memer-takeaways",
         type: BlockType.CARD_GRID,
-        title: "What This Project Taught Me",
-        subtitle:
-          "Lessons learned from integrating real-time financial data and coordinating development across a team",
+        title: "What I learned building Stock Memer",
+        subtitle: "Integrating stock data and working in a shared project repository.",
         items: [
           {
             id: "sm-kt-1",
-            title: "Team-Based Development",
-            subtitle:
-              "Managing merge conflicts, handoffs, and shared standards in a collaborative codebase",
+            title: "Team development",
+            subtitle: "Code ownership, integration, and merge conflicts",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "This was my first shared repository with overlapping ownership. It quickly showed me how one implementation decision can create friction across adjacent workstreams.",
+                    text: "This was my first shared repository with overlapping responsibilities. I quickly learned how changes in one part of the application could affect a teammate's work.",
                   },
                 ],
               },
@@ -571,7 +566,7 @@ const smuSections = [
                     children: [
                       {
                         type: "text",
-                        text: "Learned to reduce merge risk by keeping changes scoped and consistent with existing patterns",
+                        text: "Kept changes scoped to reduce merge conflicts.",
                       },
                     ],
                   },
@@ -580,7 +575,7 @@ const smuSections = [
                     children: [
                       {
                         type: "text",
-                        text: "Improved communication around ownership boundaries and implementation timing",
+                        text: "Communicated ownership and implementation timing.",
                       },
                     ],
                   },
@@ -589,7 +584,7 @@ const smuSections = [
                     children: [
                       {
                         type: "text",
-                        text: "Saw how unclear planning creates avoidable rework during integration",
+                        text: "Learned how unclear planning creates integration rework.",
                       },
                     ],
                   },
@@ -599,16 +594,15 @@ const smuSections = [
           },
           {
             id: "sm-kt-2",
-            title: "API & Database Integration",
-            subtitle:
-              "Coordinating live stock feeds with Firebase persistence and stable data boundaries",
+            title: "API and database integration",
+            subtitle: "Connecting stock APIs with records stored in Firebase",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "I built flows that combined external stock API responses with Firebase-stored user content. The key challenge was keeping live and persisted data aligned without breaking UI assumptions.",
+                    text: "I built the flows that connected stock API responses to user-created content stored in Firebase. The application needed a consistent way to associate memes with market information.",
                   },
                 ],
               },
@@ -620,7 +614,7 @@ const smuSections = [
                     children: [
                       {
                         type: "text",
-                        text: "Mapped external payloads into app-friendly models before rendering or persistence",
+                        text: "Mapped external payloads into usable application data.",
                       },
                     ],
                   },
@@ -629,7 +623,7 @@ const smuSections = [
                     children: [
                       {
                         type: "text",
-                        text: "Kept user-generated records separate from volatile market data to avoid coupling",
+                        text: "Kept stored user content separate from frequently changing stock data.",
                       },
                     ],
                   },
@@ -638,7 +632,7 @@ const smuSections = [
                     children: [
                       {
                         type: "text",
-                        text: "Identified where API dependency risk should be isolated behind clear boundaries",
+                        text: "Identified where external APIs needed clear integration boundaries.",
                       },
                     ],
                   },
@@ -648,15 +642,15 @@ const smuSections = [
           },
           {
             id: "sm-kt-3",
-            title: "Cross-Team Coordination",
-            subtitle: "Aligning interfaces and delivery across parallel contributors",
+            title: "Coordinating with teammates",
+            subtitle: "Agreeing on the shared interfaces used during development",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "Stock Memer required tight coordination rather than isolated execution. We split responsibilities across contributors and synchronized interface decisions to avoid integration failures.",
+                    text: "We divided development responsibilities and coordinated the interfaces between our work to avoid problems during integration.",
                   },
                 ],
               },
@@ -668,7 +662,7 @@ const smuSections = [
                     children: [
                       {
                         type: "text",
-                        text: "Aligned on API contracts earlier to reduce downstream mismatches",
+                        text: "Agreed on API contracts before combining features.",
                       },
                     ],
                   },
@@ -677,7 +671,7 @@ const smuSections = [
                     children: [
                       {
                         type: "text",
-                        text: "Used clearer ownership lines for faster debugging and decision-making",
+                        text: "Clarified ownership for debugging and decisions.",
                       },
                     ],
                   },
@@ -686,7 +680,7 @@ const smuSections = [
                     children: [
                       {
                         type: "text",
-                        text: "Developed stronger habits for syncing assumptions across teammates",
+                        text: "Checked assumptions with teammates as development progressed.",
                       },
                     ],
                   },
@@ -699,14 +693,14 @@ const smuSections = [
       {
         id: "stock-memer-improvements",
         type: BlockType.RICH_TEXT,
-        title: "What I'd Improve Today",
+        title: "What I'd improve today",
         content: [
           {
             type: "p",
             children: [
               {
                 type: "text",
-                text: "Revisiting the project with more architectural maturity, the primary improvements would focus on service decoupling, data reliability, and operational discipline.",
+                text: "If I rebuilt Stock Memer today, I would organize external data services and persistence more deliberately.",
               },
             ],
           },
@@ -717,30 +711,30 @@ const smuSections = [
               {
                 type: "li",
                 children: [
-                  { type: "strong", text: "Decoupled data services:" },
+                  { type: "strong", text: "Separate data services" },
                   {
                     type: "text",
-                    text: " separate market data ingestion, transformation, and delivery into independent service layers with clear contracts.",
+                    text: " would handle market data ingestion, transformation, and delivery through defined contracts.",
                   },
                 ],
               },
               {
                 type: "li",
                 children: [
-                  { type: "strong", text: "API lifecycle management:" },
+                  { type: "strong", text: "API lifecycle management" },
                   {
                     type: "text",
-                    text: " replace deprecated providers with versioned integrations and abstraction layers to prevent vendor lock-in.",
+                    text: " would use versioned adapters to replace deprecated providers.",
                   },
                 ],
               },
               {
                 type: "li",
                 children: [
-                  { type: "strong", text: "Caching & rate control:" },
+                  { type: "strong", text: "Server-side caching" },
                   {
                     type: "text",
-                    text: " introduce server-side caching and controlled refresh intervals to reduce external API strain and improve performance.",
+                    text: " and controlled refresh intervals would reduce unnecessary API requests.",
                   },
                 ],
               },
@@ -752,7 +746,7 @@ const smuSections = [
             children: [
               {
                 type: "text",
-                text: "From a team perspective, clearer ownership boundaries and formal API contracts would improve coordination. Structured code reviews, shared documentation, and defined interfaces would reduce ambiguity and make scaling contributors easier.",
+                text: "I would also agree on API contracts and code ownership earlier in the project, using reviews and shared documentation to make team integration easier.",
               },
             ],
           },
@@ -763,7 +757,7 @@ const smuSections = [
               { type: "inlineIcon", icon: "📈" },
               {
                 type: "text",
-                text: " The core idea remains useful, but today the emphasis would be on modular services, resilience, and collaborative maintainability.",
+                text: " Those changes would make the project easier to maintain if more contributors or data providers were added.",
               },
             ],
           },
@@ -797,14 +791,14 @@ const smuSections = [
       {
         id: "scion-problem",
         type: BlockType.RICH_TEXT,
-        title: "Challenge: Manual and Unclear Matching",
+        title: "Making compatibility matching easier to review",
         content: [
           {
             type: "p",
             children: [
               {
                 type: "text",
-                text: "Matching Intended Parents with Gestational Carriers is emotionally, financially, and logistically complex. Existing processes depended heavily on manual review, creating delays during an already stressful journey.",
+                text: "Matching Intended Parents with Gestational Carriers involves emotional, financial, and logistical considerations. The project addressed a process that relied heavily on manual reviews.",
               },
             ],
           },
@@ -814,7 +808,7 @@ const smuSections = [
               { type: "inlineIcon", icon: "🤍" },
               {
                 type: "text",
-                text: " This problem demanded more than technical accuracy; it required trust and care.",
+                text: " I wanted the matching results to be understandable because they could affect important decisions.",
               },
             ],
           },
@@ -823,7 +817,7 @@ const smuSections = [
       {
         id: "scion-solution",
         type: BlockType.RICH_TEXT,
-        title: "Solution: Explainable Compatibility Scoring",
+        title: "A weighted compatibility scoring algorithm",
         content: [
           {
             type: "p",
@@ -834,7 +828,7 @@ const smuSections = [
             children: [
               {
                 type: "text",
-                text: "The algorithm balanced multiple weighted factors, prioritizing transparency and explainability over hard-to-understand scoring.",
+                text: "The algorithm compared several weighted factors so the basis for a compatibility score could be explained.",
               },
             ],
           },
@@ -865,21 +859,20 @@ const smuSections = [
       {
         id: "scion-takeaways",
         type: BlockType.CARD_GRID,
-        title: "What This Project Taught Me",
-        subtitle: "Lessons from designing a matching algorithm with human impact",
+        title: "What I learned building Scion Matches",
+        subtitle: "Developing business logic whose results can affect people's decisions.",
         items: [
           {
             id: "scion-takeaway-1",
-            title: "Real-World Matching Algorithms",
-            subtitle:
-              "Designing a compatibility engine that balances fairness, interpretability, and predictability",
+            title: "Compatibility scoring",
+            subtitle: "Turning survey responses into a consistent, understandable score",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "Designing a compatibility engine meant translating qualitative survey input into structured, weighted scoring logic. The algorithm had to balance fairness, interpretability, and predictability rather than optimize for raw mathematical output.",
+                    text: "I translated qualitative survey responses into a structured set of weighted scoring factors. The calculation needed to produce understandable and predictable results.",
                   },
                 ],
               },
@@ -891,14 +884,8 @@ const smuSections = [
                     children: [
                       {
                         type: "text",
-                        text: "Normalized survey inputs into comparable scoring dimensions",
+                        text: "Normalized survey inputs into comparable factors.",
                       },
-                    ],
-                  },
-                  {
-                    type: "li",
-                    children: [
-                      { type: "text", text: "Weighted attributes to reflect domain priorities" },
                     ],
                   },
                   {
@@ -906,7 +893,16 @@ const smuSections = [
                     children: [
                       {
                         type: "text",
-                        text: "Maintained transparency in how compatibility was calculated",
+                        text: "Assigned weights based on the matching requirements.",
+                      },
+                    ],
+                  },
+                  {
+                    type: "li",
+                    children: [
+                      {
+                        type: "text",
+                        text: "Kept the basis for compatibility scores understandable.",
                       },
                     ],
                   },
@@ -917,15 +913,15 @@ const smuSections = [
 
           {
             id: "scion-takeaway-2",
-            title: "Business Logic Ownership",
-            subtitle: "Defining and implementing the core matching algorithm",
+            title: "Owning the matching logic",
+            subtitle: "Defining, implementing, and evaluating the core algorithm",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "The matching algorithm represented the core value of the system. I owned the business logic from requirement interpretation through implementation, including how edge cases, ties, and ambiguous inputs were resolved.",
+                    text: "I owned the matching logic from interpreting the requirements through implementation, including how the calculation handled ties, edge cases, and ambiguous responses.",
                   },
                 ],
               },
@@ -934,7 +930,7 @@ const smuSections = [
                 children: [
                   {
                     type: "text",
-                    text: "This reinforced that central business logic must be explicit, testable, and resilient, especially when it directly affects user outcomes.",
+                    text: "The project taught me to make important business rules explicit and testable, particularly when their results matter to users.",
                   },
                 ],
               },
@@ -943,15 +939,15 @@ const smuSections = [
 
           {
             id: "scion-takeaway-3",
-            title: "Purpose-Driven Engineering",
-            subtitle: "Designing with ethical awareness and long-term responsibility in mind",
+            title: "Designing for sensitive user decisions",
+            subtitle: "Handling survey information and matching results with care",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "Because matching outcomes had real human implications, design decisions required care and ethical awareness. Data handling, scoring transparency, and long-term maintainability were treated as core architectural requirements rather than optional enhancements.",
+                    text: "Because matching results could affect people's decisions, I considered how data was handled, how scores were explained, and how the rules could be maintained over time.",
                   },
                 ],
               },
@@ -961,7 +957,7 @@ const smuSections = [
                   { type: "inlineIcon", icon: "⚖️" },
                   {
                     type: "text",
-                    text: "When algorithms influence people directly, clarity and responsibility matter as much as correctness.",
+                    text: "For a matching system, the reasoning behind a result matters to the people using it.",
                   },
                 ],
               },

@@ -1,6 +1,6 @@
 /**
  * @file src\assets\images\home\index.js
- * @description src\assets\images\home\index module.
+ * @description Portrait metadata and web-optimized images derived from the supplied PNG originals.
  * @module src\assets\images\home\index
  */
 
@@ -15,34 +15,34 @@ const imgObjs = {
   headshot: {
     id: "home_headshot_img",
     src: headshot,
-    alt: "Professional headshot of Kyle Foster",
-    title: "Professional Headshot",
-    caption: "Professional headshot used across the portfolio and profile materials.",
-    ariaLabel: "Professional headshot of Kyle Foster",
+    alt: "Kyle Foster wearing sunglasses outdoors",
+    title: "Outdoor portrait",
+    caption: "An outdoor portrait in a navy and red polo.",
+    ariaLabel: "Kyle Foster wearing sunglasses outdoors",
   },
   suitStanding: {
     id: "home_suit_standing_img",
     src: suitStanding,
     alt: "Kyle Foster standing in a suit",
-    title: "Formal Portrait",
-    caption: "Formal portrait used for professional branding and presentation contexts.",
+    title: "Standing portrait",
+    caption: "Standing in a navy suit beside a studio stool.",
     ariaLabel: "Kyle Foster standing in a suit",
   },
   suitSitting: {
     id: "home_suit_sitting_img",
     src: suitSitting,
     alt: "Kyle Foster seated in a suit",
-    title: "Seated Portrait",
-    caption: "Alternative professional portrait with a more relaxed seated composition.",
+    title: "Seated portrait",
+    caption: "The seated studio portrait featured on my homepage.",
     ariaLabel: "Kyle Foster seated in a suit",
   },
   stem: {
     id: "home_stem_photo_img",
     src: stem,
-    alt: "Kyle Foster STEM-themed portrait",
-    title: "STEM Portrait",
-    caption: "Portrait aligned with engineering and technical storytelling themes.",
-    ariaLabel: "Kyle Foster STEM-themed portrait",
+    alt: "Illustration of a brain surrounded by science, technology, and creative symbols",
+    title: "STEM illustration",
+    caption: "An illustration of scientific and creative thinking.",
+    ariaLabel: "Illustration of a brain surrounded by science, technology, and creative symbols",
   },
 };
 

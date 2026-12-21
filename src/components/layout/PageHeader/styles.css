@@ -73,3 +73,14 @@
     inline-size: 8rem;
   }
 }
+
+@media (max-width: 480px) {
+  /* Fit full project and organization names on narrow phones. */
+  .page-header-inner {
+    padding-inline: 0.5rem;
+  }
+
+  .page-header-title {
+    font-size: clamp(1.7rem, 7.5vw, 2.2rem);
+  }
+}

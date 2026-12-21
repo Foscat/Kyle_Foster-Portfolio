@@ -1,6 +1,6 @@
 /**
  * @file src\assets\data\content\side-projects\index.js
- * @description src\assets\data\content\side-projects\index module.
+ * @description Case-study sections for independently developed applications, interface libraries, and automation projects.
  * @module src\assets\data\content\side-projects\index
  */
 
@@ -14,7 +14,7 @@ const sideProjectSections = [
        ============================================================ */
   {
     id: "overview",
-    title: "Work Archive Overview",
+    title: "About the work archive",
     icon: "eye",
     isScroller: true,
     deferDiagrams: false,
@@ -38,7 +38,7 @@ const sideProjectSections = [
             children: [
               {
                 type: "text",
-                text: "Because these builds are self-directed, they require ownership across the whole delivery path:",
+                text: "I build these projects independently and handle the full development process.",
               },
             ],
           },
@@ -47,19 +47,21 @@ const sideProjectSections = [
             children: [
               {
                 type: "li",
-                children: [{ type: "text", text: "Technology choices and trade-off mapping." }],
+                children: [
+                  { type: "text", text: "Choose the technology and work through its trade-offs." },
+                ],
               },
               {
                 type: "li",
-                children: [{ type: "text", text: "Frontend and backend implementation." }],
+                children: [{ type: "text", text: "Develop the frontend and backend." }],
               },
               {
                 type: "li",
-                children: [{ type: "text", text: "Deployment, monitoring, and iteration." }],
+                children: [{ type: "text", text: "Deploy, monitor, and iterate." }],
               },
               {
                 type: "li",
-                children: [{ type: "text", text: "Post-launch cleanup and refactor planning." }],
+                children: [{ type: "text", text: "Clean up and refactor as requirements evolve." }],
               },
             ],
           },
@@ -68,7 +70,7 @@ const sideProjectSections = [
             children: [
               {
                 type: "text",
-                text: "Across hardware automation, security tooling, and full-stack applications, these projects show range without losing engineering discipline.",
+                text: "These projects gave me experience across hardware automation, security tooling, and full-stack applications.",
               },
             ],
           },
@@ -77,7 +79,7 @@ const sideProjectSections = [
             children: [
               {
                 type: "text",
-                text: "Principle: identify the real constraint, choose practical trade-offs, and iterate until the behavior holds up outside ideal conditions.",
+                text: "I start with the problem, make the necessary technical choices, and keep testing as the software is put to use.",
               },
             ],
           },
@@ -86,13 +88,13 @@ const sideProjectSections = [
       {
         id: "overview-why-it-mattered",
         type: BlockType.CARD_GRID,
-        title: "Why It Mattered",
-        subtitle: "Who it served, what was difficult, what I owned, and what changed.",
+        title: "My approach to side projects",
+        subtitle: "The problems I explored and the engineering work I took on.",
         items: [
           {
             id: "side-projects-who-it-served",
-            title: "Who It Served",
-            subtitle: "Practical users and specific domains",
+            title: "Who the projects help",
+            subtitle: "Specific users and practical use cases",
             icon: "recycle",
             content: [
               {
@@ -100,7 +102,7 @@ const sideProjectSections = [
                 children: [
                   {
                     type: "text",
-                    text: "These builds served practical use cases across automation, security tooling, and creator workflows where generic products were not enough.",
+                    text: "The projects address problems in automation, message encryption, and content creation that needed custom solutions.",
                   },
                 ],
               },
@@ -108,8 +110,8 @@ const sideProjectSections = [
           },
           {
             id: "side-projects-problem-solved",
-            title: "Main Challenge",
-            subtitle: "Useful solutions required custom trade-offs",
+            title: "The challenges",
+            subtitle: "Working with the constraints of each project",
             icon: "warning",
             content: [
               {
@@ -117,7 +119,7 @@ const sideProjectSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Each project started from an operational problem that required custom choices in UX, architecture, or hardware and software behavior.",
+                    text: "Each project started with a different problem that shaped the user experience, architecture, or hardware and software decisions.",
                   },
                 ],
               },
@@ -125,8 +127,8 @@ const sideProjectSections = [
           },
           {
             id: "side-projects-solution",
-            title: "Custom Software Response",
-            subtitle: "Problem-first design and iteration",
+            title: "How I built them",
+            subtitle: "Design, implementation, and real-world testing",
             icon: "sparkles",
             content: [
               {
@@ -134,7 +136,7 @@ const sideProjectSections = [
                 children: [
                   {
                     type: "text",
-                    text: "I turned practical problems into working systems, then iterated from real use and failure points instead of stopping at prototype-level demos.",
+                    text: "I built working versions of each idea and used the problems I encountered to guide further development.",
                   },
                 ],
               },
@@ -142,8 +144,8 @@ const sideProjectSections = [
           },
           {
             id: "side-projects-what-i-owned",
-            title: "What I Owned",
-            subtitle: "Product and engineering decisions",
+            title: "My responsibilities",
+            subtitle: "Product and engineering ownership",
             icon: "code",
             content: [
               {
@@ -151,7 +153,7 @@ const sideProjectSections = [
                 children: [
                   {
                     type: "text",
-                    text: "I owned architecture, implementation, iteration, and maintenance, including frontend, backend, hardware integration, and deployment trade-offs.",
+                    text: "I handled architecture, development, deployment, and maintenance, including the hardware work where the project needed it.",
                   },
                 ],
               },
@@ -159,8 +161,8 @@ const sideProjectSections = [
           },
           {
             id: "side-projects-what-changed",
-            title: "What Changed",
-            subtitle: "Reusable patterns and stronger delivery judgment",
+            title: "What I learned",
+            subtitle: "Patterns I reused in later projects",
             icon: "target",
             content: [
               {
@@ -168,7 +170,7 @@ const sideProjectSections = [
                 children: [
                   {
                     type: "text",
-                    text: "The result was working software and reusable patterns that shaped later architecture and delivery decisions.",
+                    text: "The projects gave me working software and reusable technical patterns that informed my later architecture and delivery decisions.",
                   },
                 ],
               },
@@ -190,14 +192,14 @@ const sideProjectSections = [
         id: "enigma-problem-text",
         type: BlockType.RICH_TEXT,
         icon: "warning",
-        title: "Challenge: Private Messages Without Stored History",
+        title: "Private messages without stored history",
         content: [
           {
             type: "p",
             children: [
               {
                 type: "text",
-                text: "Most messaging tools keep accounts, message history, analytics, or other durable records. Enigma explores a narrower question: how can two people transform a message without giving the application plaintext to retain?",
+                text: "Many messaging services keep accounts, message history, analytics, or other lasting records. I wanted to explore how two people could exchange an encrypted message while the application did not retain its plaintext.",
               },
             ],
           },
@@ -216,14 +218,14 @@ const sideProjectSections = [
         id: "enigma-solution-text",
         type: BlockType.RICH_TEXT,
         icon: "key",
-        title: "Solution: Layered Message Encryption",
+        title: "Building layered message encryption",
         content: [
           {
             type: "p",
             children: [
               {
                 type: "text",
-                text: "A substantial message encryption pipeline runs before anything becomes shareable. Passphrase-based authenticated encryption happens in the browser, then the server adds a private, versioned wrapping transformation without receiving the plaintext or passphrase.",
+                text: "Enigma encrypts a message before it becomes shareable. Passphrase-based authenticated encryption runs in the browser, and the server adds a private, versioned wrapping transformation without receiving the plaintext or passphrase.",
               },
             ],
           },
@@ -235,7 +237,7 @@ const sideProjectSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Plaintext and passphrases remain in browser memory",
+                    text: "Plaintext and passphrases remain in browser memory.",
                   },
                 ],
               },
@@ -244,7 +246,7 @@ const sideProjectSections = [
                 children: [
                   {
                     type: "text",
-                    text: "The application stores no messages, credentials, or usage history",
+                    text: "The application stores no messages, credentials, or usage history.",
                   },
                 ],
               },
@@ -253,7 +255,7 @@ const sideProjectSections = [
                 children: [
                   {
                     type: "text",
-                    text: "The same-origin Express service receives encrypted envelope fields only",
+                    text: "The same-origin Express service receives encrypted envelope fields only.",
                   },
                 ],
               },
@@ -264,7 +266,7 @@ const sideProjectSections = [
       {
         id: "enigma-gallery",
         type: BlockType.IMAGE_GALLERY,
-        title: "Live Application Preview",
+        title: "Enigma in the browser",
         items: [imgObjs.enigmaLive],
       },
       {
@@ -296,14 +298,14 @@ const sideProjectSections = [
         id: "interface-systems-lab-text",
         type: BlockType.RICH_TEXT,
         icon: "eye",
-        title: "Combined-System Proof",
+        title: "Testing the complete STE interface system",
         content: [
           {
             type: "p",
             children: [
               {
                 type: "text",
-                text: "Interface Systems Lab is the canonical integration showcase for the coordinated STE interface packages, including their standalone and composed configurations.",
+                text: "I built the Interface Systems Lab to test the STE interface packages in standalone and combined configurations.",
               },
             ],
           },
@@ -330,7 +332,7 @@ const sideProjectSections = [
             children: [
               {
                 type: "text",
-                text: "The individual package demos remain library-specific; the workbench and Component Atlas provide the combined-system proof.",
+                text: "Each library has its own demonstrations. The interactive workbench and Component Atlas show how the packages behave together.",
               },
             ],
           },
@@ -340,12 +342,13 @@ const sideProjectSections = [
       {
         id: "interface-systems-lab-responsibilities",
         type: BlockType.CARD_GRID,
-        title: "Package Responsibilities",
-        subtitle: "Three foundational CSS responsibilities within the shared interface system",
+        title: "Foundation library responsibilities",
+        subtitle:
+          "The three CSS libraries that define layout, appearance, and interaction behavior.",
         items: [
           {
             id: "interface-systems-lab-layout",
-            title: "Structure",
+            title: "Layout",
             subtitle: "layout-style-css",
             icon: "layers",
             content: [
@@ -354,7 +357,7 @@ const sideProjectSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Provides the wrapper, section, grid, stack, and sidebar composition primitives used by the workbench.",
+                    text: "Provides the wrapper, section, grid, stack, and sidebar primitives used by the workbench.",
                   },
                 ],
               },
@@ -362,7 +365,7 @@ const sideProjectSections = [
           },
           {
             id: "interface-systems-lab-paint",
-            title: "Visual Paint",
+            title: "Themes and appearance",
             subtitle: "ui-style-kit-css",
             icon: "paint-brush",
             content: [
@@ -371,7 +374,7 @@ const sideProjectSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Provides palette roles, theme modes, and component paint without taking over layout responsibilities.",
+                    text: "Provides palette roles, theme modes, and component colors.",
                   },
                 ],
               },
@@ -379,7 +382,7 @@ const sideProjectSections = [
           },
           {
             id: "interface-systems-lab-states",
-            title: "Interaction States",
+            title: "Interaction states",
             subtitle: "interactive-surface-css",
             icon: "target",
             content: [
@@ -388,7 +391,7 @@ const sideProjectSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Provides repeatable hover, focus-visible, pressed, active, and disabled behavior for interactive surfaces.",
+                    text: "Provides consistent hover, focus-visible, pressed, active, and disabled behavior for interactive elements.",
                   },
                 ],
               },
@@ -434,14 +437,14 @@ const sideProjectSections = [
         id: "interactive-surface-problem-text",
         type: BlockType.RICH_TEXT,
         icon: "warning",
-        title: "Challenge: Inconsistent Interaction Behavior",
+        title: "Keeping interaction states consistent",
         content: [
           {
             type: "p",
             children: [
               {
                 type: "text",
-                text: "Small interaction details strongly affect how coherent an interface feels. When buttons, cards, icon controls, and other click targets are styled independently, their hover, focus, pressed, and disabled states tend to drift as an application grows.",
+                text: "When buttons, cards, icon controls, and other targets are styled separately, their hover, focus, pressed, and disabled states can become inconsistent as the application grows.",
               },
             ],
           },
@@ -450,7 +453,7 @@ const sideProjectSections = [
             children: [
               {
                 type: "text",
-                text: "That drift makes the product less predictable and forces developers to solve the same interaction problems in multiple components.",
+                text: "That makes the interface harder to use and leads developers to repeat the same styling work across components.",
               },
             ],
           },
@@ -460,40 +463,40 @@ const sideProjectSections = [
               {
                 type: "li",
                 children: [
-                  { type: "strong", text: "Repeated UI work:" },
+                  { type: "strong", text: "Repeated UI work" },
                   {
                     type: "text",
-                    text: " each new interactive component tends to re-implement the same state styling.",
+                    text: " occurs when each interactive component implements its own state styling.",
                   },
                 ],
               },
               {
                 type: "li",
                 children: [
-                  { type: "strong", text: "Inconsistent behavior:" },
+                  { type: "strong", text: "Inconsistent behavior" },
                   {
                     type: "text",
-                    text: " hover, focus, active, and disabled states can drift apart over time.",
+                    text: " can occur when hover, focus, active, and disabled styles diverge between controls.",
                   },
                 ],
               },
               {
                 type: "li",
                 children: [
-                  { type: "strong", text: "Weak system reuse:" },
+                  { type: "strong", text: "Limited reuse" },
                   {
                     type: "text",
-                    text: " interaction behavior is often treated as decoration instead of shared architecture.",
+                    text: " makes it harder to share interaction behavior across components.",
                   },
                 ],
               },
               {
                 type: "li",
                 children: [
-                  { type: "strong", text: "Visual state representation:" },
+                  { type: "strong", text: "Visible feedback" },
                   {
                     type: "text",
-                    text: " each state communicates whether an element is available, focused, selected, pressed, or disabled.",
+                    text: " communicates whether a control is available, focused, selected, pressed, or disabled.",
                   },
                 ],
               },
@@ -505,7 +508,7 @@ const sideProjectSections = [
               { type: "inlineIcon", icon: "🎯" },
               {
                 type: "text",
-                text: "The goal was not to perfect one button. It was to create a reusable interaction model that could remain consistent across an interface.",
+                text: "I wanted one reusable interaction model that would keep the behavior of these controls consistent.",
               },
             ],
           },
@@ -518,14 +521,14 @@ const sideProjectSections = [
         id: "interactive-surface-solution-text",
         type: BlockType.RICH_TEXT,
         icon: "sparkles",
-        title: "Solution: Shared Interaction Primitive",
+        title: "A shared interaction primitive",
         content: [
           {
             type: "p",
             children: [
               {
                 type: "text",
-                text: "Interactive Surface CSS packages the shared behavior of buttons, cards, and icon controls into one reusable primitive. Applications can apply that primitive across different components and products without rebuilding the state model each time.",
+                text: "I built Interactive Surface CSS as a reusable primitive for the behavior of buttons, cards, and icon controls. Applications can use it across components and products.",
               },
             ],
           },
@@ -534,7 +537,7 @@ const sideProjectSections = [
             children: [
               {
                 type: "text",
-                text: "The library standardizes base, hover, focus-visible, active, pressed, toggled, and disabled behavior while remaining configurable through CSS custom properties. Products can adapt its appearance without changing the underlying interaction contract.",
+                text: "The library defines base, hover, focus-visible, active, pressed, toggled, and disabled states. CSS custom properties let products adjust appearance while keeping their interaction behavior.",
               },
             ],
           },
@@ -543,7 +546,7 @@ const sideProjectSections = [
             children: [
               {
                 type: "text",
-                text: "This section focuses on the standalone interaction library; Interface Systems Lab shows the same behavior composed with the structure and paint libraries.",
+                text: "The standalone library demonstrates these states, and Interface Systems Lab shows how they work with structure and theme.",
               },
             ],
           },
@@ -553,30 +556,30 @@ const sideProjectSections = [
               {
                 type: "li",
                 children: [
-                  { type: "strong", text: "Framework agnostic:" },
+                  { type: "strong", text: "Framework-independent CSS" },
                   {
                     type: "text",
-                    text: " Built so that it can be dropped into different frontend stacks without requiring a component library rewrite.",
+                    text: " can be used in different frontend stacks without rewriting the component library.",
                   },
                 ],
               },
               {
                 type: "li",
                 children: [
-                  { type: "strong", text: "Token-driven:" },
+                  { type: "strong", text: "Configurable tokens" },
                   {
                     type: "text",
-                    text: " All aspects of appearance, motion, focus ring, and depth are controlled through a structured token contract.",
+                    text: " control appearance, motion, focus-ring treatment, and depth.",
                   },
                 ],
               },
               {
                 type: "li",
                 children: [
-                  { type: "strong", text: "Accessibility-aware:" },
+                  { type: "strong", text: "Accessible interaction" },
                   {
                     type: "text",
-                    text: " Keyboard focus, reduced motion, high contrast, and icon target sizing are treated as first-class requirements rather than an afterthought.",
+                    text: " includes keyboard focus, reduced-motion support, high contrast, and usable icon target sizes.",
                   },
                 ],
               },
@@ -588,7 +591,7 @@ const sideProjectSections = [
               { type: "inlineIcon", icon: "🧩" },
               {
                 type: "text",
-                text: "The important design move was treating interaction behavior as a reusable primitive rather than a series of one-off visual effects.",
+                text: "I extracted the shared state behavior so new interactive components use an existing, consistent contract.",
               },
             ],
           },
@@ -600,13 +603,13 @@ const sideProjectSections = [
       {
         id: "interactive-surface-takeaways",
         type: BlockType.CARD_GRID,
-        title: "What This Proved",
-        subtitle: "What this project demonstrates beyond surface-level styling",
+        title: "What the library provides",
+        subtitle: "How the interaction model, accessibility, and package delivery work together.",
         items: [
           {
             id: "interactive-surface-takeaway-1",
-            title: "Design System Thinking",
-            subtitle: "Turning repeated interface behavior into reusable architecture",
+            title: "Reusable interaction architecture",
+            subtitle: "Shared state behavior across components",
             icon: "replace",
             content: [
               {
@@ -614,7 +617,7 @@ const sideProjectSections = [
                 children: [
                   {
                     type: "text",
-                    text: "This project reflects my mindset of creating systems to solve problems. Instead of styling isolated UI pieces, I extracted a repeated interaction problem and turned it into a reusable layer that can support many components.",
+                    text: "I identified the same interaction problems in multiple UI components and built a library to handle them consistently.",
                   },
                 ],
               },
@@ -626,7 +629,7 @@ const sideProjectSections = [
                     children: [
                       {
                         type: "text",
-                        text: "Shared interaction rules instead of repeated component-specific styling",
+                        text: "Share state styling across components",
                       },
                     ],
                   },
@@ -635,13 +638,15 @@ const sideProjectSections = [
                     children: [
                       {
                         type: "text",
-                        text: "Clear separation between theme values and interaction behavior",
+                        text: "Keep theme values and interaction states separate",
                       },
                     ],
                   },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Better maintainability as a UI grows" }],
+                    children: [
+                      { type: "text", text: "Maintain consistent behavior as the UI grows" },
+                    ],
                   },
                 ],
               },
@@ -649,8 +654,8 @@ const sideProjectSections = [
           },
           {
             id: "interactive-surface-takeaway-2",
-            title: "Accessibility by Default",
-            subtitle: "Building interaction quality without making accessibility an afterthought",
+            title: "Accessible defaults",
+            subtitle: "Keyboard, pointer, and touch behavior built into the library",
             icon: "shield-check",
             content: [
               {
@@ -658,7 +663,7 @@ const sideProjectSections = [
                 children: [
                   {
                     type: "text",
-                    text: "The package was designed to make accessible behavior the default path rather than an extra pass at the end of development.",
+                    text: "I designed the package with accessibility in mind from the start.",
                   },
                 ],
               },
@@ -687,8 +692,8 @@ const sideProjectSections = [
           },
           {
             id: "interactive-surface-takeaway-3",
-            title: "Reusable Package Discipline",
-            subtitle: "Shipping a small library in a form that other developers can actually adopt",
+            title: "Packaging and adoption",
+            subtitle: "Publish a library that other developers can install and use.",
             icon: "network",
             content: [
               {
@@ -696,7 +701,7 @@ const sideProjectSections = [
                 children: [
                   {
                     type: "text",
-                    text: "A good internal idea is not enough. I also treated packaging, documentation, and testing as part of the product so the primitive could be reused outside of a single app.",
+                    text: "I treated packaging, usage documentation, and browser testing as part of the project.",
                   },
                 ],
               },
@@ -710,13 +715,13 @@ const sideProjectSections = [
                   {
                     type: "li",
                     children: [
-                      { type: "text", text: "Cross-browser validation of interaction behavior" },
+                      { type: "text", text: "Cross-browser checks for interaction behavior" },
                     ],
                   },
                   {
                     type: "li",
                     children: [
-                      { type: "text", text: "Publish-ready structure instead of demo-only code" },
+                      { type: "text", text: "Published package structure for other applications" },
                     ],
                   },
                 ],
@@ -771,14 +776,14 @@ const sideProjectSections = [
         id: "ui-style-kit-problem-text",
         type: BlockType.RICH_TEXT,
         icon: "warning",
-        title: "Challenge: Repetitive UI Styling Work",
+        title: "Reusing visual styles across applications",
         content: [
           {
             type: "p",
             children: [
               {
                 type: "text",
-                text: "Teams often need lightweight, reusable UI styling primitives without adopting a full component framework. When utility styles, interaction states, and visual tokens are scattered, consistency drops and onboarding slows.",
+                text: "Teams need reusable styling for interfaces that may use different component frameworks. When colors and state styles are defined differently in every application, onboarding and maintenance take more work.",
               },
             ],
           },
@@ -788,20 +793,20 @@ const sideProjectSections = [
               {
                 type: "li",
                 children: [
-                  { type: "strong", text: "Inconsistent styles:" },
+                  { type: "strong", text: "Inconsistent styles" },
                   {
                     type: "text",
-                    text: " duplicated class patterns drift over time across pages and components.",
+                    text: " can develop when class patterns drift across pages and components.",
                   },
                 ],
               },
               {
                 type: "li",
                 children: [
-                  { type: "strong", text: "Slow implementation:" },
+                  { type: "strong", text: "Repeated setup" },
                   {
                     type: "text",
-                    text: " repeated setup work is required before teams can ship polished interfaces.",
+                    text: " takes time away from building the interface.",
                   },
                 ],
               },
@@ -813,14 +818,14 @@ const sideProjectSections = [
         id: "ui-style-kit-solution-text",
         type: BlockType.RICH_TEXT,
         icon: "sparkles",
-        title: "Solution: Twenty Styles and Twenty Color Schemes",
+        title: "20 UI styles and 25 color schemes",
         content: [
           {
             type: "p",
             children: [
               {
                 type: "text",
-                text: "ui-style-kit-css packages 20 UI styles and 25 color schemes into a focused npm library. Teams can change an interface's visual character and palette while keeping the same semantic markup and component structure.",
+                text: "I built ui-style-kit-css as an npm library with 20 UI styles and 25 color schemes. Teams can change the visual design and palette while keeping their existing semantic markup and component structure.",
               },
             ],
           },
@@ -829,7 +834,7 @@ const sideProjectSections = [
             children: [
               {
                 type: "text",
-                text: "I started the repository on May 24, 2026. This section focuses on the standalone visual-paint library; Interface Systems Lab shows it resolving theme roles alongside the layout and interaction libraries.",
+                text: "I started the repository on May 24, 2026. The standalone demo shows the theme library, while Interface Systems Lab shows how its theme roles work with layout and interaction.",
               },
             ],
           },
@@ -838,22 +843,18 @@ const sideProjectSections = [
             children: [
               {
                 type: "li",
-                children: [
-                  { type: "text", text: "20 UI styles for distinct visual personalities" },
-                ],
+                children: [{ type: "text", text: "20 UI styles with distinct visual treatments" }],
               },
               {
                 type: "li",
-                children: [
-                  { type: "text", text: "25 color schemes built on shared semantic roles" },
-                ],
+                children: [{ type: "text", text: "25 color schemes using shared semantic roles" }],
               },
               {
                 type: "li",
                 children: [
                   {
                     type: "text",
-                    text: "Simple npm-based integration into existing frontend stacks",
+                    text: "Install through npm in an existing frontend project",
                   },
                 ],
               },
@@ -865,7 +866,7 @@ const sideProjectSections = [
       {
         id: "ui-style-kit-gallery",
         type: BlockType.IMAGE_GALLERY,
-        title: "Project Preview",
+        title: "UI Style Kit CSS preview",
         items: [imgObjs.uiStyleKitSocialCard],
       },
       {
@@ -918,14 +919,14 @@ const sideProjectSections = [
         id: "layout-style-problem-text",
         type: BlockType.RICH_TEXT,
         icon: "warning",
-        title: "Challenge: Layout Ownership Across the UI Bundle",
+        title: "Sharing responsive layout rules across applications",
         content: [
           {
             type: "p",
             children: [
               {
                 type: "text",
-                text: "Reusable UI systems need a clear boundary between layout structure, visual paint, and interaction behavior. Without that boundary, responsive wrappers, sidebars, grids, split sections, and spacing rules get rebuilt differently in every app.",
+                text: "Responsive wrappers, sidebars, grids, split sections, and spacing need consistent layout rules. When these rules are mixed with theme and state styles, they are harder to reuse across applications.",
               },
             ],
           },
@@ -934,7 +935,7 @@ const sideProjectSections = [
             children: [
               {
                 type: "text",
-                text: "Layout Style CSS exists as the layout layer in my UI bundle: layout-style-css owns spatial composition, ui-style-kit-css owns theme and visual surface roles, and interactive-surface-css owns interaction states.",
+                text: "I built Layout Style CSS to handle spatial composition. ui-style-kit-css manages themes and visual surface roles, and interactive-surface-css provides interaction states.",
               },
             ],
           },
@@ -944,30 +945,30 @@ const sideProjectSections = [
               {
                 type: "li",
                 children: [
-                  { type: "strong", text: "Repeated layout decisions:" },
+                  { type: "strong", text: "Repeated layout work" },
                   {
                     type: "text",
-                    text: " wrapper, grid, stack, and sidebar behavior should not be reinvented for every page.",
+                    text: " occurs when pages recreate the same wrappers, grids, stacks, and sidebar behavior.",
                   },
                 ],
               },
               {
                 type: "li",
                 children: [
-                  { type: "strong", text: "Unclear ownership:" },
+                  { type: "strong", text: "Mixed responsibilities" },
                   {
                     type: "text",
-                    text: " local CSS should not mix structural layout concerns with visual theme rules.",
+                    text: " make layout and theme rules harder to maintain.",
                   },
                 ],
               },
               {
                 type: "li",
                 children: [
-                  { type: "strong", text: "Harder responsive QA:" },
+                  { type: "strong", text: "Responsive testing" },
                   {
                     type: "text",
-                    text: " each app needed its own safeguards for sidebars, content width, and overflow behavior.",
+                    text: " needs to cover sidebars, content widths, and overflow.",
                   },
                 ],
               },
@@ -978,7 +979,7 @@ const sideProjectSections = [
       {
         id: "layout-style-preview",
         type: BlockType.IMAGE_GALLERY,
-        title: "Documentation and Demo Preview",
+        title: "Layout Style CSS documentation and demo",
         items: [imgObjs.layoutStyleSocialCard],
       },
       diagrams.layoutStyleBundleFlow,
@@ -986,14 +987,14 @@ const sideProjectSections = [
         id: "layout-style-solution-text",
         type: BlockType.RICH_TEXT,
         icon: "sparkles",
-        title: "Solution: Shared Spatial Composition Layer",
+        title: "Reusable responsive layout primitives",
         content: [
           {
             type: "p",
             children: [
               {
                 type: "text",
-                text: "Layout Style CSS packages shell-first layout primitives into a focused npm library. It gives apps reusable classes for wrappers, content regions, sidebars, grids, stacks, clusters, panes, spacing utilities, and layout personalities while leaving color and surface paint to the UI theme layer.",
+                text: "Layout Style CSS provides reusable classes for page wrappers, content regions, sidebars, grids, stacks, clusters, panes, spacing, and layout personalities. The theme library handles colors and component appearance.",
               },
             ],
           },
@@ -1002,7 +1003,7 @@ const sideProjectSections = [
             children: [
               {
                 type: "text",
-                text: "This section focuses on the standalone layout library; Interface Systems Lab shows the layout layer composed with the visual-paint and interaction libraries.",
+                text: "The standalone demo shows the layout primitives in use. Interface Systems Lab tests them alongside the other interface libraries.",
               },
             ],
           },
@@ -1012,11 +1013,11 @@ const sideProjectSections = [
               {
                 type: "li",
                 children: [
-                  { type: "text", text: "Layout primitives such as " },
+                  { type: "text", text: "Layout classes such as " },
                   { type: "strong", text: ".ly-wrapper, .ly-section, .ly-stack, .ly-grid" },
                   { type: "text", text: ", and " },
                   { type: "strong", text: ".ly-sidebar" },
-                  { type: "text", text: " establish reusable page composition." },
+                  { type: "text", text: " define reusable page structure." },
                 ],
               },
               {
@@ -1024,7 +1025,7 @@ const sideProjectSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Switchable layout styles let the same content move between compact, editorial, maximalist, synthwave, and other spatial systems without rewriting page components.",
+                    text: "Switchable layout styles let the same content use compact, editorial, maximalist, synthwave, or other arrangements without changing the page components.",
                   },
                 ],
               },
@@ -1033,7 +1034,7 @@ const sideProjectSections = [
                 children: [
                   {
                     type: "text",
-                    text: "The portfolio consumes the library directly through global imports, theme context attributes, and shared layout primitives that stay independent from UI paint and interaction-state styling.",
+                    text: "This portfolio uses the library through global stylesheet imports, theme context attributes, and shared layout components.",
                   },
                 ],
               },
@@ -1044,13 +1045,13 @@ const sideProjectSections = [
       {
         id: "layout-style-takeaways",
         type: BlockType.CARD_GRID,
-        title: "What This Proved",
-        subtitle: "How the layout layer completes the UI bundle",
+        title: "What the layout library handles",
+        subtitle: "How responsive page structure fits into the STE interface system.",
         items: [
           {
             id: "layout-style-takeaway-1",
-            title: "Clear Bundle Ownership",
-            subtitle: "Layout, paint, and interaction states stay separate",
+            title: "Separation of responsibilities",
+            subtitle: "Separate layout, theme, and interaction styling",
             icon: "replace",
             content: [
               {
@@ -1058,7 +1059,7 @@ const sideProjectSections = [
                 children: [
                   {
                     type: "text",
-                    text: "The library keeps structural layout decisions in layout-style-css while ui-style-kit-css handles visual theme roles and interactive-surface-css handles interaction states.",
+                    text: "layout-style-css handles page structure, ui-style-kit-css manages visual themes, and interactive-surface-css manages interaction states.",
                   },
                 ],
               },
@@ -1066,8 +1067,8 @@ const sideProjectSections = [
           },
           {
             id: "layout-style-takeaway-2",
-            title: "Reusable Responsive Contracts",
-            subtitle: "Wrappers, grids, stacks, and sidebars become shared primitives",
+            title: "Reusable responsive layouts",
+            subtitle: "Shared wrappers, grids, stacks, and sidebars",
             icon: "eye",
             content: [
               {
@@ -1075,7 +1076,7 @@ const sideProjectSections = [
                 children: [
                   {
                     type: "text",
-                    text: "The package turns repeated layout recipes into tested class contracts that can be applied across portfolio pages, documentation surfaces, dashboards, and future product interfaces.",
+                    text: "I use tested layout classes across portfolio pages, documentation, dashboards, and other product interfaces.",
                   },
                 ],
               },
@@ -1083,8 +1084,8 @@ const sideProjectSections = [
           },
           {
             id: "layout-style-takeaway-3",
-            title: "Publish-Ready Library Work",
-            subtitle: "Documentation, package exports, and demo artifacts matter",
+            title: "Package delivery",
+            subtitle: "Documentation, package exports, and demonstrations",
             icon: "file-text",
             content: [
               {
@@ -1092,7 +1093,7 @@ const sideProjectSections = [
                 children: [
                   {
                     type: "text",
-                    text: "This project required npm package discipline, documentation, release verification, and a demo surface so the library could be reused beyond one local app.",
+                    text: "I documented the library, verified its releases, and built a demonstration so developers could install it in their own applications.",
                   },
                 ],
               },
@@ -1156,14 +1157,14 @@ const sideProjectSections = [
         id: "mern-template-problem-text",
         type: BlockType.RICH_TEXT,
         icon: "warning",
-        title: "Challenge: Slow Full-Stack Project Starts",
+        title: "Starting new full-stack projects",
         content: [
           {
             type: "p",
             children: [
               {
                 type: "text",
-                text: "New full-stack projects often lose momentum early because the same foundations are rebuilt from scratch. Authentication, route protection, API wiring, session handling, and deployment shape all need to exist before product work can begin.",
+                text: "A new full-stack application needs authentication, protected routes, API wiring, session handling, and deployment configuration before much product work can begin.",
               },
             ],
           },
@@ -1172,7 +1173,7 @@ const sideProjectSections = [
             children: [
               {
                 type: "text",
-                text: "I treated the starter as reusable product infrastructure rather than a demo scaffold: routing, API structure, auth lifecycle, build scripts, and deployment assumptions all needed to be present from the start.",
+                text: "I wanted a starter that already included routing, API organization, the authentication lifecycle, build scripts, and deployment configuration.",
               },
             ],
           },
@@ -1182,30 +1183,30 @@ const sideProjectSections = [
               {
                 type: "li",
                 children: [
-                  { type: "strong", text: "Slow project starts:" },
+                  { type: "strong", text: "Repeated setup work" },
                   {
                     type: "text",
-                    text: " too much time is spent recreating auth and routing foundations.",
+                    text: " is required whenever a project recreates its authentication and routing foundations.",
                   },
                 ],
               },
               {
                 type: "li",
                 children: [
-                  { type: "strong", text: "Inconsistent architecture:" },
+                  { type: "strong", text: "Inconsistent application structure" },
                   {
                     type: "text",
-                    text: " prototypes often skip patterns that production apps eventually need.",
+                    text: " can leave early prototypes without the structure needed for production.",
                   },
                 ],
               },
               {
                 type: "li",
                 children: [
-                  { type: "strong", text: "Auth complexity:" },
+                  { type: "strong", text: "Session handling" },
                   {
                     type: "text",
-                    text: " session continuity and token refresh introduce practical edge cases quickly.",
+                    text: " requires attention to token expiration and renewal even in simple applications.",
                   },
                 ],
               },
@@ -1217,7 +1218,7 @@ const sideProjectSections = [
               { type: "inlineIcon", icon: "🏗️" },
               {
                 type: "text",
-                text: "The goal was to create a starter that moves quickly without teaching bad habits or ignoring production concerns.",
+                text: "I wanted a starting point that would let me build the application while using dependable authentication and deployment patterns.",
               },
             ],
           },
@@ -1228,7 +1229,7 @@ const sideProjectSections = [
         id: "mern-template-solution-text",
         type: BlockType.RICH_TEXT,
         icon: "sparkles",
-        title: "Solution: Auth-Ready MERN Foundation",
+        title: "A MERN template with authentication",
         content: [
           {
             type: "p",
@@ -1254,30 +1255,30 @@ const sideProjectSections = [
               {
                 type: "li",
                 children: [
-                  { type: "strong", text: "Access + refresh auth flow:" },
+                  { type: "strong", text: "Access and refresh tokens" },
                   {
                     type: "text",
-                    text: " short-lived access tokens work alongside an HTTP-only refresh cookie.",
+                    text: " combine short-lived access tokens with an HTTP-only refresh cookie.",
                   },
                 ],
               },
               {
                 type: "li",
                 children: [
-                  { type: "strong", text: "Protected frontend structure:" },
+                  { type: "strong", text: "Protected frontend routes" },
                   {
                     type: "text",
-                    text: " routing and dashboard scaffolding already assume authenticated use cases.",
+                    text: " include a dashboard structure ready for authenticated workflows.",
                   },
                 ],
               },
               {
                 type: "li",
                 children: [
-                  { type: "strong", text: "Deployment-minded:" },
+                  { type: "strong", text: "Production deployment" },
                   {
                     type: "text",
-                    text: " the server can host both the API and the built client for simpler production setup.",
+                    text: " uses one server to serve both the API and built client.",
                   },
                 ],
               },
@@ -1289,7 +1290,7 @@ const sideProjectSections = [
               { type: "inlineIcon", icon: "🔐" },
               {
                 type: "text",
-                text: "This project is less about one finished app and more about building a dependable launch point for many future apps.",
+                text: "The template gives me a repeatable starting point for future applications.",
               },
             ],
           },
@@ -1298,7 +1299,7 @@ const sideProjectSections = [
       {
         id: "mern-template-gallery",
         type: BlockType.IMAGE_GALLERY,
-        title: "Project Preview",
+        title: "MERN template preview",
         items: [imgObjs.mernTemplateSocialCard],
       },
 
@@ -1308,13 +1309,13 @@ const sideProjectSections = [
       {
         id: "mern-template-takeaways",
         type: BlockType.CARD_GRID,
-        title: "What This Proved",
-        subtitle: "What this starter says about how I approach application architecture",
+        title: "What the template includes",
+        subtitle: "Authentication, reusable application structure, and production deployment.",
         items: [
           {
             id: "mern-template-takeaway-1",
-            title: "Authentication Engineering",
-            subtitle: "Designing for real session behavior instead of one-time login success",
+            title: "Session and authentication flow",
+            subtitle: "Handling both initial login and token expiration",
             icon: "shield-check",
             content: [
               {
@@ -1322,7 +1323,7 @@ const sideProjectSections = [
                 children: [
                   {
                     type: "text",
-                    text: "The most interesting part of the template is the authentication flow. It handles short-lived access tokens, refresh-based session renewal, and retry behavior when requests fail during token expiration windows.",
+                    text: "The authentication flow handles short-lived access tokens, session renewal through refresh tokens, and retries when a request encounters an expired token.",
                   },
                 ],
               },
@@ -1349,8 +1350,8 @@ const sideProjectSections = [
           },
           {
             id: "mern-template-takeaway-2",
-            title: "Reusable Full-Stack Foundations",
-            subtitle: "Starting faster without throwing structure away later",
+            title: "Reusable full-stack structure",
+            subtitle: "A common starting point for new applications",
             icon: "code",
             content: [
               {
@@ -1358,7 +1359,7 @@ const sideProjectSections = [
                 children: [
                   {
                     type: "text",
-                    text: "I built this as a reusable baseline for future work. It reduces setup time, but it also encodes better defaults so new projects begin with a stronger architectural spine.",
+                    text: "I built the template so new projects could start with an established application structure and working session behavior.",
                   },
                 ],
               },
@@ -1367,22 +1368,22 @@ const sideProjectSections = [
                 children: [
                   {
                     type: "li",
-                    children: [
-                      { type: "text", text: "Frontend and backend separation already in place" },
-                    ],
+                    children: [{ type: "text", text: "Separate frontend and backend directories" }],
                   },
                   {
                     type: "li",
                     children: [
                       {
                         type: "text",
-                        text: "Protected routes and dashboard shell ready to extend",
+                        text: "Protected routes and a dashboard structure",
                       },
                     ],
                   },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Environment-aware start and build process" }],
+                    children: [
+                      { type: "text", text: "Environment-aware startup and build scripts" },
+                    ],
                   },
                 ],
               },
@@ -1390,8 +1391,8 @@ const sideProjectSections = [
           },
           {
             id: "mern-template-takeaway-3",
-            title: "Production-Oriented Pragmatism",
-            subtitle: "Keeping deployment and maintainability in view from the start",
+            title: "Deployment and maintenance",
+            subtitle: "Application structure that is ready for hosting",
             icon: "target",
             content: [
               {
@@ -1399,7 +1400,7 @@ const sideProjectSections = [
                 children: [
                   {
                     type: "text",
-                    text: "This template reflects a practical bias: start with patterns that can survive contact with a real deployment instead of treating infrastructure concerns as something to fix later.",
+                    text: "I included the deployment and documentation work in the starter so future applications could build on it.",
                   },
                 ],
               },
@@ -1409,13 +1410,16 @@ const sideProjectSections = [
                   {
                     type: "li",
                     children: [
-                      { type: "text", text: "Single-service deployment path for simpler hosting" },
+                      {
+                        type: "text",
+                        text: "Single-service deployment for the API and built client",
+                      },
                     ],
                   },
                   {
                     type: "li",
                     children: [
-                      { type: "text", text: "Documentation-oriented codebase with JSDoc support" },
+                      { type: "text", text: "JSDoc support for documenting the codebase" },
                     ],
                   },
                   {
@@ -1423,7 +1427,7 @@ const sideProjectSections = [
                     children: [
                       {
                         type: "text",
-                        text: "Useful for internal tools, admin apps, and early SaaS builds",
+                        text: "A starting point for internal tools, admin apps, and early SaaS products",
                       },
                     ],
                   },
@@ -1450,18 +1454,18 @@ const sideProjectSections = [
         id: "greenhouse-problem-text",
         type: BlockType.RICH_TEXT,
         icon: "warning",
-        title: "Challenge: Manual Climate Control Overhead",
+        title: "The problem with manual climate control",
         content: [
           {
             type: "p",
             children: [
               {
                 type: "text",
-                text: "Maintaining a stable environment is critical for year-round plant growth in a greenhouse, especially when physical access is limited.",
+                text: "A greenhouse needs stable environmental conditions for year-round plant growth, especially when physical access is limited.",
               },
               {
                 type: "strong",
-                text: " Manual monitoring and adjustment of temperature and humidity is impractical for consistent plant health.",
+                text: " Checking and adjusting temperature and humidity manually makes consistent control difficult.",
               },
             ],
           },
@@ -1470,7 +1474,7 @@ const sideProjectSections = [
             children: [
               {
                 type: "text",
-                text: "Temperature and humidity fluctuate throughout the day due to weather shifts, sunlight intensity, and airflow variability. Manual monitoring introduces delay, inconsistency, and human error.",
+                text: "Temperature and humidity change throughout the day as weather, sunlight, and airflow vary. Manual adjustments can be delayed or inconsistent.",
               },
             ],
           },
@@ -1479,19 +1483,15 @@ const sideProjectSections = [
             children: [
               {
                 type: "li",
-                children: [
-                  { type: "text", text: "Reactive adjustments instead of proactive regulation." },
-                ],
+                children: [{ type: "text", text: "Delayed responses to environmental changes." }],
               },
               {
                 type: "li",
-                children: [
-                  { type: "text", text: "Inconsistent plant growth due to environmental drift." },
-                ],
+                children: [{ type: "text", text: "Variable growing conditions." }],
               },
               {
                 type: "li",
-                children: [{ type: "text", text: "Time-intensive manual intervention." }],
+                children: [{ type: "text", text: "Frequent manual checks." }],
               },
             ],
           },
@@ -1500,7 +1500,7 @@ const sideProjectSections = [
             children: [
               {
                 type: "text",
-                text: "When physical access is limited, maintaining stable year-round growth becomes operationally impractical without automation.",
+                text: "I needed continuous environmental monitoring and control when nobody was available to make adjustments.",
               },
             ],
           },
@@ -1509,7 +1509,7 @@ const sideProjectSections = [
             children: [
               {
                 type: "text",
-                text: "Challenge: environmental regulation must be continuous, autonomous, and adaptive to changing conditions.",
+                text: "The controller needed to respond to live environmental changes on its own.",
               },
             ],
           },
@@ -1519,13 +1519,13 @@ const sideProjectSections = [
       {
         id: "greenhouse-control-board",
         type: BlockType.IMAGE_GALLERY,
-        title: "Control Board",
+        title: "Greenhouse control board",
         items: [imgObjs.greenhouseControls, imgObjs.greenhouseHookedup],
       },
       {
         id: "greenhouse-solution-text",
         type: BlockType.RICH_TEXT,
-        title: "Solution: Sensor-Driven Control Loop",
+        title: "Building a sensor-driven control loop",
         icon: "sparkles",
         content: [
           {
@@ -1557,7 +1557,7 @@ const sideProjectSections = [
               {
                 type: "li",
                 children: [
-                  { type: "text", text: "Temperature and humidity monitored via onboard sensors." },
+                  { type: "text", text: "Onboard sensors measure temperature and humidity." },
                 ],
               },
               {
@@ -1565,7 +1565,7 @@ const sideProjectSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Relay modules control heaters, circulation fans, vents, humidifiers, dehumidifiers, and lighting.",
+                    text: "Relays control heaters, circulation fans, vents, humidifiers, dehumidifiers, and lighting.",
                   },
                 ],
               },
@@ -1574,7 +1574,7 @@ const sideProjectSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Decision logic evaluates thresholds and device state before triggering changes.",
+                    text: "The control logic checks thresholds and device states before switching equipment.",
                   },
                 ],
               },
@@ -1585,7 +1585,7 @@ const sideProjectSections = [
             children: [
               {
                 type: "text",
-                text: "The system operates as a closed-loop controller, minimizing environmental drift by continuously recalibrating device activation based on live feedback.",
+                text: "The controller continuously reads sensor feedback and adjusts connected equipment to maintain the target environment.",
               },
             ],
           },
@@ -1594,7 +1594,7 @@ const sideProjectSections = [
             children: [
               {
                 type: "text",
-                text: "Configurable operating profiles define target ranges for different plant growth stages, keeping the operator role focused on configuration instead of constant manual retuning.",
+                text: "Configurable operating profiles define target ranges for different growth stages, so the operator can select the profile and let the controller handle ongoing adjustments.",
               },
             ],
           },
@@ -1603,7 +1603,7 @@ const sideProjectSections = [
             children: [
               {
                 type: "text",
-                text: "Design objective: maintain environmental stability through autonomous, low-latency control while reducing human intervention to configuration only.",
+                text: "I designed the controller to respond quickly to environmental changes with minimal manual intervention.",
               },
             ],
           },
@@ -1612,20 +1612,20 @@ const sideProjectSections = [
       {
         id: "greenhouse-takeaways",
         type: BlockType.CARD_GRID,
-        title: "What This Proved",
-        subtitle: "Lessons learned from designing and implementing a practical automation system",
+        title: "What I learned building the controller",
+        subtitle: "Sensor integration, limited hardware resources, and continuous operation.",
         items: [
           {
             id: "gh-takeaway-1",
-            title: "Automation & Control Systems",
-            subtitle: "Designing a responsive, real-time control system under physical limits",
+            title: "Automation and control systems",
+            subtitle: "Responding to changing conditions with sensor feedback",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "The project provided hands-on experience with real-time control systems, sensor integration, and the challenges of physical automation.",
+                    text: "The project gave me hands-on experience with real-time control, sensor integration, and the challenges of connecting software to physical equipment.",
                   },
                 ],
               },
@@ -1637,7 +1637,7 @@ const sideProjectSections = [
                     children: [
                       {
                         type: "text",
-                        text: "Continuous feedback sampling and threshold evaluation with state awareness.",
+                        text: "Sample sensor feedback and evaluate thresholds.",
                       },
                     ],
                   },
@@ -1646,7 +1646,7 @@ const sideProjectSections = [
                     children: [
                       {
                         type: "text",
-                        text: "Autonomous actuator response optimized for stability under fluctuating external conditions.",
+                        text: "Switch equipment automatically as environmental conditions change.",
                       },
                     ],
                   },
@@ -1655,7 +1655,7 @@ const sideProjectSections = [
                     children: [
                       {
                         type: "text",
-                        text: "Robust error handling and graceful degradation in case of sensor or actuator failure.",
+                        text: "Handle errors and recover gracefully when a sensor or actuator fails.",
                       },
                     ],
                   },
@@ -1666,15 +1666,15 @@ const sideProjectSections = [
           },
           {
             id: "gh-takeaway-2",
-            title: "Embedded System Limits",
-            subtitle: "Designing for limited hardware resources and real-time performance",
+            title: "Working within embedded hardware limits",
+            subtitle: "Operating continuously on a Raspberry Pi Zero",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "Designing for limited hardware required prioritizing efficiency, reliability, and simplicity over feature complexity.",
+                    text: "The available hardware made efficient processing, simple state handling, and reliable operation important.",
                   },
                 ],
               },
@@ -1686,7 +1686,7 @@ const sideProjectSections = [
                     children: [
                       {
                         type: "text",
-                        text: "Memory-aware processing to ensure stability on limited hardware.",
+                        text: "Process readings with limited memory.",
                       },
                     ],
                   },
@@ -1695,7 +1695,7 @@ const sideProjectSections = [
                     children: [
                       {
                         type: "text",
-                        text: "Resilient recovery from transient sensor failures.",
+                        text: "Recover from transient sensor failures.",
                       },
                     ],
                   },
@@ -1704,7 +1704,7 @@ const sideProjectSections = [
                     children: [
                       {
                         type: "text",
-                        text: "Crash-resistant behavior in long-running processes.",
+                        text: "Keep the controller running across repeated operations.",
                       },
                     ],
                   },
@@ -1716,7 +1716,7 @@ const sideProjectSections = [
                   { type: "inlineIcon", icon: "🧠" },
                   {
                     type: "text",
-                    text: "Principle: embedded systems reward simplicity, predictability, and disciplined state management.",
+                    text: "I kept processing and state transitions simple so the controller could run reliably.",
                   },
                 ],
               },
@@ -1724,15 +1724,15 @@ const sideProjectSections = [
           },
           {
             id: "gh-takeaway-3",
-            title: "Reliability as a Design Priority",
-            subtitle: "Designing for consistent operation under real operating conditions",
+            title: "Reliability during continuous operation",
+            subtitle: "Handling environmental changes and equipment failures",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "The system was designed with reliability as a core objective, prioritizing consistent operation under real conditions over feature richness.",
+                    text: "I designed the controller for continuous use, including predictable equipment behavior when conditions vary.",
                   },
                 ],
               },
@@ -1748,7 +1748,7 @@ const sideProjectSections = [
                     children: [
                       {
                         type: "text",
-                        text: "Minimized manual intervention through autonomous decision-making.",
+                        text: "Automatic adjustments with limited manual intervention.",
                       },
                     ],
                   },
@@ -1757,7 +1757,7 @@ const sideProjectSections = [
                     children: [
                       {
                         type: "text",
-                        text: "Long-term stability through continuous feedback and adaptive control rather than static configurations.",
+                        text: "Continuous sensor feedback to maintain target conditions.",
                       },
                     ],
                   },
@@ -1768,7 +1768,7 @@ const sideProjectSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Principle: reliability is achieved through disciplined design that anticipates environmental variability and failure modes.",
+                    text: "The controller accounts for environmental variability and equipment failure modes.",
                   },
                 ],
               },
@@ -1810,14 +1810,14 @@ const sideProjectSections = [
         id: "d20-problem-text",
         icon: "warning",
         type: BlockType.RICH_TEXT,
-        title: "Challenge: Fragmented Campaign Data",
+        title: "Organizing long-running campaigns",
         content: [
           {
             type: "p",
             children: [
               {
                 type: "text",
-                text: "Dungeon Masters manage campaigns that evolve over months or years, yet available tooling is often fragmented across documents, spreadsheets, and loosely connected notes. These tools capture information but do not model relationships.",
+                text: "Dungeon Masters often manage campaigns over months or years using documents, spreadsheets, and separate notes. As the world grows, relationships between characters, places, and encounters are harder to track.",
               },
             ],
           },
@@ -1826,7 +1826,7 @@ const sideProjectSections = [
             children: [
               {
                 type: "text",
-                text: "I approached the campaign as a structured domain of story arcs, encounters, entities, rewards, and branching paths. Without a formal data model, narrative consistency becomes hard to maintain as complexity grows.",
+                text: "I treated campaign planning as a structured model of story arcs, encounters, entities, rewards, and branching paths. That gave me a way to organize the relationships as a campaign expanded.",
               },
             ],
           },
@@ -1836,24 +1836,27 @@ const sideProjectSections = [
               {
                 type: "li",
                 children: [
-                  { type: "strong", text: "No relational structure:" },
-                  { type: "text", text: " encounters, rooms, and acts lack defined hierarchy." },
-                ],
-              },
-              {
-                type: "li",
-                children: [
-                  { type: "strong", text: "Poor scalability:" },
-                  { type: "text", text: " campaign data becomes unwieldy over time." },
-                ],
-              },
-              {
-                type: "li",
-                children: [
-                  { type: "strong", text: "Limited narrative control:" },
+                  { type: "strong", text: "Campaign hierarchy" },
                   {
                     type: "text",
-                    text: " branching paths and state tracking are handled manually.",
+                    text: " defines the relationships between encounters, rooms, and acts.",
+                  },
+                ],
+              },
+              {
+                type: "li",
+                children: [
+                  { type: "strong", text: "Growing campaign data" },
+                  { type: "text", text: " gets harder to navigate over time." },
+                ],
+              },
+              {
+                type: "li",
+                children: [
+                  { type: "strong", text: "Branching paths" },
+                  {
+                    type: "text",
+                    text: " require Dungeon Masters to track narrative branches and state changes.",
                   },
                 ],
               },
@@ -1865,7 +1868,7 @@ const sideProjectSections = [
               { type: "inlineIcon", icon: "🗺️" },
               {
                 type: "text",
-                text: "The real problem was not note-taking; it was the absence of a structured domain model for long-running narrative systems.",
+                text: "I wanted a data model that could organize long-running stories and the relationships within them.",
               },
             ],
           },
@@ -1874,21 +1877,21 @@ const sideProjectSections = [
       {
         id: "d20-screenshots",
         type: BlockType.IMAGE_GALLERY,
-        title: "Development Screenshots",
+        title: "D20 King development screenshots",
         items: [imgObjs.d20Dashboard, imgObjs.opponentEditor],
       },
       {
         id: "d20-solution-text",
         icon: "sparkles",
         type: BlockType.RICH_TEXT,
-        title: "Solution: Structured Narrative Domain Model",
+        title: "Building a campaign data model",
         content: [
           {
             type: "p",
             children: [
               {
                 type: "text",
-                text: "D20 King models campaigns as structured narrative systems rather than collections of notes. The platform decomposes content into a hierarchical domain: ",
+                text: "I structured D20 King around a hierarchy of campaign records. The main layers are ",
               },
               {
                 type: "strong",
@@ -1896,7 +1899,7 @@ const sideProjectSections = [
               },
               {
                 type: "text",
-                text: ", giving Dungeon Masters a predictable framework for organizing long-running campaigns.",
+                text: ", giving Dungeon Masters a consistent way to organize campaign material.",
               },
             ],
           },
@@ -1915,30 +1918,30 @@ const sideProjectSections = [
               {
                 type: "li",
                 children: [
-                  { type: "strong", text: "Modular composition:" },
+                  { type: "strong", text: "Modular campaign components" },
                   {
                     type: "text",
-                    text: " narrative elements can be reorganized or extended without rewriting the campaign.",
+                    text: " allows narrative elements to be reorganized or extended within the hierarchy.",
                   },
                 ],
               },
               {
                 type: "li",
                 children: [
-                  { type: "strong", text: "Scalable hierarchy:" },
+                  { type: "strong", text: "Navigable hierarchy" },
                   {
                     type: "text",
-                    text: " data remains navigable even across multi-year story arcs.",
+                    text: " supports larger, long-running stories.",
                   },
                 ],
               },
               {
                 type: "li",
                 children: [
-                  { type: "strong", text: "Extensible model:" },
+                  { type: "strong", text: "An extensible model" },
                   {
                     type: "text",
-                    text: " new entity types or mechanics can be introduced without restructuring the core system.",
+                    text: " allows additional entities or game mechanics to fit into the existing structure.",
                   },
                 ],
               },
@@ -1950,7 +1953,7 @@ const sideProjectSections = [
               { type: "inlineIcon", icon: "📚" },
               {
                 type: "text",
-                text: "World-building becomes a structured domain model rather than an accumulation of disconnected documents.",
+                text: "Rooms, encounters, opponents, and rewards have defined relationships within the campaign.",
               },
             ],
           },
@@ -1960,14 +1963,13 @@ const sideProjectSections = [
       {
         id: "d20-takeaways",
         type: BlockType.CARD_GRID,
-        title: "What This Proved",
-        subtitle: "Architectural lessons from building a modular narrative system",
+        title: "What I learned building D20 King",
+        subtitle: "Domain modeling, campaign planning, and reusable narrative components.",
         items: [
           {
             id: "d20-takeaway-1",
-            title: "Scalable Domain Modeling (MERN)",
-            subtitle:
-              "Designing a hierarchical data model that supports evolving narrative complexity without relational drift",
+            title: "Hierarchical MERN data modeling",
+            subtitle: "Keep campaign relationships consistent as the story grows.",
             icon: "code",
             content: [
               {
@@ -1975,7 +1977,7 @@ const sideProjectSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Designed a hierarchical data model structured as ",
+                    text: "I modeled campaigns using the hierarchy ",
                   },
                   {
                     type: "strong",
@@ -1983,7 +1985,7 @@ const sideProjectSections = [
                   },
                   {
                     type: "text",
-                    text: ", enabling long-running campaigns to evolve without relational drift.",
+                    text: ", giving each record a defined place in the story.",
                   },
                 ],
               },
@@ -1995,20 +1997,20 @@ const sideProjectSections = [
                     children: [
                       {
                         type: "text",
-                        text: "Clear aggregation boundaries between narrative layers",
+                        text: "Defined relationships between narrative layers",
                       },
                     ],
                   },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Ownership isolation across entities" }],
+                    children: [{ type: "text", text: "Ownership boundaries between entities" }],
                   },
                   {
                     type: "li",
                     children: [
                       {
                         type: "text",
-                        text: "Extensible schema design without structural rewrites",
+                        text: "Room for additional entity types",
                       },
                     ],
                   },
@@ -2018,9 +2020,8 @@ const sideProjectSections = [
           },
           {
             id: "d20-takeaway-2",
-            title: "Product Thinking for Creator Workflows",
-            subtitle:
-              "Designing a user interface that aligns with the underlying domain model to support creative planning",
+            title: "Interface design for Dungeon Masters",
+            subtitle: "A UI organized around the way creators plan campaigns",
             icon: "paint-brush",
             content: [
               {
@@ -2028,7 +2029,7 @@ const sideProjectSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Structured the system around Dungeon Masters as ",
+                    text: "I designed the interface for Dungeon Masters as ",
                   },
                   {
                     type: "strong",
@@ -2036,7 +2037,7 @@ const sideProjectSections = [
                   },
                   {
                     type: "text",
-                    text: ", aligning UI architecture directly with the underlying domain model.",
+                    text: ", aligning the screens with the underlying campaign model.",
                   },
                 ],
               },
@@ -2045,17 +2046,17 @@ const sideProjectSections = [
                 children: [
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Reorganization without data loss" }],
-                  },
-                  {
-                    type: "li",
-                    children: [{ type: "text", text: "Reusable campaign components" }],
-                  },
-                  {
-                    type: "li",
                     children: [
-                      { type: "text", text: "Reduced friction during iterative world-building" },
+                      { type: "text", text: "Reorganize campaign content while retaining records" },
                     ],
+                  },
+                  {
+                    type: "li",
+                    children: [{ type: "text", text: "Reuse campaign components" }],
+                  },
+                  {
+                    type: "li",
+                    children: [{ type: "text", text: "Iterate on locations and encounters" }],
                   },
                 ],
               },
@@ -2063,8 +2064,8 @@ const sideProjectSections = [
           },
           {
             id: "d20-takeaway-3",
-            title: "Structured Flexibility",
-            subtitle: "Balancing strict hierarchy with controlled adaptability",
+            title: "Flexible campaign planning",
+            subtitle: "Defined relationships with room for creative changes",
             icon: "file-text",
             content: [
               {
@@ -2072,7 +2073,7 @@ const sideProjectSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Balanced strict hierarchical modeling with controlled adaptability, ensuring creative freedom did not compromise system integrity.",
+                    text: "The hierarchy keeps the campaign's structure in place as authors update its encounters, entities, and rewards.",
                   },
                 ],
               },
@@ -2081,7 +2082,7 @@ const sideProjectSections = [
                 children: [
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Structure at the campaign level" }],
+                    children: [{ type: "text", text: "Defined campaign structure" }],
                   },
                   {
                     type: "li",
@@ -2092,7 +2093,7 @@ const sideProjectSections = [
                   {
                     type: "li",
                     children: [
-                      { type: "text", text: "Maintainable structure under increasing complexity" },
+                      { type: "text", text: "Consistent relationships as a campaign grows" },
                     ],
                   },
                 ],

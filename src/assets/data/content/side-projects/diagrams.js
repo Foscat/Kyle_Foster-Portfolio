@@ -1,6 +1,6 @@
 /**
  * @file src\assets\data\content\side-projects\diagrams.js
- * @description src\assets\data\content\side-projects\diagrams module.
+ * @description Responsive Mermaid sources and explanatory descriptions for the work archive.
  * @module src\assets\data\content\side-projects\diagrams
  */
 
@@ -13,7 +13,7 @@ const diagrams = {
   interfaceSystemsLabContract: {
     id: "diagram-interface-systems-lab-contract",
     type: "diagram",
-    title: "Shared Interface Contract",
+    title: "How the interface libraries work together",
     desktop: {
       diagram: diagram(
         diagramConfig.FLOWCHART_INIT,
@@ -71,7 +71,7 @@ Check -->|Yes| Release["Release proof"]`
         children: [
           {
             type: "text",
-            text: "STE Systems Lab exercises the same published interface contracts through standalone and composed adoption. Layout, visual paint, themed icons, interactive states, motion and React composition maintain separate responsibilities. The workbench and Component Atlas verify concrete controls and integration behavior before versioned releases.",
+            text: "STE Systems Lab tests the published packages individually and in combination. Layout, themes, icons, interaction, motion, and React components each have defined responsibilities. I use the workbench and Component Atlas to check how actual controls behave together before versioned releases.",
           },
         ],
       },
@@ -81,7 +81,7 @@ Check -->|Yes| Release["Release proof"]`
   interactiveSurfaceStateModel: {
     id: "diagram-interactive-surface-state-model",
     type: "diagram",
-    title: "Interaction State Model",
+    title: "Interaction states",
     desktop: {
       diagram: diagram(
         diagramConfig.FLOWCHART_INIT,
@@ -141,7 +141,7 @@ Stable -. next input .-> Base`
         children: [
           {
             type: "text",
-            text: "Interactive Surface CSS presents native and application-owned control states through hover, visible focus, press and persistent selection feedback. Disabled activation remains a browser or application responsibility. Motion preferences settle the interaction into a stable visual state without changing the control's semantics.",
+            text: "Interactive Surface CSS shows the available, hover, keyboard focus, pressed, and selected states of native and application controls. The browser or application controls whether a disabled element can activate. Motion preferences determine how the control transitions between its visual states.",
           },
         ],
       },
@@ -151,7 +151,7 @@ Stable -. next input .-> Base`
   interactiveSurfaceTokenFlow: {
     id: "diagram-interactive-surface-token-flow",
     type: "diagram",
-    title: "Token Resolution Flow",
+    title: "How surface tokens resolve",
     desktop: {
       diagram: diagram(
         diagramConfig.FLOWCHART_INIT,
@@ -212,7 +212,7 @@ Check -->|Yes| Verified["Verified"]`
         children: [
           {
             type: "text",
-            text: "Standalone surface paint resolves package-specific overrides first, then the UI semantic tokens, legacy surface or application tokens, and safe defaults. CSS resolves the applicable values for each property. Contrast and interaction checks are consumer verification steps, with failures leading to corrected tokens or composition.",
+            text: "Standalone surface styling checks package-specific overrides, UI semantic tokens, existing application tokens, and defaults in that order. CSS resolves the applicable value for each property. Consumers check contrast and interaction behavior in the rendered interface and correct the relevant tokens or component composition when needed.",
           },
         ],
       },
@@ -222,7 +222,7 @@ Check -->|Yes| Verified["Verified"]`
   uiStyleKitTokenFlow: {
     id: "diagram-ui-style-kit-token-flow",
     type: "diagram",
-    title: "UI Style Kit Token Flow",
+    title: "UI Style Kit CSS theme resolution",
     desktop: {
       diagram: diagram(
         diagramConfig.FLOWCHART_INIT,
@@ -281,7 +281,7 @@ Check -->|Yes| Output["Rendered theme"]`
         children: [
           {
             type: "text",
-            text: "UI Style Kit CSS selects one visual preset at the document root, with palette and mode configured independently. Semantic paint roles and preset styling feed components and themed icons. Consumer contrast checks verify the rendered result, and failures return to the relevant role or root setting.",
+            text: "UI Style Kit CSS applies one visual preset at the document root. The selected palette and mode determine semantic color roles independently of that preset. Components and themed icons use these resolved values, and consumer contrast checks can identify roles or settings that need adjusting.",
           },
         ],
       },
@@ -291,7 +291,7 @@ Check -->|Yes| Output["Rendered theme"]`
   layoutStyleBundleFlow: {
     id: "diagram-layout-style-bundle-flow",
     type: "diagram",
-    title: "UI Bundle Layout Flow",
+    title: "Layout and the interface libraries",
     desktop: {
       diagram: diagram(
         diagramConfig.FLOWCHART_INIT,
@@ -349,7 +349,7 @@ Access -->|Yes| Ready["Verified layout"]`
         children: [
           {
             type: "text",
-            text: "Layout Style CSS applies the selected layout personality and density to wrappers, sections, stacks, grids and sidebars. Theme, icons, interaction states and lifecycle motion compose independently over the resulting structure. Responsive and accessibility checks guide corrections in consumer layouts.",
+            text: "Layout Style CSS applies the selected layout personality and density. The other interface libraries use that structure independently, and consumer checks verify responsive behavior and accessibility.",
           },
         ],
       },
@@ -359,30 +359,30 @@ Access -->|Yes| Ready["Verified layout"]`
           {
             type: "li",
             children: [
-              { type: "strong", text: "Structure:" },
+              { type: "strong", text: "Structure" },
               {
                 type: "text",
-                text: " layout-style-css owns wrappers, sections, stacks, grids, and sidebars.",
+                text: " comes from the wrappers, sections, stacks, grids, and sidebars provided by layout-style-css.",
               },
             ],
           },
           {
             type: "li",
             children: [
-              { type: "strong", text: "Paint:" },
+              { type: "strong", text: "Theme" },
               {
                 type: "text",
-                text: " ui-style-kit-css owns theme roles, palette expression, and visual surface treatment.",
+                text: " comes from the semantic color roles and visual surface styles provided by ui-style-kit-css.",
               },
             ],
           },
           {
             type: "li",
             children: [
-              { type: "strong", text: "States:" },
+              { type: "strong", text: "Interaction states" },
               {
                 type: "text",
-                text: " interactive-surface-css owns hover, focus-visible, active, pressed, and disabled behavior.",
+                text: " come from the hover, focus-visible, active, pressed, and disabled behavior provided by interactive-surface-css.",
               },
             ],
           },
@@ -394,7 +394,7 @@ Access -->|Yes| Ready["Verified layout"]`
   mernAuthLifecycle: {
     id: "diagram-mern-auth-lifecycle",
     type: "diagram",
-    title: "Authentication Lifecycle",
+    title: "Authentication and session renewal",
     desktop: {
       diagram: diagram(
         diagramConfig.SEQUENCE_INIT,
@@ -455,7 +455,7 @@ Accepted -->|No| Login`
         children: [
           {
             type: "text",
-            text: "The client uses a short-lived access token for authenticated API calls and an HTTP-only refresh cookie for session continuity. Eligible 401 responses share a refresh request, accepted refresh rotates the cookie and retries queued requests once, and rejected refresh returns the user to sign-in.",
+            text: "The client sends a short-lived access token with authenticated API calls. An HTTP-only refresh cookie allows the session to continue. Eligible 401 responses queue behind a shared refresh request. A successful refresh rotates the cookie and retries queued requests once. The user returns to sign-in if refresh is rejected.",
           },
         ],
       },
@@ -465,7 +465,7 @@ Accepted -->|No| Login`
   mernDeploymentFlow: {
     id: "diagram-mern-deployment-flow",
     type: "diagram",
-    title: "Single-Service Deployment Shape",
+    title: "Single-service deployment",
     desktop: {
       diagram: diagram(
         diagramConfig.FLOWCHART_INIT,
@@ -526,7 +526,7 @@ API --> Reply`
         children: [
           {
             type: "text",
-            text: "The template supports a single configured Express service serving the Vite-built React client and API routes. Runtime settings, authentication middleware and MongoDB remain explicit service dependencies. Health checks report whether the service is ready and support operational recovery when a dependency fails.",
+            text: "The template can run as one Express service that serves the built Vite and React client and the API routes. Runtime configuration, authentication middleware, and MongoDB are explicit dependencies. Health checks indicate whether the service is ready and help identify failures during recovery.",
           },
         ],
       },
@@ -536,30 +536,30 @@ API --> Reply`
           {
             type: "li",
             children: [
-              { type: "strong", text: "Frontend:" },
+              { type: "strong", text: "Frontend" },
               {
                 type: "text",
-                text: " Vite handles development and build output for the React client.",
+                text: " development and build output are handled by Vite for the React client.",
               },
             ],
           },
           {
             type: "li",
             children: [
-              { type: "strong", text: "Backend:" },
+              { type: "strong", text: "Backend" },
               {
                 type: "text",
-                text: " Express owns routing, auth concerns, and application hosting in production.",
+                text: " routing, authentication, and production hosting are handled by Express.",
               },
             ],
           },
           {
             type: "li",
             children: [
-              { type: "strong", text: "Operational value:" },
+              { type: "strong", text: "Deployment" },
               {
                 type: "text",
-                text: " a simpler hosting story makes the starter easier to launch and reuse.",
+                text: " can run the API and built client together on one service.",
               },
             ],
           },
@@ -570,7 +570,7 @@ API --> Reply`
   greenhouseMentalModel: {
     id: "diagram-greenhouse-mental-model",
     type: "diagram",
-    title: "Greenhouse Controller – Mental Model",
+    title: "Greenhouse sensor and control loop",
     desktop: {
       diagram: diagram(
         diagramConfig.FLOWCHART_INIT,
@@ -633,7 +633,7 @@ Log -. sample .-> Read`
         children: [
           {
             type: "text",
-            text: "The Raspberry Pi validates each DHT11 reading before comparing it with the configured growth range. Invalid readings preserve a safe relay state, acceptable readings avoid unnecessary switching, and required updates are verified before the cycle is logged and sampled again. Configuration remains separate from GPIO control so growth profiles can change without rewriting the loop.",
+            text: "The Raspberry Pi checks each DHT11 reading before comparing it with the selected growth profile. Invalid readings preserve a safe relay state. Readings within the target range avoid unnecessary switching, and required device updates are verified. The controller logs results and repeats the cycle using configuration separate from GPIO control.",
           },
         ],
       },
@@ -642,7 +642,7 @@ Log -. sample .-> Read`
   domainModel: {
     id: "diagram-domain-model",
     type: "diagram",
-    title: "Narrative Domain Architecture",
+    title: "Campaign hierarchy and encounter progression",
     desktop: {
       diagram: diagram(
         diagramConfig.FLOWCHART_INIT,
@@ -705,7 +705,7 @@ Done -->|No| Save`
         children: [
           {
             type: "text",
-            text: "Storybook is the campaign aggregate root and validates narrative references before progression. Acts contain Rooms and Encounters; resolving Opponents and Treasure updates campaign state, determines whether play continues in the current Act, and persists a consistent campaign that can be reloaded for the next session.",
+            text: "The Storybook holds the campaign and validates references before progression. Acts contain Rooms and Encounters. Resolving Opponents and Treasure updates the campaign state, determines whether play continues within the current Act, and saves the campaign for the next session.",
           },
         ],
       },

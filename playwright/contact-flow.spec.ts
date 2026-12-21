@@ -1,6 +1,6 @@
 /**
  * @file playwright\contact-flow.spec.ts
- * @description playwright\contact-flow.spec module.
+ * @description Browser regressions for contact form submissions and meeting request behavior.
  * @module playwright\contact-flow.spec
  */
 
@@ -29,7 +29,7 @@ test("contact form sends correct payload and shows success state", async ({ page
   });
 
   await page.goto("/contact");
-  const contactForm = page.getByRole("form", { name: "Get in Touch" });
+  const contactForm = page.getByRole("form", { name: "Send me a message" });
 
   await contactForm.getByRole("textbox", { name: "Full Name" }).fill("Kyle Foster");
   await contactForm.getByRole("textbox", { name: "Email" }).fill("kyle@example.com");
@@ -53,7 +53,7 @@ test("requests a phone number only for phone or text contact preferences", async
     });
   });
   await page.goto("/contact");
-  const form = page.getByRole("form", { name: "Get in Touch" });
+  const form = page.getByRole("form", { name: "Send me a message" });
   const phone = form.getByRole("textbox", { name: "Phone number" });
   await expect(phone).toHaveCount(0);
   await form.getByText("Phone", { exact: true }).click();
@@ -106,7 +106,7 @@ test("blocks duplicate contact requests, retains details on failure, and retries
     }
   });
   await page.goto("/contact");
-  const form = page.getByRole("form", { name: "Get in Touch" });
+  const form = page.getByRole("form", { name: "Send me a message" });
   const name = form.getByRole("textbox", { name: "Full Name" });
   const message = form.getByRole("textbox", { name: "Project details" });
   const submit = form.getByRole("button", { name: /send message/i });

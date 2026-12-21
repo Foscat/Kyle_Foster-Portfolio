@@ -189,7 +189,8 @@
 
   .home-portrait img {
     aspect-ratio: 5 / 4;
-    object-position: center 22%;
+    /* The landscape phone frame must retain the top of the supplied portrait. */
+    object-position: center 5%;
   }
 
   .home-project-row.is-flagship {

@@ -14,7 +14,7 @@ const diagrams = {
   repairWorkflow: {
     id: "diagram-hands-free-repair-workflow",
     type: "diagram",
-    title: "Hands-Free Repair Flow",
+    title: "Hands-free repair workflow",
     mobile: {
       diagram: diagram(
         diagramConfig.MOBILE_FLOWCHART_INIT,
@@ -74,7 +74,7 @@ class Complete layerPersistence`
         children: [
           {
             type: "text",
-            text: "The hands-free workflow now distinguishes recognition from repair-state resolution. Unclear intent prompts a clarification instead of advancing the repair, while confirmed physical work either completes the repair or updates the current step before the technician issues the next command.",
+            text: "The repair assistant checks spoken intent before it resolves the current repair state. If a command is unclear, the assistant asks for clarification. Once the technician confirms the work, the system completes the repair or updates the step before listening for the next command.",
           },
         ],
       },
@@ -83,7 +83,7 @@ class Complete layerPersistence`
   voiceCommands: {
     id: "diagram-voice-command-lifecycle",
     type: "diagram",
-    title: "Voice Command Lifecycle",
+    title: "Voice-command processing",
     mobile: {
       diagram: diagram(
         diagramConfig.MOBILE_FLOWCHART_INIT,
@@ -138,7 +138,7 @@ end`
         children: [
           {
             type: "text",
-            text: "One command can now end in clarification, next-step guidance, or repair completion. Speech-to-text and NLP establish confidence before Lambda requests repair context, preventing an ambiguous transcript from silently advancing the workflow.",
+            text: "The assistant can ask for clarification, read the next repair step, or confirm completion. Speech-to-text and natural-language processing check the command before Lambda requests the repair context, preventing an unclear transcript from silently advancing the procedure.",
           },
         ],
       },

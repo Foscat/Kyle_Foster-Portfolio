@@ -1,6 +1,6 @@
 /**
  * @file src\assets\data\content\hackathon\index.js
- * @description src\assets\data\content\hackathon\index module.
+ * @description Case-study sections for the Daimler hackathon prototype and subsequent mobile development.
  * @module src\assets\data\content\hackathon\index
  */
 
@@ -16,9 +16,9 @@ import { EARLIER_WORK_COPY } from "../portfolioCopy.js";
 const hackathonSections = [
   {
     id: "overview",
-    title: "How We Won",
+    title: "How our team won",
     subtitle:
-      "How a junior developer team won Daimler's 2019 Hackathon by solving the practical repair problem first.",
+      "Our junior developer team won Daimler's 2019 hackathon by focusing on the needs of fleet technicians.",
     icon: "truck",
     isScroller: true,
     blocks: [
@@ -26,7 +26,7 @@ const hackathonSections = [
         id: "overview-text",
         type: BlockType.RICH_TEXT,
         icon: "eye",
-        title: "My Hackathon Journey",
+        title: "My experience at the hackathon",
         content: [
           {
             type: "p",
@@ -36,7 +36,7 @@ const hackathonSections = [
                 children: [
                   {
                     type: "text",
-                    text: "The Daimler Trucking Hackathon (2019) was an early inflection point in my development career.",
+                    text: "The 2019 Daimler Trucking Hackathon was one of my first opportunities to apply software development to an industry problem.",
                   },
                 ],
               },
@@ -56,7 +56,7 @@ const hackathonSections = [
             children: [
               {
                 type: "text",
-                text: "Competing against more experienced teams, we prioritized practical shop needs over presentation polish. The solution was designed around actual technician behavior, not abstract feature lists.",
+                text: "We were competing against more experienced teams, so we focused on how mechanics worked and what would help them complete repairs.",
               },
             ],
           },
@@ -65,7 +65,7 @@ const hackathonSections = [
             children: [
               {
                 type: "text",
-                text: "Our approach won the event.",
+                text: "Our team won the event.",
               },
             ],
           },
@@ -78,7 +78,7 @@ const hackathonSections = [
             children: [
               {
                 type: "text",
-                text: "The project later ended because of leadership and contract issues, but the work accelerated my growth in product ownership, delivery, and governance.",
+                text: "The project later ended because of contract and organizational issues. It gave me experience in taking ownership of a product, planning delivery, and working with stakeholders.",
               },
             ],
           },
@@ -87,7 +87,7 @@ const hackathonSections = [
             children: [
               {
                 type: "text",
-                text: "Key takeaway: practical delivery and adaptability matter more than seniority labels.",
+                text: "The experience taught me to focus on solving the customer's problem and adapt when requirements change.",
               },
             ],
           },
@@ -96,12 +96,12 @@ const hackathonSections = [
       {
         id: "overview-why-it-mattered",
         type: BlockType.CARD_GRID,
-        title: "Why It Mattered",
-        subtitle: "Who it served, the problem, the solution, ownership, and impact.",
+        title: "The repair problem and our approach",
+        subtitle: "The needs of the technicians, the prototype, and my responsibilities.",
         items: [
           {
             id: "hackathon-who-it-served",
-            title: "Who It Served",
+            title: "Who we built it for",
             subtitle: "Fleet technicians and repair teams",
             icon: "truck",
             content: [
@@ -110,7 +110,7 @@ const hackathonSections = [
                 children: [
                   {
                     type: "text",
-                    text: "The solution supported technicians in active repair environments who needed step-by-step guidance without interrupting hands-on mechanical work.",
+                    text: "Technicians needed to follow repair steps while keeping their hands on their tools.",
                   },
                 ],
               },
@@ -118,8 +118,8 @@ const hackathonSections = [
           },
           {
             id: "hackathon-problem-solved",
-            title: "Main Challenge",
-            subtitle: "Instruction delivery disrupted repair flow",
+            title: "The problem",
+            subtitle: "Repair instructions interrupted the work",
             icon: "warning",
             content: [
               {
@@ -127,7 +127,7 @@ const hackathonSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Technicians had to switch between tools and instructions, which slowed repairs and made timing and feedback data less reliable.",
+                    text: "Technicians had to switch between tools and documentation, slowing repairs and making it harder to capture consistent timing and feedback.",
                   },
                 ],
               },
@@ -135,8 +135,8 @@ const hackathonSections = [
           },
           {
             id: "hackathon-solution",
-            title: "Custom Software Response",
-            subtitle: "Voice-first, hands-free repair guidance",
+            title: "Our prototype",
+            subtitle: "Hands-free repair guidance",
             icon: "sparkles",
             content: [
               {
@@ -144,7 +144,7 @@ const hackathonSections = [
                 children: [
                   {
                     type: "text",
-                    text: "We built a voice-guided assistant that delivered spoken steps, captured progress data, and worked within existing shop conditions without new hardware.",
+                    text: "We built a voice-guided assistant that read instructions aloud, recorded progress, and worked with existing shop equipment.",
                   },
                 ],
               },
@@ -152,8 +152,8 @@ const hackathonSections = [
           },
           {
             id: "hackathon-what-i-owned",
-            title: "What I Owned",
-            subtitle: "Core implementation and post-event continuation",
+            title: "My responsibilities",
+            subtitle: "Voice-command development and mobile implementation",
             icon: "microphone",
             content: [
               {
@@ -161,7 +161,7 @@ const hackathonSections = [
                 children: [
                   {
                     type: "text",
-                    text: "I co-built the core hackathon implementation, then became the sole developer after the event and rebuilt the product path in React Native for mobile delivery.",
+                    text: "I helped build the original prototype, then became the sole developer after the event and rebuilt it as a React Native mobile application.",
                   },
                 ],
               },
@@ -169,8 +169,8 @@ const hackathonSections = [
           },
           {
             id: "hackathon-what-changed",
-            title: "What Changed",
-            subtitle: "Winning prototype with durable lessons",
+            title: "The result",
+            subtitle: "A winning prototype and a follow-on mobile project",
             icon: "map",
             content: [
               {
@@ -178,7 +178,7 @@ const hackathonSections = [
                 children: [
                   {
                     type: "text",
-                    text: "The team won the Daimler event, and the work proved the concept under pressure while accelerating my growth in architecture and product ownership.",
+                    text: "Our team won the Daimler event. I continued working on the application and gained experience in product ownership, architecture, and development under time constraints.",
                   },
                 ],
               },
@@ -213,7 +213,7 @@ const hackathonSections = [
       {
         id: "overview-image",
         type: BlockType.IMAGE_GALLERY,
-        title: "Building with the Team",
+        title: "Working with Team Reinforce",
         icon: "message",
         items: [imageObjs.focused],
       },
@@ -224,14 +224,14 @@ const hackathonSections = [
     slug: "reinforce",
     title: "Reinforce App",
     navLabel: "Reinforce App",
-    subtitle: "A hands-free, voice-powered repair assistant.",
+    subtitle: "A voice-powered repair assistant for hands-busy technicians.",
     icon: "truck",
     isScroller: true,
     blocks: [
       {
         id: "problem-statement",
         type: BlockType.RICH_TEXT,
-        title: "Challenge: Hands-Busy Repair Workflows",
+        title: "Repair instructions during hands-on work",
         icon: "warning",
         content: [
           {
@@ -242,7 +242,7 @@ const hackathonSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Technician repair work was slowed by screen- and paper-based instruction systems.",
+                    text: "The technicians had to read instructions from screens and paper while carrying out mechanical repairs.",
                   },
                 ],
               },
@@ -253,7 +253,7 @@ const hackathonSections = [
             children: [
               {
                 type: "text",
-                text: "Repair procedures required technicians to reference external materials, interrupting hands-on work and introducing inconsistencies in how steps were executed.",
+                text: "Referencing separate repair materials interrupted the work and could lead to inconsistencies in how technicians followed procedures.",
               },
             ],
           },
@@ -265,20 +265,22 @@ const hackathonSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Hands were frequently diverted from tools to screens or documentation.",
+                    text: "Hands moved between tools, screens, and documentation.",
                   },
                 ],
               },
               {
                 type: "li",
-                children: [{ type: "text", text: "Step adherence varied between technicians." }],
+                children: [
+                  { type: "text", text: "Technicians could follow steps inconsistently." },
+                ],
               },
               {
                 type: "li",
                 children: [
                   {
                     type: "text",
-                    text: "Repair timing data lacked reliable step-level granularity.",
+                    text: "Timing data lacked reliable information for individual steps.",
                   },
                 ],
               },
@@ -289,7 +291,7 @@ const hackathonSections = [
             children: [
               {
                 type: "text",
-                text: "Daimler also needed a way to capture insights from high-performing technicians and turn them into process improvements.",
+                text: "Daimler also wanted to capture feedback from experienced technicians and use it to improve repair procedures.",
               },
             ],
           },
@@ -298,23 +300,21 @@ const hackathonSections = [
             children: [
               {
                 type: "li",
-                children: [
-                  { type: "text", text: "Feedback was hard to submit and easy to ignore." },
-                ],
+                children: [{ type: "text", text: "Submitting feedback was difficult." }],
               },
               {
                 type: "li",
                 children: [
                   {
                     type: "text",
-                    text: "There was no clear link between suggested improvements and repair performance.",
+                    text: "Suggestions were not clearly linked to repair performance.",
                   },
                 ],
               },
               {
                 type: "li",
                 children: [
-                  { type: "text", text: "Optimization efforts lacked empirical validation." },
+                  { type: "text", text: "Process improvements needed better performance data." },
                 ],
               },
             ],
@@ -324,7 +324,7 @@ const hackathonSections = [
             children: [
               {
                 type: "text",
-                text: "The challenge was to design a real-time, voice-driven repair assistant that:",
+                text: "We wanted the assistant to meet four practical requirements.",
               },
             ],
           },
@@ -333,21 +333,19 @@ const hackathonSections = [
             children: [
               {
                 type: "li",
-                children: [{ type: "text", text: "Guided technicians hands-free." }],
+                children: [{ type: "text", text: "Guide technicians hands-free." }],
               },
               {
                 type: "li",
-                children: [
-                  { type: "text", text: "Captured step-level timing data automatically." },
-                ],
+                children: [{ type: "text", text: "Record timing data for individual steps." }],
               },
               {
                 type: "li",
-                children: [{ type: "text", text: "Enabled frictionless performance feedback." }],
+                children: [{ type: "text", text: "Make it easy to submit repair feedback." }],
               },
               {
                 type: "li",
-                children: [{ type: "text", text: "Required no additional hardware investment." }],
+                children: [{ type: "text", text: "Use existing shop equipment." }],
               },
             ],
           },
@@ -356,7 +354,7 @@ const hackathonSections = [
             children: [
               {
                 type: "text",
-                text: "Challenge: improve repair efficiency without increasing mental load or infrastructure cost.",
+                text: "Our goal was to help technicians follow repairs and collect better data without increasing the equipment or steps required.",
               },
             ],
           },
@@ -365,13 +363,13 @@ const hackathonSections = [
       {
         id: "team-photo",
         type: BlockType.IMAGE_GALLERY,
-        title: 'Meet the Team "Reinforce"',
+        title: "Meet Team Reinforce",
         items: [imageObjs.groupPhoto],
       },
       {
         id: "the-solution",
         type: BlockType.RICH_TEXT,
-        title: "Solution: Voice-First Repair Assistant",
+        title: "Building a voice-guided assistant",
         icon: "sparkles",
         content: [
           {
@@ -382,7 +380,7 @@ const hackathonSections = [
                 children: [
                   {
                     type: "text",
-                    text: "We built a voice-operated repair assistant technicians could use hands-free.",
+                    text: "We built a voice-operated assistant that guided technicians through repairs hands-free.",
                   },
                 ],
               },
@@ -402,7 +400,7 @@ const hackathonSections = [
             children: [
               {
                 type: "text",
-                text: "The architecture was modular and assembled rapidly during the hackathon:",
+                text: "We assembled the prototype from several modular components.",
               },
             ],
           },
@@ -411,16 +409,14 @@ const hackathonSections = [
             children: [
               {
                 type: "li",
-                children: [
-                  { type: "text", text: "Backend foundation built from my MERN starter template." },
-                ],
+                children: [{ type: "text", text: "A backend based on my MERN starter template." }],
               },
               {
                 type: "li",
                 children: [
                   {
                     type: "text",
-                    text: "XML parser to ingest and structure Daimler service documentation.",
+                    text: "An XML parser for Daimler's service documentation.",
                   },
                 ],
               },
@@ -429,7 +425,7 @@ const hackathonSections = [
                 children: [
                   {
                     type: "text",
-                    text: "AWS Lambda function to manage step progression and timing telemetry.",
+                    text: "An AWS Lambda function for step progression and timing data.",
                   },
                 ],
               },
@@ -440,7 +436,7 @@ const hackathonSections = [
             children: [
               {
                 type: "text",
-                text: "My primary responsibility was the natural-language command layer.",
+                text: "I was primarily responsible for interpreting spoken commands.",
               },
             ],
           },
@@ -449,27 +445,27 @@ const hackathonSections = [
             children: [
               {
                 type: "li",
-                children: [{ type: "text", text: "Interpret technician speech input." }],
+                children: [{ type: "text", text: "Recognize the technician's speech." }],
               },
               {
                 type: "li",
                 children: [
                   {
                     type: "text",
-                    text: "Translate spoken intent into structured backend commands.",
+                    text: "Convert the intended action into a structured command.",
                   },
                 ],
               },
               {
                 type: "li",
-                children: [{ type: "text", text: "Route commands through the API layer." }],
+                children: [{ type: "text", text: "Route the command to the backend API." }],
               },
               {
                 type: "li",
                 children: [
                   {
                     type: "text",
-                    text: "Trigger text-to-speech responses with the next procedural step.",
+                    text: "Return the next step through text-to-speech.",
                   },
                 ],
               },
@@ -480,7 +476,7 @@ const hackathonSections = [
             children: [
               {
                 type: "text",
-                text: "This created a continuous interaction loop:",
+                text: "That gave us a repeating interaction flow.",
               },
             ],
           },
@@ -490,7 +486,10 @@ const hackathonSections = [
               {
                 type: "li",
                 children: [
-                  { type: "text", text: "Listen → Interpret → Execute → Respond → Track." },
+                  {
+                    type: "text",
+                    text: "Listen → interpret → execute → respond → track progress.",
+                  },
                 ],
               },
             ],
@@ -500,7 +499,7 @@ const hackathonSections = [
             children: [
               {
                 type: "text",
-                text: "Goal: reduce interruptions while generating measurable step-level performance data.",
+                text: "This workflow kept technicians focused on the repair while the application recorded timing and progress.",
               },
             ],
           },
@@ -509,7 +508,7 @@ const hackathonSections = [
       {
         id: "group-collaboration",
         type: BlockType.IMAGE_GALLERY,
-        title: "Collaboration in Action",
+        title: "Working together on the prototype",
         items: [imageObjs.chatbotting],
       },
       diagrams.repairWorkflow,
@@ -517,19 +516,19 @@ const hackathonSections = [
       {
         id: "focused-collaboration",
         type: BlockType.IMAGE_GALLERY,
-        title: "Focused Collaboration",
+        title: "Voice-command integration",
         items: [
           {
             ...imageObjs.focused,
             id: "hack_focused_collaboration_img",
-            caption: "Team Reinforce working through the voice-command integration together.",
+            caption: "Team Reinforce reviewing the voice-command integration during the hackathon.",
           },
         ],
       },
       diagrams.voiceCommands,
       {
         id: "outcome-text",
-        title: "Outcome",
+        title: "What the prototype achieved",
         type: BlockType.RICH_TEXT,
         content: [
           {
@@ -540,7 +539,7 @@ const hackathonSections = [
                 children: [
                   {
                     type: "text",
-                    text: "The prototype enabled hands-free repair guidance with real-time progress tracking.",
+                    text: "The prototype demonstrated hands-free repair guidance with progress tracking.",
                   },
                 ],
               },
@@ -551,7 +550,7 @@ const hackathonSections = [
             children: [
               {
                 type: "text",
-                text: "Technicians could complete an entire repair procedure without touching a screen, while the system automatically recorded step-level timing and progress data.",
+                text: "Technicians could follow an entire procedure by voice while the application recorded progress and individual step times.",
               },
             ],
           },
@@ -560,15 +559,20 @@ const hackathonSections = [
             children: [
               {
                 type: "li",
-                children: [{ type: "text", text: "Reduced repair interruptions." }],
+                children: [
+                  {
+                    type: "text",
+                    text: "Fewer interruptions while following repair instructions.",
+                  },
+                ],
               },
               {
                 type: "li",
-                children: [{ type: "text", text: "Standardized step adherence." }],
+                children: [{ type: "text", text: "Consistent guidance through individual steps." }],
               },
               {
                 type: "li",
-                children: [{ type: "text", text: "Generated measurable performance metrics." }],
+                children: [{ type: "text", text: "Recorded repair timing and progress." }],
               },
             ],
           },
@@ -577,7 +581,7 @@ const hackathonSections = [
             children: [
               {
                 type: "text",
-                text: "The system also introduced a simple feedback mechanism, allowing technicians to suggest process improvements during the repair.",
+                text: "The application also let technicians suggest procedure improvements while carrying out repairs.",
               },
             ],
           },
@@ -586,7 +590,7 @@ const hackathonSections = [
             children: [
               {
                 type: "text",
-                text: "Unlike many prototypes, our solution prioritized shop fit over feature volume. It met Daimler's requirements without new hardware or added mental load.",
+                text: "We focused on fitting the way technicians already worked. The prototype addressed Daimler's requirements using existing hardware.",
               },
             ],
           },
@@ -595,7 +599,7 @@ const hackathonSections = [
             children: [
               {
                 type: "text",
-                text: "The combination of practicality, measurable impact, and user-centric design led to the team winning the hackathon.",
+                text: "The team won the hackathon with a working prototype that addressed the repair workflow and timing requirements.",
               },
             ],
           },
@@ -604,7 +608,7 @@ const hackathonSections = [
       {
         id: "winners-circle",
         type: BlockType.IMAGE_GALLERY,
-        title: "The Winners Circle",
+        title: "Team Reinforce after the win",
         items: [imageObjs.check],
       },
     ],
@@ -612,16 +616,15 @@ const hackathonSections = [
   {
     id: "tech_assist",
     slug: "tech-assist",
-    title: "Post-Hackathon Work (Tech Assist)",
-    subtitle:
-      "Turning the hackathon prototype into a mobile app designed for real repair environments.",
+    title: "Post-hackathon development (Tech Assist)",
+    subtitle: "Turning the winning prototype into a mobile application for repair shops.",
     icon: "smartphone",
     isScroller: true,
     blocks: [
       {
         id: "transition-text",
         type: BlockType.RICH_TEXT,
-        title: "Transition",
+        title: "Continuing the project",
         content: [
           {
             type: "p",
@@ -631,7 +634,7 @@ const hackathonSections = [
                 children: [
                   {
                     type: "text",
-                    text: 'Following the hackathon, the prototype transitioned into a formal product initiative under the name Reinforce ("Tech Assist").',
+                    text: "After the hackathon, we continued the prototype under the name Reinforce (Tech Assist).",
                   },
                 ],
               },
@@ -642,7 +645,7 @@ const hackathonSections = [
             children: [
               {
                 type: "text",
-                text: "I became the sole developer responsible for developing the proof of concept into a mobile application designed for production constraints.",
+                text: "I became the sole developer responsible for turning the proof of concept into a mobile application.",
               },
             ],
           },
@@ -651,7 +654,7 @@ const hackathonSections = [
             children: [
               {
                 type: "text",
-                text: "Daimler's expectations expanded the scope significantly. The system needed to support:",
+                text: "Daimler's requirements expanded as we planned the next version.",
               },
             ],
           },
@@ -660,14 +663,14 @@ const hackathonSections = [
             children: [
               {
                 type: "li",
-                children: [{ type: "text", text: "Native iOS and Android deployment." }],
+                children: [{ type: "text", text: "Native deployment for iOS and Android." }],
               },
               {
                 type: "li",
                 children: [
                   {
                     type: "text",
-                    text: "Offline-first operation in low-connectivity warehouse environments.",
+                    text: "Offline-first operation in low-connectivity warehouses.",
                   },
                 ],
               },
@@ -676,7 +679,7 @@ const hackathonSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Efficient processing of large, deeply nested XML instruction sets.",
+                    text: "Efficient processing of large, nested XML repair instructions.",
                   },
                 ],
               },
@@ -685,57 +688,7 @@ const hackathonSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Scalable backend support across hundreds of repair types and truck models.",
-                  },
-                ],
-              },
-            ],
-          },
-          {
-            type: "p",
-            children: [
-              {
-                type: "text",
-                text: "The XML documentation introduced structural complexity beyond the hackathon prototype.",
-              },
-            ],
-          },
-          {
-            type: "ul",
-            children: [
-              {
-                type: "li",
-                children: [
-                  {
-                    type: "text",
-                    text: "Multi-level hierarchical nesting (procedures, sub-procedures, grouped steps).",
-                  },
-                ],
-              },
-              {
-                type: "li",
-                children: [
-                  {
-                    type: "text",
-                    text: "Cross-referenced instruction blocks reused across repair types.",
-                  },
-                ],
-              },
-              {
-                type: "li",
-                children: [
-                  {
-                    type: "text",
-                    text: "Embedded conditional branches for model-specific variations.",
-                  },
-                ],
-              },
-              {
-                type: "li",
-                children: [
-                  {
-                    type: "text",
-                    text: "Metadata tied to timing, safety flags, and required tooling.",
+                    text: "Backend support for hundreds of repairs across truck models.",
                   },
                 ],
               },
@@ -746,7 +699,7 @@ const hackathonSections = [
             children: [
               {
                 type: "text",
-                text: "In-memory parsing no longer worked on mobile. To support performance and offline use, I refactored XML processing into preprocessed, normalized instruction data that the app could query efficiently.",
+                text: "The XML documentation was more complex than the original prototype could handle.",
               },
             ],
           },
@@ -756,13 +709,10 @@ const hackathonSections = [
               {
                 type: "li",
                 children: [
-                  { type: "text", text: "Migrated core logic into modular microservices." },
-                ],
-              },
-              {
-                type: "li",
-                children: [
-                  { type: "text", text: "Rebuilt architecture around mobile-first requirements." },
+                  {
+                    type: "text",
+                    text: "Nested procedures, sub-procedures, and grouped steps.",
+                  },
                 ],
               },
               {
@@ -770,7 +720,58 @@ const hackathonSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Redesigned step coordination for high-demand technician environments.",
+                    text: "Cross-referenced instruction blocks shared across repairs.",
+                  },
+                ],
+              },
+              {
+                type: "li",
+                children: [
+                  {
+                    type: "text",
+                    text: "Conditional branches for model-specific variations.",
+                  },
+                ],
+              },
+              {
+                type: "li",
+                children: [
+                  {
+                    type: "text",
+                    text: "Metadata for timing, safety information, and required tools.",
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            type: "p",
+            children: [
+              {
+                type: "text",
+                text: "Parsing the XML in memory was too demanding for mobile use. I refactored the process to produce normalized instruction data that the app could query efficiently, including during offline use.",
+              },
+            ],
+          },
+          {
+            type: "ul",
+            children: [
+              {
+                type: "li",
+                children: [{ type: "text", text: "Moved core logic into modular microservices." }],
+              },
+              {
+                type: "li",
+                children: [
+                  { type: "text", text: "Rebuilt the application around mobile requirements." },
+                ],
+              },
+              {
+                type: "li",
+                children: [
+                  {
+                    type: "text",
+                    text: "Redesigned step coordination for technicians' repair workflows.",
                   },
                 ],
               },
@@ -781,7 +782,7 @@ const hackathonSections = [
             children: [
               {
                 type: "text",
-                text: "The project shifted from rapid prototyping to long-term architectural accountability.",
+                text: "Developing the mobile version required longer-term decisions about performance, deployment, and maintainability.",
               },
             ],
           },
@@ -790,7 +791,7 @@ const hackathonSections = [
       {
         id: "development-challenges",
         type: BlockType.RICH_TEXT,
-        title: "Development & Challenges",
+        title: "Mobile development and XML processing",
         content: [
           {
             type: "p",
@@ -800,7 +801,7 @@ const hackathonSections = [
                 children: [
                   {
                     type: "text",
-                    text: "The transition to production required refining scope and architecture with Daimler stakeholders.",
+                    text: "I worked with Daimler stakeholders to refine the requirements and architecture for the mobile application.",
                   },
                 ],
               },
@@ -811,7 +812,7 @@ const hackathonSections = [
             children: [
               {
                 type: "text",
-                text: "Planning sessions clarified operational expectations, performance needs, and long-term scalability requirements.",
+                text: "Planning sessions clarified the operating environment, performance needs, and expected scale.",
               },
             ],
           },
@@ -820,7 +821,7 @@ const hackathonSections = [
             children: [
               {
                 type: "text",
-                text: "To meet cross-platform requirements efficiently, I selected ",
+                text: "I selected ",
               },
               {
                 type: "strong",
@@ -828,7 +829,7 @@ const hackathonSections = [
               },
               {
                 type: "text",
-                text: " for unified iOS and Android deployment while maintaining rapid iteration capability.",
+                text: " to build a single application for iOS and Android and continue iterating quickly.",
               },
             ],
           },
@@ -837,7 +838,7 @@ const hackathonSections = [
             children: [
               {
                 type: "text",
-                text: "A major engineering challenge involved restructuring the XML processing pipeline.",
+                text: "One of the most involved tasks was rebuilding the XML processing pipeline.",
               },
             ],
           },
@@ -847,7 +848,7 @@ const hackathonSections = [
               {
                 type: "li",
                 children: [
-                  { type: "text", text: "Ported Python-based XML parsing logic into JavaScript." },
+                  { type: "text", text: "Ported the Python XML parsing logic to JavaScript." },
                 ],
               },
               {
@@ -855,7 +856,7 @@ const hackathonSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Migrated parsing into a dedicated server-side microservice.",
+                    text: "Moved parsing into its own server-side microservice.",
                   },
                 ],
               },
@@ -864,7 +865,7 @@ const hackathonSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Expanded the parser to locate the correct file among 500+ instruction sets spanning five truck types.",
+                    text: "Expanded the parser to identify the correct file among more than 500 instruction sets for five truck types.",
                   },
                 ],
               },
@@ -873,7 +874,7 @@ const hackathonSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Implemented keyword-driven matching from technician speech input to identify the intended repair procedure.",
+                    text: "Built keyword matching from technician speech to find the intended repair procedure.",
                   },
                 ],
               },
@@ -884,7 +885,7 @@ const hackathonSections = [
             children: [
               {
                 type: "text",
-                text: "The resulting flow worked as follows:",
+                text: "The revised request flow worked in four steps.",
               },
             ],
           },
@@ -893,20 +894,12 @@ const hackathonSections = [
             children: [
               {
                 type: "li",
-                children: [
-                  { type: "text", text: "Technician requests a service via voice command." },
-                ],
+                children: [{ type: "text", text: "A technician requests a service by voice." }],
               },
               {
                 type: "li",
                 children: [
-                  { type: "text", text: "Backend resolves the appropriate XML instruction file." },
-                ],
-              },
-              {
-                type: "li",
-                children: [
-                  { type: "text", text: "Microservice parses and structures the instruction set." },
+                  { type: "text", text: "The backend finds the appropriate XML instruction file." },
                 ],
               },
               {
@@ -914,7 +907,16 @@ const hackathonSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Application delivers step guidance through synthesized speech.",
+                    text: "The microservice parses and organizes the instruction set.",
+                  },
+                ],
+              },
+              {
+                type: "li",
+                children: [
+                  {
+                    type: "text",
+                    text: "The application reads each step aloud.",
                   },
                 ],
               },
@@ -925,7 +927,7 @@ const hackathonSections = [
             children: [
               {
                 type: "text",
-                text: "The system combined natural-language input, document matching, and structured procedure parsing into a continuous hands-free repair flow.",
+                text: "These components connected spoken requests, document matching, and repair instructions in a single voice-driven workflow.",
               },
             ],
           },
@@ -937,13 +939,13 @@ const hackathonSections = [
       {
         id: "tech-assist-logo",
         type: BlockType.IMAGE_GALLERY,
-        title: "Tech Assist Branding",
+        title: "Tech Assist branding",
         items: [imageObjs.taLogo],
       },
       {
         id: "tech-assist-outcome-text",
         type: BlockType.RICH_TEXT,
-        title: "Outcome",
+        title: "Where the project ended",
         icon: "map",
         content: [
           {
@@ -954,7 +956,7 @@ const hackathonSections = [
                 children: [
                   {
                     type: "text",
-                    text: "The post-hackathon project ended before reaching production deployment.",
+                    text: "The project ended before we reached production deployment.",
                   },
                 ],
               },
@@ -965,7 +967,7 @@ const hackathonSections = [
             children: [
               {
                 type: "text",
-                text: "We made strong progress on requirements, architecture, and the mobile implementation, but contract and organizational issues ended further development.",
+                text: "We made progress on requirements, architecture, and the mobile application. Contract and organizational issues brought development to an end.",
               },
             ],
           },
@@ -974,7 +976,7 @@ const hackathonSections = [
             children: [
               {
                 type: "text",
-                text: "The experience showed the risks that arise when technical work and business governance are not aligned under clear agreements.",
+                text: "I learned how important clearly defined agreements are when technical responsibilities and business decisions overlap.",
               },
             ],
           },
@@ -983,17 +985,20 @@ const hackathonSections = [
             children: [
               {
                 type: "li",
+                children: [{ type: "text", text: "Define the terms of technical ownership." }],
+              },
+              {
+                type: "li",
+                children: [{ type: "text", text: "Establish decision-making authority." }],
+              },
+              {
+                type: "li",
                 children: [
-                  { type: "text", text: "Technical ownership without contractual protection." },
+                  {
+                    type: "text",
+                    text: "Align responsibilities and expectations among stakeholders.",
+                  },
                 ],
-              },
-              {
-                type: "li",
-                children: [{ type: "text", text: "Ambiguous decision-making authority." }],
-              },
-              {
-                type: "li",
-                children: [{ type: "text", text: "Misaligned incentives between stakeholders." }],
               },
             ],
           },
@@ -1002,7 +1007,7 @@ const hackathonSections = [
             children: [
               {
                 type: "text",
-                text: "Even though the project ended, the experience accelerated my growth in mobile architecture, microservice design, offline-first systems, and large-scale document modeling.",
+                text: "The project gave me experience in React Native, microservices, offline-first architecture, and processing large sets of structured documents.",
               },
             ],
           },
@@ -1011,7 +1016,7 @@ const hackathonSections = [
             children: [
               {
                 type: "text",
-                text: "Key lesson: sustainable products require both technical rigor and structured governance.",
+                text: "I took away a better understanding of both product development and the agreements needed to sustain it.",
               },
             ],
           },

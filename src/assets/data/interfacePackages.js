@@ -11,27 +11,26 @@ export const interfacePackages = [
   {
     name: "layout-style-css",
     layer: "Structure",
-    description: `${LAYOUT_STYLES.length} layout personalities, responsive topology, density, and intrinsic geometry.`,
+    description: `Responsive page structure with ${LAYOUT_STYLES.length} layout styles, density options, and reusable layout classes.`,
     icon: "grid",
   },
   {
     name: "ui-style-kit-css",
     layer: "Visual identity",
-    description: `${UI_STYLES.length} UI styles and ${PALETTE_IDS.length} color schemes for accessible themes and semantic paint.`,
+    description: `${UI_STYLES.length} UI styles and ${PALETTE_IDS.length} color schemes that share accessible semantic theme roles.`,
     icon: "palette",
   },
   {
     name: "interactive-surface-css",
     layer: "Interaction",
     description:
-      "Pointer and keyboard feedback, focus treatment, disabled states, and configurable depth.",
+      "Provides pointer and keyboard feedback, visible focus, disabled states, and configurable depth.",
     icon: "cursor",
   },
   {
     name: "ui-style-kit-icons",
     layer: "Iconography",
-    description:
-      "The 2.0 icon collection supplies themed and monochrome artwork across every visual preset.",
+    description: "Version 2.0 provides themed and monochrome icons for the visual presets.",
     icon: "image",
   },
   {
@@ -39,15 +38,14 @@ export const interfacePackages = [
     displayName: "motion-style-css",
     layer: "Motion",
     description:
-      "Entrance and exit lifecycle effects with duration, direction, and reduced-motion support.",
+      "Provides entrance and exit transitions with configurable duration, direction, and reduced-motion support.",
     icon: "play",
   },
   {
     name: "@sanderson-technology-enterprises/ste-usk-react",
     displayName: "STE-USK-React",
     layer: "React composition",
-    description:
-      "Accessible semantic components that compose the five CSS and icon packages in React.",
+    description: "Accessible React components built on the five companion CSS and icon packages.",
     icon: "code",
   },
 ].map((item) => ({

@@ -14,6 +14,12 @@ The homepage's visible professional introduction.
 
 - Type: `string`
 
+### HOME\_SECTION\_COPY
+
+Homepage headings and supporting copy shared by the page and its static HTML.
+
+- Type: `Object`
+
 ### HOME\_CONTACT\_SUMMARY
 
 Invitation to hiring teams and product clients.
@@ -44,11 +50,23 @@ Published interface-system introduction.
 
 - Type: `string`
 
+### INTERFACE\_SECTION\_COPY
+
+Interface-system headings and descriptions used by the interactive and static case study.
+
+- Type: `Object`
+
 ### CONTACT\_INTRO
 
 Contact page invitation used for visitors and crawler-visible content.
 
 - Type: `string`
+
+### PRIVACY\_COPY
+
+Public security-logging notice shared by the Privacy page and static route content.
+
+- Type: `Object`
 
 ### EARLIER\_WORK\_COPY
 

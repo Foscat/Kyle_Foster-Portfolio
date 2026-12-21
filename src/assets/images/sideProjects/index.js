@@ -1,6 +1,6 @@
 /**
  * @file src\assets\images\sideProjects\index.js
- * @description src\assets\images\sideProjects\index module.
+ * @description Image descriptions and captions for software projects, hardware, and library demonstrations.
  * @module src\assets\images\sideProjects\index
  */
 
@@ -30,28 +30,27 @@ const imgObjs = {
   d20Dashboard: {
     id: "d20_dashboard_img",
     src: d20Dash,
-    alt: "Screenshot of D20 dashboard landing page",
-    title: "Landing Page",
-    caption: "Dashboard landing page for D20, a digital tabletop RPG assistant application.",
-    ariaLabel: "Screenshot of D20 dashboard landing page",
+    alt: "D20 King campaign dashboard",
+    title: "D20 King dashboard",
+    caption: "The campaign dashboard for D20 King, my tabletop RPG planning application.",
+    ariaLabel: "D20 King campaign dashboard",
   },
   enigmaLive: {
     id: "enigma_live_img",
     src: enigmaLive,
     alt: "Enigma message-encryption workspace with message, encrypted output, and passphrase controls",
-    title: "Enigma message-encryption workspace",
+    title: "Enigma message workspace",
     caption:
-      "The deployed Enigma workspace keeps message, encrypted output, and passphrase controls together in one zero-storage interface.",
+      "The deployed Enigma workspace places the message input, encrypted output, and passphrase controls in one interface.",
     ariaLabel: "Screenshot of the deployed Enigma message-encryption workspace",
   },
   opponentEditor: {
     id: "d20_opp_editor_img",
     src: oppEdit,
-    alt: "Screenshot of D20 opponent editor page showing various stats and options",
+    alt: "D20 King opponent editor with character statistics and encounter options",
     title: "Opponent editor",
-    caption:
-      "Opponent editor page within D20, allowing users to customize and manage in-game adversaries.",
-    ariaLabel: "Screenshot of D20 opponent editor page showing various stats and options",
+    caption: "Dungeon Masters use the opponent editor to configure adversaries for encounters.",
+    ariaLabel: "D20 King opponent editor",
   },
   greenhouseControls: {
     id: "greenhouse_controls_img",
@@ -60,15 +59,15 @@ const imgObjs = {
     ariaLabel: "Greenhouse control board with sensors and relays connected",
     title: "Greenhouse control board",
     caption:
-      "The custom-built control board featuring temperature and humidity sensors alongside relay modules to manage environmental devices.",
+      "The control board connects temperature and humidity sensors to relay-controlled equipment.",
   },
   greenhouseHookedup: {
     id: "greenhouse_hookedup_img",
     src: greHook,
     alt: "Greenhouse control board operating in the field",
-    title: "Control board in the field",
+    title: "Greenhouse control board installed",
     caption:
-      "The control board installed inside the greenhouse, actively monitoring and adjusting conditions in real time.",
+      "The control board installed in the greenhouse for live monitoring and equipment control.",
     ariaLabel: "Greenhouse control board installed inside the greenhouse",
   },
   interactiveSurfaceSocialCard: {
@@ -76,7 +75,7 @@ const imgObjs = {
     src: interactiveSurfaceSocialCard,
     alt: "Interactive Surface CSS documentation landing page preview",
     title: "Interactive Surface CSS preview",
-    caption: "Homepage preview of the Interactive Surface CSS documentation and demo experience.",
+    caption: "Documentation and interaction demos for Interactive Surface CSS.",
     ariaLabel: "Interactive Surface CSS documentation landing page preview",
   },
   layoutStyleSocialCard: {
@@ -85,7 +84,7 @@ const imgObjs = {
     alt: "Layout Style CSS documentation and demo preview",
     title: "Layout Style CSS preview",
     caption:
-      "Preview of the Layout Style CSS documentation and demo surface for responsive layout primitives.",
+      "The Layout Style CSS documentation includes demonstrations of responsive layout primitives.",
     ariaLabel: "Layout Style CSS documentation and demo preview",
   },
   mernTemplateSocialCard: {
@@ -93,7 +92,7 @@ const imgObjs = {
     src: mernTemplateSocialCard,
     alt: "MERN app template repository preview on GitHub",
     title: "MERN template repository preview",
-    caption: "Repository preview for the MERN App Template with Auth project.",
+    caption: "The GitHub repository for my MERN App Template with Auth.",
     ariaLabel: "MERN app template repository preview on GitHub",
   },
   uiStyleKitSocialCard: {
@@ -101,8 +100,7 @@ const imgObjs = {
     src: uiStyleKitSocialCard,
     alt: "ui-style-kit-css social card preview image",
     title: "ui-style-kit-css social card",
-    caption:
-      "Social card preview used for the ui-style-kit-css library listing and share metadata.",
+    caption: "The npm and social-sharing artwork for ui-style-kit-css.",
     ariaLabel: "ui-style-kit-css social card preview image",
   },
 };

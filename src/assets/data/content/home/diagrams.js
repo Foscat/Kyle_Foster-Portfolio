@@ -13,7 +13,7 @@ import {
 const diagrams = {
   engineeringFlow: {
     id: "hero-engineering-flow",
-    title: "Engineering Process",
+    title: "My development process",
     type: "diagram",
     mobile: {
       diagram: diagram(
@@ -73,10 +73,10 @@ class Deploy,Observe layerInfrastructure`
       {
         type: "p",
         children: [
-          { type: "strong", text: "How I ship." },
+          { type: "strong", text: "My development process" },
           {
             type: "text",
-            text: " I clarify the domain and constraints before committing to a solution, reframe weak assumptions, and then move through interaction design, implementation, and evidence-based release checks. Failed checks return to delivery work, while observed production feedback shapes the next iteration.",
+            text: " starts with clarifying the problem and constraints. I check assumptions, work through interaction design and implementation, and use release checks to identify what still needs attention. Production feedback helps me prioritize changes after delivery.",
           },
         ],
       },
@@ -84,7 +84,7 @@ class Deploy,Observe layerInfrastructure`
   },
   platformDesign: {
     id: "professional-platform-diagram",
-    title: "Platform Architecture",
+    title: "CodeStream platform architecture",
     type: "diagram",
     mobile: {
       diagram: diagram(
@@ -144,10 +144,10 @@ class Runtime layerInfrastructure`
       {
         type: "p",
         children: [
-          { type: "strong", text: "Three connected systems." },
+          { type: "strong", text: "Institutional access" },
           {
             type: "text",
-            text: " Organization roles and license state determine the institutional entry path without taking away personal project ownership. Lesson content moves through the browser IDE and its web or Python runtime, saved projects feed the classroom workspace, and teachers complete the loop through feedback and reporting.",
+            text: " depends on organization roles and license state, while projects remain tied to the individual user. Students work through lessons in the browser IDE with its web or Python runtime. Saved work goes into the classroom workspace, where teachers provide feedback and reports.",
           },
         ],
       },

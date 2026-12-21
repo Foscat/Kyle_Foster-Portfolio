@@ -6,7 +6,7 @@
 
 ## src\\pages\\CodeStream\\index
 
-src\pages\CodeStream\index module.
+Render the CodeStream Online Studio case study and its section navigation.
 
 ## pages/CodeStream
 

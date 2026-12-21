@@ -6,7 +6,7 @@
 
 ## src\\assets\\data\\content\\hackathon\\index
 
-src\assets\data\content\hackathon\index module.
+Case-study sections for the Daimler hackathon prototype and subsequent mobile development.
 
 ### hackathonSections
 

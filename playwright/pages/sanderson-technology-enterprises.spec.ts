@@ -96,7 +96,7 @@ test.describe("Sanderson Technology Enterprises content", () => {
     const pageText = await page.locator("body").innerText();
     expect(pageText).toContain("Digital Creator System");
     expect(pageText).toContain("Salvage Yard System");
-    expect(pageText).toContain("practical white-label architecture");
+    expect(pageText).toContain("white-label product");
     expect(pageText).toContain("VIN-based vehicle and part intake");
     expect(pageText).toContain("payment reconciliation");
     expect(pageText).toContain("STE-SDK and CLI");

@@ -80,7 +80,7 @@ export default function ColorMenu({
         title="Appearance settings"
         size="md"
         className="portfolio-settings"
-        description="Appearance choices save immediately. Apply contrast to save its separate override."
+        description="Appearance saves as you make changes. Apply contrast separately."
         footer={
           <Layout.Cluster gap={2} className="portfolio-settings__actions">
             <Button size="sm" variant="neutral" onClick={resetAppearance}>

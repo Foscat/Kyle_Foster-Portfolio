@@ -1,6 +1,6 @@
 /**
  * @file src\pages\CodeStream\index.jsx
- * @description src\pages\CodeStream\index module.
+ * @description Render the CodeStream Online Studio case study and its section navigation.
  * @module src\pages\CodeStream\index
  */
 
@@ -59,7 +59,7 @@ const CodeStream = () => {
         <UnifiedNavigation activePage={csos.url} pageUrl={csos.url} sections={csos.sections} />
         <PageHeader
           title={csos.title}
-          subTitle={csos.description}
+          subTitle={csos.headerDescription}
           jobTitle={csos.jobTitle}
           timespan={csos.timespan}
           tech={csos.tech}

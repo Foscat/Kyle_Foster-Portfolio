@@ -6,4 +6,4 @@
 
 ## src\\assets\\data\\content\\side-projects\\diagrams
 
-src\assets\data\content\side-projects\diagrams module.
+Responsive Mermaid sources and explanatory descriptions for the work archive.

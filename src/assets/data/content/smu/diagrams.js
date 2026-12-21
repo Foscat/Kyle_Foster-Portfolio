@@ -13,7 +13,7 @@ const diagrams = {
   gifSystemFlow: {
     id: "diagram-gif-freak-system-flow",
     type: "diagram",
-    title: "GIF Freak - Search and Render Lifecycle",
+    title: "Gif Freak search and result display",
     desktop: {
       diagram: diagram(
         diagramConfig.FLOWCHART_INIT,
@@ -74,7 +74,7 @@ Found -->|No| Query`
         children: [
           {
             type: "text",
-            text: "GIF Freak treats search as a stateful lifecycle rather than a direct UI-to-API line. The client validates input, exposes loading state, normalizes a successful Giphy response, and gives empty or failed requests explicit recovery paths before rendering the gallery.",
+            text: "Gif Freak checks the search input and shows a loading state while requesting GIFs from Giphy. The client prepares successful responses for the gallery. Empty results and request failures have their own recovery paths, allowing the user to try another search.",
           },
         ],
       },
@@ -83,7 +83,7 @@ Found -->|No| Query`
   stockMemerFlow: {
     id: "diagram-stock-memer-architecture",
     type: "diagram",
-    title: "Stock Memer - Market and Meme Flow",
+    title: "Stock Memer data and meme workflow",
     mobile: {
       diagram: diagram(
         diagramConfig.MOBILE_FLOWCHART_INIT,
@@ -144,7 +144,7 @@ class Firebase datastore`
         children: [
           {
             type: "text",
-            text: "Stock Memer combines two related flows: market data is validated and normalized for the chart experience, while the resulting context feeds meme composition and persistence. Missing market data returns to the input path, and saved memes can be reopened through the central application state.",
+            text: "Stock Memer checks and prepares market data for charts. Users then create memes using the selected stock context and save their work. If market data is unavailable, the app returns to stock selection. Previously saved memes can be reopened from the application state.",
           },
         ],
       },
@@ -153,7 +153,7 @@ class Firebase datastore`
   matchFlow: {
     id: "diagram-scion-algorithm-flow",
     type: "diagram",
-    title: "Compatibility Engine Architecture",
+    title: "Compatibility scoring workflow",
     desktop: {
       diagram: diagram(
         diagramConfig.FLOWCHART_INIT,
@@ -211,7 +211,7 @@ Review -. refine .-> Survey`
         children: [
           {
             type: "text",
-            text: "The compatibility engine validates survey completeness before normalizing responses into weighted features. Its aggregate produces both ranked candidates and an explanation, while threshold and human-review paths make weak matches visible and allow the underlying survey inputs to be refined.",
+            text: "The matching engine checks whether survey responses are complete, then normalizes them into weighted factors. The aggregate score ranks candidates and explains the calculation. Candidates below the threshold can be reviewed by a person, and survey responses can be refined before scoring again.",
           },
         ],
       },

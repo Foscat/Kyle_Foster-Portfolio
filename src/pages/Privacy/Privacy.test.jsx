@@ -19,10 +19,10 @@ describe("Privacy page", () => {
     expect(screen.getByText(/encrypted source IP/i)).toBeInTheDocument();
     expect(screen.getByText(/rolling 180-day period/i)).toBeInTheDocument();
     expect(
-      screen.getByText(/random identifier in this site's local browser storage/i)
+      screen.getByText(/random identifier in this portfolio's local browser storage/i)
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/do not, by themselves, prove a person's identity/i)
+      screen.getByText(/signals alone cannot establish a person's identity/i)
     ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /contact page/i })).toHaveAttribute("href", "/contact");
   });

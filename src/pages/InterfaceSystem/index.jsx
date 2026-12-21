@@ -12,7 +12,7 @@ import {
   Table,
 } from "@sanderson-technology-enterprises/ste-usk-react";
 import { interfacePackages } from "assets/data/interfacePackages.js";
-import { INTERFACE_INTRO } from "assets/data/content/portfolioCopy.js";
+import { INTERFACE_INTRO, INTERFACE_SECTION_COPY } from "assets/data/content/portfolioCopy.js";
 import { Footer, helpers, UnifiedNavigation } from "components/navigation";
 import ColorMenu from "components/features/ColorMenu";
 import Btn from "components/ui/Btn";
@@ -21,9 +21,9 @@ import "./styles.css";
 
 const sections = [
   { id: "system-overview", title: "System overview", blocks: [] },
-  { id: "published-packages", title: "Published packages", blocks: [] },
-  { id: "ownership-model", title: "Ownership model", blocks: [] },
-  { id: "implementation-proof", title: "Implementation proof", blocks: [] },
+  { id: "published-packages", title: INTERFACE_SECTION_COPY.packages, blocks: [] },
+  { id: "ownership-model", title: INTERFACE_SECTION_COPY.responsibilities, blocks: [] },
+  { id: "implementation-proof", title: INTERFACE_SECTION_COPY.examples, blocks: [] },
 ];
 
 /**
@@ -41,9 +41,11 @@ export default function InterfaceSystem() {
       <Layout.Main className="interface-main app-main">
         <Layout.Header className="interface-hero" id="system-overview">
           <Layout.Stack gap={3} className="interface-hero__copy">
-            <p className="portfolio-eyebrow">Open-source product infrastructure</p>
+            <p className="portfolio-eyebrow">STE open-source libraries</p>
             <h1>The Interface System</h1>
-            <p className="interface-hero__lead">Six packages compose one adaptable interface.</p>
+            <p className="interface-hero__lead">
+              Six libraries for building configurable interfaces.
+            </p>
             <p>{INTERFACE_INTRO}</p>
           </Layout.Stack>
           <Card className="interface-hero__metrics">
@@ -58,13 +60,13 @@ export default function InterfaceSystem() {
                   <dd>25</dd>
                 </div>
                 <div>
-                  <dt>Visual and layout personalities</dt>
+                  <dt>UI and layout styles</dt>
                   <dd>20 each</dd>
                 </div>
               </dl>
               <Layout.Cluster align="center" gap={2}>
                 <ColorMenu triggerLabel="Open theme settings demo" />
-                <span>Try the appearance controls on this page.</span>
+                <span>Try a different theme or layout here.</span>
               </Layout.Cluster>
             </Card.Body>
           </Card>
@@ -72,8 +74,8 @@ export default function InterfaceSystem() {
 
         <ContentSection
           id="published-packages"
-          title="Published packages"
-          subtitle="Small responsibilities, explicit public contracts, and a portable foundation."
+          title={INTERFACE_SECTION_COPY.packages}
+          subtitle={INTERFACE_SECTION_COPY.packageDescription}
         >
           <Layout.Grid minColumnWidth="18rem" gap={4} className="interface-package-grid">
             {interfacePackages.map((item) => (
@@ -108,8 +110,8 @@ export default function InterfaceSystem() {
 
         <ContentSection
           id="ownership-model"
-          title="A deliberate ownership model"
-          subtitle="The libraries evolve independently through their documented composition boundaries."
+          title={INTERFACE_SECTION_COPY.responsibilities}
+          subtitle={INTERFACE_SECTION_COPY.responsibilityDescription}
         >
           <Table aria-label="Library ownership model" wrapperClassName="interface-ownership">
             <Table.Thead>
@@ -133,8 +135,8 @@ export default function InterfaceSystem() {
 
         <ContentSection
           id="implementation-proof"
-          title="See the system inside real product work"
-          subtitle="The portfolio is a working consumer of the packages and their visual and responsive contracts."
+          title={INTERFACE_SECTION_COPY.examples}
+          subtitle={INTERFACE_SECTION_COPY.exampleDescription}
         >
           <Layout.Cluster gap={3}>
             <Btn

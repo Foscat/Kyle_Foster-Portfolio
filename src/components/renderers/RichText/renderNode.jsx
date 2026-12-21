@@ -1,6 +1,6 @@
 /**
  * @file src\components\renderers\RichText\renderNode.jsx
- * @description src\components\renderers\RichText\renderNode module.
+ * @description Render structured rich text as semantic React elements with keyboard-accessible code examples.
  * @module src\components\renderers\RichText\renderNode
  */
 
@@ -12,9 +12,8 @@ import "prismjs/themes/prism-tomorrow.css";
  * @description
  * Recursive renderer for structured rich text content.
  *
- * This module converts a normalized rich-text node schema into React elements.
- * It is intentionally framework-agnostic and designed to be reused by content
- * blocks such as `RichTextBlock`.
+ * This module converts normalized rich-text nodes into React elements for
+ * content blocks such as `RichTextBlock`.
  *
  * Supported content types:
  * - Paragraphs and inline text
@@ -23,7 +22,7 @@ import "prismjs/themes/prism-tomorrow.css";
  * - Blockquotes
  * - Headings (h2, h3)
  * - Inline code
- * - Syntax-highlighted code blocks
+ * - Keyboard-focusable, syntax-highlighted code blocks
  *
  * Rendering strategy:
  * - Uses recursion to walk a tree of `RichTextNode` objects
@@ -115,11 +114,7 @@ const renderNode = (node, key) => {
     // Hyperlink
     case "a":
       return (
-        <a
-          key={key}
-          href={node.href}
-          className="block-link"
-        >
+        <a key={key} href={node.href} className="block-link">
           {node.text}
         </a>
       );
@@ -203,7 +198,7 @@ const renderNode = (node, key) => {
       const html = Prism.highlight(node.text || "", Prism.languages[language], language);
 
       return (
-        <pre key={key} className="code-block">
+        <pre key={key} className="code-block" tabIndex={0}>
           <code className={`language-${language}`} dangerouslySetInnerHTML={{ __html: html }} />
         </pre>
       );

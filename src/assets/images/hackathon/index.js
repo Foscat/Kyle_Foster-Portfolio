@@ -1,6 +1,6 @@
 /**
  * @file src\assets\images\hackathon\index.js
- * @description src\assets\images\hackathon\index module.
+ * @description Accessible descriptions for Daimler hackathon photographs and Tech Assist artwork.
  * @module src\assets\images\hackathon\index
  */
 
@@ -16,49 +16,43 @@ const imgObjs = {
   focused: {
     id: "hack_focused_img",
     src: focus,
-    alt: "Me and team Reinforce working together in our project room.",
+    alt: "Kyle Foster and Team Reinforce working together in their project room",
     title: "Team Reinforce during development",
-    caption:
-      "Our team, Reinforce, collaborating intensely in our project room during the hackathon.",
-    ariaLabel: "Me and team Reinforce working together in our project room.",
+    caption: "Our team working together in the project room during the hackathon.",
+    ariaLabel: "Kyle Foster and Team Reinforce working in their project room",
   },
   chatbotting: {
     id: "hack_chatbotting_img",
     src: chat,
-    alt: "Me showing off to the team the voice translator finding key words from a phrase to use for search algorithm",
-    title: "Demonstrating voice-to-text command parsing",
+    alt: "Kyle Foster demonstrating how spoken commands are parsed into search keywords",
+    title: "Demonstrating voice-command parsing",
     caption:
-      "Demonstrating the voice-to-text functionality that identified key search variables from spoken commands.",
-    ariaLabel:
-      "Me showing off to the team the voice translator finding key words from a phrase to use for search algorithm",
+      "I'm demonstrating how our voice-command parser identifies keywords from a spoken request.",
+    ariaLabel: "Kyle Foster demonstrating spoken-command keyword extraction",
   },
   groupPhoto: {
     id: "hack_group_photo_img",
     src: group,
-    alt: 'Group photo of team "Reinforce" at the Daimler Truck North America Hackathon in 2019',
-    title: "Team Reinforce Group Photo",
-    caption:
-      'Our team "Reinforce" posing together at the Daimler Truck North America Hackathon in 2019.',
-    ariaLabel:
-      'Group photo of team "Reinforce" at the Daimler Truck North America Hackathon in 2019',
+    alt: "Team Reinforce group photo at the 2019 Daimler Truck North America hackathon",
+    title: "Team Reinforce",
+    caption: "Our Team Reinforce group photo at the 2019 Daimler Truck North America hackathon.",
+    ariaLabel: "Team Reinforce group photo at the 2019 Daimler hackathon",
   },
   check: {
     id: "hack_check_img",
     src: check,
-    alt: "Team Reinforce celebrating our victory at the Daimler Truck North America Hackathon in 2019",
-    title: "Team Reinforce Celebrating Victory",
-    caption:
-      "Team Reinforce celebrating our victory at the Daimler Truck North America Hackathon in 2019.",
-    ariaLabel:
-      "Team Reinforce holding up our winning check at the Daimler Truck North America Hackathon in 2019",
+    alt: "Team Reinforce holding the winning check at the 2019 Daimler hackathon",
+    title: "Celebrating the hackathon win",
+    caption: "Our team celebrating first place at the 2019 Daimler Truck North America hackathon.",
+    ariaLabel: "Team Reinforce holding the winning check at the 2019 Daimler hackathon",
   },
   taLogo: {
     id: "hack_ta_logo_img",
     src: taLogo,
     alt: "Logo for the Tech Assist mobile application showing a microphone and sound waves.",
-    title: "Tech Assist Logo",
+    title: "Tech Assist logo",
     caption:
-      "Logo for the Tech Assist mobile application featuring a microphone and sound waves, symbolizing voice command functionality.",
+      "The Tech Assist mobile app logo uses a microphone and sound waves to represent voice commands.",
     ariaLabel: "Logo for the Tech Assist mobile application showing a microphone and sound waves.",
   },
 };

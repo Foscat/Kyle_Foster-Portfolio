@@ -17,6 +17,14 @@
   font-size: clamp(1.4rem, 1.15rem + 0.8vw, 2rem);
   line-height: 1.15;
   color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  /* Long generated module names must fit within the nested documentation panel. */
+  .markdown-renderer__title {
+    font-size: clamp(1.1rem, 4.8vw, 1.4rem);
+  }
 }
 
 .markdown-renderer__intro {
