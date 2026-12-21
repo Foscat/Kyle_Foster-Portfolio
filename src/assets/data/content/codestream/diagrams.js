@@ -14,7 +14,7 @@ const diagrams = {
   panelEditor: {
     id: "diagram-3panel-editor",
     type: "diagram",
-    title: "3-Panel Editor - Delivery Architecture",
+    title: "Three-panel editor architecture",
     mobile: {
       diagram: diagram(
         diagramConfig.MOBILE_FLOWCHART_INIT,
@@ -74,7 +74,7 @@ class Storage datastore`
         children: [
           {
             type: "text",
-            text: "The editor connects lesson context to a deliberate run-or-save decision. Web and Python work share an execution router but use separate browser runtimes; diagnostics return students to editing, while successful work can be saved to S3, retrieved in classroom context, and revised from teacher feedback.",
+            text: "The editor links the lesson to the student's project and offers separate run and save actions. Web and Python projects use their own browser runtimes. Diagnostics send students back to the editor, while saved work is stored in S3 for classroom review and revision from teacher feedback.",
           },
         ],
       },
@@ -83,7 +83,7 @@ class Storage datastore`
   organizationLicenseModel: {
     id: "diagram-organization-license-model",
     type: "diagram",
-    title: "Organization & License Model",
+    title: "Organization membership and licensing",
     mobile: {
       diagram: diagram(
         diagramConfig.MOBILE_FLOWCHART_INIT,
@@ -141,7 +141,7 @@ class Active,Gate layerApplication`
         children: [
           {
             type: "text",
-            text: "Identity and personal projects remain independent of organization membership. Membership resolves a classroom role, active licensing opens role-specific capabilities, and expiration preserves historical work as read-only until renewal restores institutional access.",
+            text: "Each student keeps their account and personal project ownership independently of organization membership. Membership determines their classroom role. An active license permits role-specific instructional activity, and expiration keeps historical work available as read-only until the organization renews its license.",
           },
         ],
       },
@@ -150,7 +150,7 @@ class Active,Gate layerApplication`
   classroomFlow: {
     id: "diagram-classroom-flow",
     type: "diagram",
-    title: "Classroom to Project Flow",
+    title: "From a classroom lesson to a student project",
     mobile: {
       diagram: diagram(
         diagramConfig.MOBILE_FLOWCHART_INIT,
@@ -211,7 +211,7 @@ class Project datastore`
         children: [
           {
             type: "text",
-            text: "Role-aware entry converges on one classroom dashboard, where lesson permissions are checked before project resolution. Existing work opens directly, first-time work clones the lesson template with a grade record, and submitted work returns through feedback for revision.",
+            text: "A user's role determines entry to the classroom dashboard. The platform checks lesson permissions, then opens the existing project or clones a lesson template and initializes its grade record. Teachers can review submitted work and provide feedback for students to revise their projects.",
           },
         ],
       },
@@ -220,7 +220,7 @@ class Project datastore`
   curriculumModel: {
     id: "diagram-curriculum-model",
     type: "diagram",
-    title: "Curriculum Composition Model",
+    title: "Reusable curriculum structure",
     mobile: {
       diagram: diagram(
         diagramConfig.MOBILE_FLOWCHART_INIT,
@@ -277,7 +277,7 @@ class Project datastore`
         children: [
           {
             type: "text",
-            text: "Curriculum remains centrally authored through course, unit, and lesson composition. Publication validates the draft before exposing reusable templates and resources; classrooms consume the published structure as assignments, while delivery feedback informs a future revision without rewriting existing student projects.",
+            text: "Content teams author curriculum from courses, units, and lessons. Publication validates the draft before exposing templates and resources to classrooms. Classroom delivery uses the published structure, and feedback can inform future curriculum revisions while students retain their existing projects.",
           },
         ],
       },

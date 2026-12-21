@@ -26,6 +26,46 @@ const PAGES = [
   { name: "Interface System", path: "/interface-system" },
 ];
 
+test("keeps public headings readable at 320 pixels", async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.setViewportSize({ width: 320, height: 780 });
+  await preparePageForStableTests(page, { theme: "dark" });
+
+  for (const route of [
+    "/codestream",
+    "/sanderson-technology-enterprises",
+    "/interface-system",
+    "/docs",
+  ]) {
+    await page.goto(toUrl(route));
+    await stabilizePage(page, { theme: "dark" });
+    const result = await page.evaluate(() => {
+      const clipped = Array.from(document.querySelectorAll("h1,h2,h3,h4"))
+        .filter(
+          (heading) => heading.clientWidth > 0 && heading.scrollWidth > heading.clientWidth + 2
+        )
+        .map((heading) => heading.textContent.trim());
+      const title = document.querySelector(".page-header-title");
+      const wordSplits: string[] = [];
+      const node = title?.firstChild;
+      if (node instanceof Text) {
+        for (const word of node.data.matchAll(/\S+/gu)) {
+          const offset = word.index ?? 0;
+          const range = document.createRange();
+          range.setStart(node, offset);
+          range.setEnd(node, offset + word[0].length);
+          const lines = new Set(
+            Array.from(range.getClientRects()).map((rect) => Math.round(rect.top))
+          );
+          if (lines.size > 1) wordSplits.push(word[0]);
+        }
+      }
+      return { clipped, wordSplits };
+    });
+    expect(result, route).toEqual({ clipped: [], wordSplits: [] });
+  }
+});
+
 test.describe("Page layout snapshots", () => {
   test.describe.configure({ mode: "serial" });
 

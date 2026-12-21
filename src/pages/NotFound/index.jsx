@@ -42,9 +42,7 @@ const NotFound = () => {
 
               {/* Description */}
               <p className="notFound-description">
-                The page you're looking for does not exist or may have moved.
-                <br />
-                Use the button below to return home.
+                I couldn&apos;t find that page. The link may have changed.
               </p>
 
               {/* Call to Action */}

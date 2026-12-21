@@ -6,4 +6,4 @@
 
 ## src\\assets\\data\\content\\home\\index
 
-src\assets\data\content\home\index module.
+Structured portfolio overview, career highlights, project summaries, and contact destinations.

@@ -121,6 +121,12 @@ The homepage's visible professional introduction.
 
 - Type: `string`
 
+### HOME\_SECTION\_COPY
+
+Homepage headings and supporting copy shared by the page and its static HTML.
+
+- Type: `Object`
+
 ### HOME\_CONTACT\_SUMMARY
 
 Invitation to hiring teams and product clients.
@@ -151,11 +157,23 @@ Published interface-system introduction.
 
 - Type: `string`
 
+### INTERFACE\_SECTION\_COPY
+
+Interface-system headings and descriptions used by the interactive and static case study.
+
+- Type: `Object`
+
 ### CONTACT\_INTRO
 
 Contact page invitation used for visitors and crawler-visible content.
 
 - Type: `string`
+
+### PRIVACY\_COPY
+
+Public security-logging notice shared by the Privacy page and static route content.
+
+- Type: `Object`
 
 ### EARLIER\_WORK\_COPY
 
@@ -200,7 +218,7 @@ Authored case-study excerpt shared between the page and initial HTML.
 
 ## src\\assets\\data\\content\\portfolioDocs
 
-src\assets\data\content\portfolioDocs module.
+Documentation catalog and public reference summaries for portfolio contributors.
 
 ### portfolioDocsMeta
 
@@ -291,7 +309,7 @@ Product-story diagrams for the CodeStream Studios case study.
 
 ## src\\assets\\data\\content\\codestream\\index
 
-src\assets\data\content\codestream\index module.
+Structured case-study sections for CodeStream Online Studio and its classroom workflows.
 
 ### codestreamSections
 
@@ -307,7 +325,7 @@ Product-story diagrams for the hands-free repair hackathon project.
 
 ## src\\assets\\data\\content\\hackathon\\index
 
-src\assets\data\content\hackathon\index module.
+Case-study sections for the Daimler hackathon prototype and subsequent mobile development.
 
 ### hackathonSections
 
@@ -319,7 +337,7 @@ Home-page diagram block definitions used by section data composition.
 
 ## src\\assets\\data\\content\\home\\index
 
-src\assets\data\content\home\index module.
+Structured portfolio overview, career highlights, project summaries, and contact destinations.
 
 ## assets/data/content/sanderson-technology-enterprises/diagrams
 
@@ -331,11 +349,11 @@ Public-safe case study content for Sanderson Technology Enterprises work.
 
 ## src\\assets\\data\\content\\side-projects\\diagrams
 
-src\assets\data\content\side-projects\diagrams module.
+Responsive Mermaid sources and explanatory descriptions for the work archive.
 
 ## src\\assets\\data\\content\\side-projects\\index
 
-src\assets\data\content\side-projects\index module.
+Case-study sections for independently developed applications, interface libraries, and automation projects.
 
 ## assets/data/content/smu/diagrams
 
@@ -343,7 +361,7 @@ Product-story diagrams for projects completed through SMU.
 
 ## src\\assets\\data\\content\\smu\\index
 
-src\assets\data\content\smu\index module.
+Case-study sections describing the projects completed during the SMU coding bootcamp.
 
 ### smuSections
 

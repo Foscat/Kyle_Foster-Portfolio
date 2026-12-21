@@ -36,7 +36,7 @@ export const INDEXABLE_ROBOTS =
   "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
 export const NOINDEX_ROBOTS = "noindex, nofollow, noarchive, nosnippet, noimageindex";
 
-const LAST_MODIFIED = "2026-12-18";
+const LAST_MODIFIED = "2026-12-20";
 
 /**
  * @description Route metadata used by the runtime head manager, static HTML generator, and sitemap.
@@ -64,7 +64,7 @@ export const SEO_ROUTE_REGISTRY = Object.freeze({
     path: PageRoute.PROFESSIONAL,
     title: "CodeStream Studios Case Study – React | Kyle Foster",
     description:
-      "Kyle Foster led React frontend architecture at CodeStream Studios from 2019 to 2025, building a browser IDE, curriculum, grading and classroom workflows.",
+      "Kyle Foster led React frontend architecture at CodeStream Studios from 2019 to 2025, building a browser IDE, curriculum, grading and classroom tools.",
     indexable: true,
     ogType: "article",
     pageType: "WebPage",
@@ -81,12 +81,12 @@ export const SEO_ROUTE_REGISTRY = Object.freeze({
     path: PageRoute.HACKATHON,
     title: "Daimler Hackathon Winner Case Study | Kyle Foster",
     description:
-      "See how Kyle Foster's team won Daimler's 2019 hackathon with a hands-free repair assistant designed around technician workflows.",
+      "Kyle Foster's team won Daimler's 2019 hackathon with a hands-free repair assistant that guided technicians through steps and recorded progress.",
     indexable: true,
     ogType: "article",
     pageType: "WebPage",
     breadcrumbLabel: "Daimler Hackathon",
-    snapshotHeading: "Daimler Trucking Hackathon Winner | Kyle Foster",
+    snapshotHeading: "Daimler Trucking Hackathon",
     snapshotHighlights: Object.freeze([
       "Technician-first workflow design",
       "Voice-driven repair assistance",
@@ -98,7 +98,7 @@ export const SEO_ROUTE_REGISTRY = Object.freeze({
     path: PageRoute.SANDERSON_TECHNOLOGY_ENTERPRISES,
     title: "Sanderson Technology Enterprises | Kyle Foster",
     description:
-      "Explore Kyle Foster's STE-SDK, STE-Core, Salvage Yard System, Digital Creator System, operational modules, and reusable interface libraries.",
+      "Kyle Foster's work at STE includes STE-SDK, STE-Core, Salvage Yard System, Digital Creator System, operational modules and reusable interface libraries.",
     indexable: true,
     ogType: "article",
     pageType: "WebPage",
@@ -115,7 +115,7 @@ export const SEO_ROUTE_REGISTRY = Object.freeze({
     path: PageRoute.INTERFACE_SYSTEM,
     title: "React Design System & STE CSS Libraries | Kyle Foster",
     description:
-      "Explore the six published STE interface packages, including layout-style-css, themes, icons, surface feedback, motion, and React components.",
+      "Six published STE interface libraries include layout-style-css, theme and icon libraries, interaction feedback, motion and accessible React components.",
     indexable: true,
     ogType: "article",
     pageType: "TechArticle",
@@ -132,7 +132,7 @@ export const SEO_ROUTE_REGISTRY = Object.freeze({
     path: PageRoute.SIDE_PROJECTS,
     title: "Frontend & Product Work Archive | Kyle Foster",
     description:
-      "Explore Enigma message encryption, Interface Systems Lab, MERN tooling, and IoT automation in Kyle Foster's product work archive.",
+      "Kyle Foster's work archive includes Enigma message encryption, Interface Systems Lab, MERN authentication tooling and Raspberry Pi automation.",
     indexable: true,
     ogType: "website",
     pageType: "CollectionPage",
@@ -150,7 +150,7 @@ export const SEO_ROUTE_REGISTRY = Object.freeze({
     path: PageRoute.EDUCATION,
     title: "SMU Coding Bootcamp Projects | Kyle Foster",
     description:
-      "Explore the API, team, and full-stack projects Kyle Foster built while establishing his software development foundation at SMU.",
+      "Kyle Foster's SMU coding bootcamp projects include API-driven interfaces, a collaborative stock-data app and a full-stack compatibility matching application.",
     indexable: true,
     ogType: "article",
     pageType: "AboutPage",
@@ -184,12 +184,12 @@ export const SEO_ROUTE_REGISTRY = Object.freeze({
     path: PageRoute.DOCS,
     title: "Technical Documentation | Kyle Foster Portfolio",
     description:
-      "Browse architecture, component, testing, rendering, and automation documentation for Kyle Foster's React portfolio application.",
+      "Browse architecture, component, testing, rendering and automation references for Kyle Foster's React portfolio and STE interface integration.",
     indexable: true,
     ogType: "article",
     pageType: "CollectionPage",
     breadcrumbLabel: "Technical Documentation",
-    snapshotHeading: "Technical Docs | Portfolio",
+    snapshotHeading: "Technical documentation",
     snapshotHighlights: Object.freeze([
       "Application architecture and component references",
       "Testing and rendering documentation",
@@ -201,7 +201,7 @@ export const SEO_ROUTE_REGISTRY = Object.freeze({
     path: PageRoute.PRIVACY,
     title: "Visitor Privacy & Security Logging | Kyle Foster",
     description:
-      "Learn what limited technical visit data Kyle Foster's portfolio records for security, how long it is retained, and the limits of browser correlation.",
+      "Review the technical visit data recorded for portfolio security, its retention period and the limits of browser correlation.",
     indexable: true,
     ogType: "website",
     pageType: "WebPage",
@@ -212,7 +212,7 @@ export const SEO_ROUTE_REGISTRY = Object.freeze({
       "A rolling 180-day retention period for active records",
       "Clear limits on what browser correlation can establish",
     ]),
-    lastModified: "2026-09-25",
+    lastModified: LAST_MODIFIED,
   }),
   [PageRoute.HEALTH]: Object.freeze({
     path: PageRoute.HEALTH,

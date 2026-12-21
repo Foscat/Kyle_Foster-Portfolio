@@ -1,6 +1,6 @@
 /**
  * @file playwright\pages\contact.spec.ts
- * @description playwright\pages\contact.spec module.
+ * @description Contact page layout and accessible form interaction tests.
  * @module playwright\pages\contact.spec
  */
 
@@ -39,7 +39,7 @@ test.describe("Contact page", () => {
     });
 
     await page.goto("/contact");
-    const contactForm = page.getByRole("form", { name: "Get in Touch" });
+    const contactForm = page.getByRole("form", { name: "Send me a message" });
 
     // Simulate user input for the contact form fields and submit the form. This involves filling in the name, email, and message fields with test data and then clicking the submit button. After submission, we check for the presence of a success message to confirm that the form submission process is working correctly and providing appropriate feedback to the user.
     await contactForm.getByRole("textbox", { name: "Full Name" }).fill("Kyle Foster");

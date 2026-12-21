@@ -1,6 +1,6 @@
 /**
  * @file src\assets\data\content\portfolioDocs.js
- * @description src\assets\data\content\portfolioDocs module.
+ * @description Documentation catalog and public reference summaries for portfolio contributors.
  * @module src\assets\data\content\portfolioDocs
  */
 
@@ -25,121 +25,121 @@ const DOC_META = {
   architecture_overview: {
     title: "Architecture Overview",
     category: "Architecture",
-    summary: "High-level structure, systems, and page composition.",
+    summary: "How the portfolio's systems and pages fit together.",
     order: 1,
   },
   components: {
     title: "Feature Components",
     category: "Client Reference",
-    summary: "Reusable feature-level React component patterns and responsibilities.",
+    summary: "React feature components and what each component handles.",
     order: 2,
   },
   layout: {
     title: "Layout Components",
     category: "Client Reference",
-    summary: "Page frame, section, and content layout component references.",
+    summary: "Page, section, and content layout components.",
     order: 3,
   },
   navigation: {
     title: "Navigation Components",
     category: "Client Reference",
-    summary: "Sticky nav, section nav, scroll behavior, and hierarchy.",
+    summary: "Route navigation, section navigation, and scrolling.",
     order: 4,
   },
   renderers: {
     title: "Renderers",
     category: "Client Reference",
-    summary: "Data-driven block renderers and markdown rendering surfaces.",
+    summary: "Content-block and Markdown renderers.",
     order: 5,
   },
   ui: {
     title: "UI Components",
     category: "Client Reference",
-    summary: "Reusable UI controls, cards, diagrams, and interaction primitives.",
+    summary: "Reusable controls, cards, diagrams, and interaction components.",
     order: 6,
   },
   pages: {
     title: "Pages",
     category: "Client Reference",
-    summary: "Route-level page composition and page-specific behavior.",
+    summary: "Route-level page structure and behavior.",
     order: 7,
   },
   hooks: {
     title: "Hooks",
     category: "Client Reference",
-    summary: "Shared React hooks for responsive behavior, scrolling, and app utilities.",
+    summary: "Responsive, scrolling, and shared application hooks.",
     order: 8,
   },
   context: {
     title: "Context",
     category: "Client Reference",
-    summary: "React context providers that coordinate app-wide state and preferences.",
+    summary: "Context providers for shared state and visitor preferences.",
     order: 9,
   },
   data: {
     title: "Data and Content",
     category: "Client Reference",
-    summary: "Content registries, metadata, and source data powering the portfolio.",
+    summary: "Page content registries, metadata, and source data.",
     order: 10,
   },
   scripts: {
     title: "Scripts",
     category: "Tooling",
-    summary: "Project scripts and the build/development process.",
+    summary: "Scripts used during development, build, and maintenance.",
     order: 30,
   },
   tests: {
     title: "Test Helpers",
     category: "Quality",
-    summary: "Testing structure, intent, and coverage strategy.",
+    summary: "Shared test helpers, test organization, and coverage.",
     order: 40,
   },
   types: {
     title: "Types",
     category: "Client Reference",
-    summary: "Shared shapes, block contracts, and model conventions.",
+    summary: "Shared data shapes, block contracts, and types.",
     order: 11,
   },
   playwright: {
     title: "Playwright Fixtures",
     category: "Tooling",
-    summary: "Browser test fixtures and visual validation support files.",
+    summary: "Playwright fixtures and visual test helpers.",
     order: 31,
   },
   breakpoints: {
     title: "Breakpoints",
     category: "Design System",
-    summary: "Responsive strategy and breakpoint conventions.",
+    summary: "Responsive breakpoint conventions and layout behavior.",
     order: 7,
   },
   testingguidelines: {
     title: "Testing Guidelines",
     category: "Quality",
-    summary: "Behavior-first testing rules and discipline.",
+    summary: "Guidelines for testing observable application behavior.",
     order: 8,
   },
   "diagram-guidelines": {
     title: "Diagram Guidelines",
     category: "Developer Guides",
-    summary: "Diagram authoring standards, validation rules, and quality checks.",
+    summary: "Diagram authoring, validation, and readability guidelines.",
     order: 20,
   },
   "richtext-author-guidelines": {
     title: "RichText Author Guidelines",
     category: "Developer Guides",
-    summary: "Authoring conventions for rich text content blocks and consistency.",
+    summary: "Conventions for authoring rich text content blocks.",
     order: 21,
   },
   "scripts-tooling-overview": {
     title: "Scripts Tooling Overview",
     category: "Developer Guides",
-    summary: "Guide to script architecture, intent, and safe maintenance practices.",
+    summary: "Project script structure and maintenance guidance.",
     order: 22,
   },
   "testing-guidelines": {
     title: "Testing Guidelines",
     category: "Developer Guides",
-    summary: "Practical project testing guidance for contributors and maintainers.",
+    summary: "Testing guidance for contributors and maintainers.",
     order: 23,
   },
 };

@@ -24,7 +24,7 @@ const sandersonTechnologyEnterprisesSections = [
     id: "ste-overview",
     title: STE_CASE_COPY.overview.heading,
     navLabel: "Overview",
-    subtitle: "Flagship product engineering across STE platforms and interface infrastructure",
+    subtitle: "The platforms, tools, and interface libraries I build at STE",
     icon: "building",
     isScroller: true,
     blocks: [
@@ -38,12 +38,12 @@ const sandersonTechnologyEnterprisesSections = [
             children: [
               {
                 type: "text",
-                text: "My work at Sanderson Technology Enterprises began in 2025 and centers on ",
+                text: "My work at Sanderson Technology Enterprises began in 2025, focused on ",
               },
               { type: "strong", text: "custom web platform development" },
               {
                 type: "text",
-                text: " for public business websites, reusable product foundations, admin surfaces, and interface systems.",
+                text: " for business websites, reusable product foundations, administrative tools, and interface libraries.",
               },
             ],
           },
@@ -61,7 +61,7 @@ const sandersonTechnologyEnterprisesSections = [
             children: [
               {
                 type: "text",
-                text: "The case study covers the public architecture, product workflows, and release evidence for STE platforms.",
+                text: "This case study follows the architecture, product workflows, and verified releases behind my STE work.",
               },
             ],
           },
@@ -73,7 +73,7 @@ const sandersonTechnologyEnterprisesSections = [
     id: "ste-sdk",
     title: STE_CASE_COPY.sdk.heading,
     navLabel: "SDK / CLI",
-    subtitle: "Read-only developer tooling and reproducible platform compatibility",
+    subtitle: "Read-only developer tools for configuration and package compatibility",
     icon: "terminal",
     isScroller: true,
     blocks: [
@@ -96,7 +96,7 @@ const sandersonTechnologyEnterprisesSections = [
             children: [
               {
                 type: "text",
-                text: "SDK diagnostics inspect payment and workforce bindings and fleet evidence. The CLI exposes fleet inspection alongside the configuration and package checks. These tools let consumer teams identify compatibility and evidence issues before a platform adoption or release.",
+                text: "The SDK checks payment and workforce bindings along with fleet records. Its CLI gives consumer teams access to those checks, so they can find configuration, compatibility, and release-record issues before adopting a package or releasing a platform.",
               },
             ],
           },
@@ -105,7 +105,7 @@ const sandersonTechnologyEnterprisesSections = [
             children: [
               {
                 type: "text",
-                text: "I maintain immutable platform records, including published record 1.1.0 for the Golden Goose Setup pilot, with a defined rollback selection. The record captures exact package inputs and release evidence for reproducible adoption.",
+                text: "I maintain immutable platform records, including published record 1.1.0 for the Golden Goose Setup pilot. Each record identifies the exact package inputs, release evidence, and recorded rollback selection.",
               },
             ],
           },
@@ -113,7 +113,7 @@ const sandersonTechnologyEnterprisesSections = [
       },
       {
         id: "ste-sdk-delivery",
-        title: "Release and acceptance evidence",
+        title: "Verifying platform releases",
         type: BlockType.RICH_TEXT,
         content: [
           {
@@ -121,7 +121,7 @@ const sandersonTechnologyEnterprisesSections = [
             children: [
               {
                 type: "text",
-                text: "The platform release process distinguishes published package evidence, installed consumer compatibility, hosted runtime behavior, and provider acceptance. Each has its own verification boundary and can be evaluated independently.",
+                text: "I check published package records, installed consumer compatibility, hosted application behavior, and provider acceptance separately. Each check confirms a different part of the release.",
               },
             ],
           },
@@ -133,7 +133,7 @@ const sandersonTechnologyEnterprisesSections = [
     id: "ste-core",
     title: STE_CASE_COPY.core.heading,
     navLabel: "Core",
-    subtitle: "Six independently versioned runtime foundation packages",
+    subtitle: "Six independently versioned packages that define the runtime foundation",
     icon: "layers",
     isScroller: true,
     blocks: [
@@ -156,7 +156,7 @@ const sandersonTechnologyEnterprisesSections = [
             children: [
               {
                 type: "text",
-                text: "The six-package foundation includes core-config 1.0.0, core-contracts 1.1.0, core-module-runtime 1.0.0, core-provider-runtime 1.0.0, core-runtime 1.1.0, and core-testing 1.0.0. Compatibility and installation evidence are tied to the exact package versions.",
+                text: "The foundation comprises core-config 1.0.0, core-contracts 1.1.0, core-module-runtime 1.0.0, core-provider-runtime 1.0.0, core-runtime 1.1.0, and core-testing 1.0.0. I track installation and compatibility results against those exact package versions.",
               },
             ],
           },
@@ -169,7 +169,7 @@ const sandersonTechnologyEnterprisesSections = [
     id: "ste-payments",
     title: STE_CASE_COPY.payments.heading,
     navLabel: "Payments",
-    subtitle: "Provider-neutral payment orchestration and reconciliation",
+    subtitle: "Shared payment contracts for provider integrations and reconciliation",
     icon: "credit-card",
     isScroller: true,
     blocks: [
@@ -192,7 +192,7 @@ const sandersonTechnologyEnterprisesSections = [
             children: [
               {
                 type: "text",
-                text: "The platform record includes Payments 1.1.0, Stripe provider 1.2.0, and PayPal provider 1.4.0. SDK inspection provides configuration and compatibility diagnostics while the module and providers handle payment execution.",
+                text: "The platform record includes Payments 1.1.0, the Stripe provider at 1.2.0, and the PayPal provider at 1.4.0. The SDK checks configuration and compatibility. The module and providers execute the payment operations.",
               },
             ],
           },
@@ -204,7 +204,7 @@ const sandersonTechnologyEnterprisesSections = [
     id: "ste-workforce",
     title: STE_CASE_COPY.workforce.heading,
     navLabel: "Workforce",
-    subtitle: "Operational scheduling, time clocks, attendance, and exports",
+    subtitle: "Scheduling, time clocks, attendance, expenses, and payroll exports",
     icon: "calendar",
     isScroller: true,
     blocks: [
@@ -227,7 +227,7 @@ const sandersonTechnologyEnterprisesSections = [
             children: [
               {
                 type: "text",
-                text: "The current Workforce workspace is at 1.0.0-rc.9. Consumer integration and hosted acceptance are evaluated through their own evidence.",
+                text: "The Workforce workspace is at 1.0.0-rc.9. Consumer integration and hosted acceptance have their own verification requirements.",
               },
             ],
           },
@@ -239,7 +239,7 @@ const sandersonTechnologyEnterprisesSections = [
     id: "ste-setup",
     title: STE_CASE_COPY.setup.heading,
     navLabel: "Setup",
-    subtitle: "Versioned, resumable application onboarding and configuration",
+    subtitle: "Resumable onboarding with versioned configuration and platform selection",
     icon: "settings",
     isScroller: true,
     blocks: [
@@ -262,7 +262,7 @@ const sandersonTechnologyEnterprisesSections = [
             children: [
               {
                 type: "text",
-                text: "The setup workflow records configuration progress and compatibility inputs so an installation can be resumed and reviewed through its own evidence.",
+                text: "STE-Setup records configuration progress and compatibility inputs, allowing an installation to resume from its saved state and be reviewed later.",
               },
             ],
           },
@@ -274,13 +274,13 @@ const sandersonTechnologyEnterprisesSections = [
     id: "ste-website",
     title: STE_CASE_COPY.website.heading,
     navLabel: "Company Site",
-    subtitle: "Public web presence for Sanderson Technology Enterprises",
+    subtitle: "The public website for Sanderson Technology Enterprises",
     icon: "monitor",
     isScroller: true,
     blocks: [
       {
         id: "ste-website-logo",
-        title: "Public Brand Surface",
+        title: "Company branding",
         type: BlockType.IMAGE_GALLERY,
         items: [
           {
@@ -288,14 +288,14 @@ const sandersonTechnologyEnterprisesSections = [
             src: sandersonLogo,
             alt: "Sanderson Technology Enterprises logo",
             title: "Sanderson Technology Enterprises",
-            caption: "Current Sanderson Technology Enterprises blue-and-gold corporate identity.",
+            caption: "Our current blue-and-gold Sanderson Technology Enterprises logo.",
             ariaLabel: "Sanderson Technology Enterprises logo preview",
           },
         ],
       },
       {
         id: "ste-website-text",
-        title: "Public Site Delivery",
+        title: "Building the company website",
         type: BlockType.RICH_TEXT,
         content: [
           {
@@ -315,7 +315,7 @@ const sandersonTechnologyEnterprisesSections = [
                 children: [
                   {
                     type: "text",
-                    text: "The site presents services, contact paths, trust-building copy, and brand direction without requiring a heavy application runtime.",
+                    text: "The site presents our services, work, and contact options using a lightweight public website.",
                   },
                 ],
               },
@@ -324,7 +324,7 @@ const sandersonTechnologyEnterprisesSections = [
                 children: [
                   {
                     type: "text",
-                    text: "The content model keeps the public story focused on capability, credibility, and a clear path for prospective clients to start a conversation.",
+                    text: "I organized the content around the problems we can help clients solve, with direct contact options when they are ready to talk.",
                   },
                 ],
               },
@@ -339,13 +339,13 @@ const sandersonTechnologyEnterprisesSections = [
     id: "ste-content-creator-platform",
     title: STE_CASE_COPY.dcs.heading,
     navLabel: "Digital Creator",
-    subtitle: "White-label publishing, membership, and operations foundation",
+    subtitle: "A configurable publishing, membership, and creator operations platform",
     icon: "network",
     isScroller: true,
     blocks: [
       {
         id: "ste-content-creator-platform-text",
-        title: "A Branded Home for Creator-Led Businesses",
+        title: "A platform for creator-led businesses",
         type: BlockType.RICH_TEXT,
         content: [
           {
@@ -362,7 +362,7 @@ const sandersonTechnologyEnterprisesSections = [
             children: [
               {
                 type: "text",
-                text: "My MERN-App-Template+Auth provides the starting structure for authentication, protected routes, API organization, deployment shape, and documentation habits. The product builds on that reusable foundation with branded discovery, protected media, membership access, creator operations, and first-party insights.",
+                text: "My MERN-App-Template+Auth provides authentication, protected routes, API structure, deployment scripts, and documentation. DCS adds branded discovery, protected media, membership access, creator operations, and first-party insights.",
               },
             ],
           },
@@ -371,7 +371,7 @@ const sandersonTechnologyEnterprisesSections = [
             children: [
               {
                 type: "text",
-                text: "The public story is practical white-label architecture: a configurable product foundation that can support distinct creator brands without rebuilding the core platform for every launch.",
+                  text: "I built DCS as a white-label product so each creator brand can configure its own presentation and operations while reusing the same CMS foundation.",
               },
             ],
           },
@@ -380,18 +380,18 @@ const sandersonTechnologyEnterprisesSections = [
       diagrams.contentCreatorPlatformFlow,
       {
         id: "ste-content-creator-platform-video",
-        title: "Digital Creator System Demonstration",
+        title: "Digital Creator System demonstration",
         type: BlockType.VIDEO,
         src: contentCreatorPlatformPromo,
         mimeType: "video/mp4",
         caption:
-          "See how the platform brings branded discovery, membership access, protected content, and creator operations into one product experience.",
+          "A walkthrough of branded discovery, member access, protected content, and creator operations.",
         ariaLabel: "Digital Creator System product demonstration",
         captionSrc: "/media/digital-creator-system.en.vtt",
       },
       {
         id: "ste-content-creator-platform-link",
-        title: "Digital Creator System Product Page",
+        title: "Digital Creator System product page",
         type: BlockType.LINKS,
         items: [
           {
@@ -411,13 +411,13 @@ const sandersonTechnologyEnterprisesSections = [
     id: "ste-scrap-yard-system",
     title: STE_CASE_COPY.sys.heading,
     navLabel: "Salvage Yard",
-    subtitle: "Configurable MERN inventory, commerce, and operational platform for salvage yards",
+    subtitle: "Configurable inventory, commerce, and yard operations for automotive recyclers",
     icon: "layers",
     isScroller: true,
     blocks: [
       {
         id: "ste-scrap-yard-system-text",
-        title: "Inventory Operations Joined to Commerce",
+        title: "Connecting yard inventory to sales",
         type: BlockType.RICH_TEXT,
         content: [
           {
@@ -443,7 +443,7 @@ const sandersonTechnologyEnterprisesSections = [
             children: [
               {
                 type: "text",
-                text: "The platform supports client-specific configuration and managed upgrades, with release evidence and acceptance gates that keep each deployment tied to its own inventory, provider setup, and operational needs.",
+                text: "Client-specific configuration and managed upgrades are tied to the deployment's inventory, provider setup, release records, and acceptance checks.",
               },
             ],
           },
@@ -452,12 +452,12 @@ const sandersonTechnologyEnterprisesSections = [
       diagrams.scrapyardCommerceLoop,
       {
         id: "ste-scrap-yard-system-video",
-        title: "Salvage Yard System Demonstration",
+        title: "Salvage Yard System demonstration",
         type: BlockType.VIDEO,
         src: scrapYardSystemPromo,
         mimeType: "video/mp4",
         caption:
-          "See the industry-focused foundation for searchable inventory, customer ordering, worker queues, and connected yard operations.",
+          "A walkthrough of searchable inventory, customer ordering, worker queues, and yard operations.",
         ariaLabel: "Salvage Yard System product demonstration",
         transcript: [
           "0:04 - Modernize yard operations while retaining established workflows. The STE identity appears against a dark backdrop.",
@@ -472,13 +472,13 @@ const sandersonTechnologyEnterprisesSections = [
       },
       {
         id: "ste-scrap-yard-system-focus",
-        title: "Reusable Product Direction",
+        title: "How SYS supports yard staff and customers",
         type: BlockType.CARD_GRID,
         items: [
           {
             id: "ste-scrapyard-inventory",
-            title: "Inventory Clarity",
-            subtitle: "Cleaner internal operations",
+            title: "Managing inventory",
+            subtitle: "Internal inventory and listing updates",
             icon: "file-text",
             content: [
               {
@@ -486,7 +486,7 @@ const sandersonTechnologyEnterprisesSections = [
                 children: [
                   {
                     type: "text",
-                    text: "The internal side makes stock status, listings, and operational updates easier to manage through a web-based workflow.",
+                    text: "Staff can manage stock status, listings, and operational updates through the web application.",
                   },
                 ],
               },
@@ -494,8 +494,8 @@ const sandersonTechnologyEnterprisesSections = [
           },
           {
             id: "ste-scrapyard-commerce",
-            title: "Customer Commerce",
-            subtitle: "Friction-light storefront",
+            title: "Buying parts",
+            subtitle: "A searchable customer storefront",
             icon: "monitor",
             content: [
               {
@@ -503,7 +503,7 @@ const sandersonTechnologyEnterprisesSections = [
                 children: [
                   {
                     type: "text",
-                    text: "The customer side exposes available inventory through a user-friendly storefront instead of forcing buyers through ad hoc calls or disconnected listings.",
+                    text: "Customers can browse available inventory and place orders through a storefront connected to the yard's operations.",
                   },
                 ],
               },
@@ -513,7 +513,7 @@ const sandersonTechnologyEnterprisesSections = [
       },
       {
         id: "ste-scrap-yard-system-link",
-        title: "Salvage Yard System Product Page",
+        title: "Salvage Yard System product page",
         type: BlockType.LINKS,
         items: [
           {
@@ -533,13 +533,13 @@ const sandersonTechnologyEnterprisesSections = [
     id: "ste-equipment-rental",
     title: STE_CASE_COPY.rental.heading,
     navLabel: "Equipment Rental",
-    subtitle: "Reusable dealer-specific rental and payment workflows",
+    subtitle: "Rental and payment workflows configured for individual dealers",
     icon: "truck",
     isScroller: true,
     blocks: [
       {
         id: "ste-equipment-rental-workflows",
-        title: "Dealer-specific product architecture",
+        title: "Configuration for each dealer",
         type: BlockType.RICH_TEXT,
         content: [
           {
@@ -556,7 +556,7 @@ const sandersonTechnologyEnterprisesSections = [
             children: [
               {
                 type: "text",
-                text: "The demonstration workflows cover equipment availability, rental requests, dealer operations, and payment-related flows. The deployment model gives each dealer an independent configuration and persistence boundary.",
+                text: "The demonstration covers equipment availability, rental requests, dealer operations, and payment workflows. Each dealer has an independent configuration and database.",
               },
             ],
           },
@@ -568,14 +568,13 @@ const sandersonTechnologyEnterprisesSections = [
     id: "ste-interface-system",
     title: "Interface System",
     navLabel: "Interface System",
-    subtitle:
-      "Six published packages for layout, theme, feedback, icons, motion, and React composition",
+    subtitle: "Six published packages used to build consistent, accessible interfaces",
     icon: "target",
     isScroller: true,
     blocks: [
       {
         id: "ste-interface-system-text",
-        title: "Reusable Interface Layers",
+        title: "How the six interface libraries work together",
         type: BlockType.RICH_TEXT,
         content: [
           {
@@ -583,7 +582,7 @@ const sandersonTechnologyEnterprisesSections = [
             children: [
               {
                 type: "text",
-                text: "STE product surfaces use six coordinated packages. Layout Style CSS owns responsive structure, UI Style Kit CSS owns paint and themes, Interactive Surface CSS owns feedback, UI Style Kit Icons provides themed artwork, Motion Style CSS supplies lifecycle choreography, and STE-USK-React provides accessible semantic components.",
+                text: "Each package has a specific job in STE product interfaces. Layout Style CSS handles responsive structure, UI Style Kit CSS manages themes and paint, Interactive Surface CSS provides feedback, UI Style Kit Icons supplies themed artwork, Motion Style CSS handles lifecycle transitions, and STE-USK-React composes accessible components.",
               },
             ],
           },
@@ -592,7 +591,7 @@ const sandersonTechnologyEnterprisesSections = [
             children: [
               {
                 type: "text",
-                text: "STE Systems Lab is the public integration showcase. Its workbench exercises 20 UI styles, 25 color palettes, 20 layout personalities, and configurable density and interaction depth. This portfolio consumes the latest six-package composition directly.",
+                text: "In STE Systems Lab, I can test 20 UI styles, 25 color palettes, 20 layout personalities, and adjustable density and interaction depth. This portfolio uses all six published packages directly.",
               },
             ],
           },
@@ -601,7 +600,7 @@ const sandersonTechnologyEnterprisesSections = [
             children: [
               {
                 type: "text",
-                text: "The interface system keeps product work focused on business flows while shared packages provide reusable responsive, visual, interaction, and lifecycle contracts.",
+                text: "When I build a new product workflow, the shared packages already provide its responsive layout, visual styles, interaction states, and motion behavior.",
               },
             ],
           },
@@ -610,13 +609,13 @@ const sandersonTechnologyEnterprisesSections = [
       diagrams.interfaceSystemFlow,
       {
         id: "ste-interface-system-layers",
-        title: "Layer Responsibilities",
+        title: "What each package handles",
         type: BlockType.CARD_GRID,
         items: [
           {
             id: "ste-interface-layer-layout",
             title: "Layout Style CSS",
-            subtitle: "Responsive structure",
+            subtitle: "Responsive layout",
             iconName: "grid",
             url: "https://foscat.github.io/Layout-Style-CSS/",
             target: "_blank",
@@ -629,7 +628,7 @@ const sandersonTechnologyEnterprisesSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Owns wrappers, sections, grids, stacks, sidebars, and responsive rhythm across product surfaces.",
+                    text: "Provides wrappers, sections, grids, stacks, sidebars, and responsive spacing.",
                   },
                 ],
               },
@@ -638,7 +637,7 @@ const sandersonTechnologyEnterprisesSections = [
           {
             id: "ste-interface-layer-paint",
             title: "UI Style Kit CSS",
-            subtitle: "Theme and visual paint",
+            subtitle: "Themes and component appearance",
             iconName: "palette",
             url: "https://foscat.github.io/ui-style-kit-css/",
             target: "_blank",
@@ -651,7 +650,7 @@ const sandersonTechnologyEnterprisesSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Owns palette roles, theme modes, surface color, and visual system expression.",
+                    text: "Provides palette roles, theme modes, surface colors, and component styling.",
                   },
                 ],
               },
@@ -660,7 +659,7 @@ const sandersonTechnologyEnterprisesSections = [
           {
             id: "ste-interface-layer-icons",
             title: "UI Style Kit Icons",
-            subtitle: "Semantic iconography",
+            subtitle: "Icons and artwork",
             iconName: "module",
             url: "https://www.npmjs.com/package/ui-style-kit-icons",
             target: "_blank",
@@ -673,7 +672,7 @@ const sandersonTechnologyEnterprisesSections = [
                 children: [
                   {
                     type: "text",
-                    text: "ui-style-kit-icons owns semantic icons, theme-aware artwork, selectable packs, and the shared icon component contract.",
+                    text: "Provides semantic icons, themed and monochrome artwork, selectable icon packs, and a shared icon component contract.",
                   },
                 ],
               },
@@ -695,7 +694,7 @@ const sandersonTechnologyEnterprisesSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Owns buttons, links, cards, focus-visible treatment, active states, and repeatable interaction styling.",
+                    text: "Provides hover, focus-visible, active, pressed, and disabled behavior for buttons, links, cards, and other interactive surfaces.",
                   },
                 ],
               },
@@ -704,7 +703,7 @@ const sandersonTechnologyEnterprisesSections = [
           {
             id: "ste-interface-layer-motion",
             title: "Motion Style CSS",
-            subtitle: "Lifecycle motion",
+            subtitle: "Entrance and exit transitions",
             iconName: "play",
             url: "https://www.npmjs.com/package/@sanderson-technology-enterprises/motion-style-css",
             target: "_blank",
@@ -717,7 +716,7 @@ const sandersonTechnologyEnterprisesSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Owns entrance, exit, and lifecycle choreography with reduced-motion support.",
+                    text: "Provides entrance and exit lifecycle effects, with reduced-motion support.",
                   },
                 ],
               },
@@ -739,7 +738,7 @@ const sandersonTechnologyEnterprisesSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Owns semantic React components that compose the shared layout, theme, icon, interaction, and motion packages.",
+                    text: "Provides accessible React components that use the shared layout, theme, icon, interaction, and motion packages.",
                   },
                 ],
               },
@@ -751,15 +750,15 @@ const sandersonTechnologyEnterprisesSections = [
   },
   {
     id: "ste-links",
-    title: "Public Links",
+    title: "Public project links",
     navLabel: "Links",
-    subtitle: "Only public destinations are linked from this case study",
+    subtitle: "Explore the public STE websites, libraries, and source repositories.",
     icon: "network",
     isScroller: true,
     blocks: [
       {
         id: "ste-public-links",
-        title: "Related Public Surfaces",
+        title: "Related websites and libraries",
         type: BlockType.LINKS,
         items: [
           {

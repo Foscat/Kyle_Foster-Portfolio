@@ -1,6 +1,6 @@
 /**
  * @file playwright\diagrams.spec.ts
- * @description playwright\diagrams.spec module.
+ * @description Browser regressions for diagram rendering, responsive exploration, and PNG downloads.
  * @module playwright\diagrams.spec
  */
 
@@ -197,7 +197,7 @@ test("mobile diagram explorer switches to full detail and exports a valid PNG", 
   const open = diagram.getByRole("button", { name: "View diagram full screen" });
   await open.click();
 
-  const dialog = page.getByRole("dialog", { name: /STE Platform Composition diagram explorer/i });
+  const dialog = page.getByRole("dialog", { name: /STE platform composition diagram explorer/i });
   const viewer = dialog.locator(".mermaid-svg-host--fullscreen");
   await expect(viewer).toHaveAttribute("data-diagram-variant", "mobile");
   await expect(viewer).toHaveAttribute("aria-busy", "false");
@@ -210,7 +210,7 @@ test("mobile diagram explorer switches to full detail and exports a valid PNG", 
   const downloadPromise = page.waitForEvent("download");
   await dialog.getByRole("button", { name: "Export diagram as PNG" }).click();
   const download = await downloadPromise;
-  expect(download.suggestedFilename()).toBe("STE Platform Composition.png");
+  expect(download.suggestedFilename()).toBe("STE platform composition.png");
   const pngPath = await download.path();
   const png = await readFile(pngPath);
   expect(png.subarray(0, 8)).toEqual(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));

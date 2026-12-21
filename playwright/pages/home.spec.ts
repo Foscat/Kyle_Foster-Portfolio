@@ -1,6 +1,6 @@
 /**
  * @file playwright\pages\home.spec.ts
- * @description playwright\pages\home.spec module.
+ * @description Homepage layout, portrait loading, and responsive action regressions.
  * @module playwright\pages\home.spec
  */
 
@@ -12,6 +12,42 @@ createPageTestSuite({
   name: "Home page",
   route: "/",
   hasStickySectionNavigation: false,
+});
+
+test("loads the homepage portrait at its declared dimensions with natural color", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await preparePageForStableTests(page, { theme: "dark" });
+  await page.goto("/");
+  await stabilizePage(page, { theme: "dark" });
+
+  const portrait = page.getByRole("img", { name: "Kyle Foster in a navy suit" });
+  await expect(portrait).toBeVisible();
+  const dimensions = await portrait.evaluate(async (image: HTMLImageElement) => {
+    await image.decode();
+    const style = getComputedStyle(image);
+    const box = image.getBoundingClientRect();
+    const scale = Math.max(box.width / image.naturalWidth, box.height / image.naturalHeight);
+    const visibleHeight = box.height / scale;
+    const positionY = parseFloat(style.objectPosition.split(" ")[1]) / 100;
+    return {
+      width: image.naturalWidth,
+      height: image.naturalHeight,
+      declaredWidth: Number(image.getAttribute("width")),
+      declaredHeight: Number(image.getAttribute("height")),
+      filter: style.filter,
+      topCropRatio: Math.max(0, 1 - visibleHeight / image.naturalHeight) * positionY,
+    };
+  });
+
+  expect(dimensions.width).toBeGreaterThan(0);
+  expect(dimensions.height).toBeGreaterThan(0);
+  expect(dimensions.declaredWidth).toBe(dimensions.width);
+  expect(dimensions.declaredHeight).toBe(dimensions.height);
+  expect(dimensions.filter).toBe("none");
+  // Keep the upper portion of the portrait visible when its mobile frame is shorter.
+  expect(dimensions.topCropRatio).toBeLessThan(0.04);
 });
 
 test("keeps linked and native homepage actions typographically aligned", async ({ page }) => {

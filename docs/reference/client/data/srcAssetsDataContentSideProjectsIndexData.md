@@ -6,4 +6,4 @@
 
 ## src\\assets\\data\\content\\side-projects\\index
 
-src\assets\data\content\side-projects\index module.
+Case-study sections for independently developed applications, interface libraries, and automation projects.

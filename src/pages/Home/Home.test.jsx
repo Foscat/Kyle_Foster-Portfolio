@@ -1,6 +1,6 @@
 /**
  * @file src\pages\Home\Home.test.jsx
- * @description src\pages\Home\Home.test module.
+ * @description Verify the portfolio's homepage content, hiring and STE entry points, and project links.
  * @module src\pages\Home\Home.test
  */
 
@@ -62,7 +62,7 @@ describe("Home dual-audience flow", () => {
   it("makes STE the flagship while preserving CodeStream, Daimler, and Enigma as evidence", () => {
     renderWithProviders(<Home />);
 
-    const selectedWork = screen.getByRole("region", { name: "Flagship work" });
+    const selectedWork = screen.getByRole("region", { name: "Selected work" });
     const projectRows = within(selectedWork).getAllByRole("article");
 
     expect(within(selectedWork).getByRole("heading", { name: "CodeStream Studios" })).toBeVisible();
@@ -75,7 +75,7 @@ describe("Home dual-audience flow", () => {
     expect(
       within(projectRows[0]).getByRole("heading", { name: "Sanderson Technology Enterprises" })
     ).toBeVisible();
-    expect(within(projectRows[0]).getByText("Flagship case study")).toBeVisible();
+    expect(within(projectRows[0]).getByText("Current work at STE")).toBeVisible();
     expect(within(selectedWork).getAllByRole("img")).toHaveLength(4);
     expect(
       screen.queryByRole("navigation", { name: /section navigation/i })
@@ -85,7 +85,7 @@ describe("Home dual-audience flow", () => {
   it("features all six published interface-system packages", () => {
     renderWithProviders(<Home />);
 
-    const ecosystem = screen.getByRole("region", { name: "Open-source interface system" });
+    const ecosystem = screen.getByRole("region", { name: "Open-source interface libraries" });
     expect(within(ecosystem).getByText("layout-style-css")).toBeVisible();
     expect(within(ecosystem).getByText("ui-style-kit-css")).toBeVisible();
     expect(within(ecosystem).getByText(/20 UI styles and 25 color schemes/iu)).toBeVisible();
@@ -167,7 +167,7 @@ describe("Home side-project highlights", () => {
   it("names the Salvage Yard System in flagship work", () => {
     renderWithProviders(<Home />);
 
-    const flagship = screen.getByRole("region", { name: "Flagship work" });
+    const flagship = screen.getByRole("region", { name: "Selected work" });
     expect(within(flagship).getByText(/Salvage Yard System/)).toBeVisible();
     expect(within(flagship).queryByText(/Scrap Yard System/)).not.toBeInTheDocument();
   });

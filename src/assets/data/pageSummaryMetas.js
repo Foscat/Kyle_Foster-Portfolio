@@ -32,6 +32,8 @@ const pageSummaryMetas = {
     url: PageRoute.PROFESSIONAL,
     title: "CodeStream Studios",
     ...seoSummary(PageRoute.PROFESSIONAL),
+    headerDescription:
+      "I led frontend development for CodeStream Online Studio from 2019 to 2025, building the browser IDE, classroom tools, curriculum, and grading workflows.",
     jobTitle: "Senior Frontend Engineer",
     timespan: "2019 - 2025",
     liveUrl: "https://codestreamonlinestudio.com",
@@ -51,8 +53,10 @@ const pageSummaryMetas = {
   },
   Hackathon: {
     url: PageRoute.HACKATHON,
-    title: "Daimler Trucking Hackathon Winner | Kyle Foster",
+    title: "Daimler Trucking Hackathon",
     ...seoSummary(PageRoute.HACKATHON),
+    headerDescription:
+      "Our team won with a hands-free repair assistant in 2019. I built the voice-command layer and continued development as a React Native mobile app.",
     tech: [
       { label: "React.js", type: "front" },
       { label: "React Native", type: "front" },
@@ -73,7 +77,7 @@ const pageSummaryMetas = {
     title: "Sanderson Technology Enterprises",
     ...seoSummary(PageRoute.SANDERSON_TECHNOLOGY_ENTERPRISES),
     headerDescription:
-      "Modular platform engineering, developer tooling, operational products, and the shared STE design system.",
+      "I build configurable business platforms, developer tools, and the shared interface libraries that support STE's products.",
     timespan: "2025 - Present",
     jobTitle: "Founder & Product Engineer (since May 2026)",
     liveUrl: "https://sandersontechnologyenterprises.com/",
@@ -101,6 +105,8 @@ const pageSummaryMetas = {
     url: PageRoute.SIDE_PROJECTS,
     title: "Work Archive",
     ...seoSummary(PageRoute.SIDE_PROJECTS),
+    headerDescription:
+      "A collection of my software projects, including private message encryption, reusable interface libraries, full-stack templates, and hardware automation.",
     timespan: "August 2018 - Present",
     jobTitle: "Software Engineer",
     tech: [
@@ -130,6 +136,8 @@ const pageSummaryMetas = {
     url: PageRoute.EDUCATION,
     title: "SMU Coding Bootcamp",
     ...seoSummary(PageRoute.EDUCATION),
+    headerDescription:
+      "The projects I completed at SMU, where I learned API integration, collaborative development, and full-stack application design.",
     timespan: "August 2018 - February 2019",
     jobTitle: "MERN Stack Student",
     tech: [
@@ -155,8 +163,10 @@ const pageSummaryMetas = {
   },
   Docs: {
     url: PageRoute.DOCS,
-    title: "Technical Docs | Portfolio",
+    title: "Technical documentation",
     ...seoSummary(PageRoute.DOCS),
+    headerDescription:
+      "I maintain these architecture notes, component references, and testing guides to document how the portfolio works and how I develop it.",
   },
 };
 

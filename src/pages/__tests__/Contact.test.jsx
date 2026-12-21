@@ -142,7 +142,7 @@ describe("Contact page", () => {
       screen.getAllByTestId("contact-section").map((section) => section.dataset.sectionId)
     ).toEqual(["contact-info", "contact-form-section"]);
     expect(screen.getByRole("heading", { name: "Contact Information" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Get in Touch" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Send me a message" })).toBeInTheDocument();
     expect(screen.getByTestId("contact-footer")).toBeInTheDocument();
   });
 

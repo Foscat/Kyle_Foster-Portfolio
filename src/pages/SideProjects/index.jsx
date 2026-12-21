@@ -23,22 +23,23 @@ const sidePro = {
 
 const workArchiveItems = [
   {
-    label: "CodeStream",
-    description: "Frontend architecture for a classroom learning platform.",
+    label: "CodeStream Studios",
+    description: "Six years of frontend development for a classroom learning platform.",
     route: PageRoute.CODE_STREAM,
   },
   {
-    label: "Hackathon Work",
-    description: "Winning repair-workflow prototype built under a compressed timeline.",
+    label: "Daimler hackathon",
+    description:
+      "Our winning voice-guided repair prototype and the mobile development that followed.",
     route: PageRoute.HACKATHON,
   },
   {
-    label: "SMU Systems",
-    description: "Early API, team, and full-stack projects from formal training.",
+    label: "SMU projects",
+    description: "The API, team, and full-stack projects I built at the coding bootcamp.",
     route: PageRoute.EDUCATION,
   },
   {
-    label: "Engineering Docs",
+    label: "Technical documentation",
     description: "Architecture notes, test standards, and implementation references.",
     route: PageRoute.DOCS,
   },
@@ -134,7 +135,7 @@ const SideProjects = () => {
         />
         <PageHeader
           title={sidePro.title}
-          subTitle={sidePro.description}
+          subTitle={sidePro.headerDescription}
           jobTitle={sidePro.jobTitle}
           timespan={sidePro.timespan}
           tech={sidePro.tech}
@@ -143,8 +144,8 @@ const SideProjects = () => {
           <main className="page-content app-main" role="main">
             <nav className="work-archive" aria-labelledby="work-archive-title">
               <header className="work-archive__header">
-                <p>Case-study index</p>
-                <h2 id="work-archive-title">Explore the work archive</h2>
+                <p>Case studies and documentation</p>
+                <h2 id="work-archive-title">More of my work</h2>
               </header>
               <div className="work-archive__grid">
                 {workArchiveItems.map((item) => (

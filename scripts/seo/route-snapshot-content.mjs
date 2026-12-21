@@ -13,7 +13,10 @@ import {
   HOME_CONTACT_SUMMARY,
   HOME_PROFILE_SUMMARY,
   HOME_PROJECTS,
+  HOME_SECTION_COPY,
   INTERFACE_INTRO,
+  INTERFACE_SECTION_COPY,
+  PRIVACY_COPY,
   STE_CASE_COPY,
 } from "../../src/assets/data/content/portfolioCopy.js";
 import { interfacePackages } from "../../src/assets/data/interfacePackages.js";
@@ -39,7 +42,7 @@ const labLink = { label: "Open STE Systems Lab", href: "https://stesystems.com/l
 const sectionsByPath = {
   [PageRoute.HOME]: [
     {
-      heading: "Complex workflows. Clear, maintainable software.",
+      heading: HOME_SECTION_COPY.lead,
       paragraphs: [HOME_PROFILE_SUMMARY],
     },
     ...HOME_PROJECTS.map((project) => ({
@@ -49,9 +52,9 @@ const sectionsByPath = {
       links: [{ label: project.linkLabel, href: project.route }],
     })),
     {
-      heading: "Open-source interface system",
+      heading: HOME_SECTION_COPY.interfaceSystem,
       paragraphs: [
-        "Six published packages power this portfolio and STE's product interfaces.",
+        HOME_SECTION_COPY.interfaceDescription,
         ...interfacePackages.map(
           ({ displayName, description }) => `${displayName}. ${description}`
         ),
@@ -59,7 +62,7 @@ const sectionsByPath = {
       links: [interfaceLink],
     },
     {
-      heading: "What are you trying to build?",
+      heading: HOME_SECTION_COPY.contact,
       paragraphs: [HOME_CONTACT_SUMMARY],
       links: [resumeLink, contactLink],
     },
@@ -104,7 +107,8 @@ const sectionsByPath = {
       links: [{ label: `${displayName} on NPM`, href: npmUrl }],
     })),
     {
-      heading: "See the system inside real product work",
+      heading: INTERFACE_SECTION_COPY.examples,
+      paragraphs: [INTERFACE_SECTION_COPY.exampleDescription],
       links: [labLink, { label: "Explore the Work Archive", href: PageRoute.SIDE_PROJECTS }],
     },
   ],
@@ -142,7 +146,7 @@ const sectionsByPath = {
   ],
   [PageRoute.CONTACT]: [
     {
-      heading: "Software engineering and platform collaboration",
+      heading: "Let's discuss your project or role",
       paragraphs: [CONTACT_INTRO],
       links: [resumeLink],
     },
@@ -157,16 +161,16 @@ const sectionsByPath = {
   [PageRoute.DOCS]: Object.values(DOCS_COPY).map((copy) => excerpt(copy)),
   [PageRoute.PRIVACY]: [
     {
+      heading: "What this site records",
+      paragraphs: [PRIVACY_COPY.records, PRIVACY_COPY.excluded],
+    },
+    {
       heading: "Purpose and retention",
-      paragraphs: [
-        "These records are used only for site security, abuse prevention, incident investigation, and supporting documentation of repeated unwanted contact. Active records are stored in daily tamper-evident files and normally deleted after a rolling 180-day period.",
-      ],
+      paragraphs: [PRIVACY_COPY.retention, PRIVACY_COPY.incident],
     },
     {
       heading: "Browser correlation",
-      paragraphs: [
-        "Technical signals can help correlate similar visits, but they do not, by themselves, prove a person's identity, device ownership, physical presence, or intent.",
-      ],
+      paragraphs: [PRIVACY_COPY.identifier, PRIVACY_COPY.correlation],
       links: [contactLink],
     },
   ],

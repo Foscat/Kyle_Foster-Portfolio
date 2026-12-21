@@ -595,7 +595,7 @@ export default function AccessibilityMenu({
             <TextScaleRow
               id="a11y-text-scale"
               title="Text size"
-              description="Adjust text scale across the interface for readability."
+              description="Change the text size throughout the portfolio."
               value={draft.textScale}
               onChange={updateTextScale}
               disabled={isApplying}
@@ -604,7 +604,7 @@ export default function AccessibilityMenu({
             <PreferenceRow
               id="a11y-reduced-motion"
               title="Reduce motion"
-              description="Limit animations and transitions across the interface."
+              description="Reduce animations and transitions."
               enabled={resolveSetting(draft.reducedMotion, systemReducedMotion)}
               onToggle={toggleReducedMotion}
               onUseSystem={useSystemReducedMotion}
@@ -616,7 +616,7 @@ export default function AccessibilityMenu({
             <PreferenceRow
               id="a11y-reduced-transparency"
               title="Reduce transparency"
-              description="Remove blur/transparency effects for stronger legibility."
+              description="Reduce blur and transparent surfaces to improve readability."
               enabled={resolveSetting(draft.reducedTransparency, systemReducedTransparency)}
               onToggle={toggleReducedTransparency}
               onUseSystem={useSystemReducedTransparency}
@@ -628,7 +628,7 @@ export default function AccessibilityMenu({
             <PreferenceRow
               id="a11y-high-contrast"
               title="High contrast"
-              description="Increase contrast strength for text and focus states."
+              description="Increase contrast for text and keyboard focus indicators."
               enabled={resolveSetting(draft.highContrast, systemHighContrast)}
               onToggle={toggleHighContrast}
               onUseSystem={useSystemHighContrast}

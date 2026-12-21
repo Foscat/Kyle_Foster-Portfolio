@@ -6,7 +6,7 @@
 
 ## src\\assets\\data\\content\\smu\\index
 
-src\assets\data\content\smu\index module.
+Case-study sections describing the projects completed during the SMU coding bootcamp.
 
 ### smuSections
 

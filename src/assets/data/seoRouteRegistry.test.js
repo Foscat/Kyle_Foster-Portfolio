@@ -71,7 +71,7 @@ describe("SEO route registry", () => {
       "layout-style-css"
     );
     expect(SEO_ROUTE_REGISTRY[PageRoute.PRIVACY].description).toContain("technical visit data");
-    expect(SEO_ROUTE_REGISTRY[PageRoute.PRIVACY].lastModified).toBe("2026-09-25");
+    expect(SEO_ROUTE_REGISTRY[PageRoute.PRIVACY].lastModified).toBe("2026-12-20");
   });
 
   it("resolves canonical and robots metadata before React renders", () => {

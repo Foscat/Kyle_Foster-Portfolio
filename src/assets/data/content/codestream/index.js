@@ -1,6 +1,6 @@
 /**
  * @file src\assets\data\content\codestream\index.js
- * @description src\assets\data\content\codestream\index module.
+ * @description Structured case-study sections for CodeStream Online Studio and its classroom workflows.
  * @module src\assets\data\content\codestream\index
  */
 
@@ -20,9 +20,9 @@ const codestreamSections = [
   {
     id: "overview",
     icon: "eye",
-    title: "What I Built",
+    title: "What I built",
     subtitle:
-      "A learning platform that began as an urgent internal fix and grew into the company's most important product asset.",
+      "The learning platform began as an urgent internal fix and grew into a major CodeStream product.",
 
     isScroller: true,
     blocks: [
@@ -44,7 +44,7 @@ const codestreamSections = [
             children: [
               {
                 type: "text",
-                text: "In a lean team, my role extended beyond implementation. I handled feature design, interaction details, bug fixes, documentation, and instructor feedback loops in parallel.",
+                text: "On a small team, I handled feature design, UI behavior, bug fixes, documentation, and feedback from instructors alongside frontend development.",
               },
             ],
           },
@@ -54,7 +54,7 @@ const codestreamSections = [
               { type: "inlineIcon", icon: "💻" },
               {
                 type: "text",
-                text: "This role required owning the user experience, not just individual components.",
+                text: "I took responsibility for the experience teachers and students had across the application.",
               },
             ],
           },
@@ -69,11 +69,11 @@ const codestreamSections = [
           {
             type: "p",
             children: [
-              { type: "text", text: "In addition to developing the platform, I also " },
-              { type: "strong", text: "taught on it" },
+              { type: "text", text: "While developing the platform, I also " },
+              { type: "strong", text: "taught classes on it" },
               {
                 type: "text",
-                text: ". I taught classes while building the platform, which meant creating curriculum, managing teachers, onboarding students, and grading assignments. That dual perspective shaped major product decisions.",
+                text: ". I created curriculum, managed teachers, onboarded students, and graded assignments. Using the product during class gave me firsthand feedback for the next development changes.",
               },
             ],
           },
@@ -91,12 +91,15 @@ const codestreamSections = [
             children: [
               {
                 type: "li",
-                children: [{ type: "text", text: "Users can belong to multiple organizations" }],
+                children: [{ type: "text", text: "Users could belong to multiple organizations." }],
               },
               {
                 type: "li",
                 children: [
-                  { type: "text", text: "Organizational curriculum and member role management" },
+                  {
+                    type: "text",
+                    text: "Organizations managed their own curriculum and member roles.",
+                  },
                 ],
               },
               {
@@ -104,7 +107,7 @@ const codestreamSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Project grading, curriculum building, and role-based oversight tools",
+                    text: "Teachers and administrators used project grading, curriculum authoring, and role-based oversight tools.",
                   },
                 ],
               },
@@ -115,12 +118,12 @@ const codestreamSections = [
       {
         id: "overview-why-it-mattered",
         type: BlockType.CARD_GRID,
-        title: "Why It Mattered",
-        subtitle: "Who it served, the problem, the solution, ownership, and impact.",
+        title: "The problem and my role",
+        subtitle: "What teachers, students, and administrators needed from the platform.",
         items: [
           {
             id: "overview-who-it-served",
-            title: "Who It Served",
+            title: "Who used it",
             subtitle: "Students, teachers, and program administrators",
             icon: "users",
             content: [
@@ -129,7 +132,7 @@ const codestreamSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Students needed reliable browser-based coding, teachers needed clear assignment and grading flows, and administrators needed practical controls across schools and programs.",
+                    text: "Students needed browser-based coding that worked reliably. Teachers needed clear assignment and grading tools, and administrators needed visibility across schools and programs.",
                   },
                 ],
               },
@@ -137,8 +140,8 @@ const codestreamSections = [
           },
           {
             id: "overview-problem-solved",
-            title: "Main Challenge",
-            subtitle: "Core teaching flows were fragmented",
+            title: "The problem",
+            subtitle: "Teaching tools were fragmented",
             icon: "warning",
             content: [
               {
@@ -146,7 +149,7 @@ const codestreamSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Lessons, coding, grading, and oversight were split across disconnected tools, creating context switching and inconsistent delivery as programs scaled.",
+                    text: "Teachers and students had to switch between separate tools for lessons, coding, grading, and administration. As programs grew, the inconsistency became harder to manage.",
                   },
                 ],
               },
@@ -154,8 +157,8 @@ const codestreamSections = [
           },
           {
             id: "overview-solution",
-            title: "Custom Software Response",
-            subtitle: "Unified platform with role-specific workflows",
+            title: "The platform I helped build",
+            subtitle: "One workspace for each role",
             icon: "target",
             content: [
               {
@@ -163,7 +166,7 @@ const codestreamSections = [
                 children: [
                   {
                     type: "text",
-                    text: "I helped shape a unified browser-based system that connected curriculum, coding, grading, and admin tools while keeping each role limited to the right information and actions.",
+                    text: "I helped connect curriculum, coding, grading, and administrative tools in a browser-based system, with permissions tied to each user's role.",
                   },
                 ],
               },
@@ -171,8 +174,8 @@ const codestreamSections = [
           },
           {
             id: "overview-what-i-owned",
-            title: "What I Owned",
-            subtitle: "End-to-end frontend delivery",
+            title: "My responsibilities",
+            subtitle: "Frontend development from design through release",
             icon: "home",
             content: [
               {
@@ -180,7 +183,7 @@ const codestreamSections = [
                 children: [
                   {
                     type: "text",
-                    text: "As sole frontend engineer, I owned component strategy, feature delivery, UX behavior, bug resolution, and product-facing documentation for the production app.",
+                    text: "As the sole frontend engineer, I was responsible for component design, feature delivery, UI behavior, bug fixes, and product documentation.",
                   },
                 ],
               },
@@ -188,8 +191,8 @@ const codestreamSections = [
           },
           {
             id: "overview-what-changed",
-            title: "What Changed",
-            subtitle: "From short-term fix to durable platform",
+            title: "How the platform grew",
+            subtitle: "From an internal fix to a multi-organization product",
             icon: "network",
             content: [
               {
@@ -197,7 +200,7 @@ const codestreamSections = [
                 children: [
                   {
                     type: "text",
-                    text: "What started as a short-term fix became a durable teaching platform for multiple organizations, with cleaner daily workflows and stronger administrative visibility.",
+                    text: "The platform grew to support multiple organizations. Teachers could manage their day-to-day work in one place, and administrators gained visibility across their programs.",
                   },
                 ],
               },
@@ -208,13 +211,13 @@ const codestreamSections = [
       {
         id: "live-platform-screenshots",
         type: BlockType.IMAGE_GALLERY,
-        title: "CSOS Screenshots",
+        title: "Screenshots from CodeStream Online Studio",
         items: [imgObj.csos_home, imgObj.csos_profile],
       },
       {
         id: "platform-link",
         type: BlockType.LINKS,
-        title: "Live Platform",
+        title: "The live platform",
         items: [
           {
             title: "Visit CodeStream Online Studio",
@@ -237,11 +240,11 @@ const codestreamSections = [
   {
     id: "key-features",
     icon: "star",
-    title: "Key Features",
+    title: "Platform features",
     isScroller: true,
     blocks: [
       {
-        title: "Platform at a Glance",
+        title: "How the platform worked",
         icon: "eye",
         id: "kf-overview",
         type: BlockType.RICH_TEXT,
@@ -249,11 +252,11 @@ const codestreamSections = [
           {
             type: "p",
             children: [
-              { type: "text", text: "CodeStream Online Studio was designed as a " },
-              { type: "strong", text: "complete teaching environment" },
+              { type: "text", text: "We built CodeStream Online Studio as a " },
+              { type: "strong", text: "teaching platform" },
               {
                 type: "text",
-                text: ", not just a code editor. The platform unified browser-based coding, classroom management, grading, and administrative oversight into a single system.",
+                text: ". It brought browser-based coding, classroom management, grading, and administration into one application.",
               },
             ],
           },
@@ -262,7 +265,7 @@ const codestreamSections = [
             children: [
               {
                 type: "text",
-                text: "What began as a COVID-era workaround matured into a platform supporting multiple schools, programs, and organizations with different needs.",
+                text: "The platform began as a COVID-era workaround and grew to support schools, programs, and organizations with different requirements.",
               },
             ],
           },
@@ -271,33 +274,31 @@ const codestreamSections = [
       {
         id: "kf-platform",
         type: BlockType.IMAGE_GALLERY,
-        title: "CodeStream Online Studio Platform",
+        title: "CodeStream Online Studio",
         items: [
           {
             ...imgObj.csos_home,
             id: "kf_csos_home_ss",
-            caption:
-              "The platform home page introduces the primary classroom and coding workflows.",
+            caption: "The homepage provides access to classroom and coding workflows.",
           },
           {
             ...imgObj.csos_profile,
             id: "kf_csos_profile_ss",
-            caption:
-              "The profile surface gives learners a focused place to review account activity.",
+            caption: "Students can review their account activity on the profile page.",
           },
           {
             ...imgObj.classrooms,
             id: "kf_csos_classrooms_ss",
-            caption: "The classroom dashboard organizes teaching and enrollment responsibilities.",
+            caption: "Teachers use the classroom dashboard to manage lessons and enrollments.",
           },
         ],
       },
       {
         id: "kf-pillars",
         type: BlockType.CARD_GRID,
-        title: "Core Pillars",
+        title: "Core teaching and administration features",
         subtitle:
-          "The platform was built around a set of core pillars required to support the full teaching lifecycle.",
+          "These features support the work teachers, students, and administrators carry out during a course.",
         icon: "building",
         // Reordered to match real user flow:
         // classroom → curriculum → project → grading → admin → licensing
@@ -305,9 +306,8 @@ const codestreamSections = [
         items: [
           {
             id: "kp-p-virtual-classrooms",
-            title: "Virtual Classrooms",
-            subtitle:
-              "The operational hub where instruction, projects, and progress visibility came together.",
+            title: "Virtual classrooms",
+            subtitle: "A home for lessons, assignments, and student progress.",
             icon: "monitor",
             content: [
               {
@@ -315,7 +315,7 @@ const codestreamSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Virtual Classrooms were the main instructional boundary. Each classroom kept rosters, lesson assignments, student projects, and grades in one context, mirroring school operations while preventing data from leaking between classes.",
+                    text: "I structured each virtual classroom around its roster, lesson assignments, student projects, and grades. Each class had its own data, matching the way schools organize instruction.",
                   },
                 ],
               },
@@ -324,7 +324,7 @@ const codestreamSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Treating classrooms as core product entities, not simple filters on a global data set, kept behavior predictable as organizations scaled and teachers managed multiple cohorts.",
+                    text: "Because classrooms had their own records, teachers could manage several cohorts without mixing assignments or student data.",
                   },
                 ],
               },
@@ -332,8 +332,8 @@ const codestreamSections = [
           },
           {
             id: "kp-p-curriculum-builder",
-            title: "Curriculum Builder",
-            subtitle: "Reusable course architecture built from modular units and lessons.",
+            title: "Curriculum builder",
+            subtitle: "Courses assembled from reusable units and lessons.",
             icon: "layers",
             content: [
               {
@@ -341,7 +341,7 @@ const codestreamSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Curriculum was modeled independently from classrooms so the same course materials could be reused without being rewritten for every class. Courses break into units and lessons that behave as stable templates, not one-off classroom copies.",
+                    text: "I modeled curriculum independently from classrooms. Courses contain units and reusable lesson templates, so teachers can use the same course materials in more than one class.",
                   },
                 ],
               },
@@ -350,7 +350,7 @@ const codestreamSections = [
                 children: [
                   {
                     type: "text",
-                    text: "When assigned, lessons generate student-specific project copies without changing the underlying template. This prevents content drift while still allowing classroom-level customization.",
+                    text: "When a lesson is assigned, each student gets a separate project copy. Instructors can customize classroom delivery while the base template stays intact.",
                   },
                 ],
               },
@@ -359,7 +359,7 @@ const codestreamSections = [
           {
             id: "kp-p-editor-system",
             title: CODESTREAM_COPY.ide.heading,
-            subtitle: "Project-level coding environment designed for instructional clarity.",
+            subtitle: "A coding workspace built for students and teachers.",
             icon: "grid",
             content: [
               {
@@ -376,7 +376,7 @@ const codestreamSections = [
                 children: [
                   {
                     type: "text",
-                    text: "The interface follows familiar coding-tool patterns without unnecessary complexity. Students work in a stable context while teachers evaluate predictable outputs.",
+                    text: "I used familiar coding-tool patterns to make the editor easy to learn. Teachers can review work in the same environment students use.",
                   },
                 ],
               },
@@ -385,8 +385,8 @@ const codestreamSections = [
 
           {
             id: "kp-p-grades-reports",
-            title: "Grading & Reporting",
-            subtitle: "Evaluation embedded directly into the project lifecycle.",
+            title: "Grading and reporting",
+            subtitle: "Review and score student projects within their classroom.",
             icon: "user",
             content: [
               {
@@ -394,7 +394,7 @@ const codestreamSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Grading was tied directly to classroom membership and project state. Teachers reviewed saved student submissions and provided inline feedback and scores in the same flow.",
+                    text: "Teachers reviewed saved student submissions, wrote feedback, and recorded grades in the same classroom workflow. Access depended on classroom membership and project state.",
                   },
                 ],
               },
@@ -403,7 +403,7 @@ const codestreamSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Metrics updated automatically at the classroom and organization levels, reducing reporting overhead and giving administrators clearer visibility without duplicate reporting work.",
+                    text: "Classroom and organization metrics updated automatically, saving administrators from compiling the same reports by hand.",
                   },
                 ],
               },
@@ -412,8 +412,8 @@ const codestreamSections = [
 
           {
             id: "kp-p-admin-monitoring",
-            title: "Admin Monitoring",
-            subtitle: "Scoped oversight without direct database access.",
+            title: "Administrative tools",
+            subtitle: "Organization and platform oversight through the application.",
             icon: "search",
             content: [
               {
@@ -421,7 +421,7 @@ const codestreamSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Admin tooling provided visibility across classrooms and organizations while preserving permission boundaries. Organization Admins stayed limited to their own organization, while Super Admins handled platform-wide oversight.",
+                    text: "Organization Admins could view their own organization's classrooms. Super Admins had platform-wide oversight, with actions restricted by their permissions.",
                   },
                 ],
               },
@@ -430,7 +430,7 @@ const codestreamSections = [
                 children: [
                   {
                     type: "text",
-                    text: "All privileged actions flowed through audited APIs instead of manual database edits. This preserved traceability, enforced consistent validation, and prevented hidden state changes.",
+                    text: "Privileged actions passed through audited APIs with standard validation, so support staff could trace changes they made through the application.",
                   },
                 ],
               },
@@ -439,8 +439,8 @@ const codestreamSections = [
 
           {
             id: "kp-p-orgs-licensing",
-            title: "Organizations & Licensing",
-            subtitle: "Role and capacity rules for multiple organizations.",
+            title: "Organizations and licensing",
+            subtitle: "Membership, permissions, seats, and license terms.",
             icon: "users",
             content: [
               {
@@ -448,7 +448,7 @@ const codestreamSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Organizations defined customer boundaries. Users held scoped Student, Teacher, or Admin roles, and licensing enforced seat limits, expiration windows, and feature access for each organization.",
+                    text: "Each customer organization had its own boundaries. Students, teachers, and administrators held scoped roles, while organization licenses controlled seats, expiration, and feature access.",
                   },
                 ],
               },
@@ -457,7 +457,7 @@ const codestreamSections = [
                 children: [
                   {
                     type: "text",
-                    text: "License enforcement restricted new instructional activity without deleting student work, preserving continuity while satisfying contract requirements.",
+                    text: "When a license expired, new instructional activity was restricted and students retained their existing work.",
                   },
                 ],
               },
@@ -474,15 +474,14 @@ const codestreamSections = [
   {
     id: "panel-editor",
     icon: "code",
-    title: "3 Panel Editor System",
-    subtitle:
-      "A browser-based coding workspace designed for students and teachers, not only professional developers.",
+    title: "Three-panel editor",
+    subtitle: "A browser coding workspace for classroom assignments and project review.",
     isScroller: true,
     blocks: [
       {
         id: "pe-problem",
         type: BlockType.RICH_TEXT,
-        title: "Challenge: In-Class Project Review Friction",
+        title: "Reviewing projects during class",
         icon: "warning",
         content: [
           {
@@ -490,31 +489,37 @@ const codestreamSections = [
             children: [
               {
                 type: "text",
-                text: "Students needed a single, intuitive workspace where they could read instructions, write code, and see results without installing or configuring local tools.",
+                text: "Students needed one workspace where they could read instructions, write code, and see the results without installing local tools.",
               },
             ],
           },
           {
             type: "p",
-            children: [{ type: "text", text: "Existing options were either:" }],
+            children: [{ type: "text", text: "The available options caused several problems." }],
           },
           {
             type: "ul",
             children: [
               {
                 type: "li",
-                children: [{ type: "text", text: "Too fragmented across multiple tools" }],
+                children: [{ type: "text", text: "Students had to switch between several tools." }],
               },
               {
                 type: "li",
                 children: [
-                  { type: "text", text: "Too technical for middle and high school students" },
+                  {
+                    type: "text",
+                    text: "Some tools were too technical for middle and high school students.",
+                  },
                 ],
               },
               {
                 type: "li",
                 children: [
-                  { type: "text", text: "Too difficult to manage consistently across classrooms" },
+                  {
+                    type: "text",
+                    text: "Teachers could not manage them consistently across classrooms.",
+                  },
                 ],
               },
             ],
@@ -525,7 +530,7 @@ const codestreamSections = [
       {
         id: "pe-solution",
         type: BlockType.RICH_TEXT,
-        title: "Solution: Integrated Project Review Workflow",
+        title: "Building the integrated project workspace",
         icon: "sparkles",
         content: [
           {
@@ -535,7 +540,7 @@ const codestreamSections = [
               { type: "strong", text: "three-panel browser-based IDE" },
               {
                 type: "text",
-                text: " that keeps instructions, code, and output visible at all times. This layout reduces mental overhead while making the relationship between code and results easier to see.",
+                text: " so students can read instructions, write code, and see output at the same time. Teachers can inspect projects in that same workspace.",
               },
             ],
           },
@@ -562,15 +567,15 @@ const codestreamSections = [
           },
           {
             type: "pre",
-            language: "js",
-            text: `Ctrl+S → save project\nRun → execute safely\nReview → grade identically`,
+            language: "txt",
+            text: "Ctrl+S → Save project\nRun → Execute code safely\nReview → Grade saved work",
           },
         ],
       },
       {
         id: "pe-screenshots",
         type: BlockType.IMAGE_GALLERY,
-        title: "Editor Views",
+        title: "Editor screenshots",
         items: [imgObj.editor_web, imgObj.editor_python],
       },
     ],
@@ -582,15 +587,14 @@ const codestreamSections = [
   {
     id: "organizations",
     icon: "users",
-    title: "Organizations & Licensing",
-    subtitle:
-      "Organization-aware roles and licensing rules that scale from a single classroom to multiple schools.",
+    title: "Organizations and licensing",
+    subtitle: "Scoped roles and licenses for schools, bootcamps, and training programs.",
     isScroller: true,
     blocks: [
       {
         id: "org-problem",
         type: BlockType.RICH_TEXT,
-        title: "Challenge: Multi-Organization Access Control",
+        title: "Managing access across organizations",
         icon: "warning",
         content: [
           {
@@ -599,12 +603,15 @@ const codestreamSections = [
               {
                 type: "strong",
                 children: [
-                  { type: "text", text: "The paying customer was not the individual user." },
+                  {
+                    type: "text",
+                    text: "Schools and training programs were the paying customers.",
+                  },
                 ],
               },
               {
                 type: "text",
-                text: " The true customer was the organization: schools, bootcamps, and training programs operating under centralized licensing.",
+                text: " They purchased licenses centrally, and individual users participated through organization memberships.",
               },
             ],
           },
@@ -613,7 +620,7 @@ const codestreamSections = [
             children: [
               {
                 type: "text",
-                text: "Each organization required a unified management layer for:",
+                text: "Each organization needed one place to manage its records.",
               },
             ],
           },
@@ -643,7 +650,7 @@ const codestreamSections = [
             children: [
               {
                 type: "text",
-                text: "The core design challenge was enforcing organizational access rules without violating individual data ownership.",
+                text: "I needed to enforce each organization's access rules while preserving individual project ownership.",
               },
             ],
           },
@@ -652,7 +659,7 @@ const codestreamSections = [
             children: [
               {
                 type: "text",
-                text: "Students needed to retain permanent ownership of their projects, even if an organization's license expired or access privileges were revoked.",
+                text: "Students needed to keep their projects even after an organization's license expired or their access was revoked.",
               },
             ],
           },
@@ -664,7 +671,7 @@ const codestreamSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Rule: organizational control governs access, not data deletion.",
+                    text: "Organization membership controls access to instruction, while students retain ownership of their work.",
                   },
                 ],
               },
@@ -677,7 +684,7 @@ const codestreamSections = [
         id: "org-solution",
         icon: "sparkles",
         type: BlockType.RICH_TEXT,
-        title: "Solution: Role-Scoped Organization Model",
+        title: "An organization-scoped role model",
         content: [
           {
             type: "p",
@@ -685,12 +692,15 @@ const codestreamSections = [
               {
                 type: "strong",
                 children: [
-                  { type: "text", text: "An organization-aware access layer solved the problem." },
+                  {
+                    type: "text",
+                    text: "I built the access layer around organization memberships.",
+                  },
                 ],
               },
               {
                 type: "text",
-                text: " Users exist as global identities, but their permissions change based on the organization they are working in.",
+                text: " A user keeps one account, with permissions determined by the organization they are working in.",
               },
             ],
           },
@@ -699,7 +709,7 @@ const codestreamSections = [
             children: [
               {
                 type: "text",
-                text: "This separation allowed identity, ownership, and organizational control to operate independently.",
+                text: "Identity, project ownership, and organization access are separate parts of the model.",
               },
             ],
           },
@@ -729,7 +739,7 @@ const codestreamSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Access decisions are evaluated against organization scope, not global user state.",
+                    text: "The platform checks permissions within the active organization.",
                   },
                 ],
               },
@@ -738,7 +748,7 @@ const codestreamSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Student project ownership remains tied to the user, not the license.",
+                    text: "Student projects belong to their user account independently of the organization license.",
                   },
                 ],
               },
@@ -749,7 +759,7 @@ const codestreamSections = [
             children: [
               {
                 type: "text",
-                text: "When a license expires, access to organizational resources is revoked, but student-created work remains intact and accessible.",
+                text: "When a license expires, access to organization resources ends and the student's existing work remains accessible.",
               },
             ],
           },
@@ -762,7 +772,7 @@ const codestreamSections = [
               },
               {
                 type: "text",
-                text: "Governance restricts participation. It does not erase ownership.",
+                text: "Students keep the work they have created when their organization access changes.",
               },
             ],
           },
@@ -771,22 +781,22 @@ const codestreamSections = [
       {
         id: "org-outcomes",
         type: BlockType.BULLETED_LIST,
-        title: "Outcomes",
+        title: "Organization and licensing features",
         subtitle:
-          "By modeling organizations as core entities with scoped roles and access rules, the platform could scale from a single school to multiple institutions without compromising data integrity or user experience.",
+          "With scoped memberships and licenses, CodeStream could support additional schools within one application while keeping their records separate.",
         icon: "map",
         items: [
           {
             id: "org-o-scalable-multi-tenancy",
-            title: "Scalable Multi-Tenancy",
-            subtitle: "Separate organizational contexts without repeated infrastructure.",
+            title: "Multi-organization support",
+            subtitle: "Separate customer records on shared infrastructure.",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "Implemented an architecture that isolated each organization's data while sharing one unified application infrastructure.",
+                    text: "I implemented organization boundaries so each customer's data stayed isolated within one application.",
                   },
                 ],
               },
@@ -795,41 +805,42 @@ const codestreamSections = [
                 children: [
                   {
                     type: "li",
-                    children: [
-                      { type: "text", text: "Clean data boundaries between organizations" },
-                    ],
+                    children: [{ type: "text", text: "Separate organizational data" }],
                   },
                   {
                     type: "li",
                     children: [
-                      { type: "text", text: "No repeated deployments required for growth" },
+                      { type: "text", text: "Shared deployments for all customer organizations" },
                     ],
                   },
                   {
                     type: "li",
-                    children: [
-                      { type: "text", text: "Stable onboarding as additional schools were added" },
-                    ],
+                    children: [{ type: "text", text: "Consistent onboarding as schools joined" }],
                   },
                 ],
               },
               {
                 type: "blockquote",
-                children: [{ type: "text", text: "Isolation without infrastructure duplication." }],
+                children: [
+                  {
+                    type: "text",
+                    text: "Each new school could use the existing application infrastructure.",
+                  },
+                ],
               },
             ],
           },
           {
             id: "org-o-role-based-access",
-            title: "Role-Based Access",
-            subtitle: "Scoped permissions that reflect practical organizational structure.",
+            title: "Role-based access",
+            subtitle: "Permissions based on the user's organization membership.",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "Established consistent role definitions across the platform to eliminate privilege ambiguity.",
+                    text: "I established consistent definitions for student, teacher, and administrator permissions.",
                   },
                 ],
               },
@@ -841,20 +852,18 @@ const codestreamSections = [
                     children: [
                       {
                         type: "text",
-                        text: "Teachers, students, and administrators operate within scoped permissions",
+                        text: "Permissions are scoped to student, teacher, or administrator roles",
                       },
                     ],
                   },
                   {
                     type: "li",
-                    children: [
-                      { type: "text", text: "Route-level enforcement prevents privilege creep" },
-                    ],
+                    children: [{ type: "text", text: "Routes enforce those permissions" }],
                   },
                   {
                     type: "li",
                     children: [
-                      { type: "text", text: "Clear visibility reduces onboarding friction" },
+                      { type: "text", text: "Users can see the actions available for their role" },
                     ],
                   },
                 ],
@@ -862,22 +871,25 @@ const codestreamSections = [
               {
                 type: "blockquote",
                 children: [
-                  { type: "text", text: "Clarity in roles reduces complexity in enforcement." },
+                  {
+                    type: "text",
+                    text: "Role checks follow the same organization model across the platform.",
+                  },
                 ],
               },
             ],
           },
           {
             id: "org-o-license-enforcement",
-            title: "License Enforcement",
-            subtitle: "Fine-grained licensing that restricts access to specific activities.",
+            title: "License enforcement",
+            subtitle: "Licenses control instructional access at the activity level.",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "Enforced licensing at the classroom and activity level rather than through blunt account restrictions.",
+                    text: "I enforced license rules at the classroom and activity level, allowing students to retain their existing work.",
                   },
                 ],
               },
@@ -889,39 +901,42 @@ const codestreamSections = [
                     children: [
                       {
                         type: "text",
-                        text: "Restricts new instructional activity when licenses expire",
+                        text: "Restricts new instructional activity when a license expires",
                       },
                     ],
                   },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Preserves student project ownership" }],
+                    children: [{ type: "text", text: "Preserves ownership of student projects" }],
                   },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Reduces support friction during renewals" }],
+                    children: [{ type: "text", text: "Supports license renewals" }],
                   },
                 ],
               },
               {
                 type: "blockquote",
                 children: [
-                  { type: "text", text: "Governance restricts participation, not ownership." },
+                  {
+                    type: "text",
+                    text: "A student's saved projects remain tied to their account.",
+                  },
                 ],
               },
             ],
           },
           {
             id: "org-o-flexible-org-model",
-            title: "Flexible Organization Model",
-            subtitle: "Organization rules can evolve without rewriting the platform hierarchy.",
+            title: "Flexible organization model",
+            subtitle: "New roles and programs can use the existing organization structure.",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "Shared organization boundaries kept new roles and program structures compatible with the existing data model.",
+                    text: "Shared organization boundaries let the platform support additional roles and program structures using the existing data model.",
                   },
                 ],
               },
@@ -937,21 +952,21 @@ const codestreamSections = [
                     children: [
                       {
                         type: "text",
-                        text: "Adapts to after-school programs and full academic courses",
+                        text: "Supports after-school programs and full academic courses",
                       },
                     ],
                   },
                   {
                     type: "li",
-                    children: [
-                      { type: "text", text: "Predictable behavior simplifies maintenance" },
-                    ],
+                    children: [{ type: "text", text: "Consistent rules across program types" }],
                   },
                 ],
               },
               {
                 type: "blockquote",
-                children: [{ type: "text", text: "Flexibility without schema instability." }],
+                children: [
+                  { type: "text", text: "New programs can reuse the same organization model." },
+                ],
               },
             ],
           },
@@ -966,27 +981,27 @@ const codestreamSections = [
   {
     id: "virtual-classrooms",
     icon: "monitor",
-    title: "Virtual Classrooms",
+    title: "Virtual classrooms",
     subtitle:
-      "A centralized space where teachers deliver lessons and students access projects, resources, and grades.",
+      "A single place for teachers to deliver lessons and students to find projects, resources, and grades.",
     isScroller: true,
     blocks: [
       {
         id: "vc-problem",
         type: BlockType.RICH_TEXT,
-        title: "Challenge: Fragmented Classroom Flow",
+        title: "Connecting lessons, projects, and grades",
         content: [
           {
             type: "p",
             children: [
               {
                 type: "text",
-                text: "Once organizations and licensing were in place, I still needed a structured way for teachers to ",
+                text: "Once organizations and licenses were in place, I needed a consistent way for teachers to ",
               },
-              { type: "strong", text: "actually teach" },
+              { type: "strong", text: "run their classes" },
               {
                 type: "text",
-                text: ". Teachers needed a consistent home base for each course: somewhere to present curriculum, share resources, and track progress without patching separate tools together.",
+                text: ". They needed a place to present curriculum, share resources, and track progress.",
               },
             ],
           },
@@ -995,7 +1010,7 @@ const codestreamSections = [
             children: [
               {
                 type: "text",
-                text: "Students needed one predictable path to join class, open lessons, and access projects. If the experience changed by teacher or lesson, learning slowed and support load increased.",
+                text: "Students needed a predictable path from joining class to opening a lesson and working on a project. Inconsistent workflows slowed instruction and increased support work.",
               },
             ],
           },
@@ -1007,7 +1022,7 @@ const codestreamSections = [
                 children: [
                   {
                     type: "text",
-                    text: "A single entry point for all classrooms a user belongs to",
+                    text: "One entry point for each user's classrooms",
                   },
                 ],
               },
@@ -1016,13 +1031,15 @@ const codestreamSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Clear distinction between teacher-owned vs student-enrolled views",
+                    text: "Separate views for teachers and enrolled students",
                   },
                 ],
               },
               {
                 type: "li",
-                children: [{ type: "text", text: "A stable path from lesson to project to grade" }],
+                children: [
+                  { type: "text", text: "A consistent path from lesson to project to grade" },
+                ],
               },
             ],
           },
@@ -1032,7 +1049,7 @@ const codestreamSections = [
               { type: "inlineIcon", icon: "🏫" },
               {
                 type: "text",
-                text: " I wanted classrooms to feel like a hub, not just another page you click through.",
+                text: " I wanted the classroom dashboard to be the main workspace for a course.",
               },
             ],
           },
@@ -1042,18 +1059,20 @@ const codestreamSections = [
       {
         id: "vc-solution",
         type: BlockType.RICH_TEXT,
-        title: "Solution: Unified Classroom Workspace",
+        title: "Building the classroom workspace",
         content: [
           {
             type: "p",
             children: [
               {
                 type: "strong",
-                children: [{ type: "text", text: "Classrooms became a core domain entity." }],
+                children: [
+                  { type: "text", text: "I modeled classrooms as their own application records." },
+                ],
               },
               {
                 type: "text",
-                text: " Instead of treating enrollment as a side feature, the system elevates classrooms into a primary navigation surface.",
+                text: " Classroom membership became a primary navigation path for each user.",
               },
             ],
           },
@@ -1062,7 +1081,7 @@ const codestreamSections = [
             children: [
               {
                 type: "text",
-                text: "The Classrooms page renders a personalized list of every classroom associated with the signed-in user.",
+                text: "The Classrooms page lists every classroom associated with the signed-in user's account.",
               },
             ],
           },
@@ -1074,7 +1093,7 @@ const codestreamSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Clearly distinguishes teacher-owned classrooms from student enrollments.",
+                    text: "Distinguishes classrooms a teacher owns from those a student attends.",
                   },
                 ],
               },
@@ -1083,7 +1102,7 @@ const codestreamSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Teacher-owned classrooms expose management metadata (student counts, administrative controls).",
+                    text: "Teacher views include student counts and management tools.",
                   },
                 ],
               },
@@ -1092,7 +1111,7 @@ const codestreamSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Student enrollments surface participation-focused actions only.",
+                    text: "Student views show actions needed to participate in class.",
                   },
                 ],
               },
@@ -1111,7 +1130,7 @@ const codestreamSections = [
               },
               {
                 type: "text",
-                text: ": a centralized classroom hub.",
+                text: ". This is the workspace teachers and students use throughout a course.",
               },
             ],
           },
@@ -1137,7 +1156,7 @@ const codestreamSections = [
             children: [
               {
                 type: "text",
-                text: "When a student opens a lesson, the system keeps curriculum separate from student work.",
+                text: "When a student opens a lesson, the platform creates or opens their individual project.",
               },
             ],
           },
@@ -1147,15 +1166,9 @@ const codestreamSections = [
               {
                 type: "li",
                 children: [
-                  { type: "text", text: "If no project exists, the lesson template is cloned." },
-                ],
-              },
-              {
-                type: "li",
-                children: [
                   {
                     type: "text",
-                    text: "The cloned project is saved to the student's project space.",
+                    text: "If the student has no project, the platform clones the lesson template.",
                   },
                 ],
               },
@@ -1164,7 +1177,16 @@ const codestreamSections = [
                 children: [
                   {
                     type: "text",
-                    text: "A grade entry is initialized to track future evaluation.",
+                    text: "The student's project is saved in their own project space.",
+                  },
+                ],
+              },
+              {
+                type: "li",
+                children: [
+                  {
+                    type: "text",
+                    text: "The platform initializes a grade record for later evaluation.",
                   },
                 ],
               },
@@ -1178,7 +1200,7 @@ const codestreamSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Core design principle: curriculum remains unchanged; student work exists as an isolated copy.",
+                    text: "Each student's project remains separate from the reusable curriculum template.",
                   },
                 ],
               },
@@ -1189,28 +1211,27 @@ const codestreamSections = [
       {
         id: "vc-screenshots",
         type: BlockType.IMAGE_GALLERY,
-        title: "Classroom Experience",
+        title: "Classroom screenshots",
         items: [imgObj.classrooms, imgObj.classroom_dashboard],
       },
       {
         id: "vc-benefits",
         type: BlockType.BULLETED_LIST,
-        title: "Benefits",
+        title: "Classroom features",
         subtitle:
-          "By modeling the platform around classrooms as a central entity, we were able to create a more cohesive and intuitive experience for both teachers and students.",
+          "The classroom model gives each teacher and student a consistent place to work throughout a course.",
         items: [
           {
             id: "vc-b-unified-classroom-access",
-            title: "Unified Classroom Access",
-            subtitle:
-              "A single dashboard that adapts to the user's role and relationship with the classroom.",
+            title: "Access to all classrooms",
+            subtitle: "One dashboard for classrooms the user teaches or attends.",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "Provides a single, role-aware entry point for all classroom memberships.",
+                    text: "The dashboard shows the user's classroom memberships and available actions.",
                   },
                 ],
               },
@@ -1222,20 +1243,20 @@ const codestreamSections = [
                     children: [
                       {
                         type: "text",
-                        text: "Clear distinction between ownership and enrollment status",
+                        text: "Distinguishes classroom ownership from enrollment",
                       },
                     ],
                   },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Eliminates fragmented dashboards" }],
+                    children: [{ type: "text", text: "Shows all memberships in one list" }],
                   },
                   {
                     type: "li",
                     children: [
                       {
                         type: "text",
-                        text: "Scales cleanly for instructors managing multiple cohorts",
+                        text: "Supports teachers responsible for multiple cohorts",
                       },
                     ],
                   },
@@ -1244,23 +1265,25 @@ const codestreamSections = [
               {
                 type: "blockquote",
                 children: [
-                  { type: "text", text: "Single access surface. Context-aware behavior." },
+                  {
+                    type: "text",
+                    text: "The available actions depend on the user's role in each classroom.",
+                  },
                 ],
               },
             ],
           },
           {
             id: "vc-b-centralized-lesson-hub",
-            title: "Centralized Course Hub",
-            subtitle:
-              "Lessons, projects, and resources organized around a shared instructional context.",
+            title: "Course workspace",
+            subtitle: "Lessons, projects, and resources organized by class.",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "Each classroom functions as a consolidated hub for lessons, projects, and resources.",
+                    text: "Each classroom brings its course resources and lesson projects together.",
                   },
                 ],
               },
@@ -1272,7 +1295,7 @@ const codestreamSections = [
                     children: [
                       {
                         type: "text",
-                        text: "Template-based project initialization ensures structural consistency",
+                        text: "New projects cloned from lesson templates",
                       },
                     ],
                   },
@@ -1281,15 +1304,13 @@ const codestreamSections = [
                     children: [
                       {
                         type: "text",
-                        text: "Standardized submission format simplifies grading",
+                        text: "Consistent submission structure for grading",
                       },
                     ],
                   },
                   {
                     type: "li",
-                    children: [
-                      { type: "text", text: "Reduces variance in student project structure" },
-                    ],
+                    children: [{ type: "text", text: "Original lessons remain reusable" }],
                   },
                 ],
               },
@@ -1298,7 +1319,7 @@ const codestreamSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Consistency at the template layer simplifies downstream evaluation.",
+                    text: "Teachers can review student work using a consistent project structure.",
                   },
                 ],
               },
@@ -1306,16 +1327,15 @@ const codestreamSections = [
           },
           {
             id: "vc-b-resource-management",
-            title: "Streamlined Project Management",
-            subtitle:
-              "A unified lifecycle that connects lessons, projects, and grading into one clear flow.",
+            title: "Project management",
+            subtitle: "A student's work stays linked to its lesson and grade.",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "Tightly integrates projects, resources, and grading into a cohesive lifecycle.",
+                    text: "Projects, resources, and grades are connected to the student's classroom.",
                   },
                 ],
               },
@@ -1324,40 +1344,45 @@ const codestreamSections = [
                 children: [
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Single source of instructional materials" }],
+                    children: [{ type: "text", text: "Shared instructional materials" }],
                   },
                   {
                     type: "li",
                     children: [
                       {
                         type: "text",
-                        text: "Persistent project state with automatic preservation",
+                        text: "Saved project state",
                       },
                     ],
                   },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Reduced accidental data loss" }],
+                    children: [{ type: "text", text: "Reduced risk of accidental data loss" }],
                   },
                 ],
               },
               {
                 type: "blockquote",
-                children: [{ type: "text", text: "Cohesion reduces operational friction." }],
+                children: [
+                  {
+                    type: "text",
+                    text: "Students can return to their saved work from the classroom.",
+                  },
+                ],
               },
             ],
           },
           {
             id: "vc-b-enhanced-learning-experience",
-            title: "Enhanced Learning Experience",
-            subtitle: "A predictable lesson-to-feedback path keeps students oriented.",
+            title: "The student experience",
+            subtitle: "A consistent path from opening a lesson to receiving feedback.",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "Students move from instructions to project work and evaluation without switching between disconnected tools.",
+                    text: "Students can read instructions, work on a project, and check their evaluation in the same system.",
                   },
                 ],
               },
@@ -1366,23 +1391,30 @@ const codestreamSections = [
                 children: [
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Minimizes navigation overhead" }],
-                  },
-                  {
-                    type: "li",
-                    children: [{ type: "text", text: "Reinforces shared instructional context" }],
+                    children: [{ type: "text", text: "Fewer navigation steps" }],
                   },
                   {
                     type: "li",
                     children: [
-                      { type: "text", text: "Improves instructional pacing across cohorts" },
+                      { type: "text", text: "Lesson and project context available together" },
+                    ],
+                  },
+                  {
+                    type: "li",
+                    children: [
+                      { type: "text", text: "Consistent classroom workflow across cohorts" },
                     ],
                   },
                 ],
               },
               {
                 type: "blockquote",
-                children: [{ type: "text", text: "Clear flow reduces cognitive load." }],
+                children: [
+                  {
+                    type: "text",
+                    text: "Students know where to find their next assignment and feedback.",
+                  },
+                ],
               },
             ],
           },
@@ -1397,22 +1429,21 @@ const codestreamSections = [
   {
     id: "grades-and-reports",
     icon: "user",
-    title: "Grades & Reports",
-    subtitle:
-      "Integrated grading flows and exportable reports that align with how real classrooms operate.",
+    title: "Grades and reports",
+    subtitle: "Grading and exportable reports built around classroom activity.",
     isScroller: true,
     blocks: [
       {
         id: "gr-problem",
         type: BlockType.RICH_TEXT,
-        title: "Challenge: Slow Grading Feedback Loops",
+        title: "The classroom grading bottleneck",
         content: [
           {
             type: "p",
             children: [
               {
                 type: "text",
-                text: "As the instructor for multiple cohorts, I hit the same bottleneck: when a project failed, I had to stop class for screen sharing. That process was disruptive and reduced feedback depth for everyone else.",
+                text: "When I taught multiple cohorts, a failed student project often meant stopping class for screen sharing. It interrupted instruction and limited the feedback I could give other students.",
               },
             ],
           },
@@ -1421,7 +1452,7 @@ const codestreamSections = [
             children: [
               {
                 type: "text",
-                text: "On top of that, leadership needed a way to understand classroom outcomes without relying on spreadsheets and memory. We did not have a consistent process for:",
+                text: "Leadership also needed a consistent view of classroom outcomes. We needed to solve several recurring problems.",
               },
             ],
           },
@@ -1452,7 +1483,7 @@ const codestreamSections = [
               { type: "inlineIcon", icon: "❕" },
               {
                 type: "text",
-                text: " The platform needed to support real teaching activity, not just store projects.",
+                text: " I needed a way for teachers to review and grade student work within the platform.",
               },
             ],
           },
@@ -1461,7 +1492,7 @@ const codestreamSections = [
       {
         id: "gr-solution",
         type: BlockType.RICH_TEXT,
-        title: "Solution: Embedded Grading and Reporting",
+        title: "Building grading into the classroom",
         content: [
           {
             type: "p",
@@ -1471,7 +1502,7 @@ const codestreamSections = [
                 children: [
                   {
                     type: "text",
-                    text: "The grading system was tightly integrated with classroom membership, role scope, and project storage.",
+                    text: "I connected grading to classroom membership, role permissions, and saved student projects.",
                   },
                 ],
               },
@@ -1482,7 +1513,7 @@ const codestreamSections = [
             children: [
               {
                 type: "text",
-                text: "Authorized teachers and organization administrators access a secure grading view tied directly to classroom context.",
+                text: "Authorized teachers and organization administrators can open the grading view for a classroom.",
               },
             ],
           },
@@ -1518,7 +1549,7 @@ const codestreamSections = [
             children: [
               {
                 type: "text",
-                text: "The grading model supports multiple institutional expectations without branching the data schema.",
+                text: "The grading model supports the methods different institutions use, with all results stored in one schema.",
               },
             ],
           },
@@ -1544,7 +1575,7 @@ const codestreamSections = [
             children: [
               {
                 type: "text",
-                text: "All grading states are normalized into a single integer-based storage model.",
+                text: "The data model stores each grading state as an integer.",
               },
             ],
           },
@@ -1574,7 +1605,7 @@ const codestreamSections = [
             children: [
               {
                 type: "text",
-                text: "This approach keeps the data model consistent while keeping UI presentation flexible.",
+                text: "The interface can display pass/fail, numeric, or letter grades from the same storage model.",
               },
             ],
           },
@@ -1586,7 +1617,7 @@ const codestreamSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Design principle: normalize storage; adapt presentation.",
+                    text: "One integer model supports all grading formats.",
                   },
                 ],
               },
@@ -1597,7 +1628,7 @@ const codestreamSections = [
             children: [
               {
                 type: "text",
-                text: "Students see assignment grades and computed class averages directly within the Classroom view, reinforcing transparency without exposing internal evaluation tooling.",
+                text: "Students can see assignment grades and calculated class averages directly in the Classroom view.",
               },
             ],
           },
@@ -1606,27 +1637,26 @@ const codestreamSections = [
       {
         id: "gr-screenshots",
         type: BlockType.IMAGE_GALLERY,
-        title: "Roster & Grading Views",
+        title: "Roster and grading screenshots",
         items: [imgObj.grader_web, imgObj.classroom_roster, imgObj.classroom_reports],
       },
       {
         id: "gr-features",
         type: BlockType.BULLETED_LIST,
-        title: "Feature Breakdown",
-        subtitle:
-          "Each feature was designed to align with classroom teaching and institutional requirements.",
+        title: "Grading features",
+        subtitle: "The tools teachers and students use to evaluate work during a course.",
         items: [
           {
             id: "gr-f-secure-grading",
-            title: "Secure Grading Interface",
-            subtitle: "Role-limited access to saved project snapshots for safe evaluation.",
+            title: "Secure grading view",
+            subtitle: "Authorized roles can review saved project snapshots.",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "Grading access is restricted to teachers and organization administrators through role-based authorization.",
+                    text: "Teachers and organization administrators can access grading through role-based permission checks.",
                   },
                 ],
               },
@@ -1635,31 +1665,30 @@ const codestreamSections = [
                 children: [
                   {
                     type: "li",
-                    children: [
-                      { type: "text", text: "Immutable view of student submission state" },
-                    ],
+                    children: [{ type: "text", text: "Read-only view of a saved submission" }],
                   },
                   {
                     type: "li",
                     children: [
                       {
                         type: "text",
-                        text: "Safe code execution without modifying original artifacts",
+                        text: "Code execution without modifying the original submission",
                       },
                     ],
                   },
                   {
                     type: "li",
-                    children: [
-                      { type: "text", text: "Prevents privilege escalation across roles" },
-                    ],
+                    children: [{ type: "text", text: "Permission checks across roles" }],
                   },
                 ],
               },
               {
                 type: "blockquote",
                 children: [
-                  { type: "text", text: "Integrity enforced at the authorization layer." },
+                  {
+                    type: "text",
+                    text: "Access to saved submissions follows classroom authorization.",
+                  },
                 ],
               },
             ],
@@ -1667,16 +1696,15 @@ const codestreamSections = [
           },
           {
             id: "gr-f-inline-feedback",
-            title: "Integrated Grading Workflow",
-            subtitle:
-              "Evaluation tools embedded directly within the classroom context to minimize disruption.",
+            title: "Review and feedback",
+            subtitle: "Teachers evaluate projects directly in the classroom workflow.",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "Evaluation occurs directly alongside the student’s project to eliminate tool fragmentation.",
+                    text: "The grading view puts project review and feedback in one workspace.",
                   },
                 ],
               },
@@ -1686,14 +1714,20 @@ const codestreamSections = [
                   {
                     type: "li",
                     children: [
-                      { type: "text", text: "Continuous review → feedback → grading flow" },
+                      {
+                        type: "text",
+                        text: "Review a project, leave feedback, and assign a grade",
+                      },
                     ],
                   },
-                  { type: "li", children: [{ type: "text", text: "Reduced context switching" }] },
+                  {
+                    type: "li",
+                    children: [{ type: "text", text: "Fewer tool switches during grading" }],
+                  },
                   {
                     type: "li",
                     children: [
-                      { type: "text", text: "Feedback tightly coupled to submission state" },
+                      { type: "text", text: "Feedback linked to the reviewed submission" },
                     ],
                   },
                 ],
@@ -1701,7 +1735,10 @@ const codestreamSections = [
               {
                 type: "blockquote",
                 children: [
-                  { type: "text", text: "Workflow cohesion improves grading throughput." },
+                  {
+                    type: "text",
+                    text: "Teachers can complete a project review without moving between separate tools.",
+                  },
                 ],
               },
             ],
@@ -1709,85 +1746,95 @@ const codestreamSections = [
           },
           {
             id: "gr-f-flexible-grading-models",
-            title: "Flexible Grading Models",
-            subtitle: "Supports multiple grading methods without splitting the data model.",
+            title: "Grading methods",
+            subtitle: "Pass/fail, numeric, and letter grades use one data model.",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "Supports Pass/Fail and Numeric/Letter grading without schema divergence.",
+                    text: "Pass/fail and numeric/letter grading share the same integer-based storage model.",
                   },
                 ],
               },
               {
                 type: "ul",
                 children: [
-                  { type: "li", children: [{ type: "text", text: "UI toggle for grading mode" }] },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Unified integer-based storage model" }],
+                    children: [{ type: "text", text: "Choose the grading method in the UI" }],
                   },
                   {
                     type: "li",
-                    children: [
-                      { type: "text", text: "Simplified reporting and aggregation logic" },
-                    ],
+                    children: [{ type: "text", text: "Consistent integer-based storage" }],
+                  },
+                  {
+                    type: "li",
+                    children: [{ type: "text", text: "Shared calculations for reports" }],
                   },
                 ],
               },
               {
                 type: "blockquote",
-                children: [{ type: "text", text: "Normalize storage; adapt presentation." }],
+                children: [
+                  {
+                    type: "text",
+                    text: "Reports can use the same stored values regardless of grading method.",
+                  },
+                ],
               },
             ],
             icon: "clipboard-check",
           },
           {
             id: "gr-f-real-time-feedback",
-            title: "Real-Time Feedback",
-            subtitle: "Grade updates propagate immediately across classroom views.",
+            title: "Timely feedback",
+            subtitle: "Saved grade changes appear in related classroom views.",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "Teachers and students saw saved grade changes reflected across the relevant classroom views.",
+                    text: "Teachers and students see saved grade changes in their classroom views.",
                   },
                 ],
               },
               {
                 type: "ul",
                 children: [
-                  { type: "li", children: [{ type: "text", text: "Instant score reflection" }] },
-                  { type: "li", children: [{ type: "text", text: "Live feedback visibility" }] },
+                  { type: "li", children: [{ type: "text", text: "Updated scores" }] },
+                  { type: "li", children: [{ type: "text", text: "Visible written feedback" }] },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Automatic class average recalculation" }],
+                    children: [{ type: "text", text: "Recalculated class averages" }],
                   },
                 ],
               },
               {
                 type: "blockquote",
-                children: [{ type: "text", text: "Timely feedback reinforces learning cycles." }],
+                children: [
+                  {
+                    type: "text",
+                    text: "Students can check their updated progress after a grade is saved.",
+                  },
+                ],
               },
             ],
             icon: "building",
           },
           {
             id: "gr-f-student-visibility",
-            title: "Student Visibility",
-            subtitle:
-              "Students access assignment grades and aggregate performance metrics directly from the Classroom dashboard.",
+            title: "Student progress",
+            subtitle: "Assignment grades and overall performance on the Classroom dashboard.",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "The Classroom dashboard brings assignment results and overall progress into one student-facing view.",
+                    text: "The Classroom dashboard shows assignment results and overall progress together.",
                   },
                 ],
               },
@@ -1796,22 +1843,27 @@ const codestreamSections = [
                 children: [
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Clear visibility into evaluation state" }],
+                    children: [{ type: "text", text: "See which work has been evaluated" }],
                   },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Individual and cohort-level context" }],
+                    children: [
+                      { type: "text", text: "Review individual results and class averages" },
+                    ],
                   },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Reduced ambiguity around standing" }],
+                    children: [{ type: "text", text: "Understand overall standing" }],
                   },
                 ],
               },
               {
                 type: "blockquote",
                 children: [
-                  { type: "text", text: "Transparency builds trust in the evaluation system." },
+                  {
+                    type: "text",
+                    text: "Students can find their grades and feedback in one place.",
+                  },
                 ],
               },
             ],
@@ -1822,7 +1874,7 @@ const codestreamSections = [
       {
         id: "gr-reports",
         icon: "network",
-        title: "Reporting Layer",
+        title: "Classroom reports",
         type: BlockType.RICH_TEXT,
         content: [
           {
@@ -1835,7 +1887,7 @@ const codestreamSections = [
               { type: "strong", text: "RSuite tables" },
               {
                 type: "text",
-                text: " so classroom performance could be reviewed quickly and consistently. The focus was not flashy dashboards; it was reliable visibility into completion, averages, and trends.",
+                text: " to give educators and coordinators a reliable view of completion, averages, and trends.",
               },
             ],
           },
@@ -1851,7 +1903,7 @@ const codestreamSections = [
               { type: "code", text: "PDF" },
               {
                 type: "text",
-                text: " for presentations and parent-facing meetings. That export path mattered because it made the data portable and useful outside the app.",
+                text: " for presentations and parent meetings. Educators could share the same data outside the app.",
               },
             ],
           },
@@ -1861,7 +1913,7 @@ const codestreamSections = [
               { type: "inlineIcon", icon: "📈" },
               {
                 type: "text",
-                text: " Reporting is where classroom activity becomes measurable outcomes.",
+                text: " Reports give teachers and coordinators a record of classroom activity and student outcomes.",
               },
             ],
           },
@@ -1870,20 +1922,20 @@ const codestreamSections = [
       {
         id: "gr-capabilities",
         type: BlockType.BULLETED_LIST,
-        title: "Reporting Capabilities",
-        subtitle: "Designed to surface actionable insights without overwhelming users with data.",
+        title: "Reporting features",
+        subtitle: "Classroom progress, calculated metrics, and reports that can be shared.",
         items: [
           {
             id: "gr-c-classroom-reports",
-            title: "Classroom-Level Aggregation",
-            subtitle: "One classroom view summarizes progress across students and lessons.",
+            title: "Classroom-level reports",
+            subtitle: "Student and lesson progress in one classroom view.",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "Teachers can review completion, scores, and lesson-level patterns without assembling separate spreadsheets.",
+                    text: "Teachers can review completion, scores, and lesson progress without assembling separate spreadsheets.",
                   },
                 ],
               },
@@ -1892,36 +1944,46 @@ const codestreamSections = [
                 children: [
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Consolidated progress overview" }],
+                    children: [{ type: "text", text: "Individual classroom progress" }],
                   },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Trend visibility across lessons" }],
+                    children: [{ type: "text", text: "Trends across lessons" }],
                   },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Quick identification of outliers" }],
+                    children: [
+                      {
+                        type: "text",
+                        text: "Identify students or assignments that need attention",
+                      },
+                    ],
                   },
                 ],
               },
               {
                 type: "blockquote",
-                children: [{ type: "text", text: "Normalize data first; visualize second." }],
+                children: [
+                  {
+                    type: "text",
+                    text: "The reports use the same classroom data as the grading view.",
+                  },
+                ],
               },
             ],
             icon: "table",
           },
           {
             id: "gr-c-automated-averages",
-            title: "Automated Averages & Completion Rates",
-            subtitle: "Dynamic computation of key performance metrics without external tools.",
+            title: "Automatic averages and completion rates",
+            subtitle: "Calculated metrics that update as teachers grade projects.",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "Automatically computes averages, completion rates, and grade distributions on submission.",
+                    text: "The platform calculates averages, completion rates, and grade distributions from submitted work.",
                   },
                 ],
               },
@@ -1930,24 +1992,25 @@ const codestreamSections = [
                 children: [
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Real-time recalculation on grade update" }],
+                    children: [{ type: "text", text: "Recalculation after grade updates" }],
                   },
                   {
                     type: "li",
-                    children: [
-                      { type: "text", text: "Eliminates external spreadsheet dependency" },
-                    ],
+                    children: [{ type: "text", text: "Metrics available inside the classroom" }],
                   },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Consistent metric logic across classrooms" }],
+                    children: [{ type: "text", text: "Consistent calculations across classes" }],
                   },
                 ],
               },
               {
                 type: "blockquote",
                 children: [
-                  { type: "text", text: "Automate computation to reduce administrative drag." },
+                  {
+                    type: "text",
+                    text: "Teachers can review results without calculating them separately.",
+                  },
                 ],
               },
             ],
@@ -1955,15 +2018,15 @@ const codestreamSections = [
           },
           {
             id: "gr-c-export-reports",
-            title: "Export Reports (PDF & Text)",
-            subtitle: "Reports generated directly from live classroom data.",
+            title: "Export reports as PDF or text",
+            subtitle: "Both report formats use current classroom data.",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "Generates report outputs directly from live aggregated data.",
+                    text: "Reports are generated from the aggregated classroom results.",
                   },
                 ],
               },
@@ -1972,18 +2035,16 @@ const codestreamSections = [
                 children: [
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Lightweight text exports for archival use" }],
+                    children: [{ type: "text", text: "Text exports for archival records" }],
+                  },
+                  {
+                    type: "li",
+                    children: [{ type: "text", text: "Styled PDF reports for meetings" }],
                   },
                   {
                     type: "li",
                     children: [
-                      { type: "text", text: "Styled PDF exports for stakeholder presentation" },
-                    ],
-                  },
-                  {
-                    type: "li",
-                    children: [
-                      { type: "text", text: "No duplicate reporting logic across formats" },
+                      { type: "text", text: "Shared report calculations across both formats" },
                     ],
                   },
                 ],
@@ -1991,7 +2052,7 @@ const codestreamSections = [
               {
                 type: "blockquote",
                 children: [
-                  { type: "text", text: "Single data source, multiple presentation layers." },
+                  { type: "text", text: "The two formats report the same classroom results." },
                 ],
               },
             ],
@@ -1999,16 +2060,15 @@ const codestreamSections = [
           },
           {
             id: "gr-c-presentation-ready-pdfs",
-            title: "Presentation-Ready PDFs",
-            subtitle:
-              "PDF reports that match the visual design of the app for easy sharing and presentation.",
+            title: "PDF reports",
+            subtitle: "Formatted reports for parent and leadership meetings.",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "PDF reports are structured with visual hierarchy and color-coded indicators for rapid interpretation.",
+                    text: "PDF reports organize results into sections and use color-coded performance indicators.",
                   },
                 ],
               },
@@ -2022,7 +2082,7 @@ const codestreamSections = [
                   {
                     type: "li",
                     children: [
-                      { type: "text", text: "Clear sectional breakdown of performance metrics" },
+                      { type: "text", text: "Sections for classroom performance metrics" },
                     ],
                   },
                   {
@@ -2030,7 +2090,7 @@ const codestreamSections = [
                     children: [
                       {
                         type: "text",
-                        text: "Ready for parent or leadership review without modification",
+                        text: "Reports ready for parent or leadership review",
                       },
                     ],
                   },
@@ -2038,7 +2098,12 @@ const codestreamSections = [
               },
               {
                 type: "blockquote",
-                children: [{ type: "text", text: "Data clarity reduces interpretation overhead." }],
+                children: [
+                  {
+                    type: "text",
+                    text: "Educators can share results in a format that is easy to read.",
+                  },
+                ],
               },
             ],
             icon: "file-text",
@@ -2054,22 +2119,22 @@ const codestreamSections = [
   {
     id: "admin-monitoring",
     icon: "search",
-    title: "Admin Monitoring & Super Admin",
+    title: "Organization and platform administration",
     subtitle:
-      "Role-based oversight tools that let coordinators and platform staff manage classrooms without touching the database.",
+      "Role-based tools for managing classrooms, memberships, and licenses without opening the database.",
     isScroller: true,
     blocks: [
       {
         id: "am-problem",
         type: BlockType.RICH_TEXT,
-        title: "Challenge: Unsafe Admin Operations at Scale",
+        title: "Administrative support as the platform grew",
         content: [
           {
             type: "p",
             children: [
               {
                 type: "text",
-                text: "As the platform scaled, visibility needs expanded beyond teachers and students. School coordinators needed more control than teachers for setup, enrollment, and support, but without full platform privileges.",
+                text: "As more schools adopted the platform, coordinators needed to manage classroom setup, enrollment, and support without holding platform-wide privileges.",
               },
             ],
           },
@@ -2078,7 +2143,7 @@ const codestreamSections = [
             children: [
               {
                 type: "text",
-                text: "We also needed a safe way to manage organizations at scale for licensing, onboarding, and edge-case support. Without an admin UI, teams relied on direct database edits, which were slow and risky.",
+                text: "We needed tools to manage licensing, organization onboarding, and unusual support cases. Direct database edits were slow and carried operational risk.",
               },
             ],
           },
@@ -2087,12 +2152,12 @@ const codestreamSections = [
             children: [
               {
                 type: "li",
-                children: [{ type: "text", text: "Reduce dependency on direct database edits" }],
+                children: [{ type: "text", text: "Reduce direct database edits" }],
               },
               {
                 type: "li",
                 children: [
-                  { type: "text", text: "Provide tools aligned to clear role boundaries" },
+                  { type: "text", text: "Provide tools scoped to each administrative role" },
                 ],
               },
               {
@@ -2100,7 +2165,7 @@ const codestreamSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Keep operations auditable and consistent with app behavior",
+                    text: "Log changes and apply the application's validation rules",
                   },
                 ],
               },
@@ -2112,7 +2177,7 @@ const codestreamSections = [
               { type: "inlineIcon", icon: "🏁" },
               {
                 type: "text",
-                text: " If support requires the database, the product isn’t finished.",
+                text: " I wanted support staff to resolve routine issues through the product itself.",
               },
             ],
           },
@@ -2121,14 +2186,14 @@ const codestreamSections = [
       {
         id: "am-solution",
         type: BlockType.RICH_TEXT,
-        title: "Solution: Role-Scoped Admin Console",
+        title: "Building role-based admin tools",
         content: [
           {
             type: "p",
             children: [
               {
                 type: "text",
-                text: "As the platform grew beyond single classrooms, operational visibility and governance had to scale with it. I implemented a structured role hierarchy: ",
+                text: "I implemented a role hierarchy to support the growing platform. The roles included ",
               },
               { type: "strong", text: "Teacher" },
               { type: "text", text: ", " },
@@ -2137,7 +2202,7 @@ const codestreamSections = [
               { type: "strong", text: "Super Admin" },
               {
                 type: "text",
-                text: ", so support, licensing, reporting, and exception handling could happen through controlled interfaces instead of one-off fixes.",
+                text: ", with controlled interfaces for support, licensing, reporting, and exceptional cases.",
               },
             ],
           },
@@ -2146,7 +2211,7 @@ const codestreamSections = [
             children: [
               {
                 type: "text",
-                text: "Each role had a clear boundary: Teachers managed classrooms, Organization Admins managed one organization, and Super Admins managed platform operations without bypassing rules. This kept authority proportional to responsibility and avoided unchecked access in production.",
+                text: "Teachers managed their classrooms, Organization Admins managed one organization, and Super Admins handled platform-wide operations. Each role had explicit permissions.",
               },
             ],
           },
@@ -2155,12 +2220,12 @@ const codestreamSections = [
             children: [
               {
                 type: "text",
-                text: "Most importantly, admin functionality was implemented as ",
+                text: "I treated administrative functionality as ",
               },
-              { type: "strong", text: "core product flows" },
+              { type: "strong", text: "part of the product" },
               {
                 type: "text",
-                text: " rather than hidden database operations. Privileged actions used the same request/validation pipeline as standard features, with explicit permission checks and predictable side effects.",
+                text: " . Privileged actions used the same request validation and permission checks as the rest of the application.",
               },
             ],
           },
@@ -2170,30 +2235,30 @@ const codestreamSections = [
               {
                 type: "li",
                 children: [
-                  { type: "strong", text: "Scoped authorization:" },
+                  { type: "strong", text: "Scoped permissions" },
                   {
                     type: "text",
-                    text: " role and organization checks applied at route and API boundaries.",
+                    text: " are enforced through role and organization checks at route and API boundaries.",
                   },
                 ],
               },
               {
                 type: "li",
                 children: [
-                  { type: "strong", text: "Audited operations:" },
+                  { type: "strong", text: "Audited operations" },
                   {
                     type: "text",
-                    text: " sensitive actions logged and traceable for support and compliance.",
+                    text: " provide a record of sensitive actions for support and compliance.",
                   },
                 ],
               },
               {
                 type: "li",
                 children: [
-                  { type: "strong", text: "UI-driven governance:" },
+                  { type: "strong", text: "Administrative workflows" },
                   {
                     type: "text",
-                    text: " license adjustments, membership changes, and reporting executed through controlled flows.",
+                    text: " handle license adjustments, membership changes, and reporting through controlled application flows.",
                   },
                 ],
               },
@@ -2205,7 +2270,7 @@ const codestreamSections = [
               { type: "inlineIcon", icon: "🛡️" },
               {
                 type: "text",
-                text: "Every privileged action flowed through the same audited API paths; no database shortcuts.",
+                text: "Privileged actions use the application's audited API paths.",
               },
             ],
           },
@@ -2216,19 +2281,19 @@ const codestreamSections = [
         type: BlockType.BULLETED_LIST,
         title: "Organization Admin",
         subtitle:
-          "Organization Admins have elevated permissions within their organization to manage classrooms and memberships without affecting other organizations.",
+          "Organization Admins can manage classrooms and members within their organization.",
         items: [
           {
             id: "am-r-capabilities",
-            title: "Organization-Level Oversight",
-            subtitle: "Oversight tools limited to one organization for safe, effective management.",
+            title: "Organization oversight",
+            subtitle: "Manage classrooms, teachers, and students within one organization.",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "Provides full visibility across classrooms, teachers, and students within a single organization.",
+                    text: "Admins can view classrooms, teachers, and student memberships across their organization.",
                   },
                 ],
               },
@@ -2237,70 +2302,84 @@ const codestreamSections = [
                 children: [
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Scoped to organization boundary" }],
+                    children: [{ type: "text", text: "Organization-scoped access" }],
                   },
-                  { type: "li", children: [{ type: "text", text: "No platform-wide access" }] },
                   {
                     type: "li",
                     children: [
-                      { type: "text", text: "Bridges instructional and operational layers" },
+                      { type: "text", text: "Permissions limited to the assigned organization" },
+                    ],
+                  },
+                  {
+                    type: "li",
+                    children: [
+                      { type: "text", text: "Visibility into classroom and enrollment records" },
                     ],
                   },
                 ],
               },
               {
                 type: "blockquote",
-                children: [{ type: "text", text: "Broad visibility. Scoped authority." }],
+                children: [
+                  {
+                    type: "text",
+                    text: "An Organization Admin can see the records needed for their own organization.",
+                  },
+                ],
               },
             ],
             icon: "eye",
           },
           {
             id: "am-r-view-rosters",
-            title: "Classroom & Roster Visibility",
-            subtitle: "Admins can view and modify classroom information",
+            title: "Classroom and roster inspection",
+            subtitle: "Admins can review classroom information and enrollment records.",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "Read-only access to classroom structure and enrollment data.",
+                    text: "The roster inspection view provides read-only access to classroom structure and enrollment.",
                   },
                 ],
               },
               {
                 type: "ul",
                 children: [
-                  { type: "li", children: [{ type: "text", text: "Full roster inspection" }] },
-                  { type: "li", children: [{ type: "text", text: "Enrollment auditing" }] },
+                  { type: "li", children: [{ type: "text", text: "View classroom rosters" }] },
+                  { type: "li", children: [{ type: "text", text: "Review enrollment records" }] },
                   {
                     type: "li",
                     children: [
-                      { type: "text", text: "No modification of teacher-owned content by default" },
+                      { type: "text", text: "Teacher-owned content protected by default" },
                     ],
                   },
                 ],
               },
               {
                 type: "blockquote",
-                children: [{ type: "text", text: "Clarity without disruption." }],
+                children: [
+                  {
+                    type: "text",
+                    text: "Coordinators can inspect enrollment records while teachers retain their instructional content.",
+                  },
+                ],
               },
             ],
             icon: "monitor",
           },
           {
             id: "am-r-manage-classrooms",
-            title: "Classroom Configuration Management",
-            subtitle:
-              "Admins can update metadata settings without modifying instructional content or student work.",
+            title: "Classroom settings",
+            subtitle: "Update classroom metadata and logistical settings.",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "Allows controlled updates to classroom-level metadata and logistical settings.",
+                    text: "Admins can update classroom-level settings through controlled application flows.",
                   },
                 ],
               },
@@ -2309,57 +2388,67 @@ const codestreamSections = [
                 children: [
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Meeting links and metadata updates" }],
+                    children: [{ type: "text", text: "Meeting links and classroom metadata" }],
                   },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Centralized resource adjustments" }],
+                    children: [{ type: "text", text: "Resource adjustments" }],
                   },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Uses shared system APIs for consistency" }],
+                    children: [{ type: "text", text: "Validation through the shared APIs" }],
                   },
                 ],
               },
               {
                 type: "blockquote",
-                children: [{ type: "text", text: "Operational changes without structural drift." }],
+                children: [
+                  {
+                    type: "text",
+                    text: "Setting changes use the same application APIs as other classroom operations.",
+                  },
+                ],
               },
             ],
             icon: "settings",
           },
           {
             id: "am-r-edit-students",
-            title: "Classroom Membership Management",
-            subtitle: "Admins can add or remove students and teachers from classrooms.",
+            title: "Classroom membership",
+            subtitle: "Add or remove teachers and students from classrooms.",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "Manages student and teacher membership at the organization level.",
+                    text: "Organization Admins manage classroom membership within their own organization's permissions.",
                   },
                 ],
               },
               {
                 type: "ul",
                 children: [
-                  { type: "li", children: [{ type: "text", text: "Add or remove users" }] },
+                  { type: "li", children: [{ type: "text", text: "Add and remove users" }] },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Supports onboarding and transitions" }],
+                    children: [
+                      { type: "text", text: "Support onboarding and enrollment transitions" },
+                    ],
                   },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Auditable role-restricted operations" }],
+                    children: [{ type: "text", text: "Log membership changes" }],
                   },
                 ],
               },
               {
                 type: "blockquote",
                 children: [
-                  { type: "text", text: "Centralized membership prevents classroom misalignment." },
+                  {
+                    type: "text",
+                    text: "Membership records stay tied to the organization and classroom.",
+                  },
                 ],
               },
             ],
@@ -2367,33 +2456,47 @@ const codestreamSections = [
           },
           {
             id: "am-r-override-grades",
-            title: "Override & Update Student Grades",
-            subtitle: "Admins can override student grades in exceptional circumstances.",
+            title: "Student grade corrections",
+            subtitle: "Admins can override a grade when an exceptional case requires it.",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "Supports rare administrative grade overrides for dispute resolution or clerical correction.",
+                    text: "Organization Admins can make rare corrections for disputes or clerical errors.",
                   },
                 ],
               },
               {
                 type: "ul",
                 children: [
-                  { type: "li", children: [{ type: "text", text: "Explicit override flows" }] },
-                  { type: "li", children: [{ type: "text", text: "Role-restricted capability" }] },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Preserves instructor authority by default" }],
+                    children: [{ type: "text", text: "Explicit grade override process" }],
+                  },
+                  {
+                    type: "li",
+                    children: [{ type: "text", text: "Restricted to authorized roles" }],
+                  },
+                  {
+                    type: "li",
+                    children: [
+                      {
+                        type: "text",
+                        text: "Instructors retain grading authority in ordinary cases",
+                      },
+                    ],
                   },
                 ],
               },
               {
                 type: "blockquote",
                 children: [
-                  { type: "text", text: "Exception handling without weakening governance." },
+                  {
+                    type: "text",
+                    text: "Administrative grade corrections have a dedicated permission-controlled flow.",
+                  },
                 ],
               },
             ],
@@ -2401,47 +2504,55 @@ const codestreamSections = [
           },
           {
             id: "am-r-retrieve-reports",
-            title: "Retrieve Reports",
-            subtitle: "Admins can retrieve and view classroom reports.",
+            title: "Access classroom reports",
+            subtitle: "Retrieve active and archived reports for review.",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "Provides controlled access to active and archived classroom reports.",
+                    text: "Admins can retrieve classroom reports within their organization.",
                   },
                 ],
               },
               {
                 type: "ul",
                 children: [
-                  { type: "li", children: [{ type: "text", text: "Long-term record retention" }] },
-                  { type: "li", children: [{ type: "text", text: "Audit support" }] },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Post-term review capabilities" }],
+                    children: [{ type: "text", text: "Access archived classroom records" }],
+                  },
+                  { type: "li", children: [{ type: "text", text: "Review records for audits" }] },
+                  {
+                    type: "li",
+                    children: [{ type: "text", text: "Review completed terms" }],
                   },
                 ],
               },
               {
                 type: "blockquote",
-                children: [{ type: "text", text: "Continuity beyond the classroom lifecycle." }],
+                children: [
+                  {
+                    type: "text",
+                    text: "Archived reports remain available after classroom activity ends.",
+                  },
+                ],
               },
             ],
             icon: "archive",
           },
           {
             id: "am-r-troubleshoot-projects",
-            title: "Troubleshoot Student Projects",
-            subtitle: "Admins can inspect student projects directly without screen sharing.",
+            title: "Troubleshoot student projects",
+            subtitle: "Inspect student work directly during support.",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "Allows direct inspection of student projects to diagnose technical issues.",
+                    text: "Admins can open a student's saved project to diagnose technical problems.",
                   },
                 ],
               },
@@ -2450,37 +2561,44 @@ const codestreamSections = [
                 children: [
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Shared execution environment" }],
+                    children: [
+                      { type: "text", text: "Review the project in its execution environment" },
+                    ],
                   },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Reduces reliance on screen sharing" }],
+                    children: [{ type: "text", text: "Less reliance on screen sharing" }],
                   },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Faster resolution of support cases" }],
+                    children: [{ type: "text", text: "Faster investigation of support cases" }],
                   },
                 ],
               },
               {
                 type: "blockquote",
-                children: [{ type: "text", text: "Inspect directly. Diagnose precisely." }],
+                children: [
+                  {
+                    type: "text",
+                    text: "Support staff can reproduce the problem in the student's project.",
+                  },
+                ],
               },
             ],
             icon: "search",
           },
           {
             id: "am-r-logistical-support",
-            title: "Logistical Support",
+            title: "Classroom logistics",
             subtitle:
-              "Admins can manage logistical aspects of classrooms without modifying instructional content or student work.",
+              "Manage classroom logistics while protecting instructional materials and student work.",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "Separates instructional focus from logistical configuration tasks.",
+                    text: "Admins handle logistical configuration, leaving teachers responsible for instruction.",
                   },
                 ],
               },
@@ -2489,15 +2607,15 @@ const codestreamSections = [
                 children: [
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Handles scheduling and configuration" }],
+                    children: [{ type: "text", text: "Manage scheduling and configuration" }],
                   },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Reduces instructor administrative burden" }],
+                    children: [{ type: "text", text: "Reduce teacher administrative work" }],
                   },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Improves classroom sustainability" }],
+                    children: [{ type: "text", text: "Keep classroom settings consistent" }],
                   },
                 ],
               },
@@ -2506,7 +2624,7 @@ const codestreamSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Clear separation of responsibilities strengthens system stability.",
+                    text: "Teachers can focus on instruction while administrators handle classroom logistics.",
                   },
                 ],
               },
@@ -2518,13 +2636,13 @@ const codestreamSections = [
       {
         id: "am-screenshots",
         type: BlockType.IMAGE_GALLERY,
-        title: "Admin UI Screenshots",
+        title: "Organization Admin screenshots",
         items: [imgObj.org_roster],
       },
       {
         id: "am-super",
         type: BlockType.RICH_TEXT,
-        title: "Super Admin Views",
+        title: "Super Admin dashboard",
         content: [
           {
             type: "p",
@@ -2533,7 +2651,7 @@ const codestreamSections = [
               { type: "strong", text: "Super Admin dashboard" },
               {
                 type: "text",
-                text: " available only to a small group of trusted users. From this view, we could inspect organizations, classrooms, and licensing without needing backend-only tools.",
+                text: " for a small group of trusted users. We could inspect organizations, classrooms, and licensing through the product.",
               },
             ],
           },
@@ -2542,7 +2660,7 @@ const codestreamSections = [
             children: [
               {
                 type: "text",
-                text: "Operational safety was the goal: admin actions followed the same API paths as normal usage, keeping behavior predictable and auditable while reducing risky manual database edits.",
+                text: "Administrative actions used the same APIs and validation as regular usage. That made changes predictable and traceable, with fewer manual database edits.",
               },
             ],
           },
@@ -2552,7 +2670,7 @@ const codestreamSections = [
               { type: "inlineIcon", icon: "🛡️" },
               {
                 type: "text",
-                text: " Super Admin was not about power; it was about safe, repeatable support.",
+                text: " The Super Admin dashboard gave our team a consistent way to support the platform.",
               },
             ],
           },
@@ -2561,22 +2679,21 @@ const codestreamSections = [
       {
         id: "am-super-capabilities",
         type: BlockType.BULLETED_LIST,
-        title: "Super Admin Capabilities",
+        title: "Super Admin capabilities",
         subtitle:
-          "Super Admin access provides a set of tools for platform-wide oversight and organization management, all built on the same audited API foundations as regular user actions.",
+          "These tools support platform-wide oversight and organization management using the application's audited APIs.",
         items: [
           {
             id: "am-s-platform-oversight",
-            title: "Platform-Wide Oversight",
-            subtitle:
-              "The Super Admin dashboard provides visibility across all organizations, licenses, and usage boundaries.",
+            title: "Platform-wide oversight",
+            subtitle: "Monitor organizations, license usage, and related operational records.",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "Super Admins could inspect organization health, monitor license usage, and run diagnostics across organizations without direct database access.",
+                    text: "Super Admins could inspect organization health, monitor license usage, and run diagnostics through the application.",
                   },
                 ],
               },
@@ -2585,39 +2702,41 @@ const codestreamSections = [
                 children: [
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Organization-level health inspection" }],
+                    children: [{ type: "text", text: "Review organization health" }],
                   },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "License and quota monitoring" }],
+                    children: [{ type: "text", text: "Monitor license counts and quotas" }],
                   },
                   {
                     type: "li",
-                    children: [
-                      { type: "text", text: "Operational diagnostics through standard UI flows" },
-                    ],
+                    children: [{ type: "text", text: "Run diagnostics through the UI" }],
                   },
                 ],
               },
               {
                 type: "blockquote",
-                children: [{ type: "text", text: "Broad visibility with deliberate action." }],
+                children: [
+                  {
+                    type: "text",
+                    text: "Trusted users can inspect operational records across organizations.",
+                  },
+                ],
               },
             ],
             icon: "user",
           },
           {
             id: "am-s-organization-management",
-            title: "Organization Management",
-            subtitle:
-              "Super Admins can create and manage organizations, assign admins, and configure organization structure through consistent system APIs.",
+            title: "Organization management",
+            subtitle: "Create organizations, assign administrators, and configure their structure.",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "Super Admins could create organizations, assign admins, and configure organization structure through controlled UI flows. Those flows enforced standard validation and predictable updates, reducing misconfiguration risk.",
+                    text: "Super Admins could create organizations, assign administrators, and configure their structure through flows that applied standard validation.",
                   },
                 ],
               },
@@ -2626,17 +2745,15 @@ const codestreamSections = [
                 children: [
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Centralized onboarding flows" }],
+                    children: [{ type: "text", text: "Centralized organization onboarding" }],
                   },
                   {
                     type: "li",
-                    children: [
-                      { type: "text", text: "Predictable propagation through shared APIs" },
-                    ],
+                    children: [{ type: "text", text: "Consistent updates through shared APIs" }],
                   },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Less need for backend scripting" }],
+                    children: [{ type: "text", text: "Fewer backend scripts required" }],
                   },
                 ],
               },
@@ -2645,7 +2762,7 @@ const codestreamSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Lifecycle changes should follow the same rules as user actions.",
+                    text: "Organization setup follows the same application validation rules as other operations.",
                   },
                 ],
               },
@@ -2654,49 +2771,61 @@ const codestreamSections = [
           },
           {
             id: "am-s-classroom-inspection",
-            title: "Classroom Inspection",
-            subtitle:
-              "Super Admins can inspect student projects directly without screen sharing. This allows for faster diagnosis of technical issues without needing to coordinate screen sharing sessions.",
+            title: "Classroom inspection",
+            subtitle: "Inspect a classroom or saved project directly to diagnose support issues.",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "Allows inspection of any classroom environment for debugging and support purposes.",
+                    text: "Super Admins can inspect classroom environments to reproduce reported problems.",
                   },
                 ],
               },
               {
                 type: "ul",
                 children: [
-                  { type: "li", children: [{ type: "text", text: "Reproduce issues in-context" }] },
-                  { type: "li", children: [{ type: "text", text: "Read-only by default" }] },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Minimizes risk during support operations" }],
+                    children: [
+                      { type: "text", text: "Reproduce problems in the classroom context" },
+                    ],
+                  },
+                  {
+                    type: "li",
+                    children: [{ type: "text", text: "Read-only inspection by default" }],
+                  },
+                  {
+                    type: "li",
+                    children: [{ type: "text", text: "Limit changes during support work" }],
                   },
                 ],
               },
               {
                 type: "blockquote",
-                children: [{ type: "text", text: "Support without destabilization." }],
+                children: [
+                  {
+                    type: "text",
+                    text: "Support users can investigate a classroom before making a change.",
+                  },
+                ],
               },
             ],
             icon: "bug",
           },
           {
             id: "am-s-license-adjustments",
-            title: "License Adjustments",
+            title: "License adjustments",
             subtitle:
-              "Super Admins can resolve edge-case licensing issues through audited UI-driven flows and APIs.",
+              "Resolve exceptional licensing issues through controlled application workflows.",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "Resolves edge-case licensing issues through audited UI-driven flows rather than direct database edits.",
+                    text: "Super Admins can adjust license records through audited APIs.",
                   },
                 ],
               },
@@ -2705,49 +2834,53 @@ const codestreamSections = [
                 children: [
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Adjust counts and expiration windows" }],
+                    children: [{ type: "text", text: "Adjust seat counts and expiration dates" }],
                   },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "All changes logged and traceable" }],
+                    children: [{ type: "text", text: "Review logged license changes" }],
                   },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Reduces operational risk exposure" }],
+                    children: [{ type: "text", text: "Reduce risk during manual corrections" }],
                   },
                 ],
               },
               {
                 type: "blockquote",
-                children: [{ type: "text", text: "More access requires more traceability." }],
+                children: [
+                  { type: "text", text: "Each license adjustment has a traceable record." },
+                ],
               },
             ],
             icon: "database",
           },
           {
             id: "am-s-auditability-security",
-            title: "Auditability & Security",
-            subtitle:
-              "Ensures all critical actions pass through traceable, role-enforced API boundaries.",
+            title: "Auditability and security",
+            subtitle: "Role-enforced API checks and logging for critical actions.",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "Critical administrative actions used the same permission checks and logging boundaries as the rest of the platform.",
+                    text: "Administrative actions used the same permission checks and logging as other platform workflows.",
                   },
                 ],
               },
               {
                 type: "ul",
                 children: [
-                  { type: "li", children: [{ type: "text", text: "No hidden state changes" }] },
+                  { type: "li", children: [{ type: "text", text: "Traceable state changes" }] },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Consistent privilege validation" }],
+                    children: [{ type: "text", text: "Consistent privilege checks" }],
                   },
-                  { type: "li", children: [{ type: "text", text: "Full action logging" }] },
+                  {
+                    type: "li",
+                    children: [{ type: "text", text: "Logged administrative actions" }],
+                  },
                 ],
               },
               {
@@ -2755,7 +2888,7 @@ const codestreamSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Privileged access stayed observable and bounded.",
+                    text: "Support personnel can trace the changes made through privileged workflows.",
                   },
                 ],
               },
@@ -2767,14 +2900,14 @@ const codestreamSections = [
       {
         id: "am-architecture",
         type: BlockType.CARD_GRID,
-        title: "Architecture Highlights",
+        title: "Administrative architecture",
         subtitle:
-          "The Super Admin dashboard used the same secure API and permission model as the rest of the platform.",
+          "Super Admin tools shared the API validation and permission model used throughout the platform.",
         items: [
           {
             id: "am-a-platform-oversight",
-            title: "Centralized Visibility",
-            subtitle: "A single view for organization health, licensing, and support signals.",
+            title: "Centralized operational visibility",
+            subtitle: "Review organization health, license records, and support information.",
             icon: "user",
             variant: "primary",
             content: [
@@ -2783,7 +2916,7 @@ const codestreamSections = [
                 children: [
                   {
                     type: "text",
-                    text: "The dashboard gave trusted users broad visibility without requiring direct database access. Support work stayed inside the product instead of moving into one-off scripts.",
+                    text: "Trusted users could inspect operational records through the dashboard, keeping support work within the application.",
                   },
                 ],
               },
@@ -2792,36 +2925,40 @@ const codestreamSections = [
                 children: [
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Organization-level health checks" }],
+                    children: [{ type: "text", text: "Organization health checks" }],
                   },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "License and quota monitoring" }],
+                    children: [{ type: "text", text: "License usage and quota monitoring" }],
                   },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Diagnostics through standard UI flows" }],
+                    children: [{ type: "text", text: "Diagnostics through the UI" }],
                   },
                 ],
               },
               {
                 type: "blockquote",
-                children: [{ type: "text", text: "Broad visibility with controlled action." }],
+                children: [
+                  {
+                    type: "text",
+                    text: "The dashboard provides the information needed to investigate platform issues.",
+                  },
+                ],
               },
             ],
           },
           {
             id: "am-a-tenant-isolation",
-            title: "Organization Isolation",
-            subtitle:
-              "Organization boundaries stay intact even when support users have broad visibility.",
+            title: "Organization isolation",
+            subtitle: "Organization boundaries apply even when support users have broad access.",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "Organization setup and admin assignment used shared API rules, so organization boundaries remained consistent across onboarding, support, and license changes.",
+                    text: "Organization setup and administrator assignments followed shared API rules, keeping boundaries consistent during onboarding and licensing.",
                   },
                 ],
               },
@@ -2830,15 +2967,15 @@ const codestreamSections = [
                 children: [
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Centralized onboarding flows" }],
+                    children: [{ type: "text", text: "Centralized organization onboarding" }],
                   },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Predictable updates through shared APIs" }],
+                    children: [{ type: "text", text: "Validated updates through shared APIs" }],
                   },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Less need for backend scripting" }],
+                    children: [{ type: "text", text: "Fewer one-off scripts" }],
                   },
                 ],
               },
@@ -2847,7 +2984,7 @@ const codestreamSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Administrative lifecycle updates remained inside normal application controls.",
+                    text: "Administrative updates follow the application's organization rules.",
                   },
                 ],
               },
@@ -2856,15 +2993,15 @@ const codestreamSections = [
           },
           {
             id: "am-a-super-admin-ui",
-            title: "Safe Support Actions",
-            subtitle: "High-trust tools still follow normal validation and logging.",
+            title: "Support changes",
+            subtitle: "Support tools follow the platform's validation and logging rules.",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "License and support fixes ran through UI-driven flows with the same validation rules as standard product actions.",
+                    text: "License and support corrections use UI workflows with the same validation as regular product actions.",
                   },
                 ],
               },
@@ -2874,37 +3011,42 @@ const codestreamSections = [
                   {
                     type: "li",
                     children: [
-                      { type: "text", text: "Adjust counts and expiration windows safely" },
+                      { type: "text", text: "Correct seat counts and expiration windows" },
                     ],
                   },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "All changes logged and traceable" }],
+                    children: [{ type: "text", text: "Log and trace corrections" }],
                   },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Reduced risk during support work" }],
+                    children: [{ type: "text", text: "Reduce risk during support updates" }],
                   },
                 ],
               },
               {
                 type: "blockquote",
-                children: [{ type: "text", text: "More access requires more traceability." }],
+                children: [
+                  {
+                    type: "text",
+                    text: "Staff can review a record of changes made during support.",
+                  },
+                ],
               },
             ],
             icon: "briefcase",
           },
           {
             id: "am-a-api-driven-modifications",
-            title: "API-Driven Changes",
-            subtitle: "Critical changes pass through traceable, role-enforced API boundaries.",
+            title: "API-driven administration",
+            subtitle: "Role-enforced APIs handle critical administrative changes.",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "Privileged actions passed through role-enforced APIs with consistent validation, predictable side effects, and clear logging.",
+                    text: "Privileged actions use permission checks, consistent validation, and logged updates.",
                   },
                 ],
               },
@@ -2913,13 +3055,13 @@ const codestreamSections = [
                 children: [
                   {
                     type: "li",
-                    children: [{ type: "text", text: "No hidden state changes" }],
+                    children: [{ type: "text", text: "Record state changes" }],
                   },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Consistent privilege validation" }],
+                    children: [{ type: "text", text: "Validate privileges consistently" }],
                   },
-                  { type: "li", children: [{ type: "text", text: "Full action logging" }] },
+                  { type: "li", children: [{ type: "text", text: "Log administrative updates" }] },
                 ],
               },
               {
@@ -2927,7 +3069,7 @@ const codestreamSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Administrative actions followed the same system rules as everyday workflows.",
+                    text: "All administrative operations follow the same API contract as ordinary workflows.",
                   },
                 ],
               },
@@ -2945,35 +3087,34 @@ const codestreamSections = [
   {
     id: "curriculum-builder",
     icon: "file-text",
-    title: "Curriculum Builder",
-    subtitle:
-      "A modular system for creating and reusing courses, units, lessons, and resources across organizations.",
+    title: "Curriculum builder",
+    subtitle: "Create and reuse courses, units, lessons, and resources across organizations.",
     isScroller: true,
     blocks: [
       {
         id: "cb-problem",
         type: BlockType.RICH_TEXT,
-        title: "Challenge: Curriculum Duplication and Drift",
+        title: "Keeping reusable curriculum consistent",
         content: [
           {
             type: "p",
             children: [
               {
                 type: "text",
-                text: "As adoption grew, we needed a better curriculum model. Teachers and content teams had to assemble courses from reusable units and lessons instead of recreating content per classroom.",
+                text: "As more schools joined, teachers and content teams needed to build courses from shared units and lessons without recreating the same material for each classroom.",
               },
             ],
           },
           {
             type: "p",
             children: [
-              { type: "text", text: "We also needed a clean separation between " },
+              { type: "text", text: "We also needed to separate " },
               { type: "em", text: "curriculum design" },
               { type: "text", text: " and " },
               { type: "em", text: "classroom delivery" },
               {
                 type: "text",
-                text: ". A course can be taught across multiple organizations, each with customized resources or presentation, without breaking underlying lesson templates.",
+                text: ". A course could be taught across several organizations, with customized resources or presentation while retaining the underlying lesson templates.",
               },
             ],
           },
@@ -2982,16 +3123,14 @@ const codestreamSections = [
             children: [
               {
                 type: "li",
-                children: [
-                  { type: "text", text: "Reuse lessons across courses without duplication" },
-                ],
+                children: [{ type: "text", text: "Reuse lessons across courses" }],
               },
               {
                 type: "li",
                 children: [
                   {
                     type: "text",
-                    text: "Allow org-specific extensions without corrupting templates",
+                    text: "Attach organization-specific resources while protecting templates",
                   },
                 ],
               },
@@ -3000,7 +3139,7 @@ const codestreamSections = [
                 children: [
                   {
                     type: "text",
-                    text: "Enable fast assembly of courses, units, and lesson sequences",
+                    text: "Assemble courses from units and lessons",
                   },
                 ],
               },
@@ -3012,7 +3151,7 @@ const codestreamSections = [
               { type: "inlineIcon", icon: "📚" },
               {
                 type: "text",
-                text: " Curriculum needed to behave like modular building blocks, not copy-pasted pages.",
+                text: " I wanted curriculum to be built from reusable course and lesson records.",
               },
             ],
           },
@@ -3022,7 +3161,7 @@ const codestreamSections = [
       {
         id: "cb-solution",
         type: BlockType.RICH_TEXT,
-        title: "Solution: Modular Curriculum Builder",
+        title: "Designing the modular curriculum builder",
         content: [
           {
             type: "p",
@@ -3031,18 +3170,18 @@ const codestreamSections = [
               { type: "strong", text: "Curriculum Builder" },
               {
                 type: "text",
-                text: " that allows authorized users to compose courses from modular pieces. The structure is intentionally simple and scalable:",
+                text: " that lets authorized users assemble courses from reusable components. The model has three main levels.",
               },
             ],
           },
           {
             type: "ol",
             children: [
-              { type: "li", children: [{ type: "text", text: "Courses contain Units" }] },
-              { type: "li", children: [{ type: "text", text: "Units contain Lessons" }] },
+              { type: "li", children: [{ type: "text", text: "Courses contain units" }] },
+              { type: "li", children: [{ type: "text", text: "Units contain lessons" }] },
               {
                 type: "li",
-                children: [{ type: "text", text: "Lessons can have attached Resources" }],
+                children: [{ type: "text", text: "Lessons can include attached resources" }],
               },
             ],
           },
@@ -3051,7 +3190,7 @@ const codestreamSections = [
             children: [
               {
                 type: "text",
-                text: "After a lesson joined a course, organizations could add resources or adjust metadata without changing the base template. That separation supported reuse while allowing organization-specific customization.",
+                text: "After a lesson was added to a course, organizations could attach resources or update metadata independently of the base template.",
               },
             ],
           },
@@ -3060,16 +3199,16 @@ const codestreamSections = [
             children: [
               {
                 type: "text",
-                text: "A dedicated curriculum dashboard lets authorized users browse courses, units, and lessons in their active organization. Adding a lesson uses a searchable RSuite table picker, reinforcing that lessons are ",
+                text: "A dedicated dashboard lets authorized users browse courses, units, and lessons in their active organization. I used a searchable RSuite table picker so instructors could find ",
               },
-              { type: "em", text: "reusable assets" },
-              { type: "text", text: " rather than one-off copies." },
+              { type: "em", text: "reusable lessons" },
+              { type: "text", text: " already in the library." },
             ],
           },
           {
             type: "pre",
             language: "txt",
-            text: `Lesson Template + Org Extensions → Course Assembly\nReuse without duplication → Update once, teach many`,
+            text: "Lesson template\n+ Organization resources\n→ Assemble course\n→ Reuse in classrooms",
           },
           {
             type: "blockquote",
@@ -3077,7 +3216,7 @@ const codestreamSections = [
               { type: "inlineIcon", icon: "📚" },
               {
                 type: "text",
-                text: " I treated curriculum like composable building blocks, not static pages.",
+                text: " The curriculum model lets content teams assemble a course from existing lessons.",
               },
             ],
           },
@@ -3086,7 +3225,7 @@ const codestreamSections = [
       {
         id: "cb-screenshots",
         type: BlockType.IMAGE_GALLERY,
-        title: "Curriculum Screens",
+        title: "Curriculum builder screenshots",
         items: [
           imgObj.org_library,
           imgObj.org_myContent,
@@ -3097,22 +3236,21 @@ const codestreamSections = [
       {
         id: "cb-benefits",
         type: BlockType.CARD_GRID,
-        title: "Feature Benefits",
-        subtitle:
-          "The Curriculum Builder’s modular design and centralized management provided clear benefits for content teams, instructors, and students.",
+        title: "Curriculum features",
+        subtitle: "Tools for content teams to assemble lessons and instructors to deliver courses.",
         icon: "heart",
         items: [
           {
             id: "cb-b-reusable-curriculum",
             icon: "map",
-            title: "Reusable Curriculum Architecture",
+            title: "Reusable course structure",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "Treats curriculum as a reusable system asset rather than disposable classroom content.",
+                    text: "Courses and units reference reusable lesson records.",
                   },
                 ],
               },
@@ -3121,37 +3259,40 @@ const codestreamSections = [
                 children: [
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Shared lessons and units across courses" }],
+                    children: [{ type: "text", text: "Share lessons and units across courses" }],
                   },
                   {
                     type: "li",
-                    children: [
-                      { type: "text", text: "No content duplication across organizations" },
-                    ],
+                    children: [{ type: "text", text: "Reuse shared content across organizations" }],
                   },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Improvements propagate intentionally" }],
+                    children: [{ type: "text", text: "Apply template improvements deliberately" }],
                   },
                 ],
               },
               {
                 type: "blockquote",
-                children: [{ type: "text", text: "Design once. Deploy many times." }],
+                children: [
+                  {
+                    type: "text",
+                    text: "Content teams can maintain a lesson used in several courses.",
+                  },
+                ],
               },
             ],
           },
           {
             id: "cb-b-separation-of-concerns",
             icon: "tile",
-            title: "Separation of Concerns",
+            title: "Authoring and delivery",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "Decouples curriculum authoring from classroom delivery.",
+                    text: "Curriculum authoring is separate from classroom delivery.",
                   },
                 ],
               },
@@ -3161,19 +3302,19 @@ const codestreamSections = [
                   {
                     type: "li",
                     children: [
-                      { type: "text", text: "Content teams focus on instructional quality" },
+                      { type: "text", text: "Content teams can develop instructional materials" },
                     ],
                   },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Instructors focus on live teaching" }],
+                    children: [{ type: "text", text: "Instructors can focus on teaching" }],
                   },
                   {
                     type: "li",
                     children: [
                       {
                         type: "text",
-                        text: "Organizations attach resources without changing base lessons",
+                        text: "Organizations can attach resources to shared lessons",
                       },
                     ],
                   },
@@ -3181,21 +3322,26 @@ const codestreamSections = [
               },
               {
                 type: "blockquote",
-                children: [{ type: "text", text: "Keep structure separate from delivery." }],
+                children: [
+                  {
+                    type: "text",
+                    text: "Teachers can customize delivery while content teams manage the underlying curriculum.",
+                  },
+                ],
               },
             ],
           },
           {
             id: "cb-b-centralized-management",
             icon: "target",
-            title: "Centralized Management",
+            title: "Curriculum management",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "Provides a unified dashboard for browsing, attaching, and managing curriculum assets.",
+                    text: "The curriculum dashboard is used to browse, attach, and manage course materials.",
                   },
                 ],
               },
@@ -3204,22 +3350,25 @@ const codestreamSections = [
                 children: [
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Clear visibility into course structure" }],
+                    children: [{ type: "text", text: "Review course structure" }],
                   },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Reduces informal content dependency" }],
+                    children: [{ type: "text", text: "Find shared content through the library" }],
                   },
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Prevents orphaned or repeated lessons" }],
+                    children: [{ type: "text", text: "Avoid orphaned or duplicate lessons" }],
                   },
                 ],
               },
               {
                 type: "blockquote",
                 children: [
-                  { type: "text", text: "Centralize visibility to reduce structural drift." },
+                  {
+                    type: "text",
+                    text: "The dashboard gives content teams one place to see how courses are assembled.",
+                  },
                 ],
               },
             ],
@@ -3227,14 +3376,14 @@ const codestreamSections = [
           {
             id: "cb-b-efficiency-gains",
             icon: "building",
-            title: "Operational Efficiency",
+            title: "Course setup",
             content: [
               {
                 type: "p",
                 children: [
                   {
                     type: "text",
-                    text: "Reduces manual course setup and enables controlled propagation of updates.",
+                    text: "Reusing course material reduces manual setup and makes shared updates easier to manage.",
                   },
                 ],
               },
@@ -3243,20 +3392,18 @@ const codestreamSections = [
                 children: [
                   {
                     type: "li",
-                    children: [{ type: "text", text: "Single-source content updates" }],
+                    children: [{ type: "text", text: "Update the shared source material" }],
                   },
                   {
                     type: "li",
-                    children: [
-                      { type: "text", text: "Lower onboarding overhead for new organizations" },
-                    ],
+                    children: [{ type: "text", text: "Reduce setup work for new organizations" }],
                   },
                   {
                     type: "li",
                     children: [
                       {
                         type: "text",
-                        text: "Scales without proportional administrative growth",
+                        text: "Reuse the same content management process as programs grow",
                       },
                     ],
                   },
@@ -3264,7 +3411,12 @@ const codestreamSections = [
               },
               {
                 type: "blockquote",
-                children: [{ type: "text", text: "Efficiency compounds as the system scales." }],
+                children: [
+                  {
+                    type: "text",
+                    text: "Additional organizations can use the existing course and lesson library.",
+                  },
+                ],
               },
             ],
           },

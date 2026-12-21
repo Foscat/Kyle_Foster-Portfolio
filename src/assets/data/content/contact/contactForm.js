@@ -1,8 +1,7 @@
 /**
  * @module src\assets\data\content\contact\contactForm
  * @file contactForm.js
- * @description JSDoc schema contract for CMS-driven FormBlock configuration.
- * This file exports a sample form schema that can be used to render a contact form using the FormBlock component. The schema includes various field types, validation rules, and conditional rendering logic to demonstrate the flexibility of the FormBlock system.
+ * @description Contact form configuration with field validation and conditional callback details.
  * @author Foscat
  */
 
@@ -22,7 +21,7 @@ export function requiresPhoneContact(values = {}) {
 
 export const contactForm = {
   id: "contact-form",
-  title: "Get in Touch",
+  title: "Send me a message",
   submitLabel: "Send message",
   resetLabel: "Reset",
   fields: [
@@ -131,7 +130,7 @@ export const contactForm = {
       name: "message",
       type: FIELD_TYPES.TEXTAREA,
       label: "Project details",
-      placeholder: "Tell me about the project, goals, timeline, and any requirements.",
+      placeholder: "Tell me about the role or project, your goals, and how I can help.",
       defaultValue: "",
       required: true,
       componentProps: {

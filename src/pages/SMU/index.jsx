@@ -46,7 +46,7 @@ const Smu = () => {
         <UnifiedNavigation activePage={smu.url} pageUrl={smu.url} sections={smu.sections} />
         <PageHeader
           title={smu.title}
-          subTitle={smu.description}
+          subTitle={smu.headerDescription}
           timespan={smu.timespan}
           jobTitle={smu.jobTitle}
           tech={smu.tech}

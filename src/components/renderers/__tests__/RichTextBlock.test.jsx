@@ -5,6 +5,7 @@
  */
 
 import { screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
 import { renderWithProviders } from "tests/renderWithProviders";
@@ -52,5 +53,24 @@ describe("RichTextBlock", () => {
 
     expect(screen.getAllByRole("region", { name: /overview/i }).length).toBeGreaterThan(0);
     expect(await screen.findByText(/hello world/i)).toBeInTheDocument();
+  });
+
+  /**
+   * @description Verifies that a preformatted example is accessible through sequential keyboard navigation.
+   */
+  it("allows keyboard users to focus preformatted examples for scrolling", async () => {
+    const user = userEvent.setup();
+    renderWithProviders(
+      <RichTextBlock content={[{ type: "pre", language: "txt", text: "Save → Review project" }]} />
+    );
+
+    const example = await screen.findByText(
+      (_text, element) => element?.textContent === "Save → Review project",
+      { selector: "pre" }
+    );
+    expect(example).toHaveClass("code-block");
+    expect(example).toHaveAttribute("tabindex", "0");
+    await user.tab();
+    expect(example).toHaveFocus();
   });
 });

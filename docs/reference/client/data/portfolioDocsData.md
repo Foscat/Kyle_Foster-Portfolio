@@ -6,7 +6,7 @@
 
 ## src\\assets\\data\\content\\portfolioDocs
 
-src\assets\data\content\portfolioDocs module.
+Documentation catalog and public reference summaries for portfolio contributors.
 
 ### portfolioDocsMeta
 

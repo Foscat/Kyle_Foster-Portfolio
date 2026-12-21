@@ -52,7 +52,7 @@ describe("page summary metadata", () => {
     const techLabels = tech.map(({ label }) => label);
 
     expect(headerDescription).toBe(
-      "Modular platform engineering, developer tooling, operational products, and the shared STE design system."
+      "I build configurable business platforms, developer tools, and the shared interface libraries that support STE's products."
     );
     expect(headerDescription.length).toBeLessThan(description.length);
     expect(pageSummaryMetas.SandersonTechnologyEnterprises.techLabel).toBe("Focus Areas");

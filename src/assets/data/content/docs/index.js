@@ -72,17 +72,17 @@ const docsSections = [
       createReferenceBlock({
         key: "components",
         title: "Feature Components",
-        intro: "Generated module docs for feature-level React components.",
+        intro: "JSDoc references for React components that support portfolio features.",
       }),
       createReferenceBlock({
         key: "layout",
         title: "Layout Components",
-        intro: "Generated module docs for shared layout and section framing components.",
+        intro: "References for shared page, section, and layout components.",
       }),
       createReferenceBlock({
         key: "ui",
         title: "UI Components",
-        intro: "Generated module docs for reusable controls, cards, and UI primitives.",
+        intro: "References for reusable controls, cards, and interface elements.",
       }),
     ],
   },
@@ -99,12 +99,12 @@ const docsSections = [
       createReferenceBlock({
         key: "navigation",
         title: "Navigation Components",
-        intro: "Generated module docs for page navigation, section navigation, and scroll helpers.",
+        intro: "References for route navigation, section navigation, and scrolling.",
       }),
       createReferenceBlock({
         key: "renderers",
         title: "Renderer Components",
-        intro: "Generated module docs for data-driven content blocks and markdown rendering.",
+        intro: "References for content-block renderers and Markdown rendering.",
       }),
     ],
   },
@@ -121,12 +121,12 @@ const docsSections = [
       createReferenceBlock({
         key: "pages",
         title: "Pages",
-        intro: "Generated module docs for route-level page composition.",
+        intro: "References for route-level pages and their composition.",
       }),
       createReferenceBlock({
         key: "data",
         title: "Data and Content",
-        intro: "Generated module docs for content registries, metadata, and page source data.",
+        intro: "References for content registries, metadata, and page source data.",
       }),
     ],
   },
@@ -143,17 +143,17 @@ const docsSections = [
       createReferenceBlock({
         key: "hooks",
         title: "Hooks",
-        intro: "Generated module docs for shared React hooks.",
+        intro: "References for shared React hooks.",
       }),
       createReferenceBlock({
         key: "context",
         title: "Context",
-        intro: "Generated module docs for context providers and app-wide state surfaces.",
+        intro: "References for application context providers and shared state.",
       }),
       createReferenceBlock({
         key: "types",
         title: "Types",
-        intro: "Generated module docs for shared UI and navigation data contracts.",
+        intro: "References for UI, navigation, and data contracts.",
       }),
     ],
   },
@@ -170,17 +170,17 @@ const docsSections = [
       createReferenceBlock({
         key: "tests",
         title: "Test Helpers",
-        intro: "Generated module docs for shared unit and integration test helpers.",
+        intro: "References for unit and integration test helpers.",
       }),
       createReferenceBlock({
         key: "scripts",
         title: "Scripts",
-        intro: "Generated module docs for build, docs, diagrams, and quality scripts.",
+        intro: "References for build, documentation, diagram, and quality scripts.",
       }),
       createReferenceBlock({
         key: "playwright",
         title: "Playwright Fixtures",
-        intro: "Generated module docs for browser-test fixture support files.",
+        intro: "References for Playwright fixtures and browser-test helpers.",
       }),
     ],
   },
@@ -202,9 +202,9 @@ const docsSections = [
       {
         id: "docs-dev-guides-content",
         type: BlockType.MARKDOWN_DOCS,
-        title: "Developer Guide Docs",
+        title: "Developer guides",
         intro:
-          "Hand-authored guides for testing discipline, diagram standards, rich text authoring, and scripts/tooling maintenance.",
+          "Guides for writing tests and diagrams, authoring rich text, and maintaining project scripts.",
         docSlugs: [
           "diagram-guidelines",
           "richtext-author-guidelines",

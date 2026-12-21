@@ -9,7 +9,7 @@ export default {
     id: "codestream",
     title: "CodeStream Online Studio",
     description:
-      "At CodeStream Studios LLC, I was the sole frontend engineer for a React learning platform used by students, teachers, and administrators. I turned product ideas into shipped features, established the frontend architecture, and supported releases through bug fixing, documentation, and testing. Working on a lean team strengthened my ability to balance speed, ownership, and long-term maintainability.",
+      "At CodeStream Studios LLC, I was the sole frontend engineer for a React learning platform used by students, teachers, and administrators. I established the frontend architecture, built product features, fixed issues, wrote documentation, and supported releases on a small team.",
     jobTitle: "Senior Frontend Engineer",
     timespan: "2019 - 2025",
     url: "https://codestreamonlinestudio.com",
@@ -31,7 +31,7 @@ export default {
     id: "nodemailer",
     title: "Nodemailer Microservice",
     description:
-      "A Nodemailer-powered email microservice that gives websites a simple way to send contact-form messages without heavy custom setup. It accepts a straightforward payload with sender details and message content, making it quick to integrate into small business and portfolio sites.",
+      "I built a Nodemailer email microservice so websites could send contact-form messages through a simple request containing sender information and message content.",
     jobTitle: "Software Engineer",
     timespan: "1 hour",
     tech: ["Node.js", "Express.js", "Nodemailer", "Render"],
@@ -42,7 +42,7 @@ export default {
     id: "menOfHan",
     title: "Men of Han Models",
     description:
-      'A subscription-based modeling site for a premium male talent brand signed to "Han Modeling." Visitors can browse public photos, while registered users can purchase tiers that unlock additional content and account-level access.',
+      "I built a subscription-based modeling website for Han Modeling's male talent brand. Visitors could browse public photos and registered members could purchase tiers that provided access to additional content.",
     jobTitle: "MERN Stack Developer",
     tech: [
       "React",
@@ -64,7 +64,7 @@ export default {
     url: "The site is offline because hosting is no longer active.",
     repo: "The repository is no longer public.",
     description:
-      "A business website where customers could review services, browse job-site photos, and quickly find contact details, email links, and social media channels for Emergency Air Service.",
+      "I built a website for Emergency Air Services where customers could view services, browse job-site photos, and find contact details and social links.",
     jobTitle: "MERN Stack Developer",
     tech: ["MongoDB", "Express.js", "React.js", "Node.js", "Mobile-First Design"],
     images: [],
@@ -73,7 +73,7 @@ export default {
     id: "hackathon",
     title: "Daimler Trucking Hackathon: Tech Assist / Reinforce",
     description:
-      "This winning hackathon project was built for Daimler to support technicians maintaining fleet vehicles. The app guided mechanics through repair procedures with hands-free voice interaction, searched model-specific service information, and converted XML repair documentation into usable steps. It also captured timing and feedback data so process improvements could be based on real shop-floor activity.",
+      "Our team built the winning Daimler hackathon prototype to help fleet technicians follow repair procedures hands-free. It searched model-specific service information, parsed XML repair documentation into spoken steps, and captured timing and feedback data while technicians worked.",
     tech: [
       "React.js",
       "React Native",
@@ -94,14 +94,14 @@ export default {
       {
         id: "h1",
         title: "Building with the team during the hackathon",
-        alt: "Photo of me and the Reinforce team working together in our hackathon project room.",
+        alt: "Kyle Foster and Team Reinforce working together during the hackathon",
         src: "../images/hackathon/focus.jpg",
         caption: "",
       },
       {
         id: "h2",
         title: "Demonstrating voice parsing for the search flow",
-        alt: "Photo of me showing the team how the voice-to-text flow identified search variables.",
+        alt: "Kyle Foster demonstrating how the voice-to-text flow identifies search keywords",
         src: "../images/hackathon/chat-botting.jpg",
         caption: "",
       },
@@ -118,7 +118,7 @@ export default {
     id: "layout-style-css",
     title: "Layout Style CSS",
     description:
-      "Layout Style CSS is the layout layer in my UI bundle. It packages reusable wrappers, sections, stacks, grids, sidebars, spacing utilities, and switchable layout personalities while leaving theme paint to ui-style-kit-css and interaction states to interactive-surface-css.",
+      "I built Layout Style CSS as the responsive layout layer in the STE interface system. It provides reusable wrappers, sections, stacks, grids, sidebars, spacing utilities, and switchable layout personalities. ui-style-kit-css provides themes, and interactive-surface-css handles interaction states.",
     jobTitle: "CSS Library Author",
     timespan: "2026",
     tech: ["CSS", "Design Systems", "Responsive Layout", "npm", "GitHub Pages"],
@@ -138,7 +138,7 @@ export default {
     id: "greenhouse",
     title: "Greenhouse Climate Controller",
     description:
-      "The Greenhouse Climate Controller solved a practical problem for a friend who needed more consistent greenhouse conditions. Built in Python for a Raspberry Pi Zero, the system monitored the environment and controlled connected devices so temperature and humidity could stay within target ranges without constant manual adjustment.",
+      "I built the Greenhouse Climate Controller for a friend who needed more consistent growing conditions. A Raspberry Pi Zero running Python monitored temperature and humidity and controlled connected equipment using the configured target ranges.",
     jobTitle: "Software Developer",
     timespan: "1 day",
     tech: ["Python", "Raspberry Pi Sense HAT", "IoT", "Custom Hardware"],
@@ -151,7 +151,7 @@ export default {
         alt: "Greenhouse climate control board",
         src: "../images/sideProjects/greenhouse-controls.jpg",
         caption:
-          'Temperature and humidity sensors send data to a central Raspberry Pi controller. Relay-controlled outlets manage heaters, fans, humidifiers, dehumidifiers, vents, and lighting. Three profiles, "Veg," "Flower," and "Final Flower," adjust target ranges for different growth stages. My father helped with soldering and wiring, making this a practical collaborative automation project.',
+          "Temperature and humidity sensors feed readings into the Raspberry Pi. Relay-controlled outlets manage heaters, fans, humidifiers, dehumidifiers, vents, and lighting. Three profiles called Veg, Flower, and Final Flower define target ranges for different stages of growth. My father helped with the soldering and wiring.",
       },
       {
         id: "g2",
@@ -166,7 +166,7 @@ export default {
     id: "d20",
     title: "D20 King",
     description:
-      'This app addresses common planning challenges for Dungeon Masters in tabletop role-playing games, especially Dungeons & Dragons. Built from my "MERN App Template with BCrypt," the project grew into a tool for campaign planning, note organization, and story development. While many tools are designed for players, "D20 King" focuses on Dungeon Masters and authors building custom adventures.',
+      "I built D20 King for Dungeon Masters planning tabletop role-playing games, particularly Dungeons & Dragons. Starting with my MERN App Template with BCrypt, I developed campaign planning, organized notes, and structured story development.",
     jobTitle: "Software Engineer",
     timespan: "1 year",
     url: "",
@@ -178,14 +178,15 @@ export default {
         alt: "Screenshot of the D20 tabletop campaign creator website",
         src: "../images/sideProjects/d20-dashboard.png",
         caption:
-          '"D20 King" uses modular architecture inspired by the collaborative structure of GitHub repositories. Each "Storybook" acts as a storytelling container made up of "Acts" and "Rooms" that can hold characters, locations, opponents, and treasures. The system helps Dungeon Masters build organized worlds for long-form campaigns.',
+          "I drew inspiration from the collaborative structure of GitHub repositories. Each Storybook contains Acts and Rooms that organize characters, locations, opponents, and treasures for a longer campaign.",
       },
     ],
   },
   SMU_1: {
     id: "gifFreak",
     title: "Gif Freak",
-    description: `"Gif Freak" is a dynamic website I built during my time at SMU. Deployed on GitHub Pages, it shows early practice with HTML, JavaScript, jQuery, and AJAX by using the Giphy API to fetch and display GIFs from user input. The app includes predefined buttons, lets users add their own, and renders up to 10 matching GIFs for each search term. The code is simple by my current standards, but this project was one of the first that made software development feel genuinely creative.`,
+    description:
+      "I built Gif Freak during my time at SMU. Using HTML, JavaScript, jQuery, AJAX, and the Giphy API, it displays up to 10 GIFs for a search term. Users can choose a preset search or add their own. I deployed it to GitHub Pages.",
     jobTitle: "Student Developer",
     timespan: "3 days",
     tech: ["HTML", "CSS", "jQuery", "AJAX", "Third-Party APIs"],
@@ -205,7 +206,7 @@ export default {
     id: "StockMemer",
     title: "Stock Memer",
     description:
-      '"Stock Memer" was my first group project at SMU and an early lesson in collaborative product development. The app let users view real-time stock data for Nasdaq companies, review key company details, and create memes tied to individual stocks. Memes and stock associations were stored in Firebase. Although the meme generator integration no longer works because the API key expired, the project still reflects teamwork and early experience connecting APIs, data storage, and interactive UI behavior.',
+      "Stock Memer was my first group project at SMU. It used live stock data to show Nasdaq company information and let users create memes tied to individual stocks. Memes and their stock associations were saved in Firebase. The meme generator integration no longer works because its API key expired.",
     url: "The deployed version is no longer active.",
     repo: "https://github.com/Foscat/Stock-Memer",
     jobTitle: "JavaScript Developer",
@@ -226,7 +227,7 @@ export default {
         alt: "Screenshot of the Stock Memer website",
         src: "../images/smu/stock-memer.png",
         caption:
-          'In this project, I focused primarily on API and database integration, while my teammates handled interface design and graph generation. "Stock Memer" captures an important early stage of my growth as a developer because it combined technical implementation with real team coordination.',
+          "I worked primarily on API and database integration, while my teammates handled the interface and graph generation.",
       },
     ],
   },
@@ -234,7 +235,7 @@ export default {
     id: "scion",
     title: "Scion Matches",
     description:
-      '"Scion Matches" was my final project at SMU and one of the first times I built software around a nuanced human process rather than a simple utility. The platform aimed to improve matching between Intended Parents and Gestational Carriers by collecting detailed survey responses and using a custom scoring algorithm to identify strong compatibility. I built the matching logic that compared responses, generated scores, and supported more confident connection requests.',
+      "Scion Matches was my capstone project at SMU. We built a platform to help match Intended Parents and Gestational Carriers using survey responses. I developed the compatibility algorithm that compared responses and produced weighted scores to help users decide whom to connect with.",
     url: "The deployed version is no longer active.",
     repo: "https://github.com/justinkunz/scion/tree/master",
     jobTitle: "JavaScript Developer",

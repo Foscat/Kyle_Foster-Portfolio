@@ -10,6 +10,10 @@
 - Reworked the Interface System case study and refreshed the homepage, project summaries, and search and social metadata.
 - Refined the homepage search title and description around Kyle's senior React and TypeScript engineering and platform architecture. Added readable case-study sections, direct evidence links, and resume access to the generated static route HTML.
 - Refined structured profile data and canonical sitemap verification, including article authorship, breadcrumb metadata, and noindex handling for diagnostic and missing pages.
+- Replaced the three professional portraits with Kyle's updated PNG originals and color-faithful, web-optimized copies. Refreshed the homepage portrait, structured profile image, and social-sharing card.
+- Revised public headings, case-study narratives, diagram descriptions, image captions, documentation introductions, and contact copy to reflect Kyle's professional voice. Updated the shared static SEO content and page modification dates.
+- Adjusted the mobile portrait crop and shared page, section, accordion, and documentation heading widths so the revised content remains readable on narrow phones.
+- Shortened CodeStream workflow examples and made preformatted code blocks accessible through keyboard navigation.
 
 ### STE interface
 
