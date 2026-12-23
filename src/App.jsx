@@ -19,6 +19,7 @@ const Home = lazy(() => import("pages/Home"));
 const CodeStream = lazy(() => import("pages/CodeStream"));
 const SandersonTechnologyEnterprises = lazy(() => import("pages/SandersonTechnologyEnterprises"));
 const InterfaceSystem = lazy(() => import("pages/InterfaceSystem"));
+const VideoWatch = lazy(() => import("pages/VideoWatch"));
 const SideProjects = lazy(() => import("pages/SideProjects"));
 const Hackathon = lazy(() => import("pages/Hackathon"));
 const Smu = lazy(() => import("pages/SMU"));
@@ -78,6 +79,8 @@ export default function App() {
                 element={<SandersonTechnologyEnterprises />}
               />
               <Route path="/interface-system" element={<InterfaceSystem />} />
+              <Route path="/videos/digital-creator-system" element={<VideoWatch />} />
+              <Route path="/videos/salvage-yard-system" element={<VideoWatch />} />
               <Route path="/side-projects" element={<SideProjects />} />
               <Route path="/hackathon" element={<Hackathon />} />
               <Route path="/smu" element={<Smu />} />

@@ -4,6 +4,7 @@
 
 ### Portfolio and content
 
+- Added dedicated DCS and SYS watch pages with prominent native players, extracted poster images, stable media URLs, and matching `VideoObject` data in the initial HTML and React head. Extended the canonical sitemap with video entries and generated robots.txt from the same site origin. Preserved the videos' original public publication date and added discovery links from the STE case study.
 - Redesigned the portfolio around a STE-powered interface, with a clearer introduction, flagship work, project archive, resume actions, and a consolidated contact experience.
 - Updated the STE case study with the modern Sanderson Technology Enterprises logo and verified SDK, Core, shared-module, operational-product, and interface-system work.
 - Updated the HTML resume to reflect STE work beginning in 2025 and the Founder & Product Engineer role from May 2026. The downloadable PDF is the original December 2026 master supplied by Kyle.

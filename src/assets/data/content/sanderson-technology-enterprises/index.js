@@ -5,8 +5,7 @@
  */
 
 import { BlockType, PageRoute } from "types/ui.types.js";
-import contentCreatorPlatformPromo from "assets/videos/ste/content-creator-platform-promo.mp4";
-import scrapYardSystemPromo from "assets/videos/ste/salvage-yard-system-promo.mp4";
+import { PRODUCT_VIDEOS } from "../../productVideos.js";
 import diagrams from "./diagrams.js";
 import { STE_CASE_COPY } from "../portfolioCopy.js";
 
@@ -371,7 +370,7 @@ const sandersonTechnologyEnterprisesSections = [
             children: [
               {
                 type: "text",
-                  text: "I built DCS as a white-label product so each creator brand can configure its own presentation and operations while reusing the same CMS foundation.",
+                text: "I built DCS as a white-label product so each creator brand can configure its own presentation and operations while reusing the same CMS foundation.",
               },
             ],
           },
@@ -382,12 +381,14 @@ const sandersonTechnologyEnterprisesSections = [
         id: "ste-content-creator-platform-video",
         title: "Digital Creator System demonstration",
         type: BlockType.VIDEO,
-        src: contentCreatorPlatformPromo,
+        src: PRODUCT_VIDEOS.dcs.src,
+        poster: PRODUCT_VIDEOS.dcs.poster,
+        watchPage: PRODUCT_VIDEOS.dcs.path,
         mimeType: "video/mp4",
         caption:
           "A walkthrough of branded discovery, member access, protected content, and creator operations.",
         ariaLabel: "Digital Creator System product demonstration",
-        captionSrc: "/media/digital-creator-system.en.vtt",
+        captionSrc: PRODUCT_VIDEOS.dcs.captionSrc,
       },
       {
         id: "ste-content-creator-platform-link",
@@ -454,21 +455,14 @@ const sandersonTechnologyEnterprisesSections = [
         id: "ste-scrap-yard-system-video",
         title: "Salvage Yard System demonstration",
         type: BlockType.VIDEO,
-        src: scrapYardSystemPromo,
+        src: PRODUCT_VIDEOS.sys.src,
+        poster: PRODUCT_VIDEOS.sys.poster,
+        watchPage: PRODUCT_VIDEOS.sys.path,
         mimeType: "video/mp4",
         caption:
           "A walkthrough of searchable inventory, customer ordering, worker queues, and yard operations.",
         ariaLabel: "Salvage Yard System product demonstration",
-        transcript: [
-          "0:04 - Modernize yard operations while retaining established workflows. The STE identity appears against a dark backdrop.",
-          "0:18 - Valuable inventory can be difficult to find through phone calls and manual walk checks.",
-          "0:36 - Existing inventory sheets can become a searchable, branded e-commerce catalog.",
-          "0:55 - Buyers can find parts by vehicle, part, condition, color, location, availability, and price.",
-          "1:16 - Customer reservations and orders flow into organized work for staff at the yard.",
-          "1:36 - The owner dashboard presents search demand, inventory movement, sales activity, and workflow performance.",
-          "1:52 - The platform adapts to yard branding, CSV/XLSX data imports, English and US-Spanish customer journeys, inventory controls, team roles, and future expansion.",
-          "2:06 - STE invites operators to schedule a modernization consultation around their own workflows.",
-        ],
+        transcript: PRODUCT_VIDEOS.sys.outline,
       },
       {
         id: "ste-scrap-yard-system-focus",

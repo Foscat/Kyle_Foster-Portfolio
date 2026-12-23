@@ -5,7 +5,7 @@
  */
 
 import assert from "node:assert/strict";
-import { access, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { access, cp, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -118,6 +118,32 @@ test("createSitemapXml includes only indexable registry routes", () => {
   assert.doesNotMatch(sitemap, /\/health/u);
 });
 
+test("product watch pages expose a playable video and matching video sitemap metadata without JavaScript", () => {
+  const sitemap = createSitemapXml(SEO_ROUTE_REGISTRY, SITE_ORIGIN);
+  for (const slug of ["digital-creator-system", "salvage-yard-system"]) {
+    const routeSeo = resolveRouteSeo(`/videos/${slug}`, SITE_ORIGIN);
+    assert.equal(routeSeo.indexable, true, `${slug}: watch page must be indexable`);
+    const html = renderRouteHtml(TEMPLATE, routeSeo);
+    const graph = buildStructuredData(routeSeo)["@graph"];
+    const video = graph.find((node) => node["@type"] === "VideoObject");
+    assert.ok(video, `${slug}: missing VideoObject`);
+    assert.equal(video.contentUrl, `${SITE_ORIGIN}/media/${slug}-demo.mp4`);
+    assert.equal(video.thumbnailUrl, `${SITE_ORIGIN}/media/${slug}-poster.jpg`);
+    assert.match(video.uploadDate, /^2026-08-03T08:42:24Z$/u);
+    assert.match(video.duration, /^PT[\d.]+S$/u);
+    assert.match(html, /<video\b[^>]*controls[^>]*poster=/u);
+    assert.ok(html.includes(`src="/media/${slug}-demo.mp4"`));
+    assert.ok(html.includes(`poster="/media/${slug}-poster.jpg"`));
+    assert.ok(html.indexOf("<video") < html.indexOf("<section"));
+    assert.ok(sitemap.includes(`<video:content_loc>${video.contentUrl}</video:content_loc>`));
+    assert.ok(sitemap.includes(`<video:thumbnail_loc>${video.thumbnailUrl}</video:thumbnail_loc>`));
+    assert.ok(
+      sitemap.includes(`<video:publication_date>${video.uploadDate}</video:publication_date>`)
+    );
+  }
+  assert.equal((sitemap.match(/<video:video>/gu) || []).length, 2);
+});
+
 test("source home metadata stays synchronized with the registry", async () => {
   const sourceHtml = await readFile(path.resolve("index.html"), "utf8");
   const home = resolveRouteSeo(PageRoute.HOME, SITE_ORIGIN);
@@ -166,6 +192,7 @@ test("generateSeoArtifacts creates indexable, health, and noindex fallback shell
 
   try {
     await writeFile(path.join(distDir, "index.html"), TEMPLATE, "utf8");
+    await cp(path.resolve("public/media"), path.join(distDir, "media"), { recursive: true });
     await generateSeoArtifacts({ distDir, siteOrigin: SITE_ORIGIN });
 
     const homeHtml = await readFile(path.join(distDir, "index.html"), "utf8");
@@ -185,6 +212,14 @@ test("generateSeoArtifacts creates indexable, health, and noindex fallback shell
     assert.match(notFoundHtml, /<h1>Page not found<\/h1>/u);
     assert.match(notFoundHtml, /noindex, nofollow/u);
     await assert.doesNotReject(() => validateSeoArtifacts({ distDir, siteOrigin: SITE_ORIGIN }));
+    const robots = await readFile(path.join(distDir, "robots.txt"), "utf8");
+    assert.match(robots, /Sitemap: https:\/\/kyle-foster\.com\/sitemap\.xml/u);
+    assert.doesNotMatch(robots, /Disallow:\s*\//u);
+    await rm(path.join(distDir, "media/salvage-yard-system-poster.jpg"));
+    await assert.rejects(
+      () => validateSeoArtifacts({ distDir, siteOrigin: SITE_ORIGIN }),
+      /missing public video asset \/media\/salvage-yard-system-poster\.jpg/u
+    );
   } finally {
     await rm(distDir, { recursive: true, force: true });
   }

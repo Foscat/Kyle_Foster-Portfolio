@@ -50,6 +50,8 @@ Reference docs:
 - `/codestream` - CodeStream case study
 - `/sanderson-technology-enterprises` - Sanderson Technology Enterprises case study
 - `/interface-system` - Published STE interface libraries
+- `/videos/digital-creator-system` - Digital Creator System watch page
+- `/videos/salvage-yard-system` - Salvage Yard System watch page
 - `/side-projects` - Side projects overview
 - `/hackathon` - Hackathon projects overview
 - `/smu` - Southern Methodist University case study
@@ -58,6 +60,33 @@ Reference docs:
 - `/privacy` - Visitor privacy details
 - `/health` - Runtime diagnostics panel (UI route)
 - `/**` - Not Found
+
+### Google and video indexing
+
+`src/assets/data/seoRouteRegistry.js` is the source for indexable routes, canonical metadata,
+static HTML, and `sitemap.xml`. The build also generates `robots.txt` with that sitemap's
+canonical origin. Diagnostic and missing pages remain `noindex` and stay out of the sitemap.
+
+`src/assets/data/productVideos.js` supplies both watch pages, the STE supporting embeds,
+`VideoObject` data, and the sitemap video extension. Public MP4 and poster URLs under
+`public/media/` remain stable across builds. The original videos first appeared in public
+commit `b2497fc32dbf1f094015277ca7623a4b300d6fc3` on August 3, 2026; the watch pages were added
+on December 23. Video durations are measured from those files, and posters are frames from
+the same videos. Update all of these facts together when replacing a video.
+
+Run `npm run build`, `npm run seo:check`, and `npm run seo:test` to check every generated page,
+the sitemap, crawler access, and shipped video assets. For rendered and JavaScript-disabled
+video checks, run:
+
+```sh
+PLAYWRIGHT_PRODUCTION_PREVIEW=true npx playwright test playwright/video-indexing.spec.ts
+```
+
+After deployment, confirm the submitted sitemap succeeds in Google Search Console and use
+URL Inspection to request indexing of the new watch pages and important case studies.
+Passing local and hosted checks establishes technical eligibility; Google controls crawling
+and indexing. This work does not use the Google Indexing API, which is not intended for
+ordinary portfolio pages or prerecorded videos.
 
 ## Environment Configuration
 

@@ -20,6 +20,31 @@
  * @type {Readonly<Record<string, RouteTestMappingEntry>>}
  */
 export const ROUTE_TEST_MAPPING = Object.freeze({
+  "/videos/digital-creator-system": {
+    vitest: [
+      {
+        file: "src/pages/VideoWatch/VideoWatch.test.jsx",
+        mustInclude: ["/videos/digital-creator-system"],
+      },
+    ],
+    playwright: [
+      {
+        file: "playwright/video-indexing.spec.ts",
+        mustInclude: ["/videos/digital-creator-system"],
+      },
+    ],
+  },
+  "/videos/salvage-yard-system": {
+    vitest: [
+      {
+        file: "src/pages/VideoWatch/VideoWatch.test.jsx",
+        mustInclude: ["/videos/salvage-yard-system"],
+      },
+    ],
+    playwright: [
+      { file: "playwright/video-indexing.spec.ts", mustInclude: ["/videos/salvage-yard-system"] },
+    ],
+  },
   "/": {
     vitest: [{ file: "src/pages/Home/Home.test.jsx", mustInclude: ["pageRoute: PageRoute.HOME"] }],
     playwright: [

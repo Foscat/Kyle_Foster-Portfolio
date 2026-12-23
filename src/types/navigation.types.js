@@ -58,6 +58,8 @@ export const PageRoute = Object.freeze({
   CODE_STREAM: "/codestream",
   HACKATHON: "/hackathon",
   SANDERSON_TECHNOLOGY_ENTERPRISES: "/sanderson-technology-enterprises",
+  DCS_VIDEO: "/videos/digital-creator-system",
+  SYS_VIDEO: "/videos/salvage-yard-system",
   INTERFACE_SYSTEM: "/interface-system",
   SIDE_PROJECTS: "/side-projects",
   EDUCATION: "/smu",

@@ -17,6 +17,8 @@ describe("VideoBlock", () => {
         title="Product demonstration"
         src="/promo.mp4"
         mimeType="video/mp4"
+        poster="/promo-poster.jpg"
+        watchPage="/videos/product-demo"
         caption="A concise product walkthrough."
         ariaLabel="Product demonstration video"
       />
@@ -28,10 +30,15 @@ describe("VideoBlock", () => {
     expect(video).toHaveAttribute("controls");
     expect(video).toHaveAttribute("playsinline");
     expect(video).toHaveAttribute("preload", "metadata");
+    expect(video).toHaveAttribute("poster", "/promo-poster.jpg");
     expect(video).not.toHaveAttribute("autoplay");
     expect(source).toHaveAttribute("src", "/promo.mp4");
     expect(source).toHaveAttribute("type", "video/mp4");
     expect(screen.getByText("A concise product walkthrough.")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /on its own page/i })).toHaveAttribute(
+      "href",
+      "/videos/product-demo"
+    );
   });
 
   it("renders nothing when the video source is missing", () => {
