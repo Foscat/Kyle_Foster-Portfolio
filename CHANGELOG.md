@@ -17,11 +17,12 @@
 
 ### STE interface
 
-- Composed the interface using STE-USK-React 2.5.0, Motion Style CSS 1.1.0, UI Style Kit CSS 2.9.0, UI Style Kit Icons 2.0.1, Layout Style CSS 3.2.3, and Interactive Surface CSS 1.7.3.
+- Composed the interface using STE-USK-React 2.5.1, Motion Style CSS 1.1.0, UI Style Kit CSS 2.9.1, UI Style Kit Icons 2.0.1, Layout Style CSS 3.2.3, and Interactive Surface CSS 1.7.3.
 - Expanded the compact appearance switcher to all 25 published palettes, 20 UI presets, and 20 layout personalities, with three density settings and three surface levels.
 - Restored labeled Theme and light/dark commands to the header and labeled shortcuts to the website drawer. Midnight Gold dark mode is the default, and former default profiles migrate once while customized preferences carry forward.
 - Added a visible Reset to default action in the appearance dialog. Separate accessibility overrides retain their selected settings.
 - Repaired filled action icon and link-label contrast, and added hover and keyboard-focus tooltips that stay outside the layout.
+- Adopted the shared CSS 2.9.1 action paint and icon sizing fixes and React 2.5.1 control artwork defaults. The portfolio retains its configured icon sizes, accessible action labels, and rendered contrast regressions across gradient backgrounds and compact controls.
 - Generated favicons for every palette in light, dark, and high-contrast modes. Adopted the published themed icon collection.
 - Improved accessible navigation, dialogs, responsive action sizing, fullscreen diagram exploration, route loading, and reduced-motion behavior.
 - Updated all 25 registered diagrams with detailed desktop flows and compact mobile overviews. Tablets use the overview, and fullscreen exploration can switch to the complete technical diagram without changing the inline view.
@@ -37,6 +38,7 @@
 
 ### Quality and security
 
+- Updated the HTML parsing dependency graph to hast-util-raw 9.2.2 and parse5 8.1.1 to remediate [GHSA-wp8c-jm64-5g84](https://github.com/advisories/GHSA-wp8c-jm64-5g84).
 - Updated React Router to 8.5.5, Vite to 8.4.4, and compatible testing, linting, and transitive dependencies to remediate the reported critical and high-severity advisories.
 - Upgraded Mermaid to 12.4.1, Mermaid CLI to 12.2.0, and Mermaid Parser to 2.0.1. A shared KaTeX 0.18.10 resolution remediates [GHSA-238p-pmpm-9mq7](https://github.com/advisories/GHSA-238p-pmpm-9mq7). The PNG renderer loads the installed Mermaid bundle.
 - Added explicit classic Dagre configuration, responsive label-size regressions, and a dedicated budget for the verified unused optional ELK asset while retaining the ordinary JavaScript and route payload limits.

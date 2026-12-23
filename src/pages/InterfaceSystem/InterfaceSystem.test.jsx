@@ -25,13 +25,13 @@ describe("InterfaceSystem", () => {
     expect(within(packageRegion).getByText("layout-style-css")).toBeVisible();
     expect(within(packageRegion).getByText("ui-style-kit-css")).toBeVisible();
     expect(within(packageRegion).getByText("v3.2.3")).toBeVisible();
-    expect(within(packageRegion).getByText("v2.9.0")).toBeVisible();
+    expect(within(packageRegion).getByText("v2.9.1")).toBeVisible();
     expect(within(packageRegion).getByText(/20 UI styles and 25 color schemes/iu)).toBeVisible();
     expect(within(packageRegion).getByText("ui-style-kit-icons")).toBeVisible();
     expect(within(packageRegion).getByText("interactive-surface-css")).toBeVisible();
     expect(within(packageRegion).getByText("v1.7.3")).toBeVisible();
     expect(within(packageRegion).getByText("v2.0.1")).toBeVisible();
-    expect(within(packageRegion).getByText("v2.5.0")).toBeVisible();
+    expect(within(packageRegion).getByText("v2.5.1")).toBeVisible();
     expect(within(packageRegion).getByText("motion-style-css")).toBeVisible();
   });
 

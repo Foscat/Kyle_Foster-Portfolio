@@ -28,7 +28,7 @@ export default function ThemeToggle({ size = "md", compact = false }) {
         surfaceLevel={surfaceLevel}
         tooltip={action}
         tooltipPlacement="bottom"
-        leftIcon={<Icon name={dark ? "moon" : "sun"} size="1.1rem" />}
+        leftIcon={<Icon name={dark ? "moon" : "sun"} size="1.375rem" />}
         onClick={toggleTheme}
       >
         {label}
@@ -44,9 +44,7 @@ export default function ThemeToggle({ size = "md", compact = false }) {
         variant={theme === "light" ? "primary" : "neutral"}
         surfaceLevel={surfaceLevel}
         tooltip="Light theme"
-        leftIcon={
-          <Icon name="sun" variant={theme === "light" ? "monochrome" : undefined} size="1.2rem" />
-        }
+        leftIcon={<Icon name="sun" size="1.375rem" />}
         onClick={() => setTheme("light")}
       >
         Light
@@ -58,9 +56,7 @@ export default function ThemeToggle({ size = "md", compact = false }) {
         variant={theme === "dark" ? "primary" : "neutral"}
         surfaceLevel={surfaceLevel}
         tooltip="Dark theme"
-        leftIcon={
-          <Icon name="moon" variant={theme === "dark" ? "monochrome" : undefined} size="1.2rem" />
-        }
+        leftIcon={<Icon name="moon" size="1.375rem" />}
         onClick={() => setTheme("dark")}
       >
         Dark

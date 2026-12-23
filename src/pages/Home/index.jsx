@@ -198,7 +198,7 @@ export default function Home() {
               <Card as="article" key={item.name} className="home-package-card">
                 <Card.Body>
                   <Layout.Cluster gap={2} align="center">
-                    <Icon name={item.icon} aria-hidden="true" />
+                    <Icon name={item.icon} variant="themed" aria-hidden="true" />
                     <span className="portfolio-eyebrow">{item.layer}</span>
                   </Layout.Cluster>
                   <h3>{item.displayName}</h3>

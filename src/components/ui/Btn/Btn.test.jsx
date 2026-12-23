@@ -121,18 +121,29 @@ describe("Btn", () => {
     expect(screen.getByRole("button", { name: /download resume/i })).toBeInTheDocument();
   });
 
-  it("uses the shared themed artwork and inherits the configured surface depth", () => {
+  it("uses the semantic foreground on quiet controls and inherits the configured surface depth", () => {
     window.localStorage.setItem("portfolio-surface-level", "3");
     renderWithProviders(<Btn icon="download" variant="subtle" ariaLabel="Download resume" />);
     const button = screen.getByRole("button", { name: "Download resume" });
     expect(button).toHaveClass("usk-button", "usk-icon-button");
     expect(button).toHaveAttribute("data-surface-level", "3");
     // eslint-disable-next-line testing-library/no-node-access -- The shared primitive itself has no accessible name.
-    expect(button.querySelector("usk-icon[name='download']")).not.toHaveAttribute(
-      "variant",
-      "monochrome"
-    );
+    const icon = button.querySelector("usk-icon[name='download']");
+    expect(icon).toHaveAttribute("variant", "monochrome");
+    expect(icon).toHaveAttribute("size", "1.5rem");
     window.localStorage.removeItem("portfolio-surface-level");
+  });
+
+  it("allows an explicitly selected themed icon to retain its family artwork", () => {
+    renderWithProviders(
+      <Btn icon="download" iconVariant="themed" variant="subtle" ariaLabel="Download resume" />
+    );
+    const button = screen.getByRole("button", { name: "Download resume" });
+    // eslint-disable-next-line testing-library/no-node-access -- The icon is decorative inside its named button.
+    expect(button.querySelector("usk-icon[name='download']")).toHaveAttribute(
+      "data-variant",
+      "themed"
+    );
   });
 
   it("uses the semantic foreground for icons on filled surfaces", () => {

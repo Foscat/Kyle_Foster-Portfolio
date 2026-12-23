@@ -10,6 +10,7 @@ const dimensions = { xs: "1rem", sm: "1.25rem", md: "1.5rem", lg: "1.75rem", xl:
 
 /**
  * Presents semantic themed artwork or an accessible icon-only action.
+ * Interactive artwork uses the action foreground and a minimum 24px default size.
  * @param {Object} props - Icon configuration.
  * @param {string} props.icon - Canonical published icon identifier.
  * @param {string} [props.size="md"] - Artwork dimension.
@@ -40,11 +41,15 @@ export default function FrostedIcon({
   const decorative = embedded || interactive || !ariaLabel;
   const surfaceVariant = noBG ? "subtle" : variant === "neutral" ? "secondary" : variant;
   const actionLabel = ariaLabel || tooltip || String(icon).replaceAll("-", " ");
+  const artworkSize =
+    (interactive || embedded) && (size === "xs" || size === "sm")
+      ? dimensions.md
+      : dimensions[size] || dimensions.md;
   const artwork = (
     <Icon
       name={loading || spin ? "spinner" : icon}
-      variant={interactive && surfaceVariant !== "subtle" ? "monochrome" : undefined}
-      size={dimensions[size] || dimensions.md}
+      variant={interactive || embedded ? "monochrome" : "themed"}
+      size={artworkSize}
       label={decorative ? undefined : ariaLabel}
       role="img"
       aria-hidden={decorative || undefined}

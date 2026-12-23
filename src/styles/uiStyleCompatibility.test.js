@@ -45,10 +45,10 @@ describe("ui-style compatibility", () => {
     expect(appJs).not.toContain("layout-style-css");
     expect(mainJs).toContain('import "./App.css";');
     const expectedPackages = {
-      "@sanderson-technology-enterprises/ste-usk-react": "2.5.0",
+      "@sanderson-technology-enterprises/ste-usk-react": "2.5.1",
       "@sanderson-technology-enterprises/motion-style-css": "1.1.0",
       "layout-style-css": "3.2.3",
-      "ui-style-kit-css": "2.9.0",
+      "ui-style-kit-css": "2.9.1",
       "ui-style-kit-icons": "2.0.1",
       "interactive-surface-css": "1.7.3",
     };
@@ -129,7 +129,8 @@ describe("ui-style compatibility", () => {
     expect(navigation).toContain("<NavLink");
     expect(section).toContain("<ContentRenderer");
     expect(info).toContain("<ContentSection");
-    expect(root).toContain('iconVariant="themed"');
+    expect(root).toContain('iconVariant="monochrome"');
+    expect(root).toContain('iconSize="1.5rem"');
     expect(root).toContain("personality={layoutStyle}");
     expect(root).toContain("density={density}");
   });

@@ -17,6 +17,16 @@ import { Variant, Size } from "types/ui.types";
 import "./styles.css";
 
 /**
+ * @description Icon dimensions for the shared button sizes with and without labels.
+ * @type {Object<string, {iconOnly: string, labeled: string}>}
+ */
+const ACTION_ICON_SIZES = {
+  sm: { iconOnly: "1.5rem", labeled: "1.25rem" },
+  md: { iconOnly: "1.5rem", labeled: "1.375rem" },
+  lg: { iconOnly: "1.75rem", labeled: "1.5rem" },
+};
+
+/**
  * Maintains React Router link semantics using the shared native anchor primitive.
  * @param {Object} props - Native anchor attributes and route destination.
  * @returns {JSX.Element} Client-side navigation link.
@@ -45,7 +55,7 @@ function RouterSurfaceLink({ to, onClick, ...props }) {
  * @param {React.ReactNode} [props.text] - Visible action label.
  * @param {React.ReactNode} [props.children] - Custom label content.
  * @param {string} [props.icon] - Canonical themed icon identifier.
- * @param {"themed"|"monochrome"} [props.iconVariant] - Optional artwork override; filled controls use their semantic foreground by default.
+ * @param {"themed"|"monochrome"} [props.iconVariant] - Optional artwork override; actions use their semantic foreground by default.
  * @param {Function} [props.onClick] - Activation handler, optionally returning a promise.
  * @param {string} [props.href] - Optional navigation destination.
  * @param {boolean} [props.hrefLocal=false] - Uses client-side routing for a local destination.
@@ -139,12 +149,13 @@ export default function Btn({
   ]
     .filter(Boolean)
     .join(" ");
+  const artworkSize = ACTION_ICON_SIZES[controlSize][iconOnly ? "iconOnly" : "labeled"];
   const iconNode =
     busy || icon ? (
       <Icon
         name={busy ? "spinner" : icon}
-        variant={iconVariant ?? (surfaceVariant === "subtle" ? undefined : "monochrome")}
-        size={controlSize === "lg" ? "1.4rem" : controlSize === "md" ? "1.25rem" : "1rem"}
+        variant={iconVariant ?? "monochrome"}
+        size={artworkSize}
         className="btn-icon"
         aria-hidden="true"
       />
