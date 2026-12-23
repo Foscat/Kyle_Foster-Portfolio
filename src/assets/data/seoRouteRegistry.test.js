@@ -101,4 +101,28 @@ describe("SEO route registry", () => {
     expect(serialized).toContain("Senior Software Engineer | Platform Architect");
     expect(serialized).toContain("Sanderson Technology Enterprises");
   });
+
+  it("makes exactly one video the main entity of each dedicated watch page", () => {
+    for (const path of [PageRoute.DCS_VIDEO, PageRoute.SYS_VIDEO]) {
+      const routeSeo = resolveRouteSeo(path, SITE_ORIGIN);
+      const graph = buildStructuredData(routeSeo)["@graph"];
+      const videos = graph.filter((node) => node["@type"] === "VideoObject");
+      expect(videos).toHaveLength(1);
+      expect(videos[0]).toMatchObject({
+        name: routeSeo.video.name,
+        contentUrl: `${SITE_ORIGIN}${routeSeo.video.src}`,
+        thumbnailUrl: `${SITE_ORIGIN}${routeSeo.video.poster}`,
+        mainEntityOfPage: { "@id": `${routeSeo.canonicalUrl}#webpage` },
+      });
+      expect(
+        graph.find((node) => node["@id"] === `${routeSeo.canonicalUrl}#webpage`)
+      ).toMatchObject({
+        mainEntity: { "@id": videos[0]["@id"] },
+      });
+    }
+    const caseStudy = resolveRouteSeo(PageRoute.SANDERSON_TECHNOLOGY_ENTERPRISES, SITE_ORIGIN);
+    expect(
+      buildStructuredData(caseStudy)["@graph"].some((node) => node["@type"] === "VideoObject")
+    ).toBe(false);
+  });
 });

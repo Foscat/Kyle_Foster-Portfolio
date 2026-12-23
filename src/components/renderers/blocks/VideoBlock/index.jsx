@@ -5,6 +5,7 @@
  */
 
 import { Video } from "@sanderson-technology-enterprises/ste-usk-react";
+import { Link } from "react-router";
 import Surface from "components/ui/Surface";
 import "./styles.css";
 
@@ -19,6 +20,9 @@ import "./styles.css";
  * @param {string} [props.mimeType="video/mp4"] - Source MIME type.
  * @param {string} [props.caption] - Visible context below the media.
  * @param {string} [props.captionSrc] - Optional English WebVTT caption asset.
+ * @param {string} [props.poster] - Stable thumbnail image from the video.
+ * @param {string} [props.watchPage] - Dedicated watch page for a supporting embed.
+ * @param {boolean} [props.collapsible=true] - Whether the player region can be collapsed.
  * @param {string[]} [props.transcript] - Descriptive presentation outline.
  * @param {string} [props.ariaLabel] - Accessible name for the video element.
  * @returns {JSX.Element|null} The video block when a source is available.
@@ -32,6 +36,9 @@ const VideoBlock = (props = {}) => {
     mimeType = "video/mp4",
     caption,
     captionSrc,
+    poster,
+    watchPage,
+    collapsible = true,
     transcript,
     ariaLabel = title || "Product demonstration video",
   } = block;
@@ -41,7 +48,7 @@ const VideoBlock = (props = {}) => {
   return (
     <Surface
       id={id}
-      collapsible
+      collapsible={collapsible}
       defaultExpanded
       header={title ? <span className="block-header">{title}</span> : undefined}
       role="region"
@@ -54,6 +61,7 @@ const VideoBlock = (props = {}) => {
           controls
           playsInline
           preload="metadata"
+          poster={poster}
           aria-label={ariaLabel}
         >
           <source data-testid="video-source" src={src} type={mimeType} />
@@ -64,6 +72,11 @@ const VideoBlock = (props = {}) => {
         </Video>
         {caption ? <figcaption className="video-block__caption">{caption}</figcaption> : null}
       </figure>
+      {watchPage ? (
+        <p>
+          <Link to={watchPage}>Watch {title || ariaLabel} on its own page</Link>
+        </p>
+      ) : null}
       {transcript?.length ? (
         <details className="video-block__transcript">
           <summary>Presentation outline</summary>

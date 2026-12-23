@@ -5,6 +5,7 @@
  */
 
 import { PageRoute } from "../../types/navigation.types.js";
+import { PRODUCT_VIDEOS } from "./productVideos.js";
 
 export const SITE_NAME = "Kyle Foster Portfolio";
 export const SITE_AUTHOR = "Kyle Foster";
@@ -109,8 +110,25 @@ export const SEO_ROUTE_REGISTRY = Object.freeze({
       "Salvage Yard System, Digital Creator System, and equipment rental products",
       "STE-SDK, STE-Core, Payments, Workforce, Setup, and interface libraries",
     ]),
-    lastModified: LAST_MODIFIED,
+    lastModified: "2026-12-23",
   }),
+  ...Object.fromEntries(
+    Object.values(PRODUCT_VIDEOS).map((video) => [
+      video.path,
+      Object.freeze({
+        path: video.path,
+        title: video.title,
+        description: video.description,
+        indexable: true,
+        ogType: "video.other",
+        pageType: "ItemPage",
+        breadcrumbLabel: video.name,
+        snapshotHeading: video.name,
+        lastModified: "2026-12-23",
+        video,
+      }),
+    ])
+  ),
   [PageRoute.INTERFACE_SYSTEM]: Object.freeze({
     path: PageRoute.INTERFACE_SYSTEM,
     title: "React Design System & STE CSS Libraries | Kyle Foster",
@@ -302,6 +320,7 @@ export function buildStructuredData(routeSeo) {
   const articleId = `${routeSeo.canonicalUrl}#article`;
   const breadcrumbsId = `${routeSeo.canonicalUrl}#breadcrumbs`;
   const isArticle = routeSeo.pageType === "TechArticle";
+  const videoId = `${routeSeo.canonicalUrl}#video`;
   const homeDescription = SEO_ROUTE_REGISTRY[PageRoute.HOME].description;
   const breadcrumbItems = [
     {
@@ -388,8 +407,27 @@ export function buildStructuredData(routeSeo) {
         },
         ...(routeSeo.pageType === "ProfilePage" ? { mainEntity: { "@id": personId } } : {}),
         ...(isArticle ? { mainEntity: { "@id": articleId } } : {}),
+        ...(routeSeo.video ? { mainEntity: { "@id": videoId } } : {}),
         ...(routeSeo.path !== PageRoute.HOME ? { breadcrumb: { "@id": breadcrumbsId } } : {}),
       },
+      ...(routeSeo.video
+        ? [
+            {
+              "@type": "VideoObject",
+              "@id": videoId,
+              name: routeSeo.video.name,
+              description: routeSeo.video.description,
+              thumbnailUrl: `${routeSeo.siteOrigin}${routeSeo.video.poster}`,
+              contentUrl: `${routeSeo.siteOrigin}${routeSeo.video.src}`,
+              uploadDate: routeSeo.video.uploadDate,
+              duration: `PT${routeSeo.video.durationSeconds}S`,
+              inLanguage: SITE_LANGUAGE,
+              mainEntityOfPage: { "@id": webPageId },
+              creator: { "@id": personId },
+              publisher: { "@id": organizationId },
+            },
+          ]
+        : []),
       ...(isArticle
         ? [
             {

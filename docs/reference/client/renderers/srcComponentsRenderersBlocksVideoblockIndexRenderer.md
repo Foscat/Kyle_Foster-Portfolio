@@ -22,6 +22,9 @@ Renders a self-hosted product demonstration with browser-native controls.
 - `props.mimeType` (`string`, optional, default: `"video/mp4"`) - Source MIME type.
 - `props.caption` (`string`, optional) - Visible context below the media.
 - `props.captionSrc` (`string`, optional) - Optional English WebVTT caption asset.
+- `props.poster` (`string`, optional) - Stable thumbnail image from the video.
+- `props.watchPage` (`string`, optional) - Dedicated watch page for a supporting embed.
+- `props.collapsible` (`boolean`, optional, default: `true`) - Whether the player region can be collapsed.
 - `props.transcript` (`Array<string>`, optional) - Descriptive presentation outline.
 - `props.ariaLabel` (`string`, optional) - Accessible name for the video element.
 

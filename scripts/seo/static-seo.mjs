@@ -87,6 +87,21 @@ ${PROFILE_LINKS.map((href) => `    <link rel="me" href="${escapeHtml(href)}" dat
  * @returns {string} Semantic route snapshot for the root container.
  */
 export function renderStaticRouteSnapshot(routeSeo) {
+  const video = routeSeo.video;
+  const videoMarkup = video
+    ? `      <figure>
+        <video class="usk-video" controls playsinline preload="metadata" poster="${escapeHtml(video.poster)}" width="1280" height="720" aria-label="${escapeHtml(video.name)}">
+          <source src="${escapeHtml(video.src)}" type="video/mp4" />
+${video.captionSrc ? `          <track kind="captions" src="${escapeHtml(video.captionSrc)}" srclang="en" label="English" default />\n` : ""}          <a href="${escapeHtml(video.src)}">Watch ${escapeHtml(video.name)}</a>
+        </video>
+      </figure>
+      <details>
+        <summary>Presentation outline</summary>
+        <ul>
+${video.outline.map((line) => `          <li>${escapeHtml(line)}</li>`).join("\n")}
+        </ul>
+      </details>`
+    : "";
   const sections = getStaticRouteSections(routeSeo.path);
   const highlights =
     sections.length === 0 && Array.isArray(routeSeo.snapshotHighlights)
@@ -124,6 +139,7 @@ ${body}${destinations ? `\n        <ul>\n${destinations}\n        </ul>` : ""}
       <p class="static-route-snapshot__eyebrow">${escapeHtml(SITE_JOB_TITLE)}</p>
       <h1>${escapeHtml(routeSeo.snapshotHeading || routeSeo.breadcrumbLabel)}</h1>
       <p>${escapeHtml(routeSeo.description)}</p>
+${videoMarkup}
       ${highlights ? `<ul>\n${highlights}\n      </ul>` : ""}
 ${sectionMarkup}
       <nav aria-label="Portfolio pages">
@@ -174,16 +190,28 @@ export function createSitemapXml(registry, siteOrigin) {
   const origin = String(siteOrigin).replace(/\/+$/u, "");
   const entries = Object.values(registry)
     .filter((route) => route.indexable)
-    .map(
-      (route) => `  <url>
+    .map((route) => {
+      const video = route.video;
+      const videoMarkup = video
+        ? `
+    <video:video>
+      <video:thumbnail_loc>${escapeHtml(`${origin}${video.poster}`)}</video:thumbnail_loc>
+      <video:title>${escapeHtml(video.name)}</video:title>
+      <video:description>${escapeHtml(video.description)}</video:description>
+      <video:content_loc>${escapeHtml(`${origin}${video.src}`)}</video:content_loc>
+      <video:duration>${Math.round(video.durationSeconds)}</video:duration>
+      <video:publication_date>${video.uploadDate}</video:publication_date>
+    </video:video>`
+        : "";
+      return `  <url>
     <loc>${escapeHtml(`${origin}${route.path}`)}</loc>
-    <lastmod>${route.lastModified}</lastmod>
-  </url>`
-    )
+    <lastmod>${route.lastModified}</lastmod>${videoMarkup}
+  </url>`;
+    })
     .join("\n");
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
 ${entries}
 </urlset>
 `;
@@ -215,6 +243,10 @@ export async function generateSeoArtifacts({ distDir, siteOrigin }) {
   await writeFile(
     path.join(distDir, "sitemap.xml"),
     createSitemapXml(SEO_ROUTE_REGISTRY, siteOrigin)
+  );
+  await writeFile(
+    path.join(distDir, "robots.txt"),
+    `User-agent: *\nAllow: /\n\nSitemap: ${String(siteOrigin).replace(/\/+$/u, "")}/sitemap.xml\n`
   );
 }
 
@@ -280,6 +312,27 @@ export async function validateSeoArtifacts({ distDir, siteOrigin }) {
     }
   }
 
+  for (const route of Object.values(SEO_ROUTE_REGISTRY).filter((entry) => entry.video)) {
+    const video = route.video;
+    const html = await readFile(routeArtifactPath(distDir, route.path), "utf8");
+    if (!html.includes(`<source src="${escapeHtml(video.src)}" type="video/mp4"`)) {
+      errors.push(`${route.path}: missing initial HTML video source`);
+    }
+    if (!html.includes(`poster="${escapeHtml(video.poster)}"`)) {
+      errors.push(`${route.path}: missing initial HTML video poster`);
+    }
+    if (!html.includes('"@type":"VideoObject"')) {
+      errors.push(`${route.path}: missing VideoObject structured data`);
+    }
+    for (const asset of [video.src, video.poster, video.captionSrc].filter(Boolean)) {
+      try {
+        await readFile(path.join(distDir, asset.slice(1)));
+      } catch {
+        errors.push(`${route.path}: missing public video asset ${asset}`);
+      }
+    }
+  }
+
   const notFoundHtml = await readFile(path.join(distDir, "404.html"), "utf8");
   if (!notFoundHtml.includes("noindex, nofollow")) {
     errors.push("404.html: fallback must be noindex");
@@ -292,6 +345,13 @@ export async function validateSeoArtifacts({ distDir, siteOrigin }) {
     .map((entry) => `${siteOrigin}${entry.path}`);
   if (JSON.stringify(actualSitemapUrls) !== JSON.stringify(expectedSitemapUrls)) {
     errors.push("sitemap.xml: entries must exactly match indexable registry routes");
+  }
+  if (sitemap !== createSitemapXml(SEO_ROUTE_REGISTRY, siteOrigin)) {
+    errors.push("sitemap.xml: video and page metadata must match the route registry");
+  }
+  const robots = await readFile(path.join(distDir, "robots.txt"), "utf8");
+  if (!robots.includes(`Sitemap: ${siteOrigin}/sitemap.xml`) || !robots.includes("Allow: /")) {
+    errors.push("robots.txt: allow crawling and advertise the canonical sitemap");
   }
 
   if (errors.length > 0) {

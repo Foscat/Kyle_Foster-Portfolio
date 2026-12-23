@@ -22,6 +22,7 @@ import {
 import { interfacePackages } from "../../src/assets/data/interfacePackages.js";
 import { RESUME_PDF_URL } from "../../src/components/features/ResumePreview/resumePdfExport.js";
 import { PROFILE_LINKS } from "../../src/assets/data/seoRouteRegistry.js";
+import { PRODUCT_VIDEOS } from "../../src/assets/data/productVideos.js";
 
 /**
  * Converts a case-study excerpt to a static section while retaining the authored copy.
@@ -79,9 +80,11 @@ const sectionsByPath = {
     ]),
     excerpt(STE_CASE_COPY.dcs, [
       { label: "View Digital Creator System", href: `${publicSteSite}work/digital-creator-system` },
+      { label: "Watch the Digital Creator System demonstration", href: PageRoute.DCS_VIDEO },
     ]),
     excerpt(STE_CASE_COPY.sys, [
       { label: "View Salvage Yard System", href: `${publicSteSite}work/salvage-yard-system` },
+      { label: "Watch the Salvage Yard System demonstration", href: PageRoute.SYS_VIDEO },
     ]),
     excerpt(STE_CASE_COPY.rental),
     {
@@ -182,5 +185,26 @@ const sectionsByPath = {
  * @returns {Array<object>} Route-specific content, if available.
  */
 export function getStaticRouteSections(pathname) {
+  const video = Object.values(PRODUCT_VIDEOS).find((entry) => entry.path === pathname);
+  if (video) {
+    return [
+      {
+        heading: "About this demonstration",
+        paragraphs: [
+          "This presentation introduces the product workflows. Read the STE case study for my engineering work and the wider platform context.",
+        ],
+        links: [
+          { label: "Read the STE case study", href: PageRoute.SANDERSON_TECHNOLOGY_ENTERPRISES },
+          { label: "View product details", href: video.productUrl },
+        ],
+      },
+      {
+        heading: "More product videos",
+        links: Object.values(PRODUCT_VIDEOS)
+          .filter((other) => other.path !== pathname)
+          .map((other) => ({ label: other.name, href: other.path })),
+      },
+    ];
+  }
   return sectionsByPath[pathname] || [];
 }

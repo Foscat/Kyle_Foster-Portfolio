@@ -1,7 +1,7 @@
 # Pages Reference
 
 - Aggregate reference: [pages.md](../../../pages.md)
-- Generated docs in this folder: 13
+- Generated docs in this folder: 14
 
 ## Modules
 
@@ -18,3 +18,4 @@
 - [srcPagesSandersontechnologyenterprisesIndexPage.md](./srcPagesSandersontechnologyenterprisesIndexPage.md) - `src/pages/SandersonTechnologyEnterprises/index.jsx`
 - [srcPagesSideprojectsIndexPage.md](./srcPagesSideprojectsIndexPage.md) - `src/pages/SideProjects/index.jsx`
 - [srcPagesSmuIndexPage.md](./srcPagesSmuIndexPage.md) - `src/pages/SMU/index.jsx`
+- [srcPagesVideowatchIndexPage.md](./srcPagesVideowatchIndexPage.md) - `src/pages/VideoWatch/index.jsx`
