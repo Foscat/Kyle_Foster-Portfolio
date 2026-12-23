@@ -82,7 +82,7 @@ export default function InterfaceSystem() {
               <Card as="article" className="interface-package" key={item.name}>
                 <Card.Body>
                   <Layout.Cluster align="center" gap={2}>
-                    <Icon name={item.icon} aria-hidden="true" />
+                    <Icon name={item.icon} variant="themed" aria-hidden="true" />
                     <span className="portfolio-eyebrow">{item.layer}</span>
                   </Layout.Cluster>
                   <h3>{item.displayName}</h3>

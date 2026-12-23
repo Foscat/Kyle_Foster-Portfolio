@@ -21,7 +21,7 @@ Renders a shared interactive action while retaining the portfolio's established 
 - `props.text` (`React.ReactNode`, optional) - Visible action label.
 - `props.children` (`React.ReactNode`, optional) - Custom label content.
 - `props.icon` (`string`, optional) - Canonical themed icon identifier.
-- `props.iconVariant` (`"themed" | "monochrome"`, optional) - Optional artwork override; filled controls use their semantic foreground by default.
+- `props.iconVariant` (`"themed" | "monochrome"`, optional) - Optional artwork override; actions use their semantic foreground by default.
 - `props.onClick` (`function`, optional) - Activation handler, optionally returning a promise.
 - `props.href` (`string`, optional) - Optional navigation destination.
 - `props.hrefLocal` (`boolean`, optional, default: `false`) - Uses client-side routing for a local destination.
@@ -35,6 +35,12 @@ Renders a shared interactive action while retaining the portfolio's established 
 **Returns**
 
 - `JSX.Element` - Native shared button or anchor.
+
+## ACTION\_ICON\_SIZES
+
+Icon dimensions for the shared button sizes with and without labels.
+
+- Type: `Object<string, {iconOnly: string, labeled: string}>`
 
 ## RouterSurfaceLink()
 

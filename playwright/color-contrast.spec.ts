@@ -1,10 +1,11 @@
 /**
  * @file color-contrast.spec.ts
- * @description Rendered regressions for the previously unreadable cyberpunk controls.
+ * @description Rendered regressions for STE control contrast, gradient paint, and readable icon dimensions.
  * @module playwright/color-contrast.spec
  */
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { preparePageForStableTests, stabilizePage } from "./utils/stabilizePage";
+import { measureRenderedIcons } from "./utils/renderedIconContrast";
 
 /**
  * Open the real appearance modal through website navigation.
@@ -230,4 +231,90 @@ test("inherits the filled action link's foreground inside its label and monochro
       )
       .toEqual(expect.arrayContaining([foreground]));
   }
+});
+
+test("renders filled navigation artwork with contrast against the painted control", async ({
+  page,
+}) => {
+  test.setTimeout(60_000);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await preparePageForStableTests(page, { theme: "dark" });
+  await page.goto("/");
+  await stabilizePage(page, { theme: "dark" });
+
+  for (const [preset, palette, level] of [
+    ["cyberpunk", "arctic-indigo", "2"],
+    ["paper-editorial", "heritage-brass", "3"],
+    ["technical-blueprint", "midnight-gold", "1"],
+  ]) {
+    const header = page.getByTestId("unified-navigation");
+    await header.getByRole("button", { name: "Open theme settings" }).click();
+    const dialog = page.getByRole("dialog", { name: "Appearance settings" });
+    await dialog.getByRole("combobox", { name: "UI style" }).selectOption(preset);
+    await dialog.getByRole("combobox", { name: "Color palette" }).selectOption(palette);
+    await dialog.getByRole("combobox", { name: "Surface level" }).selectOption(level);
+    await dialog.getByRole("button", { name: "Close appearance settings" }).click();
+    const menu = header.getByRole("button", { name: "Open website navigation" });
+    const icon = menu.locator("usk-icon");
+    await expect(icon.locator("svg")).toBeVisible();
+    await page.mouse.move(0, 0);
+    for (const state of ["rest", "hover"]) {
+      if (state === "hover") await menu.hover();
+      const [measurement] = await measureRenderedIcons(page, icon);
+      expect(measurement.loaded).toBe(true);
+      expect(
+        measurement.peakContrast,
+        `${preset}/${palette}/${level} rendered menu artwork (${state})`
+      ).toBeGreaterThanOrEqual(3);
+      expect(measurement.legiblePixels, JSON.stringify(measurement)).toBeGreaterThanOrEqual(4);
+    }
+    await page.mouse.move(0, 0);
+  }
+});
+
+test("uses larger artwork for actionable icons without clipping the shared controls", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  await preparePageForStableTests(page, { theme: "dark" });
+  await page.goto("/");
+  await stabilizePage(page, { theme: "dark" });
+  const header = page.getByTestId("unified-navigation");
+  const menu = header.getByRole("button", { name: "Open website navigation" });
+  const theme = header.getByRole("button", { name: "Open theme settings" });
+  const mode = header.getByRole("button", { name: /switch to light mode/i });
+  async function assertSize(control: Locator, minimum: number) {
+    const icon = control.locator("usk-icon");
+    await expect(icon.locator("svg")).toBeVisible();
+    const [measurement] = await measureRenderedIcons(page, icon);
+    expect(measurement.width, `${measurement.label} artwork width`).toBeGreaterThanOrEqual(minimum);
+    expect(measurement.height, `${measurement.label} artwork height`).toBeGreaterThanOrEqual(
+      minimum
+    );
+    const artworkBounds = (await icon.locator("svg").boundingBox())!;
+    expect(artworkBounds.width, `${measurement.label} SVG width`).toBeGreaterThanOrEqual(minimum);
+    expect(artworkBounds.height, `${measurement.label} SVG height`).toBeGreaterThanOrEqual(minimum);
+    const bounds = (await control.boundingBox())!;
+    expect(measurement.width).toBeLessThanOrEqual(bounds.width);
+    expect(measurement.height).toBeLessThanOrEqual(bounds.height);
+    expect(artworkBounds.x).toBeGreaterThanOrEqual(bounds.x);
+    expect(artworkBounds.y).toBeGreaterThanOrEqual(bounds.y);
+    expect(artworkBounds.x + artworkBounds.width).toBeLessThanOrEqual(bounds.x + bounds.width);
+    expect(artworkBounds.y + artworkBounds.height).toBeLessThanOrEqual(bounds.y + bounds.height);
+  }
+  await assertSize(menu, 26);
+  await assertSize(theme, 20);
+  await assertSize(mode, 20);
+  await menu.click();
+  const drawerClose = page.getByRole("button", { name: "Close website navigation" });
+  await assertSize(drawerClose, 24);
+  await drawerClose.click();
+  await page.evaluate(() => window.scrollTo({ top: 900, behavior: "instant" }));
+  await assertSize(page.getByRole("button", { name: "Back to top" }), 24);
+  await theme.click();
+  const appearance = page.getByRole("dialog", { name: "Appearance settings" });
+  await appearance.getByRole("combobox", { name: "UI style" }).selectOption("maximalist");
+  await appearance.getByRole("button", { name: "Close appearance settings" }).click();
+  await assertSize(menu, 26);
+  await assertSize(theme, 20);
 });

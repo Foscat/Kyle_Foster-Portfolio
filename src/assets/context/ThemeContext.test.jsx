@@ -183,7 +183,7 @@ describe("ThemeContext", () => {
     expect(screen.getByTestId("surface-level-value")).toHaveTextContent("2");
   });
 
-  test("exposes every ui-style-kit-css 2.9.0 style and palette", () => {
+  test("exposes every ui-style-kit-css 2.9.1 style and palette", () => {
     renderWithProviders(<ThemeContextProbe />);
 
     expect(screen.getByTestId("ui-style-options")).toHaveTextContent(

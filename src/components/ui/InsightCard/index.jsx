@@ -145,6 +145,7 @@ export function InsightCard({
             <Icon
               data-testid={iconName ? "insight-card-semantic-icon" : undefined}
               name={iconName || icon}
+              variant="themed"
               size="1.75rem"
               aria-hidden="true"
             />

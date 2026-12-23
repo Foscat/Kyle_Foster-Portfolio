@@ -17,7 +17,7 @@ export default function BackToTopButton() {
       className="back-to-top"
       threshold={300}
       behavior={reducedMotion ? "auto" : "smooth"}
-      icon={<Icon name="arrow-up" variant="monochrome" size="1.25rem" />}
+      icon={<Icon name="arrow-up" variant="monochrome" size="1.5rem" />}
     />
   );
 }

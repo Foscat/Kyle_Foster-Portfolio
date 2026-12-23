@@ -102,7 +102,7 @@ Renders a shared interactive action while retaining the portfolio's established 
 - `props.text` (`React.ReactNode`, optional) - Visible action label.
 - `props.children` (`React.ReactNode`, optional) - Custom label content.
 - `props.icon` (`string`, optional) - Canonical themed icon identifier.
-- `props.iconVariant` (`"themed" | "monochrome"`, optional) - Optional artwork override; filled controls use their semantic foreground by default.
+- `props.iconVariant` (`"themed" | "monochrome"`, optional) - Optional artwork override; actions use their semantic foreground by default.
 - `props.onClick` (`function`, optional) - Activation handler, optionally returning a promise.
 - `props.href` (`string`, optional) - Optional navigation destination.
 - `props.hrefLocal` (`boolean`, optional, default: `false`) - Uses client-side routing for a local destination.
@@ -241,6 +241,7 @@ Portfolio icon adapter that uses published, theme-aware STE artwork.
 ### module.exports()
 
 Presents semantic themed artwork or an accessible icon-only action.
+Interactive artwork uses the action foreground and a minimum 24px default size.
 
 **Parameters**
 
@@ -521,6 +522,12 @@ Toggle the disclosure and notify controlled consumers.
 **Returns**
 
 - `void`
+
+## ACTION\_ICON\_SIZES
+
+Icon dimensions for the shared button sizes with and without labels.
+
+- Type: `Object<string, {iconOnly: string, labeled: string}>`
 
 ## RouterSurfaceLink()
 

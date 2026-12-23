@@ -69,7 +69,7 @@ export default function ColorMenu({
         surfaceLevel={surfaceLevel}
         tooltip={showTooltip ? "Theme and layout settings" : undefined}
         tooltipPlacement="bottom"
-        leftIcon={<Icon name="palette" size="1.1rem" />}
+        leftIcon={<Icon name="palette" size="1.375rem" />}
         onClick={() => changeOpen(true)}
       >
         Theme

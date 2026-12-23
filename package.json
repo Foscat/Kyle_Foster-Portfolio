@@ -76,7 +76,7 @@
   },
   "dependencies": {
     "@sanderson-technology-enterprises/motion-style-css": "1.1.0",
-    "@sanderson-technology-enterprises/ste-usk-react": "2.5.0",
+    "@sanderson-technology-enterprises/ste-usk-react": "2.5.1",
     "html-to-image": "1.11.13",
     "interactive-surface-css": "1.7.3",
     "layout-style-css": "3.2.3",
@@ -90,7 +90,7 @@
     "rehype-raw": "~7.0.0",
     "remark-gfm": "~4.0.1",
     "svg-pan-zoom": "3.6.2",
-    "ui-style-kit-css": "2.9.0",
+    "ui-style-kit-css": "2.9.1",
     "ui-style-kit-icons": "2.0.1",
     "web-vitals": "~5.2.0"
   },

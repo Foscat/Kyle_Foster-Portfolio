@@ -11,6 +11,7 @@ Portfolio icon adapter that uses published, theme-aware STE artwork.
 ### module.exports()
 
 Presents semantic themed artwork or an accessible icon-only action.
+Interactive artwork uses the action foreground and a minimum 24px default size.
 
 **Parameters**
 

@@ -121,6 +121,8 @@ function nextChoice(values, current) {
 
 /**
  * Applies the appearance configuration to the document and shared React layout and icon context.
+ * Control artwork inherits the semantic foreground and a readable default size.
+ * Standalone illustrations may select their themed artwork explicitly.
  * @param {Object} props - Provider props.
  * @param {React.ReactNode} props.children - Portfolio content.
  * @returns {JSX.Element} The configured interface boundary.
@@ -247,7 +249,8 @@ export function ThemeProvider({ children }) {
         personality={layoutStyle}
         density={density}
         iconAssetBase={ICON_ASSET_BASE}
-        iconVariant="themed"
+        iconVariant="monochrome"
+        iconSize="1.5rem"
         className="portfolio-interface"
       >
         {children}

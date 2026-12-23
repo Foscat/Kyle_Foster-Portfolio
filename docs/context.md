@@ -155,6 +155,8 @@ Validates and persists visitor preferences and applies them to the STE interface
 ### ThemeProvider()
 
 Applies the appearance configuration to the document and shared React layout and icon context.
+Control artwork inherits the semantic foreground and a readable default size.
+Standalone illustrations may select their themed artwork explicitly.
 
 **Parameters**
 
